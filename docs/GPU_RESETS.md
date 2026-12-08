@@ -16,9 +16,10 @@ Procedure since 2026-12-08 05:xx: `bench/kchk.sh mark|check` around every GPU jo
 | 12/08 01:44 | 08:00.0 | ccs | server restart (old server killed) |
 | 12/08 03:36:33 | 03:00.0 | ccs+bcs, CAT error [18] class=bcs | `systemctl stop` of a server in the middle of emulation work (no custom kernels loaded) |
 | 12/08 05:06:17 | 03:00.0 | ccs+bcs + page-fault responses | `safe_stop.sh` run while an A/B driver (ab_e2e.sh) was still alive: server SIGTERMed between two runs, next request (model load/H2D) in flight. Driver check added afterwards. |
+| 12/08 09:48:43 | 03:00.0 | TLB invalidation fence timeout (seqno=102490 recv=102489); no engine reset line, no CAT error | **No process was killed.** quality_more.sh (--cache-none server, 4 gens/SALT) was in the dense_a run for SALT 505 (run began 09:47:50; generation produced its mp4, driver aborted at kchk). Preceding 404 runs (dense_a/b, E6, E7) were clean. First event with no kill/stop in flight; VRAM was at ~100% (reserved 25.7 GB) with per-run model reload from --cache-none. |
 
 ## Counts
-- 12/07: 2 events (22:05, 22:19). 12/08 so far: 6 events (00:34, 00:48, 01:15, 01:44, 03:36, 05:06) -> frequency is NOT decreasing; every one coincides with a process kill/restart; none during custom-kernel execution (guard-region tests at real shapes clean).
+- 12/07: 2 events (22:05, 22:19). 12/08 so far: 7 events (6 listed below + 09:48 TLB timeout with NO kill in flight) (00:34, 00:48, 01:15, 01:44, 03:36, 05:06) -> frequency is NOT decreasing; every one coincides with a process kill/restart; none during custom-kernel execution (guard-region tests at real shapes clean).
 - Open question: resets with an idle queue and no driver alive have not been observed yet. If one occurs, record time + last operation here (hypothesis would need revision).
 
 ## VRAM pressure finding (2026-12-08, not a reset but relevant to stability)
