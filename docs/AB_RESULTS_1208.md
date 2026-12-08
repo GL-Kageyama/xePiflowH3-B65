@@ -6,3 +6,10 @@ Server started once (restart.sh gate), warm-up generation incl. text-encoder swa
 | fused GEMM (N>=16384) | 27.0 -> 26.0 s | 24.23 -> 23.09 s | **on faster in 8/8, median +1.0 s** | 23.32 -> 23.20 GB | 24.51 -> 24.20 GB |
 Conclusions: fused GEMM = -1.0 s wall (-1.1 s sample), confirmed; MLP chunking costs ~0.2 s but saves 0.67 GB peak / 0.5 GB reserved (kept: reserved <= 95% target met, 94.3%).
 Reserved max of 25.95 GB (101%) in the log comes from the first (post warm-up) run's allocator pools, not from steady state. Not covered: interaction of the two factors (each A/B ran with the other factor ON).
+
+## E6 vs E7 alternating A/B (same server, 16:13-16:30 UTC, GPU0 200 W, n=8, fused GEMM + MLP chunk on, kchk clean after every run)
+| config | wall median | sample median | reserved max |
+|---|---|---|---|
+| E6: QK-INT8 + bf16 PV both steps (dense step 2) | 28.0 s | 25.05 s | 23.85 GB |
+| E7: step 1 same, step 2 sparse rho 0.4 | 26.0 s | 23.22 s | 24.21 GB |
+E7 faster in 8/8 pairs: -2.0 s wall, -1.8 s sample (wall has 1 s resolution). Quality: both pass the LPIPS gate on n=3 SALTs (E7 margin 0.0012, thin). Raw: /data/xepiflow/ab14.log
