@@ -17,7 +17,7 @@ def _lib():
     return L
 
 @torch.no_grad()
-def xfa_sparse2(q, k, v, V0, rho=0.2, hc=14, G=2, NB=4, timing=None):
+def xfa_sparse2(q, k, v, V0, rho=0.2, hc=7, G=2, NB=4, timing=None):
     """q,k,v [1,H,S,D] bf16 views of [S,H,D] storage (head stride D, row stride srow). Returns [1,H,S,D]."""
     _, H, S, D = q.shape; dev = q.device; sc = 1 / math.sqrt(D); srow = q.stride(2)
     assert q.stride(1) == D and k.stride(2) == srow and v.stride(2) == srow and q.stride(3) == 1
@@ -38,7 +38,8 @@ def xfa_sparse2(q, k, v, V0, rho=0.2, hc=14, G=2, NB=4, timing=None):
     w = _ws[key]; sink_idx = torch.cat([torch.arange(0, V0), torch.arange(V0 + vid, S)]).to(dev)
     q0, k0, v0 = q[0], k[0], v[0]
     nsb = nsp // 32; vb0 = nsp // 32; rb0 = (nsp + vid) // 32; nrb = ntp // 32; nb_v = nsb + 2 * kk + nrb; nb_e = nsb + vid // 32
-    lst_v = torch.empty(H, nt, nb_v, dtype=torch.int32, device=dev); bias_v = torch.zeros(H, nt, nb_v, 32, dtype=torch.float32, device=dev)
+    lst_v = torch.empty(H, nt, nb_v, dtype=torch.int32, device=dev); bias_all = torch.zeros(nb_e * 32 + H * nt * nb_v * 32, dtype=torch.float32, device=dev)   # one buffer: no torch.cat copy later
+    bias_e = bias_all[:nb_e * 32].view(nb_e, 32); bias_v = bias_all[nb_e * 32:].view(H, nt, nb_v, 32)
     qa_all = q0[:, V0:V0 + vid].mean(1, dtype=torch.float32)                      # [H,D] anchor query
     tiles_ar = torch.arange(rb0, rb0 + nrb, dtype=torch.int32, device=dev); sb = torch.arange(nsb, dtype=torch.int32, device=dev); two = torch.arange(2, dtype=torch.int32, device=dev)
     for h0 in range(0, H, hc):
@@ -61,9 +62,8 @@ def xfa_sparse2(q, k, v, V0, rho=0.2, hc=14, G=2, NB=4, timing=None):
     if ns < nsp: bias_v[:, :, :nsb].view(H, nt, nsb * 32)[:, :, ns:] = -1e30
     ntex = nsp // 64
     lst_e = torch.cat([sb, torch.arange(vb0, vb0 + vid // 32, dtype=torch.int32, device=dev)])
-    bias_e = torch.zeros(nb_e, 32, device=dev)
     if ns < nsp: bias_e[:nsb].view(-1)[ns:] = -1e30
-    lst_all = torch.cat([lst_e, lst_v.reshape(-1)]); bias_all = torch.cat([bias_e.reshape(-1), bias_v.reshape(-1)])
+    lst_all = torch.cat([lst_e, lst_v.reshape(-1)])
     NQT64 = Lq // 64
     off = torch.empty(H, NQT64, dtype=torch.int32, device=dev); nbq = torch.empty(H, NQT64, dtype=torch.int32, device=dev)
     off[:, :ntex] = 0; nbq[:, :ntex] = nb_e

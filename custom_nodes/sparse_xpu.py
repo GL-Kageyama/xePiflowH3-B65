@@ -32,6 +32,8 @@ if os.environ.get("SPARSE_ATTN", "0") == "1":
         S = q.shape[2]; o = xfa_attention(q[0].transpose(0, 1), k[0].transpose(0, 1), v[0].transpose(0, 1), c.get("G", 2), c.get("NB", 3))
         return o.view(S, q.shape[1], q.shape[3]).transpose(0, 1).unsqueeze(0)
     def timed(name, f, *a, **k):
+        import membreak
+        if membreak.ON: return membreak.track("attn " + name, f, *a, **k)
         if os.environ.get("SDPA_TIME") != "1": return f(*a, **k)
         torch.xpu.synchronize(); t0 = time.time(); r = f(*a, **k); torch.xpu.synchronize(); d = time.time() - t0
         n, tot = TT.get(name, (0, 0.0)); TT[name] = (n + 1, tot + d)

@@ -1,4 +1,5 @@
 """Fused INT8 ConvRot linear for Intel XPU (torch._int_mm + Triton fused quant / epilogue)."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import torch, triton, triton.language as tl
 
 @triton.jit
@@ -102,7 +103,8 @@ def _buf(name, nbytes, dev):
     return b
 def _gemm(L, qp, Ap, Wp, sa, sw, bias, out, M, N, K):
     assert L.xg_gemm(qp, Ap.data_ptr(), Wp.data_ptr(), sa.data_ptr(), sw.data_ptr(), bias.data_ptr(), out.data_ptr(), M, N, K) == 0
-def fused_linear(x2, weight, ws, bias):
+ROWS = int(os.environ.get("INT8_ROWS", 4096)) // 32 * 32   # row chunk for ConvRot Hadamard + quant (bounds the transient copy)
+def fused_linear(x2, weight, ws, bias, prep=lambda c: c):
     """returns bf16 [M,N] or None if this layer must use the reference path."""
     L = _xg(); M, K = x2.shape; N = weight.shape[0]; dev = x2.device
     sg = _sig(weight)
@@ -111,7 +113,9 @@ def fused_linear(x2, weight, ws, bias):
     sw = ws.expand(N).contiguous() if ws.numel() == 1 else ws.contiguous()
     b = bias.float().contiguous() if bias is not None else torch.zeros(N, dtype=torch.float32, device=dev)
     Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
-    assert L.xg_quant(qp, x2.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K) == 0
+    for r0 in range(0, M, ROWS):
+        xc = prep(x2[r0:r0 + ROWS]).contiguous(); m = xc.shape[0]; mp = (m + 31) // 32 * 32
+        assert L.xg_quant(qp, xc.data_ptr(), Ap.data_ptr() + r0 * K, sa.data_ptr() + r0 * 4, m, mp, K) == 0
     if sg not in _PACKED:   # first use of this (re)loaded layer: self-check around the in-place repack
         R = 64 if Mp >= 64 else 32; KS = K // 32
         q = Ap[:R * K].view(R // 8, KS, 8, 8, 4).permute(0, 2, 1, 3, 4).reshape(R, K)
@@ -125,16 +129,17 @@ def fused_linear(x2, weight, ws, bias):
     out = torch.empty((Mp, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, out, Mp, N, K)
     return out[:M] if Mp != M else out
 
-def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
+def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
     if _T: torch.xpu.synchronize(); t0 = _t.perf_counter()
     if convrot:
         h = hmat if hmat is not None else hadamard(group, x.device, x.dtype)
-        x2 = torch.matmul(x2.reshape(-1, K // group, group), h).reshape(-1, K)
+        prep = lambda c: torch.matmul(c.reshape(-1, K // group, group), h).reshape(-1, K)
+    else: prep = lambda c: c
     if _T: t0 = _tk('had', t0)
-    if _xg() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and x2.dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
+    if _xg() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and x.dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
         r = None
-        if _xg_on(): r = fused_linear(x2.contiguous(), weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias)
+        if _xg_on(): r = fused_linear(x2, weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias, prep)
         else:
             sg = _sig(weight)
             if sg in _PACKED: _slabs(weight, False); _PACKED.discard(sg)
@@ -145,10 +150,10 @@ def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, h
     ws = weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1)
     out = torch.empty((M, N), dtype=out_dtype, device=x.device)
     wt = weight.t()  # transposed view: no copy, no extra VRAM
-    rows = max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256)  # cap the int32 accumulator
+    rows = min(max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256), max(256, ROWS))  # cap the int32 accumulator and the Hadamard copy
     b = bias if bias is not None else ws
     for r0 in range(0, M, rows):
-        xc = x2[r0:r0 + rows]; m = xc.shape[0]
+        xc = prep(x2[r0:r0 + rows]).contiguous(); m = xc.shape[0]
         q = torch.empty((m, K), dtype=torch.int8, device=x.device); s = torch.empty(m, dtype=torch.float32, device=x.device)
         _quant_rows[(m,)](xc, q, s, K, BLOCK=2048)
         if _T: t0 = _tk('quant', t0)
@@ -160,3 +165,8 @@ def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, h
         _acc['n'] += 1
         if _acc['n'] % 77 == 0: open('/data/xepiflow/int8_time.txt', 'a').write(_j.dumps(_acc) + '\n')
     return out.reshape(*shp[:-1], N)
+
+import membreak as _mb
+def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
+    if not _mb.ON: return _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
+    return _mb.track(f"linear N={weight.shape[0]} K={x.shape[-1]} M={x.numel() // x.shape[-1]}", _int8_linear_fast_impl, x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
