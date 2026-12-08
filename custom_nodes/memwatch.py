@@ -32,6 +32,10 @@ if os.environ.get("MEMWATCH") == "1":
     def _sample(self, *a, **k):
         torch.xpu.synchronize(); torch.xpu.reset_peak_memory_stats(); t = time.time(); log(f"> sample {snap()}")
         r = _o(self, *a, **k); torch.xpu.synchronize()
+        cap = torch.xpu.mem_get_info()[1]; res = torch.xpu.max_memory_reserved()
+        if res > 0.95 * cap:
+            msg = f"VRAM WARNING: peak reserved {res/1e9:.2f}G > 95% of capacity {cap/1e9:.2f}G -> spill to system RAM / drift risk (lower INT8_CHUNK_MB or free buffers)"
+            log(msg); import logging; logging.warning(msg)
         log(f"< sample {time.time()-t:7.2f}s torch peak alloc {torch.xpu.max_memory_allocated()/1e9:.2f}G reserved {torch.xpu.max_memory_reserved()/1e9:.2f}G | {snap()}"); return r
     S.CFGGuider.sample = _sample
     log("memwatch installed " + snap())

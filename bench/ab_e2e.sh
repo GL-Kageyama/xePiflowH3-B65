@@ -1,7 +1,7 @@
 #!/bin/bash
 # interleaved end-to-end A/B on one card; cache enabled, random SALT per run (timing only). usage: ab_e2e.sh N
 cd /home/shi3z/xepiflow; N=${1:-5}
-declare -A C=( [A_dense]='{"off":true}' [B_qk8_both]='{"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1]}' [C_full8_both]='{"dense_blocks":[0],"mode":"xfa8","sparse_steps":[0,1]}' [D_full8_s1_sparse_s2]='{"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa8"},"1":{"mode":"xfa_sparse","rho":0.2}}}' )
+declare -A C=( [A_dense]='{"off":true}' [B_qk8_both]='{"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1]}' [C_full8_both]='{"dense_blocks":[0],"mode":"xfa8","sparse_steps":[0,1]}' [F_E7_qk8_s1_sparse04_s2]='{"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa"},"1":{"mode":"xfa_sparse","rho":0.4}}}' [D_full8_s1_sparse_s2]='{"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa8"},"1":{"mode":"xfa_sparse","rho":0.2}}}' )
 echo "# card $(cat /sys/class/drm/card0/device/hwmon/hwmon*/power1_cap) uW cap (card0=03:00.0)"
 SALT=$RANDOM /data/xepiflow/.venv/bin/python run_pih3.py warm 864 480 124 2 > /dev/null 2>&1
 for i in $(seq 1 $N); do for k in ${KEYS:-A_dense B_qk8_both C_full8_both D_full8_s1_sparse_s2}; do
