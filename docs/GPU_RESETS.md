@@ -24,3 +24,8 @@ Procedure since 2026-12-08 05:xx: `bench/kchk.sh mark|check` around every GPU jo
 
 ## VRAM pressure finding (2026-12-08, not a reset but relevant to stability)
 Weights 21.6 GB of 24.48 GB VRAM; with INT8_CHUNK_MB=768 the torch *reserved* size reached 26.7 GB (> physical 25.67 GB), i.e. ~1+ GB spilled to system RAM; walls drifted 33 -> 40 s and GPU power fell to ~110 W. INT8_CHUNK_MB=256 -> reserved 25.1 GB, walls stable (A 33.1 s, D 27.0 s median). expandable_segments:True OOMs at load (true need > 23.9 GiB). Driver VRAM usage readable via sudo cat /sys/kernel/debug/dri/0000:03:00.0/tile0/vram_mm (eviction counters not available).
+
+## 09:48 TLB timeout follow-up (2026-12-08)
+- Order of completed runs before the error (quality_more.sh, SALT 404): dense_a, dense_b, E6, E7 completed cleanly (kchk clean) -> usable. SALT 505 dense_a was running at 09:47:50-09:48:43 -> overlaps the error, DISCARDED (not in manifest).
+- After safe_stop of the idle server: health check (bench/health_check.py: 2048^2 bf16 matmul relL2 0.0017, xfa FA S=2048 H=8 relL2 0.0098 vs SDPA; baseline 0.01-0.02) passed, journalctl clean after it.
+- Hypothesis (unproven): large alloc/free with VRAM reserved ~100% (+ per-run model reload under --cache-none) delays TLB invalidation. Plan: epilogue fusion to drop int32 chunks and bring reserved < 90% before resuming the quality gate / --cache-none runs.
