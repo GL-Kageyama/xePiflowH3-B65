@@ -23,4 +23,11 @@ for M in (15491, 100):
     Wc = Wa.cpu().to(dev); snap = Wc.clone(); o4 = call(Wc, x); chk(tag + " CPU round trip of packed weight identical", torch.equal(o1, o4)); chk(tag + " packed copy not repacked twice", torch.equal(Wc, snap))
     Wa.copy_(W0); o5 = call(Wa, x); chk(tag + " restore original into SAME tensor/address -> repacked correctly", torch.equal(o1, o5))
     Wd = Wb.clone(); o6 = call(Wd, x); chk(tag + " clone of packed weight identical", torch.equal(o1, o6))
+# runtime toggle: on -> off -> on
+import os
+x = (torch.randn(15491, K, device=dev) * 2).to(torch.bfloat16); ref = call(W0.clone(), x, fused=False)
+Wt = W0.clone(); on1 = call(Wt, x); chk("toggle: packed under 'on'", not torch.equal(Wt, W0))
+open(F.XG_CFG, "w").write("off"); off1 = call(Wt, x); chk("toggle: 'off' restores original layout in place", torch.equal(Wt, W0))
+chk("toggle: 'off' output matches reference path", ((off1.float() - ref.float()).norm() / ref.float().norm()).item() < 1e-6)
+open(F.XG_CFG, "w").write("on"); on2 = call(Wt, x); chk("toggle: back 'on' identical to first 'on'", torch.equal(on1, on2))
 print("ALL PASS" if ok else "SOME FAILED")

@@ -63,6 +63,14 @@ def _tk(k, t0):
 # ---------------- fused ESIMD GEMM path (XG_LIB=/path/libxg.so; layers with N >= XG_MIN_N) ----------------
 _XG = None; FUSE_MIN_N = int(os.environ.get("XG_MIN_N", 16384)); XG_VERIFY = os.environ.get("XG_VERIFY", "1") == "1"
 _PACKED = set(); _NOFUSE = set(); _IDX = {}; _SCR = {}; _POOL = {}
+XG_CFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "xg.cfg"); _cfg = {"m": None, "on": True}
+def _xg_on():
+    """runtime switch (file xg.cfg containing 'off' disables the fused path; packed layers are unpacked in place on their next use)"""
+    try: m = os.stat(XG_CFG).st_mtime_ns
+    except FileNotFoundError: m = 0
+    if m != _cfg["m"]:
+        _cfg["m"] = m; _cfg["on"] = (open(XG_CFG).read().strip() != "off") if m else True
+    return _cfg["on"]
 def _xg():
     global _XG
     if _XG is None:
@@ -125,7 +133,11 @@ def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, h
         x2 = torch.matmul(x2.reshape(-1, K // group, group), h).reshape(-1, K)
     if _T: t0 = _tk('had', t0)
     if _xg() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and x2.dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
-        r = fused_linear(x2.contiguous(), weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias)
+        r = None
+        if _xg_on(): r = fused_linear(x2.contiguous(), weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias)
+        else:
+            sg = _sig(weight)
+            if sg in _PACKED: _slabs(weight, False); _PACKED.discard(sg)
         if r is not None:
             if _T: _tk('mm', t0)
             return r.reshape(*shp[:-1], r.shape[-1])
