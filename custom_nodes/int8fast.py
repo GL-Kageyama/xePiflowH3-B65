@@ -103,7 +103,12 @@ def _buf(name, nbytes, dev):
     return b
 def _gemm(L, qp, Ap, Wp, sa, sw, bias, out, M, N, K):
     assert L.xg_gemm(qp, Ap.data_ptr(), Wp.data_ptr(), sa.data_ptr(), sw.data_ptr(), bias.data_ptr(), out.data_ptr(), M, N, K) == 0
-ROWS = int(os.environ.get("INT8_ROWS", 4096)) // 32 * 32   # row chunk for ConvRot Hadamard + quant (bounds the transient copy)
+_ROWS0 = int(os.environ.get("INT8_ROWS", 4096)) // 32 * 32   # row chunk for ConvRot Hadamard + quant (bounds the transient copy)
+_ROWS_CFG = os.environ.get("INT8_ROWS_CFG", "/data/xepiflow/int8_rows.cfg")   # optional runtime override (file with one integer), read per call -> A/B without restart
+def _rows():
+    try: return max(256, int(open(_ROWS_CFG).read().strip()) // 32 * 32)
+    except Exception: return _ROWS0
+ROWS = _ROWS0
 def fused_linear(x2, weight, ws, bias, prep=lambda c: c):
     """returns bf16 [M,N] or None if this layer must use the reference path."""
     L = _xg(); M, K = x2.shape; N = weight.shape[0]; dev = x2.device
@@ -113,6 +118,7 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c):
     sw = ws.expand(N).contiguous() if ws.numel() == 1 else ws.contiguous()
     b = bias.float().contiguous() if bias is not None else torch.zeros(N, dtype=torch.float32, device=dev)
     Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
+    ROWS = _rows()
     for r0 in range(0, M, ROWS):
         xc = prep(x2[r0:r0 + ROWS]).contiguous(); m = xc.shape[0]; mp = (m + 31) // 32 * 32
         assert L.xg_quant(qp, xc.data_ptr(), Ap.data_ptr() + r0 * K, sa.data_ptr() + r0 * 4, m, mp, K) == 0
@@ -150,7 +156,7 @@ def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, gr
     ws = weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1)
     out = torch.empty((M, N), dtype=out_dtype, device=x.device)
     wt = weight.t()  # transposed view: no copy, no extra VRAM
-    rows = min(max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256), max(256, ROWS))  # cap the int32 accumulator and the Hadamard copy
+    rows = min(max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256), max(256, _rows()))  # cap the int32 accumulator and the Hadamard copy
     b = bias if bias is not None else ws
     for r0 in range(0, M, rows):
         xc = prep(x2[r0:r0 + rows]).contiguous(); m = xc.shape[0]

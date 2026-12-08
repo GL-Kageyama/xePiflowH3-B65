@@ -1,10 +1,11 @@
 #!/bin/bash
-# alternating A/B on ONE cache-on server. usage: ab_toggle.sh FACTOR N   FACTOR = mlp (off=0 rows / on=4096) | attn (off=E6 qk8 both steps / on=E7 qk8 + sparse rho .4 step 2) | xg (off / on; each measurement preceded by a discarded run)
+# alternating A/B on ONE cache-on server. usage: ab_toggle.sh FACTOR N   FACTOR = mlp (off=0 rows / on=4096) | attn (off=E6 qk8 both steps / on=E7 qk8 + sparse rho .4 step 2) | rows (off=INT8_ROWS 4096 / on=8192 via int8_rows.cfg) | xg (off / on; each measurement preceded by a discarded run)
 cd /home/shi3z/xepiflow; F=$1; N=${2:-8}; MW=/data/xepiflow/memwatch.txt
 echo '{"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa"},"1":{"mode":"xfa_sparse","rho":0.4}}}' > /data/xepiflow/sparse.cfg
 echo "# card $(cat /sys/class/drm/card0/device/hwmon/hwmon*/power1_cap) uW cap (card0=03:00.0); factor=$F; pairs off,on"
 for i in $(seq 1 $N); do for m in off on; do
   if [ $F = attn ]; then [ $m = off ] && echo '{"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1]}' > /data/xepiflow/sparse.cfg || echo '{"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa"},"1":{"mode":"xfa_sparse","rho":0.4}}}' > /data/xepiflow/sparse.cfg
+  elif [ $F = rows ]; then [ $m = off ] && echo 4096 > /data/xepiflow/int8_rows.cfg || echo 8192 > /data/xepiflow/int8_rows.cfg
   elif [ $F = mlp ]; then [ $m = off ] && echo 0 > /data/xepiflow/mlp_chunk.cfg || echo 4096 > /data/xepiflow/mlp_chunk.cfg
   else echo $m > /data/xepiflow/xg.cfg; fi
   sleep 1
