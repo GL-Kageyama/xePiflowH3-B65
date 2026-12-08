@@ -20,3 +20,6 @@ Procedure since 2026-12-08 05:xx: `bench/kchk.sh mark|check` around every GPU jo
 ## Counts
 - 12/07: 2 events (22:05, 22:19). 12/08 so far: 6 events (00:34, 00:48, 01:15, 01:44, 03:36, 05:06) -> frequency is NOT decreasing; every one coincides with a process kill/restart; none during custom-kernel execution (guard-region tests at real shapes clean).
 - Open question: resets with an idle queue and no driver alive have not been observed yet. If one occurs, record time + last operation here (hypothesis would need revision).
+
+## VRAM pressure finding (2026-12-08, not a reset but relevant to stability)
+Weights 21.6 GB of 24.48 GB VRAM; with INT8_CHUNK_MB=768 the torch *reserved* size reached 26.7 GB (> physical 25.67 GB), i.e. ~1+ GB spilled to system RAM; walls drifted 33 -> 40 s and GPU power fell to ~110 W. INT8_CHUNK_MB=256 -> reserved 25.1 GB, walls stable (A 33.1 s, D 27.0 s median). expandable_segments:True OOMs at load (true need > 23.9 GiB). Driver VRAM usage readable via sudo cat /sys/kernel/debug/dri/0000:03:00.0/tile0/vram_mm (eviction counters not available).

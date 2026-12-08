@@ -1,6 +1,7 @@
 #!/bin/bash
 # refuse to stop while any job driver is active (queue-idle alone races with the next request)
-if pgrep -f "run_pih3.py|gate.sh|ab_e2e.sh|test_.*\.py|bench/.*\.py" >/dev/null && [ "$FORCE_STOP_OK" != "1" ]; then echo "safe_stop: job driver still running ($(pgrep -af 'run_pih3.py|gate.sh|ab_e2e.sh' | head -1 | cut -c1-80)); refusing"; exit 1; fi
+busy=$(pgrep -af "run_pih3.py|gate.sh|ab_e2e.sh" | grep -vE "bash -c|shell-snapshots|pgrep|safe_stop" | head -1)
+if [ -n "$busy" ] && [ "$FORCE_STOP_OK" != "1" ]; then echo "safe_stop: job driver still running ($(echo $busy | cut -c1-80)); refusing"; exit 1; fi
 # stop the ComfyUI server only when its queue is idle (never kill with GPU work in flight)
 for i in $(seq 1 120); do
   q=$(curl -s -m 3 localhost:8189/queue 2>/dev/null)
