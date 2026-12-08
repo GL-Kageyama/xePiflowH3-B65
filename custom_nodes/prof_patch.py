@@ -8,7 +8,7 @@ if os.environ.get("PROF") == "1":
         if state["n"] != int(os.environ.get("PROF_RUN", 2)):
             return orig(self, *a, **k)
         from torch.profiler import profile, ProfilerActivity
-        with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.XPU], with_stack=bool(os.environ.get('PROF_STACK')), record_shapes=bool(os.environ.get('PROF_STACK'))) as p:
+        with profile(activities=([ProfilerActivity.XPU] if os.environ.get('PROF_XPU_ONLY') else [ProfilerActivity.CPU, ProfilerActivity.XPU]), with_stack=bool(os.environ.get('PROF_STACK')), record_shapes=bool(os.environ.get('PROF_STACK'))) as p:
             r = orig(self, *a, **k); torch.xpu.synchronize()
         open(os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "prof.txt"), "w").write(p.key_averages().table(sort_by="self_xpu_time_total", row_limit=40, max_name_column_width=80))
         if os.environ.get('PROF_STACK'):
