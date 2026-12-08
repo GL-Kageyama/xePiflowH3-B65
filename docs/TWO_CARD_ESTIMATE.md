@@ -19,11 +19,11 @@ With the local-keys-first / remote-keys-second order (flash-attention merge via 
 Let r = speed of GPU1 relative to GPU0 (unmeasured for the current code; 0.6-0.8 is a guess from earlier throttling). Balanced split: sample = 23.0/(1+r) + comm; wall = 3 + sample.
 | case | comm 0.1 s (overlapped) | comm 1.1 s (not overlapped) | same, after stage-1 (-5 s of sample) |
 |---|---|---|---|
-| r = 0.6 | 17.6 s | 18.6 s | 14.4 - 15.4 s |
-| r = 0.8 | 15.9 s | 16.9 s | 13.3 - 14.3 s |
+| r = 0.6 | 17.5 s | 18.5 s | 14.3 - 15.3 s |
+| r = 0.8 | 15.9 s | 16.9 s | 13.1 - 14.1 s |
 | r = 1.0 (GPU1 cap 200 W: needs human permission) | 14.6 s | 15.6 s | 12.1 - 13.1 s |
 (An even split with r<1 would be paced by GPU1: sample = 11.5/r + comm, i.e. 19+ s at r=0.6.)
-=> Two cards alone reach ~16-18 s; with the stage-1 single-card items (N=5376 GEMM, elementwise fusion, ~-5 s) the estimate is ~13-15 s, i.e. around the 14.6 s target, but only with GPU1 near 0.8-1.0x of GPU0.
+=> Two cards alone reach ~16-18 s; with the stage-1 single-card items (N=5376 GEMM, elementwise fusion, ~-5 s) the estimate is ~13-15 s (r=0.6: 14.3-15.3; r=0.8: 13.1-14.1), i.e. around the 14.6 s target, but only with GPU1 near 0.8-1.0x of GPU0.
 
 ## Costs / risks (not in the numbers)
 - Engineering: ComfyUI is single-device; this needs two processes (one per card) or a dedicated engine, a per-layer barrier + shared pinned buffers, and a merge kernel for split-key attention. Largest item so far.
