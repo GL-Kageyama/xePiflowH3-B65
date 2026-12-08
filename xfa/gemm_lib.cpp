@@ -103,3 +103,39 @@ extern "C" int xg_gemm(void *qp, const void *Ap, const void *Wp, const void *sa,
   });
   return 0;
 }
+
+// ---- activation quantisation + DPAS packing: x bf16 [M][K] (K % 256 == 0) -> A8p [Mpad/8][K/32][r=8][dw=8], sa[Mpad]; rows >= M are zero (scale 1).
+// same math as the Triton _quant_rows: s = max(amax/127, 1e-30); q = clamp(floor(x/s + 0.5), -128, 127)
+struct XQ {
+  const bf16 *x; int32_t *Ap; float *sa; int M, K, nmg;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int row = it.get_global_id(0); if (row >= nmg * 8) return;
+    int KS = K / 32, mg = row / 8, r = row % 8;
+    {
+      if (row >= M) {
+        simd<int32_t, 8> z = 0;
+        for (int kb = 0; kb < KS; kb++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb) * 8 + r) * 8, z);
+        sa[row] = 1.f; return;
+      }
+      const bf16 *xr = x + size_t(row) * K;
+      simd<float, 256> amx = 0.f;
+      for (int k = 0; k < K; k += 256) { simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k)); amx = max(amx, abs(v)); }
+      float s = hmax<float>(amx) / 127.f; s = s > 1e-30f ? s : 1e-30f; float inv = 1.f / s;
+      for (int k = 0; k < K; k += 256) {
+        simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k));
+        simd<float, 256> f = __ESIMD_NS::floor<float, 256>(v * inv + 0.5f); f = max(min(f, 127.f), -128.f);
+        simd<int8_t, 256> qi = convert<int8_t>(convert<int32_t>(f));
+        simd<int32_t, 64> d = qi.template bit_cast_view<int32_t>();
+        int kb0 = k / 32;
+        _Pragma("unroll") for (int i = 0; i < 8; i++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb0 + i) * 8 + r) * 8, d.template select<8, 1>(i * 8));
+      }
+      sa[row] = s;
+    }
+  }
+};
+extern "C" int xg_quant(void *qp, const void *x, void *Ap, void *sa, int M, int Mpad, int K) {
+  if (K % 256 || Mpad % 8) return 1;
+  queue &q = *(queue *)qp; int nmg = Mpad / 8; size_t g = size_t(nmg) * 8;
+  q.submit([&](handler &h) { XQ k{(const bf16 *)x, (int32_t *)Ap, (float *)sa, M, K, nmg}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
+  return 0;
+}

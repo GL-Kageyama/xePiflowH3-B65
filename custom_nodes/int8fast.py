@@ -59,6 +59,64 @@ import time as _t, json as _j
 _T = os.environ.get("INT8_TIME") == "1"; _acc = {"had": 0., "quant": 0., "mm": 0., "epi": 0., "ops": 0., "n": 0}
 def _tk(k, t0):
     torch.xpu.synchronize(); t = _t.perf_counter(); _acc[k] += t - t0; return t
+
+# ---------------- fused ESIMD GEMM path (XG_LIB=/path/libxg.so; layers with N >= XG_MIN_N) ----------------
+_XG = None; FUSE_MIN_N = int(os.environ.get("XG_MIN_N", 16384)); XG_VERIFY = os.environ.get("XG_VERIFY", "1") == "1"
+_PACKED = set(); _NOFUSE = set(); _IDX = {}; _SCR = {}; _POOL = {}
+def _xg():
+    global _XG
+    if _XG is None:
+        p = os.environ.get("XG_LIB")
+        if not p: _XG = False
+        else:
+            import ctypes
+            L = ctypes.CDLL(p); L.xg_gemm.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 3; L.xg_quant.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 3; _XG = L
+    return _XG
+def _sig(w):
+    """content signature from 4096 fixed sampled bytes (same positions for same numel): identifies a layer's packed / unpacked content independent of address."""
+    n = w.numel(); idx = _IDX.get((n, w.device))
+    if idx is None:
+        g = torch.Generator().manual_seed(n); idx = torch.randint(0, n, (4096,), generator=g).to(w.device); _IDX[(n, w.device)] = idx
+    return hash((n, w.view(-1)[idx].cpu().numpy().tobytes()))
+def _slabs(w, pack):
+    """in-place relayout of w[N,K] int8 <-> [N/16][K/32][dw=8][n=16][4] in slabs of 256 rows through a small shared scratch (no big alloc churn)."""
+    N, K = w.shape; KS = K // 32; R = 256
+    scr = _SCR.get(w.device)
+    if scr is None: scr = _SCR[w.device] = torch.empty(R * 14336, dtype=torch.int8, device=w.device)
+    for r0 in range(0, N, R):
+        r1 = min(N, r0 + R); nb = (r1 - r0) // 16; n = nb * 16 * K; sl = w[r0:r1].view(-1); d = scr[:n]
+        if pack: d.view(nb, KS, 8, 16, 4).copy_(sl.view(nb, 16, KS, 8, 4).permute(0, 2, 3, 1, 4))
+        else: d.view(nb, 16, KS, 8, 4).copy_(sl.view(nb, KS, 8, 16, 4).permute(0, 3, 1, 2, 4))
+        sl.copy_(d)
+def _buf(name, nbytes, dev):
+    b = _POOL.get(name)
+    if b is None or b.numel() < nbytes: b = _POOL[name] = torch.empty(nbytes, dtype=torch.int8, device=dev)
+    return b
+def _gemm(L, qp, Ap, Wp, sa, sw, bias, out, M, N, K):
+    assert L.xg_gemm(qp, Ap.data_ptr(), Wp.data_ptr(), sa.data_ptr(), sw.data_ptr(), bias.data_ptr(), out.data_ptr(), M, N, K) == 0
+def fused_linear(x2, weight, ws, bias):
+    """returns bf16 [M,N] or None if this layer must use the reference path."""
+    L = _xg(); M, K = x2.shape; N = weight.shape[0]; dev = x2.device
+    sg = _sig(weight)
+    if sg in _NOFUSE: return None
+    Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
+    sw = ws.expand(N).contiguous() if ws.numel() == 1 else ws.contiguous()
+    b = bias.float().contiguous() if bias is not None else torch.zeros(N, dtype=torch.float32, device=dev)
+    Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
+    assert L.xg_quant(qp, x2.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K) == 0
+    if sg not in _PACKED:   # first use of this (re)loaded layer: self-check around the in-place repack
+        R = 64 if Mp >= 64 else 32; KS = K // 32
+        q = Ap[:R * K].view(R // 8, KS, 8, 8, 4).permute(0, 2, 1, 3, 4).reshape(R, K)
+        ref = (torch._int_mm(q, weight.t()).float() * sa[:R, None] * sw[None, :] + b[None, :]).to(torch.bfloat16)
+        _slabs(weight, True); sg2 = _sig(weight)
+        o = torch.empty((R, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, o, R, N, K)
+        err = ((o.float() - ref.float()).norm() / ref.float().norm()).item()
+        if not err < 2e-3:
+            _slabs(weight, False); _NOFUSE.add(sg); print(f"[xg] WARNING layer N={N} K={K}: fused self-check failed (rel err {err:.3g}); reverted to reference path", flush=True); return None
+        _PACKED.add(sg2)
+    out = torch.empty((Mp, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, out, Mp, N, K)
+    return out[:M] if Mp != M else out
+
 def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
     if _T: torch.xpu.synchronize(); t0 = _t.perf_counter()
@@ -66,6 +124,11 @@ def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, h
         h = hmat if hmat is not None else hadamard(group, x.device, x.dtype)
         x2 = torch.matmul(x2.reshape(-1, K // group, group), h).reshape(-1, K)
     if _T: t0 = _tk('had', t0)
+    if _xg() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and x2.dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
+        r = fused_linear(x2.contiguous(), weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias)
+        if r is not None:
+            if _T: _tk('mm', t0)
+            return r.reshape(*shp[:-1], r.shape[-1])
     M = x2.shape[0]; N = weight.shape[0]
     ws = weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1)
     out = torch.empty((M, N), dtype=out_dtype, device=x.device)
