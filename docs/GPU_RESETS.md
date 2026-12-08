@@ -1,0 +1,22 @@
+# GPU engine resets (xe driver) — log kept per the monitor's request
+
+Source: `journalctl -k -b --utc` (boot of 2026-12-07 09:38 UTC). Cards: 03:00.0 = level_zero:0 (200 W cap), 08:00.0 = level_zero:1 (120 W cap).
+Rule: any new CAT error / engine reset / "reset failed" / TLB fence timeout => stop GPU work immediately, record here, report to the human.
+Procedure since 2026-12-08 05:xx: `bench/kchk.sh mark|check` around every GPU job (gate.sh does it); servers are stopped only through
+`bench/safe_stop.sh` (refuses while run_pih3/gate/ab drivers are alive, waits for an empty queue, SIGTERM, waits for exit); `restart.sh` calls it.
+
+## Events (UTC) and what was running
+| time | card | engines | what was running (best knowledge) |
+|---|---|---|---|
+| 12/07 22:05 | 08:00.0 | ccs+bcs | earlier session (before the summary); not re-derived |
+| 12/07 22:19 | 03:00.0 | ccs+bcs | same |
+| 12/08 00:34 | 03:00.0 | bcs | host-OOM / server kill period |
+| 12/08 00:48 | 03:00.0 | TLB invalidation fence timeout | same period |
+| 12/08 01:15 | 08:00.0 | bcs | server restart (old server killed via restart.sh SIGTERM) |
+| 12/08 01:44 | 08:00.0 | ccs | server restart (old server killed) |
+| 12/08 03:36:33 | 03:00.0 | ccs+bcs, CAT error [18] class=bcs | `systemctl stop` of a server in the middle of emulation work (no custom kernels loaded) |
+| 12/08 05:06:17 | 03:00.0 | ccs+bcs + page-fault responses | `safe_stop.sh` run while an A/B driver (ab_e2e.sh) was still alive: server SIGTERMed between two runs, next request (model load/H2D) in flight. Driver check added afterwards. |
+
+## Counts
+- 12/07: 2 events (22:05, 22:19). 12/08 so far: 6 events (00:34, 00:48, 01:15, 01:44, 03:36, 05:06) -> frequency is NOT decreasing; every one coincides with a process kill/restart; none during custom-kernel execution (guard-region tests at real shapes clean).
+- Open question: resets with an idle queue and no driver alive have not been observed yet. If one occurs, record time + last operation here (hypothesis would need revision).
