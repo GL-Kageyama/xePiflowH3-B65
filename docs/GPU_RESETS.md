@@ -45,3 +45,8 @@ Weights 21.6 GB of 24.48 GB VRAM; with INT8_CHUNK_MB=768 the torch *reserved* si
 - Health check (server stopped) at ~14:46: matmul relL2 0.00166, xfa small relL2 0.0098, journalctl clean. No driver rebind / reboot / power-cap change was done.
 - Pattern: resets now occur at server START/STOP boundaries with the full 24 GB / 21.6 GB model residency (13:09 text-encoder D2H swap; 14:43 teardown of a 21.6 GB process), not only on kills. Possibly teardown of a context with a lot of VRAM, or copy-engine activity at ~100% VRAM; unproven.
 - restart.sh now also refuses to start/stop when the kernel log has an Engine reset / CAT / Timedout / TLB / Fault response in the last 10 min (XF_RECENT_MIN), independent of the kchk mark file (the mark is rewritten by every script and can hide an earlier error).
+
+## 2026-12-08 16:10 note: 129 s outlier in ab13 (first mlp_off generation, 15:47:30-15:49:33) — NOT a GPU anomaly
+- memwatch: this generation reloaded the 32B text encoder (load_models_gpu 41.4 s, alloc 24.3 GB at 15:48:15; new prompt-cache key after the warm-up) -> the text-encoder<->diffusion swap again (sample start 15:48:31 vram 25.7/25.7 G, alloc 16.1 G; sample 62.2 s, reserved 25.95 G = 101%).
+- Host: system swapin/out counters moved by <400 pages over the run (13801118 -> 13801492), cgroup swap 0.0 G, RSS 31.8 -> 53 G (page cache/weights) — no host paging.
+- journalctl -k 15:44-16:09: zero reset/CAT/Timedout/TLB/fault lines. Rule: any generation that (re)loads the text encoder is a swap run (~100 s+) and must be excluded from A/B; the cond-precompute (H3CondLoad) removes it.
