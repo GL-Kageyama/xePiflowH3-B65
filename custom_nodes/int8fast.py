@@ -55,11 +55,17 @@ def weight_t(w):
         t = w.t().contiguous(); _WT[k] = t
     return t
 
+import time as _t, json as _j
+_T = os.environ.get("INT8_TIME") == "1"; _acc = {"had": 0., "quant": 0., "mm": 0., "epi": 0., "ops": 0., "n": 0}
+def _tk(k, t0):
+    torch.xpu.synchronize(); t = _t.perf_counter(); _acc[k] += t - t0; return t
 def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
+    if _T: torch.xpu.synchronize(); t0 = _t.perf_counter()
     if convrot:
         h = hmat if hmat is not None else hadamard(group, x.device, x.dtype)
         x2 = torch.matmul(x2.reshape(-1, K // group, group), h).reshape(-1, K)
+    if _T: t0 = _tk('had', t0)
     M = x2.shape[0]; N = weight.shape[0]
     ws = weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1)
     out = torch.empty((M, N), dtype=out_dtype, device=x.device)
@@ -70,6 +76,12 @@ def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, h
         xc = x2[r0:r0 + rows]; m = xc.shape[0]
         q = torch.empty((m, K), dtype=torch.int8, device=x.device); s = torch.empty(m, dtype=torch.float32, device=x.device)
         _quant_rows[(m,)](xc, q, s, K, BLOCK=2048)
+        if _T: t0 = _tk('quant', t0)
         acc = torch._int_mm(q, wt)
+        if _T: t0 = _tk('mm', t0); _acc['ops'] += 2. * m * N * K
         _epilogue[(m,)](acc, s, ws, b, out[r0:r0 + rows], N, HAS_B=bias is not None, W_PER_CH=ws.numel() > 1, BLOCK=2048)
+        if _T: t0 = _tk('epi', t0)
+    if _T:
+        _acc['n'] += 1
+        if _acc['n'] % 77 == 0: open('/data/xepiflow/int8_time.txt', 'a').write(_j.dumps(_acc) + '\n')
     return out.reshape(*shp[:-1], N)
