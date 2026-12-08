@@ -1,0 +1,51 @@
+# GPU-free work, 2026-12-08 (no GPU used; CPU emulation on captured Q/K/V in /data/xepiflow/qkv; scripts: bench/emu_smooth.py, bench/emu_sparse.py)
+
+## 1. Plan A (smooth V / smooth K) — emulation, relative L2 error of attention output vs fp32
+3 files (s0_b2, s0_b25, s1_b10) x 8 heads x 768 random video query rows x all 15491 keys. Errors are per attention call. Emulation caveat: uniform random dither and offline row-max scaling for P
+(the kernel uses deterministic dither and lazy running-max rescale), so absolute numbers are indicative, ratios are what matter.
+| component | current | smoothed | reduction |
+|---|---|---|---|
+| QK int8 (per-row Q,K), float P,V | 0.0052 | 0.0052 (K-mean removed) | x1.01 |
+| V int8 static per-channel, exact P | 0.0029 | 0.0029 (V-mean removed, Vmean added exactly) | x1.02 |
+| uint8 P, float V | **0.0088** | - | - |
+| uint8 P + int8 V | 0.0093 | 0.0084 | x1.10 |
+| QK int8 + uint8 P + int8 V (all) | 0.0108 | 0.0100 | x1.08 |
+V has no outlier channels (channel amax max/median 1.8x; |mean|/std median 0.37; amax shrinks only 1.02x after mean removal). sum(p8)/(255 l) is unbiased (1.0001) with 0.5% row-to-row std.
+**Conclusion: the dominant error of the full-INT8 path is the uint8 quantisation of P (0.9%), not V or K. Smooth-V/K gains <= 1.1x -> not worth implementing.** The passing configs (E4/E6/E7) keep bf16 P·V.
+Splitting P into two uint8 DPAS passes (hi + residual) would remove the P error but costs as much as one bf16 PV pass (s8 DPAS runs at 2x the bf16 rate) -> no speed gain.
+
+## 2. Plan B (Reblock + Reweight sparse) — emulation, relative L2 vs dense (float, no int8)
+3 files x 4 heads x 20 random video query tiles (64 tokens), tile-mean top-k, representative tiles with log-mass bias, exact sinks (text/audio/tail).
+| rho | no Reblock | Reblock (recursive 2-way split of cosine-normalised keys) | gain |
+|---|---|---|---|
+| 0.2 | 0.1293 | 0.1295 | x1.00 |
+| 0.3 | 0.0876 | 0.0935 | x0.94 |
+| 0.4 | 0.0604 | 0.0676 | x0.89 |
+**Reblock gives no gain here (slightly worse) -> keep it dropped.** Sparse error vs LPIPS gate: rho 0.2 (13%) FAIL, rho 0.4 (6%) PASS: pass threshold sits somewhere between ~6% and ~9% attention error per call
+(useful as a cheap pre-screen). Not tried: sparse on step 1 (rho 0.5-0.6) — needs the GPU gate.
+
+## 3. N=5376 fused GEMM tuning (out: K=7168, fc2: K=14336), baseline 140-149 TOPS vs torch._int_mm 184 TOPS; to be MEASURED after GPU resume
+Current kernel: tile GMxGN = 4x4 (32 rows x 64 cols), acc 128 GRF, A 4x4 + B 4x8 GRF per stage x2 stages (96) -> ~224/256 GRF, SMR=64 super-rows.
+| # | change | GRF estimate | extra memory | expected effect / risk |
+|---|---|---|---|---|
+| 1 | finer SMR sweep (24, 48, 96) and swap WG-fast dimension (n fastest vs m fastest) | same | none | cheap; L2 reuse for N=5376 (84 n-tiles) |
+| 2 | prefetch ring: `lsc_prefetch` of A/B tile ks+4 (L2) in addition to the register double buffer | +0 | none | hides L2->L1 latency on long K; low risk |
+| 3 | 3-stage register buffer with tile 2x4 (acc 64, A 8, B 32 -> 40 x3 = 120) | ~190 | none | more loads in flight; intensity drops (2*256+4*512)/8 = 320 B/dpas vs 192 now |
+| 4 | tile 4x3 / 3x4 (acc 96) for N=5376 (112 n-tiles of 48) | ~170 | none | finer waves; intensity (4*256+3*512)/12 = 213 B/dpas (worse) |
+| 5 | WG-level sharing through SLM (8 threads load one 64x(8*... ) A/B slab cooperatively) | +0 GRF | 20-40 KB SLM per WG (A 64 rows x 64 B + B 256 cols x 64 B per k-step x 2 buffers) | cuts L1/L2 traffic 4-8x; barrier cost; largest effort, most likely route to 185 TOPS |
+| 6 | split-K (2) for fc2 only (K=14336) to double the tile count | same | fp32 partial 2 x M x N x 4 B (not acceptable: 667 MB) | rejected on VRAM |
+Order: 1 -> 2 -> 3 (each a one-line macro change + test_xgemm.py on 15520x5376x{7168,14336}); 5 only if 1-3 stay below ~165 TOPS. Success = fused >= torch._int_mm + epilogue (7.6 ms out, 14.1 ms fc2).
+
+## 4. Precomputed conditioning (no text encoder on the diffusion server)
+- Why: the text-encoder (24.3 GB) -> diffusion-model (21.6 GB) swap costs D2H 11.7 s + H2D 61.6 s per cold start / per --cache-none run, and both GPU faults of today (09:48 TLB, 13:09 CAT bcs) happened in/after it.
+- Code (written, NOT run): custom_nodes/h3_cond_cache.py (H3CondSave, H3CondLoad), bench/encode_cond.py (encode-only graph), run_pih3.py with COND_CACHE=1 (node 6 -> H3CondLoad, CLIPLoader removed).
+- Procedure after GPU resume: (1) fresh server (no diffusion model loaded) -> encode_cond.py (loads only the text encoder, writes cond/<sha1>.pt); (2) bit-exactness check: encode the same prompt twice and compare the saved tensors; compare H3CondLoad output with the
+  in-graph MiniMaxH3ImageToVideo conditioning (tensor equality); (3) restart once WITHOUT ever loading the text encoder (graphs use COND_CACHE=1) -> every generation (also --cache-none) skips the swap: per-generation time ~100 s -> ~30 s.
+- The server that ran the encode step has the text encoder resident: either restart once (an extra start/stop boundary, risky today) or run encode_cond.py on the OTHER card in a separate server (GPU1 use = human decision; proposal only).
+- Practical note: for a new prompt the user pays ~73 s (swap) outside the 14.6 s figure; whether the vendor's 14.6 s is a warm number is unverified.
+
+## 5. Server operation proposal (human decision pending)
+- Start the server ONCE per session and reuse it; no restarts between experiments. Knobs that need no restart already exist as files read per call: sparse.cfg (attention modes/rho), xg.cfg (fused GEMM on/off, with in-place re-layout), mlp_chunk.cfg (MLP row chunk).
+  Build-time options stay environment variables (XG_LIB, XFA_LIB, INT8_CHUNK_MB). Add one script `bench/cfg.sh key value` to write these files atomically so A/B drivers never touch env or process state.
+- Alternating A/B, quality-gate generations and steady-state measurements all run on that one server; stop only at the end of the session (restart.sh refuses when the kernel log shows a GPU error in the last 10 min).
+- Resets today clustered at server start/stop and model swaps, so fewer start/stop boundaries = fewer chances.

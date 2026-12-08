@@ -6,6 +6,7 @@ name, W, H, L = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 42
 steps = int(os.environ.get("STEPS", 2))
 attn = os.environ.get("SPARSE", "0") == "1"
+cond_cache = os.environ.get("COND_CACHE", "0") == "1"   # use precomputed conditioning (H3CondLoad): no CLIPLoader -> text encoder never loaded
 prompt = os.environ.get("H3_PROMPT", """integrated_multimodal_description: [Shot 1] Live-action, cinematic, a slow push-in through a dim server room overgrown with cobwebs, a single old computer monitor glowing at the center showing a progress bar stuck at "99%", dust drifting through a shaft of cold light.
 
 overall_soundscape: A low electrical hum and the slow creak of an office chair.
@@ -29,6 +30,8 @@ g = {
  "14": {"class_type": "CreateVideo", "inputs": {"images": ["12", 0], "audio": ["13", 0], "fps": 24}},
  "15": {"class_type": "SaveVideo", "inputs": {"video": ["14", 0], "filename_prefix": f"pih3/{name}", "format": "auto", "codec": "auto"}},
 }
+if cond_cache:
+    g["6"] = {"class_type": "H3CondLoad", "inputs": {"prompt": prompt, "width": W, "height": H, "length": L}}; del g["3"]
 if attn:
     g["20"] = {"class_type": "BlockSparseAttention", "inputs": {"model": ["19", 0], "selection": "sol-attn", "selection.tau": 1.0, "start_percent": 0.0, "end_percent": 1.0, "dense_blocks": "0, 1", "min_tokens": 12288, "extra_tokens": 0, "sink_conditioning": "exact_kv_and_rows", "verbose": True}}
     g["8"]["inputs"]["model"] = ["20", 0]; g["9"]["inputs"]["model"] = ["20", 0]
