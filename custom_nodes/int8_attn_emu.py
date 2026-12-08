@@ -11,7 +11,7 @@ def _rowq(x):
     return torch.round(x / s).clamp_(-127, 127), s
 
 @torch.no_grad()
-def int8_attn(q, k, v, hc=14, bk=32, pv8=True):
+def int8_attn(q, k, v, hc=14, bk=32, pv8=True, ptrunc=False):
     """q,k,v [1,H,L,D] (bf16/fp16/fp32) -> [1,H,L,D] in q.dtype"""
     _, H, L, D = q.shape; dev = q.device; c = 1.0 / math.sqrt(D) * 1.4426950408889634
     out = torch.empty_like(q)
@@ -41,9 +41,9 @@ def int8_attn(q, k, v, hc=14, bk=32, pv8=True):
             if pv8:
                 dd = ddrow[:, :, :n] + float(kb // bk) * PHI2
                 dd = dd - dd.floor()
-                p8 = torch.round(P * 255 - 0.5 + dd).clamp_(0, 255)
+                p8 = (torch.floor(P * 255 - 0.5 + dd) if ptrunc else torch.round(P * 255 - 0.5 + dd)).clamp_(0, 255)
                 O += p8 @ v8[:, kb:e]
             else:
-                O += P @ vfull[:, kb:e] * 255
+                O += (P @ (vfull[:, kb:e] / sv)) * 255   # V kept in float; divided by the static scale so the final * sv restores it
         out[0, hs] = (O / (l * 255) * sv).to(q.dtype)
     return out

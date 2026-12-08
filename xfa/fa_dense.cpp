@@ -453,7 +453,7 @@ struct FAJ {
               simd<float, 128> p0 = exp2(f0 - mb), p1 = exp2(f1 - mb);
               l[g] += p0 + p1;
               simd<float, 128> dd = dith + dk; dd = dd - convert<float>(convert<int32_t>(dd));
-              simd<uint8_t, 128> u0 = convert<uint8_t>(p0 * 255.f - 0.5f + dd), u1 = convert<uint8_t>(p1 * 255.f - 0.5f + dd);
+              simd<uint8_t, 128> u0 = convert<uint8_t>(p0 * 255.f + dd), u1 = convert<uint8_t>(p1 * 255.f + dd);
               simd<uint8_t, 256> pb;
               auto v2 = pb.template bit_cast_view<uint8_t, 8, 32>();
               v2.template select<8, 1, 16, 1>(0, 0) = u0.template bit_cast_view<uint8_t, 8, 16>();
@@ -575,7 +575,7 @@ int main(int argc, char **argv) {
   };
   launch().wait();
   double best = 1e9;
-  for (int i = 0; i < 5; i++) { auto e = launch(); e.wait(); double t = double(e.get_profiling_info<sycl::info::event_profiling::command_end>() - e.get_profiling_info<sycl::info::event_profiling::command_start>()) * 1e-9; if (t < best) best = t; }
+  for (int i = 0; i < (getenv("REPS") ? atoi(getenv("REPS")) : 5); i++) { auto e = launch(); e.wait(); double t = double(e.get_profiling_info<sycl::info::event_profiling::command_end>() - e.get_profiling_info<sycl::info::event_profiling::command_start>()) * 1e-9; if (t < best) best = t; }
   double fl = 4.0 * double(L) * L * D * H;
   printf("G=%d H=%d L=%d  %.2f ms  %.1f TFLOPS\n", G, H, L, best * 1e3, fl / best * 1e-12);
   if (check) {
