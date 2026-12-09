@@ -209,6 +209,21 @@ def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, gr
     return out.reshape(*shp[:-1], N)
 
 import membreak as _mb
+_ACT = os.environ.get("ACT_CAPTURE") == "1"; _ACT_CNT = {}; _ACT_DONE = set()
+_ACT_BLK = (2, 25, 47); _ACT_NAME = {"qkv": "attn.qkv_proj", "out": "attn.out_proj", "fc1": "mlp.fc1", "fc2": "mlp.fc2"}
+def _act_capture(x, weight):
+    """ACT_CAPTURE=1: save 2048 random rows of the input of blocks {2,25,47} x {qkv,out,fc1,fc2} (first forward pass only) to /data/xepiflow/acts/blocks.<i>.<name>.pt"""
+    kind = _KIND.get((weight.shape[0], x.shape[-1]))
+    if kind is None or len(_ACT_DONE) >= 12: return
+    c = _ACT_CNT.get(kind, 0); _ACT_CNT[kind] = c + 1
+    M = x.numel() // x.shape[-1]; per = 1 if kind in ("qkv", "out") else -(-15491 // max(1, _rows() if kind == "fc2" else 4096))
+    nch = 4 if kind in ("fc1", "fc2") else 1          # MLP row chunks of 4096 -> 4 calls per block; take the 2nd chunk (steady rows)
+    blk, ch = divmod(c, nch)
+    if blk in _ACT_BLK and ch == (1 if nch > 1 else 0) and (kind, blk) not in _ACT_DONE:
+        g = torch.Generator().manual_seed(7); idx = torch.randperm(M, generator=g)[:2048].to(x.device)
+        d = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "acts"); os.makedirs(d, exist_ok=True)
+        torch.save(x.reshape(M, -1)[idx].detach().cpu(), f"{d}/blocks.{blk}.{_ACT_NAME[kind]}.pt"); _ACT_DONE.add((kind, blk))
 def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
+    if _ACT: _act_capture(x, weight)
     if not _mb.ON: return _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
     return _mb.track(f"linear N={weight.shape[0]} K={x.shape[-1]} M={x.numel() // x.shape[-1]}", _int8_linear_fast_impl, x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
