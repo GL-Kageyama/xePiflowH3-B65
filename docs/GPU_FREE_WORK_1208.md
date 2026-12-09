@@ -54,3 +54,23 @@ Order: 1 -> 2 -> 3 (each a one-line macro change + test_xgemm.py on 15520x5376x{
 30 variants (GM 2/4 x GN 3/4/6 x SMR 16..128) x {out K=7168, fc2 K=14336}, M=15520, N=5376; all numerically equal to the _int_mm reference (rel 1e-5).
 Best: GM4 GN4 SMR48 = 8.55 ms / 140 TOPS (K=7168); GM4 GN4 SMR32 = 15.82 ms / 151 TOPS (K=14336); the current default (SMR64) is within 0.5-3% of best. torch._int_mm alone: 6.5 ms / 184 TOPS and 12.9-13.1 ms / 185 TOPS (without the epilogue).
 GM=2 variants 87-100 TOPS, GN=3/6 <= 129 TOPS. **Parameter tuning of this kernel structure is exhausted: no variant beats the default meaningfully, and none reaches _int_mm.** Remaining route = design item 5 (SLM sharing, large effort) or keep the hybrid (fused only for N >= 16384).
+
+## 6. Stage-1 re-prioritisation (monitor review 2026-12-09; GPU-free, 見積もり unless marked)
+**N=5376 fused GEMM dropped from the time table.** out+fc2 = 3.6 T of 12.0 T per layer (30%), already on torch._int_mm at ~185 TOPS (faster than our 140-151). Fusing them would only save the int32 write-back: epilogue total 1.72 s x output-element share ~18% = ~0.3 s, at most ~0.5 s even if the kernel matched _int_mm. SLM-sharing (large effort) is therefore NOT pursued (< 0.5 s).
+
+**Element-wise chain per DiT block (from comfy/ldm/minimax/model.py DiTBlock.forward; R = one [15491 x 5376] bf16 tensor = 166.5 MB; B60 ~400 GB/s -> one R-pass ~0.42 ms; LayerNorm avg 0.87 ms = 2R matches):**
+| # | current kernels (per block-step) | traffic | fusion candidate | measured time now (prof.txt, 2 steps, older profile) | est. saving |
+|---|---|---|---|---|---|
+| F1 | RMSNorm(x) -> h.mul_(1+scale).add_(shift) per modality segment -> ConvRot Hadamard -> `_quant_rows` (feeds qkv, again for fc1) | 2R + 4R + 2R + 1.5R = 9.5R | ONE ESIMD kernel: read x (+ per-row scale/shift of its segment), RMSNorm, modulate, Hadamard, row-quant, write packed A8p + sa: 1.5R | LayerNorm 0.30 s + Binary mul/add 0.73 s + share of `_k` 0.72 s (Hadamard) and `_quant_rows` 0.45 s ~0.6 s | **~1.3 s** (192 instances x ~3.3 ms, minus new kernel cost) |
+| F2 | fc1 out [M,28672] -> SiLU x gate (swiglu) -> Hadamard -> quant (fc2 input) | 5.3R w + 5.3R r + 2.7R w + 5.3R + 4R ~ 22R | fc1 epilogue emits swiglu directly (2.7R bf16), then one Hadamard+quant row kernel; (needs gate/up in the same tile: fc1 weight rows interleaved at repack time) | SiluFunctor 0.29 s + share of `_k`/`_quant_rows` ~0.5 s | **~0.5 s** |
+| F3 | out_proj / fc2 output -> `_mod_gate` addcmul_ (x += gate*out) | write R + 3R | gate-residual in the GEMM epilogue (read x, write x; per-row gate by segment) | AddcmulFunctor 0.29 s | **~0.2 s** |
+| F4 | q/k RMSNorm + rope (comfy_kitchen rms_rope_split_half_, in place) -> pack_q/k/v + seg_* (attention packing) | 4R + packing | merge rope output into pack_q/pack_k (write packed directly) | pack 0.38 s + seg 0.26 s + rms/reduce ~0.3 s | ~0.3-0.5 s |
+| F5 | D2H/H2D copies (unpatch_model 917 / partially_unload 209 / _quantized_apply 56 calls; D2H 1.6 s, H2D 0.57 s) | - | identify which are needed when weights are resident (PROF_STACK run) and skip the rest; overlap with compute is unmeasured | 2.2 s (overlap unknown) | 0-2.2 s (bounded below by unknown overlap) |
+Sum F1-F4 ~2.3-2.5 s (computed from byte counts and the older profile; to be MEASURED), F5 unknown: stage-1 total ~ -2.5 s to -4.5 s => sample 23 s -> ~18.5-20.5 s, i.e. the stage-1 target (~20 s) is reachable from these known items, N=5376 GEMM not needed.
+Next measurable step (needs the GPU, server running with PROF=1 PROF_STACK=1, one profiled generation): a time-ordered kernel trace of one block to confirm the chain above and find who calls the D2H copies.
+
+## 7. Priority (decision-ready)
+1. F1 (norm+modulate+Hadamard+quant fused) ~1.3 s, medium effort (one ESIMD kernel, bandwidth-bound, easy to verify against the existing path).
+2. F5 D2H call-site audit: 0-2.2 s, low effort (profile + skip), also reduces copy-engine activity around the GPU-fault-prone path.
+3. F2/F3 epilogue extensions ~0.7 s, medium effort (needs gate/up interleave at repack).
+4. Attention to 4-5 s on one card: no known route; two-card token split (docs/TWO_CARD_ESTIMATE.md) is the only candidate -> human decision (GPU1 use, 120 -> 200 W cap).
