@@ -109,9 +109,21 @@ def _rows():
     try: return max(256, int(open(_ROWS_CFG).read().strip()) // 32 * 32)
     except Exception: return _ROWS0
 ROWS = _ROWS0
-def fused_linear(x2, weight, ws, bias, prep=lambda c: c):
-    """returns bf16 [M,N] or None if this layer must use the reference path."""
-    L = _xg(); M, K = x2.shape; N = weight.shape[0]; dev = x2.device
+_F1 = None
+def f1_quant(x, nw, sc1, sh, midx, eps, dev):
+    """F1 (XF1_LIB=/path/libf1.so): fused RMSNorm(weight nw) -> modulate (bf16 tables sc1/sh [R,K], int32 per-row index midx) -> Hadamard256 -> row int8 quant+pack, written into the shared
+    A/sa pool buffers; returns (M, K). Follow with fused_linear(None, ..., preq=(M, K))."""
+    global _F1
+    if _F1 is None:
+        import ctypes
+        L = ctypes.CDLL(os.environ["XF1_LIB"]); L.f1_prep.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_int] * 3 + [ctypes.c_float]; _F1 = L
+    M, K = x.shape; Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
+    Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
+    assert _F1.f1_prep(qp, x.data_ptr(), nw.data_ptr(), sc1.data_ptr(), sh.data_ptr(), midx.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K, eps) == 0
+    return M, K
+def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None):
+    """returns bf16 [M,N] or None if this layer must use the reference path. preq=(M,K): activations already quantised+packed into the pool by f1_quant (x2 unused)."""
+    L = _xg(); M, K = preq if preq is not None else x2.shape; N = weight.shape[0]; dev = weight.device
     sg = _sig(weight)
     if sg in _NOFUSE: return None
     Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
@@ -119,7 +131,7 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c):
     b = bias.float().contiguous() if bias is not None else torch.zeros(N, dtype=torch.float32, device=dev)
     Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
     ROWS = _rows()
-    for r0 in range(0, M, ROWS):
+    for r0 in (range(0, M, ROWS) if preq is None else ()):
         xc = prep(x2[r0:r0 + ROWS]).contiguous(); m = xc.shape[0]; mp = (m + 31) // 32 * 32
         assert L.xg_quant(qp, xc.data_ptr(), Ap.data_ptr() + r0 * K, sa.data_ptr() + r0 * 4, m, mp, K) == 0
     if sg not in _PACKED:   # first use of this (re)loaded layer: self-check around the in-place repack
