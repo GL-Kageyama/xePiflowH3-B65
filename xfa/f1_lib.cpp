@@ -1,0 +1,68 @@
+// F1: fused RMSNorm -> modulate (scale/shift per modality row) -> ConvRot Hadamard(256) -> row INT8 quant + DPAS packing (A8p, sa).
+// Replaces: F.rms_norm, h.mul_(1+scale).add_(shift) per segment, torch.matmul(h, H256), _quant_rows/xg_quant. One thread per row, 3 passes over the row
+// (sum of squares; amax of rotated values; quantise+store) -- the row (10.7 KB) stays in L1/L2, HBM traffic = 1 read of x + 0.5 write.
+// bf16 intermediate roundings mimic the torch path: rms_norm out (bf16), h*sc1 (bf16), +sh (bf16), Hadamard matmul out (bf16), then quant.
+// sc1 = bf16(1 + bf16(scale)) and sh = bf16(shift) tables [R][K] are prepared by the caller. K % 256 == 0, Mpad % 8 == 0.
+#include <sycl/ext/intel/esimd.hpp>
+#include <sycl/sycl.hpp>
+using namespace sycl; using namespace sycl::ext::intel::esimd;
+using bf16 = sycl::ext::oneapi::bfloat16;
+struct F1 {
+  const bf16 *x, *w, *sc1, *sh; const int32_t *midx; int32_t *Ap; float *sa; int M, K, nmg; float eps;
+  static inline simd<float, 256> rbf(simd<float, 256> v) { simd<bf16, 256> t = convert<bf16>(v); return convert<float>(t); }
+  static inline void h4(simd<float, 64> &a, simd<float, 64> &b, simd<float, 64> &c, simd<float, 64> &d) {
+    simd<float, 64> y0 = a + b + c - d, y1 = a + b - c + d, y2 = a - b + c + d, y3 = b + c + d - a; a = y0; b = y1; c = y2; d = y3;
+  }
+  // x_chunk (256 floats, after modulation) -> Hadamard(256)/16, rounded to bf16 like the torch matmul output
+  static inline simd<float, 256> had(simd<float, 256> v) {
+    auto m = v.template bit_cast_view<float>().template bit_cast_view<float, 16, 16>();
+    simd<float, 64> a, b, c, d;
+    a = m.template select<16, 1, 4, 4>(0, 0); b = m.template select<16, 1, 4, 4>(0, 1); c = m.template select<16, 1, 4, 4>(0, 2); d = m.template select<16, 1, 4, 4>(0, 3); h4(a, b, c, d);
+    m.template select<16, 1, 4, 4>(0, 0) = a; m.template select<16, 1, 4, 4>(0, 1) = b; m.template select<16, 1, 4, 4>(0, 2) = c; m.template select<16, 1, 4, 4>(0, 3) = d;
+    a = m.template select<16, 1, 4, 1>(0, 0); b = m.template select<16, 1, 4, 1>(0, 4); c = m.template select<16, 1, 4, 1>(0, 8); d = m.template select<16, 1, 4, 1>(0, 12); h4(a, b, c, d);
+    m.template select<16, 1, 4, 1>(0, 0) = a; m.template select<16, 1, 4, 1>(0, 4) = b; m.template select<16, 1, 4, 1>(0, 8) = c; m.template select<16, 1, 4, 1>(0, 12) = d;
+    a = m.template select<4, 4, 16, 1>(0, 0); b = m.template select<4, 4, 16, 1>(1, 0); c = m.template select<4, 4, 16, 1>(2, 0); d = m.template select<4, 4, 16, 1>(3, 0); h4(a, b, c, d);
+    m.template select<4, 4, 16, 1>(0, 0) = a; m.template select<4, 4, 16, 1>(1, 0) = b; m.template select<4, 4, 16, 1>(2, 0) = c; m.template select<4, 4, 16, 1>(3, 0) = d;
+    a = m.template select<4, 1, 16, 1>(0, 0); b = m.template select<4, 1, 16, 1>(4, 0); c = m.template select<4, 1, 16, 1>(8, 0); d = m.template select<4, 1, 16, 1>(12, 0); h4(a, b, c, d);
+    m.template select<4, 1, 16, 1>(0, 0) = a; m.template select<4, 1, 16, 1>(4, 0) = b; m.template select<4, 1, 16, 1>(8, 0) = c; m.template select<4, 1, 16, 1>(12, 0) = d;
+    return rbf(v * 0.0625f);
+  }
+  inline simd<float, 256> chunk(const bf16 *xr, const bf16 *scr, const bf16 *shr, float rstd, int k) const {
+    simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k)), wv = convert<float>(block_load<bf16, 256>(w + k));
+    v = rbf(v * rstd * wv);
+    v = rbf(v * convert<float>(block_load<bf16, 256>(scr + k)));
+    v = rbf(v + convert<float>(block_load<bf16, 256>(shr + k)));
+    return had(v);
+  }
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int row = it.get_global_id(0); if (row >= nmg * 8) return;
+    int KS = K / 32, mg = row / 8, r = row % 8;
+    if (row >= M) {
+      simd<int32_t, 8> z = 0;
+      for (int kb = 0; kb < KS; kb++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb) * 8 + r) * 8, z);
+      sa[row] = 1.f; return;
+    }
+    const bf16 *xr = x + size_t(row) * K, *scr = sc1 + size_t(midx[row]) * K, *shr = sh + size_t(midx[row]) * K;
+    simd<float, 256> ss = 0.f;
+    for (int k = 0; k < K; k += 256) { simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k)); ss += v * v; }
+    float rstd = 1.f / sqrt(reduce<float>(ss, std::plus<>()) / K + eps);
+    simd<float, 256> amx = 0.f;
+    for (int k = 0; k < K; k += 256) amx = max(amx, abs(chunk(xr, scr, shr, rstd, k)));
+    float s = hmax<float>(amx) / 127.f; s = s > 1e-30f ? s : 1e-30f; float inv = 1.f / s;
+    for (int k = 0; k < K; k += 256) {
+      simd<float, 256> v = chunk(xr, scr, shr, rstd, k);
+      simd<float, 256> f = __ESIMD_NS::floor<float, 256>(v * inv + 0.5f); f = max(min(f, 127.f), -128.f);
+      simd<int8_t, 256> qi = convert<int8_t>(convert<int32_t>(f));
+      simd<int32_t, 64> d = qi.template bit_cast_view<int32_t>();
+      int kb0 = k / 32;
+      _Pragma("unroll") for (int i = 0; i < 8; i++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb0 + i) * 8 + r) * 8, d.template select<8, 1>(i * 8));
+    }
+    sa[row] = s;
+  }
+};
+extern "C" int f1_prep(void *qp, const void *x, const void *w, const void *sc1, const void *sh, const void *midx, void *Ap, void *sa, int M, int Mpad, int K, float eps) {
+  if (K % 256 || Mpad % 8) return 1;
+  queue &q = *(queue *)qp; int nmg = Mpad / 8; size_t g = size_t(nmg) * 8;
+  q.submit([&](handler &h) { F1 k{(const bf16 *)x, (const bf16 *)w, (const bf16 *)sc1, (const bf16 *)sh, (const int32_t *)midx, (int32_t *)Ap, (float *)sa, M, K, nmg, eps}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
+  return 0;
+}
