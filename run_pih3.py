@@ -21,7 +21,7 @@ g = {
  "6": {"class_type": "MiniMaxH3ImageToVideo", "inputs": {"clip": ["3", 0], "vae": ["4", 0], "prompt": prompt, "width": W, "height": H, "length": L}},
  "7": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}},
  "19": {"class_type": "MiniMaxH3SigmaShift", "inputs": {"model": ["2", 0], "shift_video": 12.0 + (int(os.environ.get("SALT", 0)) % 1000) * 1e-7, "shift_audio": 3.0}},
- "8": {"class_type": "pi-Flow Scheduler", "inputs": {"model": ["19", 0], "steps": steps, "min_raw_t": 0.0, "max_raw_t": 1.0, "final_step_size_scale": 0.5}},
+ "8": {"class_type": "pi-Flow Scheduler", "inputs": {"model": ["19", 0], "steps": steps, "min_raw_t": json.loads(os.environ.get("MRT", "0.0")), "max_raw_t": 1.0, "final_step_size_scale": json.loads(os.environ.get("FSS", "0.5"))}},
  "9": {"class_type": "BasicGuider", "inputs": {"model": ["19", 0], "conditioning": ["6", 0]}},
  "10": {"class_type": "RandomNoise", "inputs": {"noise_seed": seed}},
  "11": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["10", 0], "guider": ["9", 0], "sampler": ["7", 0], "sigmas": ["8", 0], "latent_image": ["6", 1]}},
