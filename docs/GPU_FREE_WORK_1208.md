@@ -49,3 +49,8 @@ Order: 1 -> 2 -> 3 (each a one-line macro change + test_xgemm.py on 15520x5376x{
   Build-time options stay environment variables (XG_LIB, XFA_LIB, INT8_CHUNK_MB). Add one script `bench/cfg.sh key value` to write these files atomically so A/B drivers never touch env or process state.
 - Alternating A/B, quality-gate generations and steady-state measurements all run on that one server; stop only at the end of the session (restart.sh refuses when the kernel log shows a GPU error in the last 10 min).
 - Resets today clustered at server start/stop and model swaps, so fewer start/stop boundaries = fewer chances.
+
+## 3b. N=5376 GEMM sweep — MEASURED (2026-12-09 ~01:10-01:28 UTC, GPU0 03:00.0, 200 W, server stopped, health check clean before, kchk clean after)
+30 variants (GM 2/4 x GN 3/4/6 x SMR 16..128) x {out K=7168, fc2 K=14336}, M=15520, N=5376; all numerically equal to the _int_mm reference (rel 1e-5).
+Best: GM4 GN4 SMR48 = 8.55 ms / 140 TOPS (K=7168); GM4 GN4 SMR32 = 15.82 ms / 151 TOPS (K=14336); the current default (SMR64) is within 0.5-3% of best. torch._int_mm alone: 6.5 ms / 184 TOPS and 12.9-13.1 ms / 185 TOPS (without the epilogue).
+GM=2 variants 87-100 TOPS, GN=3/6 <= 129 TOPS. **Parameter tuning of this kernel structure is exhausted: no variant beats the default meaningfully, and none reaches _int_mm.** Remaining route = design item 5 (SLM sharing, large effort) or keep the hybrid (fused only for N >= 16384).
