@@ -15,7 +15,8 @@ def rq(t, bits, dim=-1, group=None):
     return q.reshape(sh) if group else q
 H = _build_hadamard(256, device=dev, dtype=torch.bfloat16)
 rows = []
-for name in ("blocks.2.mlp.fc1", "blocks.25.mlp.fc1", "blocks.25.attn.qkv_proj", "blocks.25.mlp.fc2", "blocks.40.attn.out_proj"):
+NAMES = sorted(f[:-3] for f in os.listdir(acts)) if acts and os.path.isdir(acts) else ["blocks.2.mlp.fc1", "blocks.25.mlp.fc1", "blocks.25.attn.qkv_proj", "blocks.25.mlp.fc2", "blocks.40.attn.out_proj"]
+for name in NAMES:
     w = get(name + ".weight").to(dev); ws = get(name + ".weight_scale").to(dev); N, K = w.shape
     wf = w.float() * ws.reshape(-1, 1)                                             # rotated-basis float weight
     if acts and os.path.exists(f"{acts}/{name}.pt"): x = torch.load(f"{acts}/{name}.pt").to(dev); src = "REAL"
@@ -25,6 +26,9 @@ for name in ("blocks.2.mlp.fc1", "blocks.25.mlp.fc1", "blocks.25.attn.qkv_proj",
     err = lambda xa, wa, extra=0: (((xa @ wa.t() + extra) - ref).norm() / ref.norm()).item()
     r = {"A W8A8": err(rq(xr, 8), wf), "B W4A8": err(rq(xr, 8), rq(wf, 4)), "C W8A4": err(rq(xr, 4), wf), "D W4A4": err(rq(xr, 4), rq(wf, 4)),
          "F W4A4 w-group128": err(rq(xr, 4), rq(wf, 4, group=128))}
+    ch = xr.abs().amax(0); top = ch.topk(max(1, K // 100)).indices; mk = torch.zeros(K, dtype=torch.bool, device=dev); mk[top] = True
+    xa4 = rq(xr * (~mk), 4) + rq(xr * mk, 8); wm = rq(wf * (~mk), 4) + rq(wf * mk, 8); r["G W4A4 +1% ch int8"] = err(xa4, wm)
+    r["H W4A4 act-group64"] = err(rq(xr, 4, group=64), rq(wf, 4, group=128))
     U, S, V = torch.svd_lowrank(wf, q=48, niter=3); U, S, V = U[:, :32], S[:32], V[:, :32]; L = (U * S) @ V.t()    # rank-32 branch (kept in float here)
     xa = rq(xr, 4); r["E W4A4+SVD32(w)"] = err(xa, rq(wf - L, 4), xr @ L.t()); r["E2 +SVD32, acts fp"] = err(xr, rq(wf - L, 4), 0) if False else err(xa, rq(wf - L, 4), xa @ L.t())
     rows.append((name, src, r))
