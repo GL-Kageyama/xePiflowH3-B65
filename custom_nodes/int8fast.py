@@ -147,8 +147,32 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None):
     out = torch.empty((Mp, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, out, Mp, N, K)
     return out[:M] if Mp != M else out
 
+W4_CFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "w4a4.cfg"); _w4 = {"m": None, "kinds": set()}
+def _w4a4_kinds():
+    """runtime file w4a4.cfg: comma list of layer kinds to run as EMULATED W4A4 (qkv,out,fc1,fc2); absent/empty = none"""
+    try: m = os.stat(W4_CFG).st_mtime_ns
+    except FileNotFoundError: m = 0
+    if m != _w4["m"]: _w4["m"] = m; _w4["kinds"] = set(x for x in open(W4_CFG).read().replace(" ", "").split(",") if x) if m else set()
+    return _w4["kinds"]
+_KIND = {(21504, 5376): "qkv", (5376, 7168): "out", (28672, 5376): "fc1", (5376, 14336): "fc2"}
+def w4a4_emulated(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None):
+    """QUALITY EMULATION of ConvRot W4A4 (upstream comfy_kitchen recipe: rotate, per-row signed int4 [-7,7] for activations and per-output-row for weights; weights are requantised
+    from the int8 checkpoint). Fake-quant in bf16 matmul: correctness/quality test only, slow."""
+    K = x.shape[-1]; x2 = x.reshape(-1, K); M = x2.shape[0]; N = weight.shape[0]
+    h = hmat if hmat is not None else hadamard(group, x.device, x.dtype)
+    xdq = torch.empty((M, K), dtype=torch.bfloat16, device=x.device)
+    for r0 in range(0, M, 4096):
+        xr = torch.matmul(x2[r0:r0 + 4096].reshape(-1, K // group, group), h).reshape(-1, K).float()
+        sx = (xr.abs().amax(-1, keepdim=True) / 7).clamp_(min=1e-10); xdq[r0:r0 + 4096] = (torch.round(xr / sx).clamp_(-7, 7) * sx).to(torch.bfloat16)
+    out = torch.empty((M, N), dtype=torch.bfloat16, device=x.device); ws = weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1)
+    for r0 in range(0, N, 1024):
+        w = weight[r0:r0 + 1024].float() * (ws if ws.numel() == 1 else ws[r0:r0 + 1024, None]); sw = (w.abs().amax(-1, keepdim=True) / 7).clamp_(min=1e-10)
+        out[:, r0:r0 + 1024] = xdq @ (torch.round(w / sw).clamp_(-7, 7) * sw).to(torch.bfloat16).t()
+    if bias is not None: out = out + bias.to(out.dtype)
+    return out.to(out_dtype).reshape(*x.shape[:-1], N)
 def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
+    if convrot and _KIND.get((weight.shape[0], K)) in _w4a4_kinds(): return w4a4_emulated(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat)
     if _T: torch.xpu.synchronize(); t0 = _t.perf_counter()
     if convrot:
         h = hmat if hmat is not None else hadamard(group, x.device, x.dtype)
