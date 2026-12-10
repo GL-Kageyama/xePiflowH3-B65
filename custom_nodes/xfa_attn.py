@@ -1,3 +1,4 @@
+import os
 """PyTorch bridge to the hand-written Xe2 ESIMD INT8-QK / bf16-PV flash attention (xfa/libxfa.so).
 Shares torch's current XPU SYCL queue so ordering with other torch kernels is automatic."""
 import ctypes, os, math, torch, sys
@@ -17,7 +18,7 @@ _ws = {}
 def xfa_attention(q, k, v, G=2, NB=4):
     """q,k,v: bf16 [S, H, 128] views (row stride may be larger than H*128, head dim contiguous). Returns bf16 [S, H*128]."""
     S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
-    Lp = (S + 15) // 16 * 16
+    _A = int(os.environ.get("XFA_LP_ALIGN", 16)); Lp = (S + _A - 1) // _A * _A   # SB64 builds need 64
     key = (q.device.index, H, Lp)
     if key not in _ws:
         dev = q.device; n = H * Lp * D

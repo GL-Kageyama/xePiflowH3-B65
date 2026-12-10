@@ -1,3 +1,4 @@
+import os
 import sys, time, torch, torch.nn.functional as F
 sys.path.insert(0, "/home/shi3z/xepiflow/custom_nodes")
 from xfa_attn import xfa_attention, xfa_attention8
@@ -19,7 +20,7 @@ sdpa = tm(lambda: F.scaled_dot_product_attention(q.transpose(0,1)[None], k.trans
 print(f"torch sdpa {sdpa:.1f} ms")
 import ctypes, math
 from xfa_attn import _L, _ws
-w = list(_ws.values())[0]; L = _L(); qp = torch.xpu.current_stream().sycl_queue; Lp = (S + 15) // 16 * 16
+w = list(_ws.values())[0]; L = _L(); qp = torch.xpu.current_stream().sycl_queue; _A = int(os.environ.get("XFA_LP_ALIGN", 16)); Lp = (S + _A - 1) // _A * _A
 tp = tm(lambda: L.xfa_pack(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, w["Q8"].data_ptr(), w["K8"].data_ptr(), w["V"].data_ptr(), w["sq"].data_ptr(), w["sk"].data_ptr(), w["bk"].data_ptr(), 0.1275))
 ta = tm(lambda: L.xfa_attn(qp, w["Q8"].data_ptr(), w["K8"].data_ptr(), w["V"].data_ptr(), w["sq"].data_ptr(), w["sk"].data_ptr(), w["bk"].data_ptr(), w["O"].data_ptr(), H, Lp, 2, 3))
 print(f"pack {tp:.1f} ms, attention kernel {ta:.1f} ms ({4*S*S*D*H/ta/1e9:.1f} TFLOPS-eq)")
