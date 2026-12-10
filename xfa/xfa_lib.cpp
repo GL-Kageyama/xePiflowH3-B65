@@ -18,6 +18,18 @@ namespace xmx = sycl::ext::intel::esimd::xmx;
 using PT = xmx::dpas_argument_type;
 using bf16 = sycl::ext::oneapi::bfloat16;
 constexpr int D = 128;
+#ifdef HL
+#ifdef HLB
+#define LB 8
+#endif
+#ifndef LB
+#define LB 4
+#endif
+#ifndef PBITS
+#define PBITS 12
+#endif
+#define PMAXF ((1 << PBITS) - 1)
+#endif
 #ifndef LWG
 #define LWG 8
 #endif
@@ -541,6 +553,9 @@ struct FAJ2 {
     const int32_t *vp = V8p + size_t(h) * (L / 32) * 8 * 128;
     const float *skp = sk + size_t(h) * L;
     simd<float, 8> sqr[G]; simd<float, 8> m[G]; simd<float, 128> l[G]; simd<int32_t, 128> Oacc[G][8];
+#ifdef HL2
+    simd<int32_t, 128> Ohi[G][8];
+#endif
 #ifdef QRES
     simd<int32_t, 64> qres[G][4];
 #pragma unroll
@@ -553,14 +568,30 @@ struct FAJ2 {
     for (int g = 0; g < G; g++) {
       sqr[g] = block_load<float, 8>(sq + size_t(h) * L + size_t(qt * G + g) * 8); m[g] = -INFINITY; l[g] = 0.f;
 #pragma unroll
-      for (int dn = 0; dn < 8; dn++) Oacc[g][dn] = 0;
+      for (int dn = 0; dn < 8; dn++) {
+        Oacc[g][dn] = 0;
+#ifdef HL2
+        Ohi[g][dn] = 0;
+#endif
+      }
     }
     const int nkb = L / 32;
+#ifdef HL
+    simd<int32_t, 128> zero = 0; simd<int32_t, 128> tb[2][G];
+#pragma unroll
+    for (int g = 0; g < G; g++) { tb[0][g] = 0; tb[1][g] = 0; }
+#endif
     simd<int32_t, 128> ring[NB];
 #pragma unroll
     for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, 0, i);
     for (int kb = 0; kb < nkb; kb++) {
       simd<int32_t, 128> S[G][2]; simd<int32_t, 64> pa[G];
+#ifdef HL
+      simd<int32_t, 64> pl[G];
+#endif
+#ifdef HLS
+      bool hot[G];
+#endif
 #pragma unroll
       for (int g = 0; g < G; g++) { S[g][0] = 0; S[g][1] = 0; }
       simd<float, 16> sk0 = block_load<float, 16>(skp + kb * 32), sk1 = block_load<float, 16>(skp + kb * 32 + 16); simd<float, 16> bk0 = block_load<float, 16>(bk + kb * 32), bk1 = block_load<float, 16>(bk + kb * 32 + 16);
@@ -581,45 +612,126 @@ struct FAJ2 {
           }
         } else {
           if (i == 8) {
+#if defined(HL) && !defined(HLS)
+#pragma unroll
+            for (int g = 0; g < G; g++) Oacc[g][7] = Oacc[g][7] + (tb[1][g] << LB);
+#endif
 #pragma unroll
             for (int g = 0; g < G; g++) {
               simd<float, 128> srow = sqr[g].template replicate_vs_w_hs<8, 1, 16, 0>(0);
               simd<float, 128> f0 = convert<float>(S[g][0]) * srow * sk0.template replicate<8>() + bk0.template replicate<8>();
               simd<float, 128> f1 = convert<float>(S[g][1]) * srow * sk1.template replicate<8>() + bk1.template replicate<8>();
-              simd<float, 8> mn = max(m[g], max(rowmax8(f0), rowmax8(f1)));
+              simd<float, 8> rmx = max(rowmax8(f0), rowmax8(f1)); simd<float, 8> mn = max(m[g], rmx);
+#ifdef HLS
+#ifdef HLS0
+              hot[g] = false;
+#else
+              hot[g] = ((rmx - mn) > -4.01f).any();
+#endif
+#endif   // hi byte can only be non-zero if some p >= 255/4095 of the running max
               if ((mn > m[g]).any()) {                       // rare: a row max grew -> rescale l and the s32 accumulators
                 simd<float, 128> ab = exp2(m[g] - mn).template replicate_vs_w_hs<8, 1, 16, 0>(0);
                 l[g] = l[g] * ab;
 #pragma unroll
-                for (int dn = 0; dn < 8; dn++) Oacc[g][dn] = convert<int32_t>(convert<float>(Oacc[g][dn]) * ab);
+                for (int dn = 0; dn < 8; dn++) {
+                  Oacc[g][dn] = convert<int32_t>(convert<float>(Oacc[g][dn]) * ab);
+#ifdef HL2
+                  Ohi[g][dn] = convert<int32_t>(convert<float>(Ohi[g][dn]) * ab);
+#endif
+                }
                 m[g] = mn;
               }
               simd<float, 128> mb = m[g].template replicate_vs_w_hs<8, 1, 16, 0>(0);
               simd<float, 128> p0 = exp2(f0 - mb), p1 = exp2(f1 - mb);
               l[g] += p0 + p1;
               simd<float, 128> dd = dith + dk; dd = dd - convert<float>(convert<int32_t>(dd));
+#ifdef HL   // PB-bit fixed point P = hi*2^LB + lo, two u8 operands
+              simd<int32_t, 128> q0 = convert<int32_t>(p0 * float(PMAXF) + dd), q1 = convert<int32_t>(p1 * float(PMAXF) + dd);
+#ifdef HLB   // split by bytes: lo = byte0 (8 bit), hi = byte1 (PBITS-8 bit), P = hi*256 + lo ; no ALU, only strided register copies
+              simd<uint8_t, 256> pbh, pbl;
+              auto vh = pbh.template bit_cast_view<uint8_t, 8, 32>(); auto vl = pbl.template bit_cast_view<uint8_t, 8, 32>();
+              { auto b0 = q0.template bit_cast_view<uint8_t, 8, 64>(); auto b1 = q1.template bit_cast_view<uint8_t, 8, 64>();
+                vl.template select<8, 1, 16, 1>(0, 0) = b0.template select<8, 1, 16, 4>(0, 0);
+                vl.template select<8, 1, 16, 1>(0, 16) = b1.template select<8, 1, 16, 4>(0, 0);
+                vh.template select<8, 1, 16, 1>(0, 0) = b0.template select<8, 1, 16, 4>(0, 1);
+                vh.template select<8, 1, 16, 1>(0, 16) = b1.template select<8, 1, 16, 4>(0, 1); }
+#else
+              simd<uint8_t, 128> h0 = convert<uint8_t>(q0 >> LB), h1 = convert<uint8_t>(q1 >> LB), o0 = convert<uint8_t>(q0 & ((1 << LB) - 1)), o1 = convert<uint8_t>(q1 & ((1 << LB) - 1));
+              simd<uint8_t, 256> pbh, pbl;
+              auto vh = pbh.template bit_cast_view<uint8_t, 8, 32>(); auto vl = pbl.template bit_cast_view<uint8_t, 8, 32>();
+              vh.template select<8, 1, 16, 1>(0, 0) = h0.template bit_cast_view<uint8_t, 8, 16>(); vh.template select<8, 1, 16, 1>(0, 16) = h1.template bit_cast_view<uint8_t, 8, 16>();
+              vl.template select<8, 1, 16, 1>(0, 0) = o0.template bit_cast_view<uint8_t, 8, 16>(); vl.template select<8, 1, 16, 1>(0, 16) = o1.template bit_cast_view<uint8_t, 8, 16>();
+#endif
+              pa[g] = pbh.template bit_cast_view<int32_t>(); pl[g] = pbl.template bit_cast_view<int32_t>();
+#else
               simd<uint8_t, 128> u0 = convert<uint8_t>(p0 * 255.f + dd), u1 = convert<uint8_t>(p1 * 255.f + dd);
               simd<uint8_t, 256> pb;
               auto v2 = pb.template bit_cast_view<uint8_t, 8, 32>();
               v2.template select<8, 1, 16, 1>(0, 0) = u0.template bit_cast_view<uint8_t, 8, 16>();
               v2.template select<8, 1, 16, 1>(0, 16) = u1.template bit_cast_view<uint8_t, 8, 16>();
               pa[g] = pb.template bit_cast_view<int32_t>();
+#endif
             }
           }
           const int dn = i - 8;
+#if defined(HL2)   // two persistent accumulators: no merge ALU (needs G=1 for GRF)
+          {
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+              Ohi[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Ohi[g][dn], ring[i % NB], pa[g]);
+              Oacc[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Oacc[g][dn], ring[i % NB], pl[g]);
+            }
+          }
+#elif defined(HL) && defined(HLQ)   // ablation: quant cost only, single DPAS on hi (wrong output)
+          {
+#pragma unroll
+            for (int g = 0; g < G; g++) Oacc[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Oacc[g][dn], ring[i % NB], pa[g]);
+          }
+#elif defined(HLS)   // selective: lo always, hi only when needed
+          {
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+              Oacc[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Oacc[g][dn], ring[i % NB], pl[g]);
+              if (hot[g]) { simd<int32_t, 128> t = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(zero, ring[i % NB], pa[g]); Oacc[g][dn] = Oacc[g][dn] + (t << LB); }
+            }
+          }
+#elif defined(HL)   // pipelined: lo DPAS accumulates directly; hi DPAS -> transient t, merged (<<LB, +=) one step later so the DPAS->ALU latency is hidden
+          {
+#pragma unroll
+            for (int g = 0; g < G; g++) tb[i & 1][g] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(zero, ring[i % NB], pa[g]);
+#pragma unroll
+            for (int g = 0; g < G; g++) Oacc[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Oacc[g][dn], ring[i % NB], pl[g]);
+            if (dn > 0) {
+#pragma unroll
+              for (int g = 0; g < G; g++) Oacc[g][dn > 0 ? dn - 1 : 0] = Oacc[g][dn > 0 ? dn - 1 : 0] + (tb[(i + 1) & 1][g] << LB);
+            }
+          }
+#else
 #pragma unroll
           for (int g = 0; g < G; g++) Oacc[g][dn] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::u8>(Oacc[g][dn], ring[i % NB], pa[g]);
+#endif
         }
       }
     }
 #pragma unroll
     for (int g = 0; g < G; g++) {
+      #ifdef HL
+#ifndef HLS
+      Oacc[g][7] = Oacc[g][7] + (tb[1][g] << LB);
+#endif
+      simd<float, 128> ib = (1.0f / (rowsum8(l[g]) * float(PMAXF))).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#else
       simd<float, 128> ib = (1.0f / (rowsum8(l[g]) * 255.f)).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#endif
       const size_t row0 = size_t(qt * G + g) * 8;
 #pragma unroll
       for (int dn = 0; dn < 8; dn++) {
         simd<float, 16> svv = block_load<float, 16>(sv + h * D + dn * 16);
+#ifdef HL2
+        simd<float, 128> o = (convert<float>(Oacc[g][dn]) + convert<float>(Ohi[g][dn]) * 256.f) * ib * svv.template replicate<8>();
+#else
         simd<float, 128> o = convert<float>(Oacc[g][dn]) * ib * svv.template replicate<8>();
+#endif
 #pragma unroll
         for (int r = 0; r < 8; r++) block_store<bf16, 16>(Ob + (row0 + r) * size_t(ldo) + h * D + dn * 16, convert<bf16>(simd<float, 16>(o.template select<16, 1>(r * 16))));
       }

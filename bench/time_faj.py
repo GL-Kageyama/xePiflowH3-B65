@@ -2,7 +2,8 @@ import sys, os, time, torch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "custom_nodes"))
 import xfa_attn as X
 dev="xpu"; S=15491; H=56
-q=torch.randn(S,H,128,device=dev,dtype=torch.bfloat16); k=torch.randn_like(q); v=torch.randn_like(q)
+F=sys.argv[1] if len(sys.argv)>1 else "/data/xepiflow/qkv/s0_b10.pt"
+d=torch.load(F,map_location="cpu"); q,k,v=[d[x][0].transpose(0,1).contiguous().to(dev) for x in ("q","k","v")]; S=q.shape[0]
 X.xfa_attention8(q,k,v); torch.xpu.synchronize()
 L=X._L(); qp=torch.xpu.current_stream(dev).sycl_queue
 Lp=(S+31)//32*32; w=X._ws[("j",0,H,Lp)]; P=lambda n:w[n].data_ptr()
