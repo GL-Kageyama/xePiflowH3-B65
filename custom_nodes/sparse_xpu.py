@@ -57,6 +57,10 @@ if os.environ.get("SPARSE_ATTN", "0") == "1":
                     return timed("xfa_sparse", xfa_sparse2, q, k, v, v0_, c.get("rho", 0.2))
                 if c.get("mode") == "xfa":
                     from xfa_attn import xfa_attention
+                    if st["blk"] in c.get("int8_blocks", ()):   # mixed precision: INT8 P.V (xfa8) on the listed blocks, bf16 PV elsewhere
+                        from xfa_attn import xfa_attention8
+                        S = q.shape[2]; o = timed("xfa8", lambda: xfa_attention8(q[0].transpose(0, 1), k[0].transpose(0, 1), v[0].transpose(0, 1), c.get("G", 2), c.get("NB", 4)))
+                        return o.view(S, q.shape[1], q.shape[3]).transpose(0, 1).unsqueeze(0)
                     return timed("xfa", _xfa_call, q, k, v, c)
                 if False:
                     S = q.shape[2]; o = xfa_attention(q[0].transpose(0, 1), k[0].transpose(0, 1), v[0].transpose(0, 1), c.get("G", 2), c.get("NB", 3))

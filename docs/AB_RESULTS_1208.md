@@ -33,3 +33,10 @@ E7 speed (26.0 s) must not be quoted as a quality-passing result.
 
 ## F1 quality gate v2 (E6 + block F1, seeds 6-9, 2026-12-10)
 E6_F1on per-seed (LPIPS-floor) [-0.013, 0.024, -0.026, -0.006] mean -0.0051 (SE 0.011) n=4, dPSNR vs floor +0.4 dB -> PASS (E6 itself on the same 4 seeds: -0.021,0.062,-0.059,0.015; mean -0.0007). Low power (n=4); same pre-registered rule.
+
+## Mixed-precision attention (INT8 P.V on selected blocks) under gate v2, 2026-12-10 (stack: E6 + F1 + HQ2 + F1-DPAS, step 1 and 2 dense-QK8)
+| config | n | per-seed LPIPS-floor (seeds 6,7,8,9 | 1,3,4,5) | mean (SE) | verdict | denoise s |
+|---|---|---|---|---|---|
+| P8e: INT8 PV on blocks 1-35 | 8 | 6-9: .015 .020 .029 .006 | 1,3,4,5: -.021 .061 .098 .020 | +0.0284 (0.013) | **FAIL** | 21.3 |
+| P8a: INT8 PV on blocks 1-49 | 8 | 6-9: .023 .015 .025 .002 | 1,3,4,5: -.014 .081 .103 .020 | +0.0319 (0.014) | **FAIL** | 20.65 |
+At n=4 (seeds 6-9) both looked like PASS (+0.017); the pre-registered extension to the other 4 seeds reversed that (seeds 3,4: +0.06..+0.10). Not adopted. Real-q/k/v per-block relL2 (bench/attn_sens.py): bf16 PV 0.0055-0.0106, INT8 PV 0.0093-0.0167 (blocks 40/48 worst), so relL2 alone does not predict the gate outcome; seeds 3 and 4 are also the seeds where E6 itself deviates most (+0.132 on seed 3).
