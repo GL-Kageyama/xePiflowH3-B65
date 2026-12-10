@@ -118,10 +118,10 @@ def f1_quant(x, nw, sc1, sh, midx, eps, dev):
         import ctypes
         L = ctypes.CDLL(os.environ["XF1_LIB"]); L.f1_prep.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_int] * 3 + [ctypes.c_float]; _F1 = L
     M, K = x.shape; Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
-    Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
+    Ap = _buf("F1A", Mp * K, dev); sa = _buf("F1sa", Mp * 4, dev).view(torch.float32)
     assert _F1.f1_prep(qp, x.data_ptr(), nw.data_ptr(), sc1.data_ptr(), sh.data_ptr(), midx.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K, eps) == 0
     return M, K
-def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None):
+def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
     """returns bf16 [M,N] or None if this layer must use the reference path. preq=(M,K): activations already quantised+packed into the pool by f1_quant (x2 unused)."""
     L = _xg(); M, K = preq if preq is not None else x2.shape; N = weight.shape[0]; dev = weight.device
     sg = _sig(weight)
@@ -129,7 +129,8 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None):
     Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
     sw = ws.expand(N).contiguous() if ws.numel() == 1 else ws.contiguous()
     b = bias.float().contiguous() if bias is not None else torch.zeros(N, dtype=torch.float32, device=dev)
-    Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
+    if preq is not None: Ap = _buf("F1A", 1, dev)[row0 * K:]; sa = _buf("F1sa", 1, dev).view(torch.float32)[row0:]   # rows [row0, row0+Mp) of the F1 pool (written by f1_quant)
+    else: Ap = _buf("A", Mp * K, dev); sa = _buf("sa", Mp * 4, dev).view(torch.float32)
     ROWS = _rows()
     for r0 in (range(0, M, ROWS) if preq is None else ()):
         xc = prep(x2[r0:r0 + ROWS]).contiguous(); m = xc.shape[0]; mp = (m + 31) // 32 * 32
@@ -208,6 +209,16 @@ def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, gr
         if _acc['n'] % 77 == 0: open('/data/xepiflow/int8_time.txt', 'a').write(_j.dumps(_acc) + '\n')
     return out.reshape(*shp[:-1], N)
 
+_PRE = {"on": False, "mat": None}
+def pre_marker(M, K, dev):
+    """zero-copy stand-in for the [M,K] bf16 activation that f1_quant already quantised into the F1 pool: strides (1,0), so x[r0:r1] carries r0 as storage_offset."""
+    return torch.empty(M, dtype=torch.bfloat16, device=dev).as_strided((M, K), (1, 0))
+def _pre_linear(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt):
+    M, K = x.shape; r0 = x.storage_offset()
+    if _xg() and _xg_on() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
+        r = fused_linear(None, weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias, preq=(M, K), row0=r0)
+        if r is not None: return r
+    return _int8_linear_fast_impl(_PRE["mat"](r0, r0 + M), weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)   # fallback: materialise the modulated rows with the original torch ops
 import membreak as _mb
 _ACT = os.environ.get("ACT_CAPTURE") == "1"; _ACT_CNT = {}; _ACT_DONE = set()
 _ACT_BLK = (2, 25, 47); _ACT_NAME = {"qkv": "attn.qkv_proj", "out": "attn.out_proj", "fc1": "mlp.fc1", "fc2": "mlp.fc2"}
@@ -224,6 +235,7 @@ def _act_capture(x, weight):
         d = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "acts"); os.makedirs(d, exist_ok=True)
         torch.save(x.reshape(M, -1)[idx].detach().cpu(), f"{d}/blocks.{blk}.{_ACT_NAME[kind]}.pt"); _ACT_DONE.add((kind, blk))
 def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
+    if _PRE["on"] and x.dim() == 2 and x.stride(1) == 0 and x.stride(0) == 1: return _pre_linear(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
     if _ACT: _act_capture(x, weight)
     if not _mb.ON: return _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
     return _mb.track(f"linear N={weight.shape[0]} K={x.shape[-1]} M={x.numel() // x.shape[-1]}", _int8_linear_fast_impl, x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)

@@ -1,0 +1,43 @@
+"""F1_BLOCK=1: DiTBlock forward with the fused F1 prologue (RMSNorm -> modulate -> Hadamard256 -> row int8 quant, one kernel) feeding qkv_proj / fc1 directly.
+Runtime switch file /data/xepiflow/f1.cfg: 'on' | 'off' | 'check' (compare fused vs original block output for the first 3 blocks of each sample, print rel err). Default off."""
+import os
+if os.environ.get("F1_BLOCK") == "1":
+    import torch, comfy.model_management as mm_
+    from comfy.ldm.minimax import model as mm
+    import int8fast as f
+    CFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "f1.cfg"); _st = {"m": None, "v": "on", "n": 0, "midx": None}
+    def mode():
+        try: m = os.stat(CFG).st_mtime_ns
+        except FileNotFoundError: m = 0
+        if m != _st["m"]: _st["m"] = m; _st["v"] = open(CFG).read().strip() if m else "on"
+        return _st["v"]
+    _orig = mm.DiTBlock.forward
+    def _midx(segs, M, dev):
+        c = _st["midx"]
+        if c is not None and c[0] is segs and c[2] == M: return c[1]
+        mi = torch.empty(M, dtype=torch.int32, device=dev)
+        for a, b, row in segs: mi[a:b] = row if isinstance(row, int) else row.to(torch.int32)
+        _st["midx"] = (segs, mi, M); return mi
+    def _w(n, dev): return mm_.cast_to(n.weight, device=dev, dtype=torch.bfloat16).contiguous()
+    def fwd(self, x, t_emb, mod_segments, rope_freqs, transformer_options={}, attention=None):
+        md = mode()
+        if md == "off" or attention is not None or x.dim() != 2 or x.dtype != torch.bfloat16 or not x.is_contiguous() or self.attn.to_gate_compress is not None or not os.environ.get("XF1_LIB"):
+            return _orig(self, x, t_emb, mod_segments, rope_freqs, transformer_options, attention)
+        if md == "check" and _st["n"] < 3:
+            _st["n"] += 1; xr = x.clone(); ref = _orig(self, xr, t_emb, mod_segments, rope_freqs, transformer_options, attention); xr = None
+            out = fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options); d = (out.float() - ref.float())
+            print(f"[block_f1] check: rel err {(d.norm() / ref.float().norm()).item():.3e} max|diff| {d.abs().max().item():.3g}", flush=True); return out
+        return fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options)
+    def fwd_fast(self, x, t_emb, segs, rope_freqs, topts):
+        dev = x.device; M, K = x.shape; shift_a, scale_a, gate_a, shift_m, scale_m, gate_m = self.adaln_proj(t_emb); mi = _midx(segs, M, dev)
+        def run(norm, shift, scale, call):
+            sc1 = (1.0 + scale.to(torch.bfloat16)).contiguous(); sh = shift.to(torch.bfloat16).contiguous()
+            f.f1_quant(x, _w(norm, dev), sc1, sh, mi, norm.eps if hasattr(norm, "eps") else 1e-6, dev)
+            def mat(r0, r1): return mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]
+            f._PRE["on"] = True; f._PRE["mat"] = mat
+            try: return call(f.pre_marker(M, K, dev))
+            finally: f._PRE["on"] = False
+        o = run(self.norm1, shift_a, scale_a, lambda h: self.attn(h, rope_freqs=rope_freqs, transformer_options=topts)); x = mm._mod_gate(x, gate_a, o, segs); o = None
+        o = run(self.norm2, shift_m, scale_m, lambda h: self.mlp(h)); return mm._mod_gate(x, gate_m, o, segs)
+    mm.DiTBlock.forward = fwd
+NODE_CLASS_MAPPINGS = {}
