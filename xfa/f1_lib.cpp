@@ -66,3 +66,27 @@ extern "C" int f1_prep(void *qp, const void *x, const void *w, const void *sc1, 
   q.submit([&](handler &h) { F1 k{(const bf16 *)x, (const bf16 *)w, (const bf16 *)sc1, (const bf16 *)sh, (const int32_t *)midx, (int32_t *)Ap, (float *)sa, M, K, nmg, eps}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
   return 0;
 }
+
+// HQ: ConvRot Hadamard(256) + row INT8 quant, row-major output (for torch._int_mm): replaces torch.matmul(x, H) + the _quant_rows kernel on the layers that F1 does not feed (out_proj, fc2).
+struct HQ {
+  const bf16 *x; int8_t *q; float *sa; int M, K;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int row = it.get_global_id(0); if (row >= M) return;
+    const bf16 *xr = x + size_t(row) * K; int8_t *qr = q + size_t(row) * K;
+    simd<float, 256> amx = 0.f;
+    _Pragma("unroll 4") for (int k = 0; k < K; k += 256) amx = max(amx, abs(F1::had(convert<float>(block_load<bf16, 256>(xr + k)))));
+    float s = hmax<float>(amx) / 127.f; s = s > 1e-30f ? s : 1e-30f; float inv = 1.f / s;
+    _Pragma("unroll 4") for (int k = 0; k < K; k += 256) {
+      simd<float, 256> v = F1::had(convert<float>(block_load<bf16, 256>(xr + k)));
+      simd<float, 256> f = __ESIMD_NS::floor<float, 256>(v * inv + 0.5f); f = max(min(f, 127.f), -128.f);
+      block_store<int8_t, 256>(qr + k, convert<int8_t>(convert<int32_t>(f)));
+    }
+    sa[row] = s;
+  }
+};
+extern "C" int hq_prep(void *qp, const void *x, void *q, void *sa, int M, int K) {
+  if (K % 256) return 1;
+  queue &qu = *(queue *)qp; size_t g = (size_t(M) + 7) / 8 * 8;
+  qu.submit([&](handler &h) { HQ k{(const bf16 *)x, (int8_t *)q, (float *)sa, M, K}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
+  return 0;
+}
