@@ -17,11 +17,14 @@ if os.environ.get("SPARSE_ATTN", "0") == "1":
             st["cfg"] = {"off": True}
         return st["cfg"]
     _orig_fwd = mm.Attention.forward
-    def fwd(self, x, rope_freqs=None, transformer_options={}):
+    def note_block(transformer_options):
         st["blk"] = transformer_options.get("block_index", -1)
         lay = transformer_options.get("minimax_h3_layout")
         if lay is not None:
             st["v0"] = next((a for a, b, kind in lay.segments_ranges() if kind == "video"), None) if hasattr(lay, "segments_ranges") else None
+    mm._note_block_hooks = getattr(mm, "_note_block_hooks", []) + [note_block]   # callers that bypass Attention.forward (engine block) must run these
+    def fwd(self, x, rope_freqs=None, transformer_options={}):
+        note_block(transformer_options)
         return _orig_fwd(self, x, rope_freqs=rope_freqs, transformer_options=transformer_options)
     mm.Attention.forward = fwd
     _orig_sdpa = comfy.ops.scaled_dot_product_attention

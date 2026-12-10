@@ -1,8 +1,8 @@
-"""F1_BLOCK=1: DiTBlock forward with the fused F1 prologue (RMSNorm -> modulate -> Hadamard256 -> row int8 quant, one kernel) feeding qkv_proj / fc1 directly.
+"""F1_BLOCK=1: dedicated DiTBlock engine (explicit buffers/row offsets, no cursor): DiTBlock forward with the fused F1 prologue (RMSNorm -> modulate -> Hadamard256 -> row int8 quant, one kernel) feeding qkv_proj / fc1 directly.
 Runtime switch file /data/xepiflow/f1.cfg: 'on' | 'off' | 'check' (compare fused vs original block output for the first 3 blocks of each sample, print rel err). Default off."""
 import os
 if os.environ.get("F1_BLOCK") == "1":
-    import torch, comfy.model_management as mm_
+    import sys, torch, comfy.model_management as mm_
     from comfy.ldm.minimax import model as mm
     import int8fast as f
     CFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "f1.cfg"); _st = {"m": None, "v": "on", "n": 0, "midx": None, "dbg": 6}
@@ -25,30 +25,68 @@ if os.environ.get("F1_BLOCK") == "1":
             return _orig(self, x, t_emb, mod_segments, rope_freqs, transformer_options, attention)
         if md == "check" and _st["n"] < 3:
             _st["n"] += 1; _st["stage"] = 2; xr = x.clone(); ref = _orig(self, xr, t_emb, mod_segments, rope_freqs, transformer_options, attention); xr = None
-            out = fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options); d = (out.float() - ref.float())
+            out = fwd_engine(self, x, t_emb, mod_segments, rope_freqs, transformer_options); d = (out.float() - ref.float())
             fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
             print(f"[block_f1] check: nonfinite fused={fin(out)} ref={fin(ref)} of {ref.numel()}; fused absmax {out.float().nan_to_num(0,0,0).abs().max().item():.3g} ref absmax {ref.float().nan_to_num(0,0,0).abs().max().item():.3g}", flush=True)
             print(f"[block_f1] check: rel err {(d.norm() / ref.float().norm()).item():.3e} max|diff| {d.abs().max().item():.3g}", flush=True); return out
-        return fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options)
-    def fwd_fast(self, x, t_emb, segs, rope_freqs, topts):
+        return fwd_engine(self, x, t_emb, mod_segments, rope_freqs, transformer_options)
+    # ---------------- explicit engine path (no cursor / no stride marker): kernels are called directly with explicit buffers and row offsets ----------------
+    import comfy.ops as cops
+    from comfy.quant_ops import QuantizedTensor
+    from comfy.ldm.modules.attention import AttentionTensorContainer, optimized_attention
+    import comfy_kitchen.backends.eager.quantization as eq
+    def _ctx(linear, xref):
+        return cops.CastBiasWeightContext(linear, xref, offloadable=True, compute_dtype=xref.dtype if isinstance(linear.weight, QuantizedTensor) else None, want_requant=isinstance(linear.weight, QuantizedTensor))
+    def xg_pre(linear, xref, M, K, row0):
+        """fused GEMM on rows [row0, row0+M) of the F1 pool; None if this layer cannot take the fused path"""
+        if not (f._xg() and f._xg_on()) or not isinstance(linear.weight, QuantizedTensor): return None
+        with _ctx(linear, xref) as (w, b):
+            q = w._qdata
+            if b is not None or q.dtype != torch.int8 or not q.is_contiguous() or q.shape[0] < f.FUSE_MIN_N or q.shape[1] != K or K % 256 or q.shape[0] % 64: return None
+            return f.fused_linear(None, q, w._params.scale.to(device=xref.device, dtype=torch.float32).reshape(-1), None, preq=(M, K), row0=row0)
+    def lin(linear, x2):
+        """generic INT8 ConvRot linear on a materialised [M,K] bf16 (HQ2 + _int_mm path), without the ComfyUI Linear wrapper"""
+        if not isinstance(linear.weight, QuantizedTensor): return linear(x2)
+        with _ctx(linear, x2) as (w, b):
+            return f._int8_linear_fast_impl(x2, w._qdata, w._params.scale, b, torch.bfloat16, True, 256)
+    def attn_core(at, x_ref, M, K, rope_freqs, topts, mat):
+        for h_ in getattr(mm, "_note_block_hooks", []): h_(topts)   # side effects of patched Attention.forward (sparse_xpu block index / layout)
+        qkv = xg_pre(at.qkv_proj, x_ref, M, K, 0)
+        if qkv is None: qkv = at.qkv_proj(mat(0, M))
+        q, k, v = qkv.split(at.heads * at.head_dim, dim=-1); s = M
+        v = v.view(s, at.heads, at.head_dim)
+        if rope_freqs is not None:
+            q = q.view(1, s, at.heads, at.head_dim); k = k.view(1, s, at.heads, at.head_dim)
+            qw = mm_.cast_to(at.q_norm.weight, device=x_ref.device); kw = mm_.cast_to(at.k_norm.weight, device=x_ref.device); rot = rope_freqs.shape[-3] * 2
+            mm.comfy.quant_ops.ck.rms_rope_split_half_(q, k, rope_freqs, qw, kw, epsilon=at.q_norm.eps, rot_dim=rot); q = q[0]; k = k[0]
+        else:
+            q = at.q_norm(q.view(s, at.heads, at.head_dim)); k = at.k_norm(k.view(s, at.heads, at.head_dim))
+        q = AttentionTensorContainer(q.transpose(0, 1).unsqueeze(0)); k = AttentionTensorContainer(k.transpose(0, 1).unsqueeze(0)); v = AttentionTensorContainer(v.transpose(0, 1).unsqueeze(0))
+        out = optimized_attention(q, k, v, at.heads, preferred_attention=at.comfy_attention, mask=None, skip_reshape=True, transformer_options=topts)
+        return lin(at.out_proj, out.squeeze(0))
+    def mlp_core(ml, x_ref, M, K, mat):
+        ch = 0
+        mc = next((m for k, m in list(sys.modules.items()) if k.split(".")[-1] == "mlp_chunk" and hasattr(m, "_cur")), None)
+        if mc is not None: ch = mc._cur()
+        ch = M if ch <= 0 or M <= ch else ch; out = None
+        for r0 in range(0, M, ch):
+            m = min(ch, M - r0)
+            g = xg_pre(ml.fc1, x_ref, m, K, r0)
+            if g is None: g = ml.fc1(mat(r0, r0 + m))
+            y = lin(ml.fc2, eq._apply_input_act(g, "swiglu", None, 0.0)); g = None
+            if ch == M: return y
+            if out is None: out = torch.empty((M, y.shape[-1]), dtype=y.dtype, device=y.device)
+            out[r0:r0 + m] = y
+        return out
+    def fwd_engine(self, x, t_emb, segs, rope_freqs, topts):
         dev = x.device; M, K = x.shape; shift_a, scale_a, gate_a, shift_m, scale_m, gate_m = self.adaln_proj(t_emb); mi = _midx(segs, M, dev)
-        def run(norm, shift, scale, call):
+        def prep(norm, shift, scale):
             sc1 = (1.0 + scale.to(torch.bfloat16)).contiguous(); sh = shift.to(torch.bfloat16).contiguous()
-            nw = _w(norm, dev); eps = norm.eps if hasattr(norm, "eps") else 1e-6
-            f.f1_quant(x, nw, sc1, sh, mi, eps, dev)
-            if _st["dbg"] > 0:
-                _st["dbg"] -= 1; fin = lambda t: int((~torch.isfinite(t.float())).sum().item()); sa = f._buf("F1sa", 1, dev).view(torch.float32)[:M]
-                print(f"[block_f1] dbg M={M} K={K} eps={eps} x{tuple(x.shape)}{x.dtype} nan/inf x={fin(x)} nw{tuple(nw.shape)} nan={fin(nw)} sc1{tuple(sc1.shape)} nan={fin(sc1)} sh{tuple(sh.shape)} nan={fin(sh)} "
-                      f"shift {tuple(shift.shape)}{shift.dtype} stride{shift.stride()} midx[{int(mi.min())},{int(mi.max())}] rows={sc1.shape[0]} sa nan={fin(sa)} sa min={float(sa.min()):.3g} max={float(sa.max()):.3g}", flush=True)
-            def mat(r0, r1): return mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]
-            f._PRE["on"] = True; f._PRE["mat"] = mat; f._PRE["K"] = K; f._PRE["cur"] = 0
-            try: o1 = call(f.pre_marker(M, K, dev))
-            finally: f._PRE["on"] = False; f._PRE["mat"] = None   # the closure holds x (166 MB): do not keep it alive after the call
-            if _st.get("stage", 0) > 0:
-                _st["stage"] -= 1; o2 = call(mat(0, M)); fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
-                print(f"[block_f1] stage {type(norm).__name__} N={o1.shape[-1]}: nonfinite fused={fin(o1)} ref={fin(o2)} absmax {o1.float().nan_to_num(0,0,0).abs().max().item():.3g}/{o2.float().nan_to_num(0,0,0).abs().max().item():.3g}; qa absmax(x)={x.float().abs().max().item():.3g}", flush=True)
-            return o1
-        o = run(self.norm1, shift_a, scale_a, lambda h: self.attn(h, rope_freqs=rope_freqs, transformer_options=topts)); x = mm._mod_gate(x, gate_a, o, segs); o = None
-        o = run(self.norm2, shift_m, scale_m, lambda h: self.mlp(h)); return mm._mod_gate(x, gate_m, o, segs)
+            f.f1_quant(x, _w(norm, dev), sc1, sh, mi, norm.eps if hasattr(norm, "eps") else 1e-6, dev)
+            return lambda r0, r1: mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]   # fallback only (layer not fusable)
+        mat = prep(self.norm1, shift_a, scale_a); o = attn_core(self.attn, x, M, K, rope_freqs, topts, mat); mat = None
+        x = mm._mod_gate(x, gate_a, o, segs); o = None
+        mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
+        return mm._mod_gate(x, gate_m, o, segs)
     mm.DiTBlock.forward = fwd
 NODE_CLASS_MAPPINGS = {}
