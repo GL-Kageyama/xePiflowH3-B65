@@ -110,17 +110,27 @@ def _rows():
     try: return max(256, int(open(_ROWS_CFG).read().strip()) // 32 * 32)
     except Exception: return _ROWS0
 ROWS = _ROWS0
-_F1 = None
+_F1 = None; _F1D = {"m": None, "on": True}
+def _f1dpas():
+    cfg = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "f1dpas.cfg")
+    try: m = os.stat(cfg).st_mtime_ns
+    except FileNotFoundError: m = 0
+    if m != _F1D["m"]: _F1D["m"] = m; _F1D["on"] = (open(cfg).read().strip() != "off") if m else True
+    return _F1D["on"]
 def f1_quant(x, nw, sc1, sh, midx, eps, dev):
     """F1 (XF1_LIB=/path/libf1.so): fused RMSNorm(weight nw) -> modulate (bf16 tables sc1/sh [R,K], int32 per-row index midx) -> Hadamard256 -> row int8 quant+pack, written into the shared
     A/sa pool buffers; returns (M, K). Follow with fused_linear(None, ..., preq=(M, K))."""
     global _F1
     if _F1 is None:
         import ctypes
-        L = ctypes.CDLL(os.environ["XF1_LIB"]); L.f1_prep.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_int] * 3 + [ctypes.c_float]; _F1 = L
+        L = ctypes.CDLL(os.environ["XF1_LIB"]); L.f1_prep.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_int] * 3 + [ctypes.c_float]
+        if hasattr(L, "f1_prep2"): L.f1_prep2.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 3 + [ctypes.c_float]
+        _F1 = L
     M, K = x.shape; Mp = (M + 31) // 32 * 32; qp = torch.xpu.current_stream(dev).sycl_queue
     Ap = _buf("F1A", Mp * K, dev); sa = _buf("F1sa", Mp * 4, dev).view(torch.float32)
-    assert _F1.f1_prep(qp, x.data_ptr(), nw.data_ptr(), sc1.data_ptr(), sh.data_ptr(), midx.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K, eps) == 0
+    if _f1dpas() and hasattr(_F1, "f1_prep2"):   # Hadamard on XMX (H16 x H16) inside F1
+        assert _F1.f1_prep2(qp, x.data_ptr(), nw.data_ptr(), sc1.data_ptr(), sh.data_ptr(), midx.data_ptr(), Ap.data_ptr(), sa.data_ptr(), _get_hb(dev).data_ptr(), M, Mp, K, eps) == 0
+    else: assert _F1.f1_prep(qp, x.data_ptr(), nw.data_ptr(), sc1.data_ptr(), sh.data_ptr(), midx.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, Mp, K, eps) == 0
     return M, K
 def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
     """returns bf16 [M,N] or None if this layer must use the reference path. preq=(M,K): activations already quantised+packed into the pool by f1_quant (x2 unused)."""
@@ -178,6 +188,31 @@ def w4a4_emulated(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat
         out[:, r0:r0 + 1024] = xdq @ (torch.round(w / sw).clamp_(-7, 7) * sw).to(torch.bfloat16).t()
     if bias is not None: out = out + bias.to(out.dtype)
     return out.to(out_dtype).reshape(*x.shape[:-1], N)
+_HQ = {"lib": None, "hb": None, "m": None, "on": True}
+def _get_hb(dev):
+    """H256 = A (x) A with A the 16x16 +-1/4 factor: [0,128) A as DPAS B operand (VNNI), [128,256) A row-major as A operand"""
+    if _HQ["hb"] is None or _HQ["hb"].device != torch.device(dev):
+        from comfy_kitchen.backends.eager.convrot_w4a4 import _build_hadamard
+        K = _build_hadamard(256, device="cpu", dtype=torch.float32); A = (K[:16, :16] / K[0, 0] * 0.25).to(torch.bfloat16)
+        assert torch.allclose(torch.kron(A.float(), A.float()), K), "H256 is not H16 (x) H16"
+        hb = torch.empty(256, dtype=torch.int32)
+        hb[:128] = torch.stack([A[0::2], A[1::2]], dim=-1).contiguous().view(torch.int32).reshape(-1); hb[128:] = A.contiguous().view(torch.int32).reshape(-1)
+        _HQ["hb"] = hb.to(dev)
+    return _HQ["hb"]
+def _hq_on(convrot, group, x2):
+    """XHQ_LIB=/path/libf1.so: DPAS Hadamard+quant for the non-XG layers (out_proj, fc2); runtime switch file hq.cfg ('off' disables)"""
+    lib = os.environ.get("XHQ_LIB")
+    if not lib or not convrot or group != 256 or x2.dtype != torch.bfloat16 or not x2.is_contiguous() or x2.shape[1] % 256: return False
+    cfg = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "hq.cfg")
+    try: m = os.stat(cfg).st_mtime_ns
+    except FileNotFoundError: m = 0
+    if m != _HQ["m"]: _HQ["m"] = m; _HQ["on"] = (open(cfg).read().strip() != "off") if m else True
+    if not _HQ["on"]: return False
+    if _HQ["lib"] is None:
+        import ctypes
+        L = ctypes.CDLL(lib); L.hq2_prep.argtypes = [ctypes.c_void_p] * 5 + [ctypes.c_int] * 2; _HQ["lib"] = L
+        _get_hb(x2.device)
+    return True
 def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
     if convrot and _KIND.get((weight.shape[0], K)) in _w4a4_kinds(): return w4a4_emulated(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat)
@@ -202,10 +237,16 @@ def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, gr
     wt = weight.t()  # transposed view: no copy, no extra VRAM
     rows = min(max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256), max(256, _rows()))  # cap the int32 accumulator and the Hadamard copy
     b = bias if bias is not None else ws
+    hq = _hq_on(convrot, group, x2)
     for r0 in range(0, M, rows):
-        xc = prep(x2[r0:r0 + rows]).contiguous(); m = xc.shape[0]
-        q = torch.empty((m, K), dtype=torch.int8, device=x.device); s = torch.empty(m, dtype=torch.float32, device=x.device)
-        _quant_rows[(m,)](xc, q, s, K, BLOCK=2048)
+        if hq:   # Hadamard(H16 x H16 on DPAS) + row quant in one kernel, row-major int8 for torch._int_mm
+            xs = x2[r0:r0 + rows]; m = xs.shape[0]
+            q = torch.empty((m, K), dtype=torch.int8, device=x.device); s = torch.empty(m, dtype=torch.float32, device=x.device)
+            assert _HQ["lib"].hq2_prep(torch.xpu.current_stream(x.device).sycl_queue, xs.data_ptr(), q.data_ptr(), s.data_ptr(), _HQ["hb"].data_ptr(), m, K) == 0
+        else:
+            xc = prep(x2[r0:r0 + rows]).contiguous(); m = xc.shape[0]
+            q = torch.empty((m, K), dtype=torch.int8, device=x.device); s = torch.empty(m, dtype=torch.float32, device=x.device)
+            _quant_rows[(m,)](xc, q, s, K, BLOCK=2048)
         if _T: t0 = _tk('quant', t0)
         acc = torch._int_mm(q, wt)
         if _T: t0 = _tk('mm', t0); _acc['ops'] += 2. * m * N * K

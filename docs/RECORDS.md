@@ -7,3 +7,5 @@ Why the metric changed (2026-12-10): under `--cache-none` the 21.8 GB weight upl
 | 12-10 | E6, F1 on | 23.48 / 23.65 (n=2) | -0.4 s; quality gate v2 pending |
 First-use repack+self-check of 108 fused layers is inside the denoise window: 0.5 s steady, 1.2-2.1 s on the first sample after restart (should move to model load).
 Hash note: first two runs after a restart can differ from steady-state runs (f1off1 = warm hash, f1off2 = new hash); compare only steady-state runs.
+| 12-10 | E6 + F1 + HQ2 (DPAS H16xH16 Hadamard+quant for out_proj/fc2), hq.cfg off/on alternating, n=3 (+warm-up) | off 23.48/23.49/23.50 -> on 23.14/23.18/23.15 | **-0.33 s**, deterministic (hash eca689b6 vs 1d652833, each 3/3); PSNR(off,on)=23.7 dB (= noise floor); quality gate v2 pending |
+| 12-10 | + F1 Hadamard on DPAS (f1_prep2), HQ2 on in both, n=3 | f1dpas off 23.17/23.24/23.25 -> on 23.07/23.00/23.02 | -0.2 s; **current best E6: 23.0 s** (from 24.0 at F1 off/HQ off, i.e. -1.0 s total); hash deterministic 3/3; quality gate v2 for the combined config running |
