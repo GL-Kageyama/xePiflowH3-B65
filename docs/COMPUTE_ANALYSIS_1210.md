@@ -30,3 +30,13 @@ P1 F1 integration (+ `_sig` once-per-sample) −0.8; P2 fc1 swiglu epilogue −0
 * Numerics in the model: fused vs reference GEMM relL2 6.6e-5 .. 3.3e-4 (qkv, fc1 chunks); whole block output relL2 1.3e-3 .. 3.4e-3 (max|diff| 256 = 1 bf16 ulp at |x|~1e5). No non-finite values.
 * Determinism: f1=off hash identical in 2 runs (4bac07c2), f1=on identical in 2 runs (b1c75aea). PSNR(off, on) = 25.1 dB (> equivalence floor 23.3 dB from XGOFF-vs-dense).
 * Speed (memwatch "< sample", 4 alternating runs): off 32.77 / 32.77 s, on 32.37 / 32.48 s => **-0.3 s (-1 %)**, below the 0.5-1.3 s estimate. Quality gate v2 for F1 not yet run (needs seeds 6-9 paired runs).
+
+## Why F1 gave only -0.4..-0.6 s (trace comparison, same config, full load, window = after the last weight-upload copy; bench/trace_cmp.py)
+| | F1 off | F1 on | delta |
+|---|---|---|---|
+| denoise window | 25.09 s | 24.49 s | -0.60 s |
+| device events (kernel launches + copies) | 61,868 | 56,774 | **-5,094 (-8 %)** |
+| device busy sum | 23.51 s | 22.94 s | -0.57 s |
+Removed: ElementwiseKernel<8> (modulate/scale adds) 1366->1031 ms (-335), LayerNorm 300->26 (-274), bf16 gemm_kernel = Hadamard matmuls 3010->2825 (-185), XQ row quant 189->5 (-184) = **-978 ms**; added: F1 kernel 330 ms (200 calls x 1.65 ms) and +133 ms ElementwiseGlobalRange (extra tables/casts in fwd_fast). Net -0.57 s.
+Interpretation: the region F1 can fuse (norm1/norm2 + modulate + Hadamard + quant before qkv and fc1) was only ~1.0 s of 23.5 s device time (4 %); F1 removed 97 % of it and re-added 33 % as its own cost. So -0.57 s is the design limit of F1 as scoped, not an integration loss. F1 itself moves 166 MB read + 83 MB write = 250 MB in 1.65 ms = 150 GB/s, i.e. ~1/3 of the DRAM roofline (est. ~450 GB/s -> 0.55 ms): a further -0.2 s is available from the kernel, and the +133 ms of extra elementwise ops from fwd_fast can be removed.
+Remaining big items (device ms in the window): FAI2 9807, XG 5521, bf16 gemm_kernel 2825 (Hadamard for out_proj K=7168 / fc2 K=14336 and other bf16 mm), ElementwiseKernel<8> 1031, ElementwiseGlobalRange 581, pack_q/k/v 602, _k2 405, _epilogue 366, D2D copies 31 GB/119 ms.
