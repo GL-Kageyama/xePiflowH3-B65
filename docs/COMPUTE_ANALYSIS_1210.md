@@ -43,3 +43,16 @@ Remaining big items (device ms in the window): FAI2 9807, XG 5521, bf16 gemm_ker
 
 ## HQ (Hadamard256 + row INT8 quant, row-major, for out_proj / fc2) — measured on GPU1, negative
 Target: aten::mm Hadamard matmuls 1437 ms (3048 calls) + _quant_rows 339 ms in the F1-on trace. Kernel `hq_prep` (xfa/f1_lib.cpp, bench/test_hq.py): correct (scale identical to torch path, int8 mismatches 0.2 % from rounding ties), but **1.54 ms (M=4096,K=14336) / 1.70 ms (15491x7168) vs torch matmul alone 0.71 / 1.21 ms** -> slower; unroll x4 made it worse (1.80 / 1.93). Reading: thread-per-row WHT with regioned selects is ALU/register-region bound (114-195 GB/s, ~1/3 of the DRAM roofline), not latency or bandwidth bound. Next hypothesis: do the 256-point rotation as two DPAS products with the 16x16 Hadamard (H256 = H16 (x) H16: Y = H16 X H16, fp32 accumulate, single bf16 rounding at the end) so the XMX pipe replaces ~40 ALU ops/element; expected kernel at the bandwidth floor (~0.3-0.5 ms) => saves ~1.0-1.3 s of 24 s (見積もり).
+
+## Phase 3 measurement: HQ2 -> XG GEMM direct connection for out_proj / fc2 (card1, 120 W, bench/xg_vs_intmm.py) 2026-12-10
+Question: would feeding out_proj (N=5376,K=7168) and fc2 (N=5376,K=14336) from a DPAS-packed HQ2 output into the XG kernel (instead of row-major int8 -> torch._int_mm + epilogue) pay off?
+Pure GEMM comparison with identical shapes (random data; XG weights slab-packed; _int_mm path includes the Triton epilogue):
+| shape | _int_mm + epilogue | XG |
+|---|---|---|
+| fc2 chunk M=4096 N=5376 K=14336 | 3.85 ms (164 TOPS) | 4.13 ms (153 TOPS) |
+| out_proj M=15491 N=5376 K=7168 | 7.97 ms (150 TOPS) | 7.38 ms (162 TOPS) |
+| fc1 chunk M=4096 N=28672 K=5376 (XG today) | 9.85 ms (128 TOPS) | 8.12 ms (156 TOPS) |
+| qkv M=15491 N=21504 K=5376 (XG today) | 30.94 ms (116 TOPS) | 25.53 ms (140 TOPS) |
+Per block: out_proj -0.6 ms, fc2 (4 chunks) +1.1 ms -> net +0.5 ms. **No gain from switching out_proj/fc2 to XG** (the existing FUSE_MIN_N=16384 gate was right for these shapes). A packed-A HQ2 variant (f1_prep with the norm/modulate bypassed) would only remove the int8 row-major round trip (~0.1 ms/call by bandwidth), not enough to flip the sign. Not implemented as a kernel for that reason (measured the ceiling first).
+Observation: the INT8 GEMMs sit at 150-164 TOPS on this chip (B60 INT8 peak quoted ~197 TOPS => 76-83 % of peak). The INT8 GEMM budget (XG 5.5 s + _int_mm 2.35 s ~ 7.9 s) therefore has at most ~1.3-1.9 s of headroom even at 100 % of peak; a larger step needs a lower-precision DPAS (INT4 = 2x INT8 rate) -- not part of the current plan, needs a quality decision.
+Per-call host overhead check: removing the per-call GPU->CPU signature sync (`_sig` cache) gained only 0.10 s (23.09 -> 22.99 s) => dispatch/sync overhead of the ComfyUI wrapper is not the seconds-scale lever either; a dedicated DiTBlock would remove the remaining wrapper cost (est. <= that order), its main value is as the base for layout/fusion work (norm+modulate+quant fusion already exists as F1).
