@@ -12,6 +12,7 @@ prompt = os.environ.get("H3_PROMPT", """integrated_multimodal_description: [Shot
 overall_soundscape: A low electrical hum and the slow creak of an office chair.
 
 non_diegetic_music: Ominous low brass builds slowly.""")
+BAKED = os.environ.get("BAKED")   # path prefix of a baked weight file -> insert Load Baked Weights after the adapter
 g = {
  "1": {"class_type": "UNETLoader", "inputs": {"unet_name": os.environ.get("UNET", "minimax_h3_fl2va_pruned_int8_convrot.safetensors"), "weight_dtype": "default"}},
  "2": {"class_type": "Load LakonLab Adapter", "inputs": {"model": ["1", 0], "adapter_name": f"pi_h3_1_5_{steps}step_dwd_adapter_int8_convrot.safetensors", "adapter_strength": 1.0}},
@@ -20,7 +21,7 @@ g = {
  "5": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_audio_vae_fp32.safetensors"}},
  "6": {"class_type": "MiniMaxH3ImageToVideo", "inputs": {"clip": ["3", 0], "vae": ["4", 0], "prompt": prompt, "width": W, "height": H, "length": L}},
  "7": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}},
- "19": {"class_type": "MiniMaxH3SigmaShift", "inputs": {"model": ["2", 0], "shift_video": 12.0 + (int(os.environ.get("SALT", 0)) % 1000) * 1e-7, "shift_audio": 3.0}},
+ "19": {"class_type": "MiniMaxH3SigmaShift", "inputs": {"model": ["21", 0] if BAKED else ["2", 0], "shift_video": 12.0 + (int(os.environ.get("SALT", 0)) % 1000) * 1e-7, "shift_audio": 3.0}},
  "8": {"class_type": "pi-Flow Scheduler", "inputs": {"model": ["19", 0], "steps": steps, "min_raw_t": json.loads(os.environ.get("MRT", "0.0")), "max_raw_t": 1.0, "final_step_size_scale": json.loads(os.environ.get("FSS", "0.5"))}},
  "9": {"class_type": "BasicGuider", "inputs": {"model": ["19", 0], "conditioning": ["6", 0]}},
  "10": {"class_type": "RandomNoise", "inputs": {"noise_seed": seed}},
@@ -30,6 +31,7 @@ g = {
  "14": {"class_type": "CreateVideo", "inputs": {"images": ["12", 0], "audio": ["13", 0], "fps": 24}},
  "15": {"class_type": "SaveVideo", "inputs": {"video": ["14", 0], "filename_prefix": f"pih3/{name}", "format": "auto", "codec": "auto"}},
 }
+if BAKED: g["21"] = {"class_type": "Load Baked Weights", "inputs": {"model": ["2", 0], "path": BAKED}}
 if cond_cache:
     g["6"] = {"class_type": "H3CondLoad", "inputs": {"prompt": prompt, "width": W, "height": H, "length": L}}; del g["3"]
 if attn:

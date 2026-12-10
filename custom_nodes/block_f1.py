@@ -89,6 +89,30 @@ if os.environ.get("F1_BLOCK") == "1":
         mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
         return mm._mod_gate(x, gate_m, o, segs)
 
+
+    BAKE_PATH = os.environ.get("BAKED_PATH", "/data/xepiflow/baked/h3_pi2step_xg")
+    def baked_manifest(dm):
+        return getattr(dm, "_xepi_baked", None)   # set by Load Baked Weights on THIS model object only (no process-global state)
+    def bake_dump(mp, dm):
+        """offline bake: final post-adapter weights of every tensor touched by a patch (LoRA / set) plus the XG-packed qkv/fc1, exactly as resident on the device (INT8 qdata, scale, comfy_quant bytes)."""
+        import json
+        from safetensors.torch import save_file
+        from safetensors import safe_open
+        base = safe_open(os.path.join("/data/xepiflow/ComfyUI/models/diffusion_models", os.environ.get("UNET", "minimax_h3_fl2va_pruned_int8_convrot.safetensors")), "pt")
+        keys = {k[len("diffusion_model."):] for k in mp.patches if k.startswith("diffusion_model.")}
+        for i in range(len(dm.blocks)): keys |= {"blocks.%d.attn.qkv_proj.weight" % i, "blocks.%d.mlp.fc1.weight" % i}
+        out = {}; packed = []
+        for k in sorted(keys):
+            mod = dm.get_submodule(k.rpartition(".")[0]); leaf = k.rpartition(".")[2]; w = getattr(mod, leaf)
+            if leaf == "weight" and isinstance(w, QuantizedTensor):
+                q = w._qdata; N = q.shape[0]; lay = k[:-len(".weight")]
+                out[k] = q.detach().cpu().contiguous(); out[lay + ".weight_scale"] = w._params.scale.detach().to(torch.float32).reshape(N, 1).cpu().contiguous()
+                out[lay + ".comfy_quant"] = base.get_tensor(lay + ".comfy_quant")
+                if q.shape[0] >= f.FUSE_MIN_N and (lay.endswith("qkv_proj") or lay.endswith("mlp.fc1")) and f._sig(q) in f._PACKED: packed.append(lay)
+            else: out[k] = w.detach().cpu().contiguous()
+        os.makedirs(os.path.dirname(BAKE_PATH), exist_ok=True)
+        save_file(out, BAKE_PATH + ".safetensors"); json.dump({"packed": packed, "n_tensors": len(out)}, open(BAKE_PATH + ".json", "w"))
+        print(f"[bake] wrote {len(out)} tensors, {len(packed)} XG-packed layers -> {BAKE_PATH}.safetensors", flush=True)
     def prepack_all(model_patcher):
         """load-phase packing: relayout every fused-eligible layer (qkv, fc1) to the XG layout once the weights are resident and before the first denoise step, with a synthetic-activation
         self-check against torch._int_mm (same 2e-3 criterion as the first-use path). Layers not yet resident are left to the first-use path."""
@@ -96,7 +120,8 @@ if os.environ.get("F1_BLOCK") == "1":
         dm = getattr(model_patcher.model, "diffusion_model", None); L = f._xg()
         if dm is None or L is None or not f._xg_on() or not hasattr(dm, "blocks"): return
         t0 = _t.perf_counter(); n = 0; skipped = 0; dev = None
-        for blk in dm.blocks:
+        man = baked_manifest(dm)
+        for bi, blk in enumerate(dm.blocks):
             for lin in (blk.attn.qkv_proj, blk.mlp.fc1):
                 w = lin.weight
                 if not isinstance(w, QuantizedTensor) or w._qdata.device.type != "xpu" or w._qdata.dtype != torch.int8: skipped += 1; continue
@@ -104,6 +129,8 @@ if os.environ.get("F1_BLOCK") == "1":
                 if lin.bias is not None or not q.is_contiguous() or N < f.FUSE_MIN_N or K % 256 or N % 64: continue
                 sg = f._sig(q)
                 if sg in f._NOFUSE or sg in f._PACKED: continue
+                if man is not None and ("blocks.%d.%s" % (bi, "attn.qkv_proj" if lin is blk.attn.qkv_proj else "mlp.fc1")) in man["packed"]:
+                    f._PACKED.add(sg); n += 1; continue   # baked file already holds the XG layout (verified at bake time); no relayout / no self-check here
                 sw = w._params.scale.to(device=dev, dtype=torch.float32).reshape(-1); sw = sw.expand(N).contiguous() if sw.numel() == 1 else sw.contiguous()
                 R = 64; g = torch.Generator(device="cpu").manual_seed(N + K)
                 a = torch.randint(-127, 128, (R, K), generator=g, dtype=torch.int8).to(dev); sa = (torch.rand(R, generator=g) + 0.5).to(dev); b = torch.zeros(N, dtype=torch.float32, device=dev)
@@ -114,6 +141,7 @@ if os.environ.get("F1_BLOCK") == "1":
                 err = ((o.float() - ref.float()).norm() / ref.float().norm()).item()
                 if not err < 2e-3: f._slabs(q, False); print(f"[prepack] WARNING N={N} K={K} self-check failed ({err:.3g}); reverted", flush=True); continue
                 f._PACKED.add(f._sig(q)); n += 1
+        if os.path.exists(os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "bake.on")): bake_dump(model_patcher, dm)
         torch.xpu.synchronize(); print(f"[prepack] {n} layers packed in the load phase (not resident/skipped: {skipped}): {_t.perf_counter() - t0:.2f} s", flush=True)
     import comfy.samplers as _S
     _S._pre_sample_hooks = getattr(_S, "_pre_sample_hooks", []) + [prepack_all]
