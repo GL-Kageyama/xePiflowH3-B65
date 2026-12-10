@@ -32,3 +32,33 @@ Conclusion, limited to what was tested (corrected 2026-12-10 on review): only th
 * Traffic model: per thread and 16-key block FAI2 (G=2) moves K 4 tiles x 512 B (int8) + V 8 tiles x 512 B (bf16) = 6 KB L1->GRF; whole call = 54,208 threads x 968 blocks x 6 KB = 313 GB; at the measured 7.0 TB/s L1->GRF probe = **45 ms = the ABL4 delta (47 ms)**.
 * Direct test (bytes removed, output wrong, timing only): skip 4 of 8 V tiles (-2 KB): 113.3 -> 100.1 ms (-13); skip all 4 K tiles (-2 KB): 113.3 -> 104.4 ms (-9). ~6 ms per KB/block, linear, so the load term is bandwidth/issue-bound on L1->GRF, and DPAS (39.5 ms) + loads (45) add up because both are charged to the same thread issue/GRF-write path.
 * Therefore bytes per FLOP is the lever: bytes ~ 1/(q rows per B-tile load). Ways to cut it (each needs a measurement): INT8 V (4->2 KB, FAJ2 measured 91 ms, relL2 0.032 -> per-layer/head mixed precision under the quality gate); rows-per-load x2/x4 by splitting Oacc over 2/4 threads with P exchange (needs a cheaper sync than the 23 ms barrier: named barriers per 4-block batch, SLM flags); bf16->fp8 V (not DPAS-native on Xe2).
+
+## V-only INT8 load + GRF restore (FAV / FAV2), 2026-12-10 — card1 (GPU1, 0000:08:00.0, 120 W), kernel-only, real q/k/v
+
+仮説: INT8 PV が不合格だった主因は P の u8 量子化で、V の圧縮自体ではない。V だけ INT8 でロードし GRF 内で fp16 に戻して fp16 DPAS(P も fp16) を実行すれば、
+V ロード 4 KB→2 KB/16 キー(−33 % の L1→GRF バイト)で最大 ~13 ms (SKIPV 実測) 短縮できる。
+
+誤差 (相対 L2, 実 q/k/v, s0_b10 など 4 点; 参照=torch SDPA):
+| 構成 | err |
+|---|---|
+| QK-int8 + bf16 PV (現行 FAI2) | 0.0064–0.0080 |
+| + V per-token int8 (P fp16, スケールを P に畳み込み) | 0.0072–0.0082 (四乗和で +0.0028 相当) |
+| + V per-channel int8 (出力側でスケール) | 0.0079–0.0093 |
+| 参考: INT8 PV (P u8 + V per-channel, FAJ2) | 0.0107–0.0165 |
+V 単独量子化誤差(P/QK 厳密): per-token 0.0028–0.0047, per-channel 0.0044–0.0069, per-channel+1 % 外れ値 bf16 保持 0.0028–0.0046。
+→ INT8 PV の誤差増の大部分は P(u8) 側で、V int8 自体は QK-int8 の既存誤差(~0.0075)に比べ小さい。
+
+時間 (S=15491 H=56, attention 本体のみ, ms):
+| 版 | G=2 | G=1 |
+|---|---|---|
+| 現行 FAI2 (bf16 V) | 112.5 | 150 |
+| FAV: `convert<half>(int8)` | 154 (NB4) | 192 |
+| FAV2 (32 キー, 1 dword=4 キー, AND/OR で 1024+u を作る, z 補正) per-token | 221 (NB2; z 蓄積でレジスタ超過気味) | 129 |
+| FAV2 per-channel (補正=1152·l, z 不要) | **111.3** (NB2) | 125.8 |
+| 〃 変換を除去(誤出力, 床) | **100.0** (NB2) | 102.3 |
+| 〃 fp16 denormal(u·2^-24) AND のみ | **108.6** (NB2), err 0.0079–0.0091 | 127.6 |
+| 〃 バイト stride-2 mov | 162 | 123 |
+→ ロード削減の床は 100 ms (トラフィックモデルと一致)。しかし int8→fp16 変換の ALU が +9〜11 ms 食い、実測の利得は 1〜4 ms (≤4 %、E2E で ≤0.4 s 見積もり)。
+fp16 denormal を DPAS が正しく扱うこと(誤差が一致)は確認。誤差は +0.001 程度増えるので採用には gate v2 n=8 が必要。現時点では採用しない。
+結論の範囲: 「V だけ INT8 + ALU 変換」方式は変換 ALU に律速される。変換を要さない形(例: DPAS が int8 B を fp16 A と直接受ける命令は無い)や、
+変換を複数 Q 行に償却する G≥4(レジスタ不足)が必要。ロード削減自体の効果(−12 ms)は SKIPV/床で実証済み。

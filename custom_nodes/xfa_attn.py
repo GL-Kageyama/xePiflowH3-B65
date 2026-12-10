@@ -48,3 +48,58 @@ def xfa_attention8(q, k, v, G=2, NB=4):
     L.xfa_pack8(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("am"), (1.0 / math.sqrt(D)) * 1.4426950408889634)
     L.xfa_attn8(qp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("O"), H, Lp, G, NB)
     return w["O"][:S]
+
+def xfa_attentionv(q, k, v, G=2, NB=4):
+    """QK int8 + V int8 (per-token scale, loaded int8, converted to fp16 in GRF) + fp16 PV. Needs XFA_LIB with xfa_packv/xfa_attnv."""
+    S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
+    Lp = (S + 15) // 16 * 16
+    key = ("v", q.device.index, H, Lp)
+    L = _L()
+    if not getattr(L, "_vset", False):
+        L.xfa_packv.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long, ctypes.c_int, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 7 + [ctypes.c_float]
+        L.xfa_attnv.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 4; L._vset = True
+    if key not in _ws:
+        dev = q.device; n = H * Lp * D
+        _ws[key] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev), V8=mk((n // 4,), torch.int32, dev),
+                        sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), sv=mk((H * Lp,), torch.float32, dev),
+                        bk=mk((Lp,), torch.float32, dev), O=mk((Lp, H * D,), torch.bfloat16, dev))
+    w = _ws[key]; qp = torch.xpu.current_stream(q.device).sycl_queue; P = lambda n: w[n].data_ptr()
+    L.xfa_packv(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), (1.0 / math.sqrt(D)) * 1.4426950408889634)
+    L.xfa_attnv(qp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("O"), H, Lp, G, NB)
+    return w["O"][:S]
+
+def xfa_attentionv2(q, k, v, G=2, NB=4):
+    """FAV2: 32-key blocks, V int8 (biased, per-token scale folded into P), int8->fp16 by AND/OR, fp16 PV."""
+    S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
+    Lp = (S + 31) // 32 * 32
+    key = ("v2", q.device.index, H, Lp); L = _L()
+    if not getattr(L, "_v2set", False):
+        L.xfa_packv2.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long, ctypes.c_int, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 7 + [ctypes.c_float]
+        L.xfa_attnv2.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 4; L._v2set = True
+    if key not in _ws:
+        dev = q.device; n = H * Lp * D
+        _ws[key] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev), V8=mk((n // 4,), torch.int32, dev),
+                        sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), sv=mk((H * Lp,), torch.float32, dev),
+                        bk=mk((Lp,), torch.float32, dev), O=mk((Lp, H * D,), torch.bfloat16, dev))
+    w = _ws[key]; qp = torch.xpu.current_stream(q.device).sycl_queue; P = lambda n: w[n].data_ptr()
+    L.xfa_packv2(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), (1.0 / math.sqrt(D)) * 1.4426950408889634)
+    L.xfa_attnv2(qp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("O"), H, Lp, G, NB)
+    return w["O"][:S]
+
+def xfa_attentionv3(q, k, v, G=2, NB=4):
+    """FAV2 built with -DVCH: V int8 per-channel scale (epilogue), biased u8 -> fp16 via AND/OR, fp16 PV, correction 1152*l."""
+    S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
+    Lp = (S + 31) // 32 * 32
+    key = ("v3", q.device.index, H, Lp); L = _L()
+    if not getattr(L, "_v3set", False):
+        L.xfa_packv3.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long, ctypes.c_int, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 8 + [ctypes.c_float]
+        L.xfa_attnv2.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 4; L._v3set = True
+    if key not in _ws:
+        dev = q.device; n = H * Lp * D
+        _ws[key] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev), V8=mk((n // 4,), torch.int32, dev),
+                        sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), sv=mk((H * D,), torch.float32, dev), am=mk((H * D,), torch.float32, dev),
+                        bk=mk((Lp,), torch.float32, dev), O=mk((Lp, H * D,), torch.bfloat16, dev))
+    w = _ws[key]; qp = torch.xpu.current_stream(q.device).sycl_queue; P = lambda n: w[n].data_ptr()
+    L.xfa_packv3(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("am"), (1.0 / math.sqrt(D)) * 1.4426950408889634)
+    L.xfa_attnv2(qp, P("Q8"), P("K8"), P("V8"), P("sq"), P("sk"), P("sv"), P("bk"), P("O"), H, Lp, G, NB)
+    return w["O"][:S]

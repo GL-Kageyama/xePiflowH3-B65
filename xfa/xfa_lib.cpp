@@ -810,6 +810,266 @@ static void seg_v(queue &q, const bf16 *x, long srow, int H, int nrows, int dr, 
   });
 }
 
+
+// ---- FAV: K int8 (QK s8) + V int8 per-token scale, loaded as int8 (half the V bytes), converted to fp16 in GRF; P*sv -> fp16; PV on fp16 DPAS ----
+// V8 layout: [h][kb16][j=4][256 int16]: tile(dn=2j+e) = 128 int16 at e*128 = [p=8][n=16], int16 = (key 2p, key 2p+1) as 2 int8
+constexpr float VSC = 256.f;
+template <int G, int NB>
+struct FAV {
+  const int32_t *Q8p, *K8p, *V8p; const float *sq, *sk, *svs, *bk; bf16 *Ob; int L; int ldo;
+  inline simd<int32_t, 128> ld(const int32_t *kp, const int32_t *vp, int kb, int i) const {
+    return i < 4 ? block_load<int32_t, 128>(kp + size_t(kb * 4 + i) * 128) : block_load<int32_t, 128>(vp + size_t(kb * 4 + (i - 4)) * 128);
+  }
+  void operator()(nd_item<1> nit) const SYCL_ESIMD_KERNEL { const id<1> id(nit.get_global_id(0));
+    const int NQT = L / (8 * G); const int h = int(id[0]) / NQT; const int qt = int(id[0]) % NQT;
+    const int32_t *qp = Q8p + (size_t(h) * (L / 8) + size_t(qt) * G) * 4 * 64;
+    const int32_t *kp = K8p + size_t(h) * (L / 16) * 4 * 128;
+    const int32_t *vp = V8p + size_t(h) * (L / 16) * 4 * 128;
+    const float *skp = sk + size_t(h) * L; const float *svp = svs + size_t(h) * L;
+    simd<int32_t, 64> qa[G][4]; simd<float, 8> sqr[G];
+    simd<float, 128> Oacc[G][8]; simd<float, 8> m[G]; simd<float, 128> l[G];
+#pragma unroll
+    for (int g = 0; g < G; g++) {
+      sqr[g] = block_load<float, 8>(sq + size_t(h) * L + size_t(qt * G + g) * 8);
+#pragma unroll
+      for (int s = 0; s < 4; s++) qa[g][s] = block_load<int32_t, 64>(qp + (g * 4 + s) * 64);
+      m[g] = -INFINITY; l[g] = 0.f;
+#pragma unroll
+      for (int dn = 0; dn < 8; dn++) Oacc[g][dn] = 0.f;
+    }
+    const int nkb = L / 16;
+    simd<int32_t, 128> ring[NB];
+#pragma unroll
+    for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, 0, i);
+    for (int kb = 0; kb < nkb; kb++) {
+      simd<int32_t, 128> S[G]; simd<int32_t, 64> pa[G];
+#pragma unroll
+      for (int g = 0; g < G; g++) S[g] = 0;
+      simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16); simd<float, 16> svv = block_load<float, 16>(svp + kb * 16);
+#pragma unroll
+      for (int i = 0; i < 8; i++) {
+        { const int j = i + NB - 1; const int kbj = (j >= 8) ? (kb + 1 < nkb ? kb + 1 : kb) : kb; ring[j % NB] = ld(kp, vp, kbj, j % 8); }
+        if (i < 4) {
+#pragma unroll
+          for (int g = 0; g < G; g++) S[g] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(S[g], ring[i % NB], qa[g][i]);
+        } else {
+          if (i == 4) {
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+              simd<float, 128> Sf = convert<float>(S[g]);
+              Sf = Sf * sqr[g].template replicate_vs_w_hs<8, 1, 16, 0>(0) * skv.template replicate<8>() + bkv.template replicate<8>();
+              simd<float, 8> rm = rowmax8(Sf);
+              simd<float, 8> mn = max(m[g], rm); simd<float, 8> alpha = exp2(m[g] - mn); m[g] = mn;
+              simd<float, 128> ab = alpha.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+              simd<float, 128> p0 = exp2(Sf - mn.template replicate_vs_w_hs<8, 1, 16, 0>(0));
+              l[g] = l[g] * ab + p0;
+#pragma unroll
+              for (int dn = 0; dn < 8; dn++) Oacc[g][dn] *= ab;
+              simd<sycl::half, 128> b0 = convert<sycl::half>(p0 * svv.template replicate<8>());
+              pa[g] = b0.template bit_cast_view<int32_t>();
+            }
+          }
+#pragma unroll
+          for (int e = 0; e < 2; e++) {
+            simd<int8_t, 256> src = ring[i % NB].template bit_cast_view<int8_t>().template select<256, 1>(e * 256);
+#if defined(VABL)   // timing-only: no int8->fp16 conversion (wrong output)
+            simd<int32_t, 128> bt = ring[i % NB]; (void)src;
+#elif defined(VBIT)  // bit trick: biased unsigned bytes -> fp16 (1024+u) via integer ops
+            simd<uint32_t, 128> x = ring[i % NB].template bit_cast_view<uint32_t>(); (void)src;
+            simd<int32_t, 128> bt = (e == 0 ? (x & 0x00FF00FFu) : ((x >> 8) & 0x00FF00FFu)) | 0x64006400u;
+#else
+            simd<sycl::half, 256> hv = convert<sycl::half>(src);
+            simd<int32_t, 128> bt = hv.template bit_cast_view<int32_t>();
+#endif
+#pragma unroll
+            for (int g = 0; g < G; g++) Oacc[g][(i - 4) * 2 + e] = xmx::dpas<8, 8, float, float, int32_t, int32_t, PT::fp16, PT::fp16>(Oacc[g][(i - 4) * 2 + e], bt, pa[g]);
+          }
+        }
+      }
+    }
+#pragma unroll
+    for (int g = 0; g < G; g++) {
+      simd<float, 128> ib = (1.0f / (rowsum8(l[g]) * VSC)).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+      const size_t row0 = size_t(qt * G + g) * 8;
+#pragma unroll
+      for (int dn = 0; dn < 8; dn++) { simd<float, 128> o = Oacc[g][dn] * ib;
+#pragma unroll
+        for (int r = 0; r < 8; r++) block_store<bf16, 16>(Ob + (row0 + r) * size_t(ldo) + h * D + dn * 16, convert<bf16>(simd<float, 16>(o.template select<16, 1>(r * 16)))); }
+    }
+  }
+};
+static void pack_v8t(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, float *svs) {
+  q.parallel_for(nd_range<1>(range<1>((size_t(H) * Lp + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= size_t(H) * Lp) return;
+    int h = int(gi / Lp), row = int(gi % Lp); float mx = 0.f;
+    if (row < Lv) { const bf16 *p = x + size_t(row) * srow + h * D; for (int d = 0; d < D; d++) mx = sycl::fmax(mx, sycl::fabs(float(p[d]))); }
+    svs[gi] = mx / 127.f * VSC; });
+}
+static void pack_v8t2(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *V8p, const float *svs) {
+  q.parallel_for(nd_range<1>(range<1>((size_t(H) * (Lp / 2) * 8 + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= size_t(H) * (Lp / 2) * 8) return;
+    size_t t = gi; int dn = int(t % 8); t /= 8; int j = int(t % (Lp / 2)); int h = int(t / (Lp / 2));
+    const int kb = j / 8, p = j % 8; const int r0 = 2 * j, r1 = 2 * j + 1;
+    float s0 = svs[size_t(h) * Lp + r0] / VSC, s1 = svs[size_t(h) * Lp + r1] / VSC; float i0 = s0 > 0.f ? 1.f / s0 : 0.f, i1 = s1 > 0.f ? 1.f / s1 : 0.f;
+    int16_t *o16 = reinterpret_cast<int16_t *>(V8p);
+    for (int n = 0; n < 16; n++) { int d = dn * 16 + n;
+      float a = r0 < Lv ? float(x[size_t(r0) * srow + h * D + d]) : 0.f, b = r1 < Lv ? float(x[size_t(r1) * srow + h * D + d]) : 0.f;
+      int8_t qa = int8_t(sycl::rint(sycl::fmin(127.f, sycl::fmax(-127.f, a * i0)))), qb = int8_t(sycl::rint(sycl::fmin(127.f, sycl::fmax(-127.f, b * i1))));
+      o16[(((size_t(h) * (Lp / 16) + kb) * 4 + dn / 2) * 256) + (dn % 2) * 128 + p * 16 + n] = int16_t(uint16_t(uint8_t(qa)) | (uint16_t(uint8_t(qb)) << 8)); }
+  });
+}
+
+// ---- FAV2: 32-key blocks. V int8 (biased u=q+128, per-token scale folded into P), dword = (A_2w, B_2w, A_2w+1, B_2w+1) for key groups A (0..15), B (16..31) of the block.
+// B operand fp16 = bits(0x6400|u) = 1024+u via AND/OR (one BFN) ; O = (Oacc - 1152*z)/(l*VSC), z = sum_k p*sv_k.
+template <int G, int NB>
+struct FAV2 {
+  const int32_t *Q8p, *K8p, *V8p; const float *sq, *sk, *svs, *bk; bf16 *Ob; int L; int ldo;
+  inline simd<int32_t, 128> ld(const int32_t *kp, const int32_t *vp, int kb, int i) const {   // i in [0,16): 8 K tiles (t*4+s), 8 V tiles (dn)
+    return i < 8 ? block_load<int32_t, 128>(kp + size_t(kb * 8 + i) * 128) : block_load<int32_t, 128>(vp + size_t(kb * 8 + (i - 8)) * 128);
+  }
+  void operator()(nd_item<1> nit) const SYCL_ESIMD_KERNEL { const id<1> id(nit.get_global_id(0));
+    const int NQT = L / (8 * G); const int h = int(id[0]) / NQT; const int qt = int(id[0]) % NQT;
+    const int32_t *qp = Q8p + (size_t(h) * (L / 8) + size_t(qt) * G) * 4 * 64;
+    const int32_t *kp = K8p + size_t(h) * (L / 32) * 8 * 128;
+    const int32_t *vp = V8p + size_t(h) * (L / 32) * 8 * 128;
+    const float *skp = sk + size_t(h) * L; const float *svp = svs + size_t(h) * L;
+    simd<int32_t, 64> qa[G][4]; simd<float, 8> sqr[G];
+#ifdef VCH
+    simd<float, 128> Oacc[G][8]; simd<float, 8> m[G]; simd<float, 128> l[G];
+#else
+    simd<float, 128> Oacc[G][8]; simd<float, 8> m[G]; simd<float, 128> l[G], z[G];
+#endif
+#pragma unroll
+    for (int g = 0; g < G; g++) {
+      sqr[g] = block_load<float, 8>(sq + size_t(h) * L + size_t(qt * G + g) * 8);
+#pragma unroll
+      for (int s = 0; s < 4; s++) qa[g][s] = block_load<int32_t, 64>(qp + (g * 4 + s) * 64);
+      m[g] = -INFINITY; l[g] = 0.f;
+#ifndef VCH
+      z[g] = 0.f;
+#endif
+#pragma unroll
+      for (int dn = 0; dn < 8; dn++) Oacc[g][dn] = 0.f;
+    }
+    const int nkb = L / 32;
+    simd<int32_t, 128> ring[NB];
+#pragma unroll
+    for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, 0, i);
+    simd<uint32_t, 128> cA = 0x64006400u, cB = 0x64006400u;
+    for (int kb = 0; kb < nkb; kb++) {
+      simd<int32_t, 128> S[G][2]; simd<int32_t, 64> pa[G][2];
+#pragma unroll
+      for (int g = 0; g < G; g++) { S[g][0] = 0; S[g][1] = 0; }
+      simd<float, 16> sk0 = block_load<float, 16>(skp + kb * 32), sk1 = block_load<float, 16>(skp + kb * 32 + 16); simd<float, 16> bk0 = block_load<float, 16>(bk + kb * 32), bk1 = block_load<float, 16>(bk + kb * 32 + 16);
+#ifndef VCH
+      simd<float, 16> sv0 = block_load<float, 16>(svp + kb * 32), sv1 = block_load<float, 16>(svp + kb * 32 + 16);
+#endif
+#pragma unroll
+      for (int i = 0; i < 16; i++) {
+        { const int j = i + NB - 1; const int kbj = (j >= 16) ? (kb + 1 < nkb ? kb + 1 : kb) : kb; ring[j % NB] = ld(kp, vp, kbj, j & 15); }
+        if (i < 8) {
+          const int t = i >> 2, s = i & 3;
+#pragma unroll
+          for (int g = 0; g < G; g++) S[g][t] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(S[g][t], ring[i % NB], qa[g][s]);
+        } else {
+          if (i == 8) {
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+              simd<float, 128> srow = sqr[g].template replicate_vs_w_hs<8, 1, 16, 0>(0);
+              simd<float, 128> f0 = convert<float>(S[g][0]) * srow * sk0.template replicate<8>() + bk0.template replicate<8>();
+              simd<float, 128> f1 = convert<float>(S[g][1]) * srow * sk1.template replicate<8>() + bk1.template replicate<8>();
+              simd<float, 8> mn = max(m[g], max(rowmax8(f0), rowmax8(f1))); simd<float, 8> alpha = exp2(m[g] - mn); m[g] = mn;
+              simd<float, 128> ab = alpha.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+              simd<float, 128> mb = mn.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+              simd<float, 128> p0 = exp2(f0 - mb), p1 = exp2(f1 - mb);
+#ifdef VCH
+              simd<float, 128> w0 = p0, w1 = p1;
+              l[g] = l[g] * ab + p0 + p1;
+#else
+              simd<float, 128> w0 = p0 * sv0.template replicate<8>(), w1 = p1 * sv1.template replicate<8>();
+              l[g] = l[g] * ab + p0 + p1; z[g] = z[g] * ab + w0 + w1;
+#endif
+#pragma unroll
+              for (int dn = 0; dn < 8; dn++) Oacc[g][dn] *= ab;
+              simd<sycl::half, 128> h0 = convert<sycl::half>(w0), h1 = convert<sycl::half>(w1);
+              pa[g][0] = h0.template bit_cast_view<int32_t>(); pa[g][1] = h1.template bit_cast_view<int32_t>();
+            }
+          }
+          const int dn = i - 8;
+          simd<uint32_t, 128> x = ring[i % NB].template bit_cast_view<uint32_t>();
+#ifdef V2ABL
+          simd<uint32_t, 128> uA = x, uB = x;
+#elif defined(V2DEN)   // fp16 denormal = u * 2^-24 (AND only; B plane needs one shift)
+          simd<uint32_t, 128> uA = x & 0x00FF00FFu, uB = (x >> 8) & 0x00FF00FFu;
+#elif defined(V2MOV)
+          simd<uint32_t, 128> uA, uB;
+          { auto xb = x.template bit_cast_view<uint8_t>(); auto ab = cA.template bit_cast_view<uint8_t>(); auto bb = cB.template bit_cast_view<uint8_t>();
+            ab.template select<256, 2>(0) = xb.template select<256, 2>(0); bb.template select<256, 2>(0) = xb.template select<256, 2>(1); uA = cA; uB = cB; }
+#else
+          simd<uint32_t, 128> uA = (x & 0x00FF00FFu) | 0x64006400u, uB = ((x >> 8) & 0x00FF00FFu) | 0x64006400u;
+#endif
+          simd<int32_t, 128> bA = uA.template bit_cast_view<int32_t>(), bB = uB.template bit_cast_view<int32_t>();
+#pragma unroll
+          for (int g = 0; g < G; g++) {
+            Oacc[g][dn] = xmx::dpas<8, 8, float, float, int32_t, int32_t, PT::fp16, PT::fp16>(Oacc[g][dn], bA, pa[g][0]);
+            Oacc[g][dn] = xmx::dpas<8, 8, float, float, int32_t, int32_t, PT::fp16, PT::fp16>(Oacc[g][dn], bB, pa[g][1]);
+          }
+        }
+      }
+    }
+#pragma unroll
+    for (int g = 0; g < G; g++) {
+#ifdef VCH
+      simd<float, 8> rl = rowsum8(l[g]);
+      simd<float, 128> ib = (1.0f / rl).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+      #ifdef V2DEN
+      simd<float, 128> zc = (rl * 128.f).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#else
+      simd<float, 128> zc = (rl * 1152.f).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#endif
+#else
+      simd<float, 128> ib = (1.0f / (rowsum8(l[g]) * VSC)).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+      simd<float, 128> zc = (rowsum8(z[g]) * 1152.f).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#endif
+      const size_t row0 = size_t(qt * G + g) * 8;
+#pragma unroll
+      for (int dn = 0; dn < 8; dn++) {
+#ifdef VCH
+        simd<float, 16> svc = block_load<float, 16>(svs + h * D + dn * 16);
+#ifdef V2DEN
+        simd<float, 128> o = (Oacc[g][dn] * 16777216.f - zc) * ib * svc.template replicate<8>();
+#else
+        simd<float, 128> o = (Oacc[g][dn] - zc) * ib * svc.template replicate<8>();
+#endif
+#else
+        simd<float, 128> o = (Oacc[g][dn] - zc) * ib;
+#endif
+#pragma unroll
+        for (int r = 0; r < 8; r++) block_store<bf16, 16>(Ob + (row0 + r) * size_t(ldo) + h * D + dn * 16, convert<bf16>(simd<float, 16>(o.template select<16, 1>(r * 16)))); }
+    }
+  }
+};
+static void pack_v8c(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *V8p, const float *amax, float *svc) {
+  q.parallel_for(nd_range<1>(range<1>((size_t(H) * (Lp / 4) * 8 + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= size_t(H) * (Lp / 4) * 8) return;
+    size_t t = gi; int dn = int(t % 8); t /= 8; int jq = int(t % (Lp / 4)); int h = int(t / (Lp / 4));
+    const int kb = jq / 8, w = jq % 8; const int ka0 = kb * 32 + 2 * w, kb0 = kb * 32 + 16 + 2 * w; const int rows[4] = {ka0, kb0, ka0 + 1, kb0 + 1};
+    for (int n = 0; n < 16; n++) { int d = dn * 16 + n; float sc = amax[h * D + d] / 127.f; if (sc == 0.f) sc = 1.f; float iv = 1.f / sc; if (jq == 0) svc[h * D + d] = sc; uint32_t wd = 0;
+      for (int e = 0; e < 4; e++) { float a = rows[e] < Lv ? float(x[size_t(rows[e]) * srow + h * D + d]) : 0.f;
+        int qv = int(sycl::rint(sycl::fmin(127.f, sycl::fmax(-127.f, a * iv)))) + 128; wd |= uint32_t(qv) << (8 * e); }
+      V8p[((size_t(h) * (Lp / 32) + kb) * 8 + dn) * 128 + w * 16 + n] = int32_t(wd); }
+  });
+}
+static void pack_v8b(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *V8p, const float *svs) {
+  q.parallel_for(nd_range<1>(range<1>((size_t(H) * (Lp / 4) * 8 + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= size_t(H) * (Lp / 4) * 8) return;
+    // item = (h, key-quad index jq over groups of 2 pairs, dn): dword (kb32, dn, w, n) = bytes (A_2w, B_2w, A_2w+1, B_2w+1), A = keys 32kb + [0,16), B = 32kb + 16 + [0,16)
+    size_t t = gi; int dn = int(t % 8); t /= 8; int jq = int(t % (Lp / 4)); int h = int(t / (Lp / 4));
+    const int kb = jq / 8, w = jq % 8; const int ka0 = kb * 32 + 2 * w, kb0 = kb * 32 + 16 + 2 * w; const int rows[4] = {ka0, kb0, ka0 + 1, kb0 + 1};
+    float iv[4];
+    for (int e = 0; e < 4; e++) { float s = svs[size_t(h) * Lp + rows[e]] / VSC; iv[e] = s > 0.f ? 1.f / s : 0.f; }
+    for (int n = 0; n < 16; n++) { int d = dn * 16 + n; uint32_t wd = 0;
+      for (int e = 0; e < 4; e++) { float a = rows[e] < Lv ? float(x[size_t(rows[e]) * srow + h * D + d]) : 0.f;
+        int qv = int(sycl::rint(sycl::fmin(127.f, sycl::fmax(-127.f, a * iv[e])))) + 128; wd |= uint32_t(qv) << (8 * e); }
+      V8p[((size_t(h) * (Lp / 32) + kb) * 8 + dn) * 128 + w * 16 + n] = int32_t(wd); }
+  });
+}
 template <int G, int NB> static void run_fai(queue &q, const int32_t *Q8p, const int32_t *K8p, const int32_t *Vp, const float *sq, const float *sk, const float *bk, bf16 *Ob, int H, int Lp) {
   size_t threads = size_t(H) * (Lp / (8 * G)); if (threads % LWG) { fprintf(stderr, "xfa: thread count %zu not a multiple of LWG=%d (use H multiple of 8)\n", threads, LWG); return; }
   #if defined(SB64)
@@ -884,5 +1144,44 @@ void xfa_attn(void *qptr, const void *Q8p, const void *K8p, const void *Vp, cons
 #define R(GG, NN) if (G == GG && NB == NN) { run_fai<GG, NN>(q, a, b, c, (const float *)sq, (const float *)sk, (const float *)bk, (bf16 *)Ob, H, Lp); return; }
   R(2, 4) R(2, 2) R(1, 4) R(1, 2) R(2, 3)
   fprintf(stderr, "xfa_attn: unsupported G/NB\n");
+}
+void xfa_packv(void *qptr, const void *q_, const void *k_, const void *v_, long srow, int H, int Lv, int Lp,
+               void *Q8p, void *K8p, void *V8p, void *sq, void *sk, void *svs, void *bk, float c) {
+  queue &q = *reinterpret_cast<queue *>(qptr);
+  pack_q(q, (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)Q8p, (float *)sq, c);
+  pack_k(q, (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)K8p, (float *)sk, (float *)bk);
+  pack_v8t(q, (const bf16 *)v_, srow, H, Lv, Lp, (float *)svs);
+  pack_v8t2(q, (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)V8p, (const float *)svs);
+}
+void xfa_attnv(void *qptr, const void *Q8p, const void *K8p, const void *V8p, const void *sq, const void *sk, const void *svs, const void *bk, void *Ob, int H, int Lp, int G, int NB) {
+  queue &q = *reinterpret_cast<queue *>(qptr);
+  size_t threads = size_t(H) * (Lp / (8 * G)); if (threads % LWG) { fprintf(stderr, "xfa_attnv: bad thread count\n"); return; }
+#define RV(GG, NN) if (G == GG && NB == NN) { q.parallel_for(nd_range<1>(range<1>(threads), range<1>(LWG)), FAV<GG, NN>{(const int32_t *)Q8p, (const int32_t *)K8p, (const int32_t *)V8p, (const float *)sq, (const float *)sk, (const float *)svs, (const float *)bk, (bf16 *)Ob, Lp, H * D}); return; }
+  RV(2, 4) RV(2, 2) RV(1, 4) RV(2, 8)
+  fprintf(stderr, "xfa_attnv: unsupported G/NB\n");
+}
+void xfa_packv2(void *qptr, const void *q_, const void *k_, const void *v_, long srow, int H, int Lv, int Lp,
+               void *Q8p, void *K8p, void *V8p, void *sq, void *sk, void *svs, void *bk, float c) {
+  queue &q = *reinterpret_cast<queue *>(qptr);
+  pack_q(q, (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)Q8p, (float *)sq, c);
+  pack_k(q, (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)K8p, (float *)sk, (float *)bk);
+  pack_v8t(q, (const bf16 *)v_, srow, H, Lv, Lp, (float *)svs);
+  pack_v8b(q, (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)V8p, (const float *)svs);
+}
+void xfa_packv3(void *qptr, const void *q_, const void *k_, const void *v_, long srow, int H, int Lv, int Lp,
+               void *Q8p, void *K8p, void *V8p, void *sq, void *sk, void *svc, void *bk, void *amax, float c) {
+  queue &q = *reinterpret_cast<queue *>(qptr);
+  q.memset(amax, 0, size_t(H) * D * 4);
+  pack_q(q, (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)Q8p, (float *)sq, c);
+  pack_k(q, (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)K8p, (float *)sk, (float *)bk);
+  vamax(q, (const bf16 *)v_, srow, H, Lv, (float *)amax);
+  pack_v8c(q, (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)V8p, (const float *)amax, (float *)svc);
+}
+void xfa_attnv2(void *qptr, const void *Q8p, const void *K8p, const void *V8p, const void *sq, const void *sk, const void *svs, const void *bk, void *Ob, int H, int Lp, int G, int NB) {
+  queue &q = *reinterpret_cast<queue *>(qptr);
+  size_t threads = size_t(H) * (Lp / (8 * G)); if (threads % LWG) { fprintf(stderr, "xfa_attnv2: bad thread count\n"); return; }
+#define RV2(GG, NN) if (G == GG && NB == NN) { q.parallel_for(nd_range<1>(range<1>(threads), range<1>(LWG)), FAV2<GG, NN>{(const int32_t *)Q8p, (const int32_t *)K8p, (const int32_t *)V8p, (const float *)sq, (const float *)sk, (const float *)svs, (const float *)bk, (bf16 *)Ob, Lp, H * D}); return; }
+  RV2(2, 4) RV2(2, 2) RV2(1, 4) RV2(2, 8) RV2(2, 3)
+  fprintf(stderr, "xfa_attnv2: unsupported G/NB\n");
 }
 }
