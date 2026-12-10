@@ -51,6 +51,13 @@ struct FAI2 {
     for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, 0, i);
     for (int kb = 0; kb < nkb; kb++) {
       simd<int32_t, 128> S[G]; simd<int32_t, 64> pa[G];
+#ifdef PFD
+      if (kb + PFD < nkb) {   // L1/L2 prefetch of the K/V tiles PFD blocks ahead (no GRF cost): hides the L2->L1 latency that the 3-deep register ring cannot
+        sycl::ext::oneapi::experimental::properties pfp{cache_hint_L1<cache_hint::cached>, cache_hint_L2<cache_hint::cached>};
+#pragma unroll
+        for (int i = 0; i < 12; i++) { const int32_t *pp = i < 4 ? kp + size_t((kb + PFD) * 4 + i) * 128 : vp + size_t((kb + PFD) * 8 + (i - 4)) * 128; prefetch<int32_t, 64>(pp, pfp); prefetch<int32_t, 64>(pp + 64, pfp); }
+      }
+#endif
 #pragma unroll
       for (int g = 0; g < G; g++) S[g] = 0;
       simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16);

@@ -141,7 +141,10 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
         ref = (torch._int_mm(q, weight.t()).float() * sa[:R, None] * sw[None, :] + b[None, :]).to(torch.bfloat16)
         _slabs(weight, True); sg2 = _sig(weight)
         o = torch.empty((R, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, o, R, N, K)
-        err = ((o.float() - ref.float()).norm() / ref.float().norm()).item()
+        rf = ref.float(); of = o.float(); okr = torch.isfinite(rf).all(dim=1)   # rows whose reference is finite (non-finite input rows legitimately give NaN rows in both paths)
+        nbad = int((~okr).sum().item())
+        err = ((of[okr] - rf[okr]).norm() / rf[okr].norm()).item() if nbad < R else float("nan")
+        if nbad: print(f"[xg] self-check N={N} K={K}: {nbad}/{R} reference rows non-finite (preq={preq is not None}); fused rows non-finite {int((~torch.isfinite(of).all(dim=1)).sum().item())}; finite-row err {err:.3g}", flush=True)
         if not err < 2e-3:
             _slabs(weight, False)
             if preq is None: _NOFUSE.add(sg)   # a failing F1-fed check says nothing about the layer itself (bad pre-quantised data) -> do not poison the layer
