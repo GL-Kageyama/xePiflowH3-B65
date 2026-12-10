@@ -13,8 +13,22 @@ if os.environ.get("RELEASE_WS", "1") == "1":
                         d = getattr(m, a, None)
                         if isinstance(d, dict): n += len(d); d.clear()
         torch.xpu.synchronize(); torch.xpu.empty_cache(); return n
+    import time as _tm
+    _tt = {"t0": None}
+    _pn = S.CFGGuider.predict_noise
+    def predict_noise(self, *a, **k):
+        if _tt["t0"] is None: torch.xpu.synchronize(); _tt["t0"] = _tm.perf_counter()
+        return _pn(self, *a, **k)
+    S.CFGGuider.predict_noise = predict_noise
     def sample(self, *a, **k):
-        try: return _s(self, *a, **k)
-        finally: print(f"[release_ws] released {_release()} workspace buffers; reserved {torch.xpu.memory_reserved() / 2**30:.2f} GB", flush=True)
+        _tt["t0"] = None
+        try:
+            r = _s(self, *a, **k)
+            if _tt["t0"] is not None: torch.xpu.synchronize(); print(f"[denoise] first predict_noise -> end of sample (weights already on device): {_tm.perf_counter() - _tt['t0']:.2f} s", flush=True)
+            return r
+        finally:
+            fu = sys.modules.get("int8fast"); 
+            if fu is not None and hasattr(fu, "FIRSTUSE"): print(f"[firstuse] {fu.FIRSTUSE['n']} layers repacked+self-checked inside this sample: {fu.FIRSTUSE['s']:.2f} s", flush=True); fu.FIRSTUSE.update(s=0.0, n=0)
+            print(f"[release_ws] released {_release()} workspace buffers; reserved {torch.xpu.memory_reserved() / 2**30:.2f} GB", flush=True)
     S.CFGGuider.sample = sample
 NODE_CLASS_MAPPINGS = {}

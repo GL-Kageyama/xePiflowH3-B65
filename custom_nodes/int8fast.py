@@ -63,6 +63,7 @@ def _tk(k, t0):
 
 # ---------------- fused ESIMD GEMM path (XG_LIB=/path/libxg.so; layers with N >= XG_MIN_N) ----------------
 _XG = None; FUSE_MIN_N = int(os.environ.get("XG_MIN_N", 16384)); XG_VERIFY = os.environ.get("XG_VERIFY", "1") == "1"
+FIRSTUSE = {"s": 0.0, "n": 0}
 _PACKED = set(); _NOFUSE = set(); _IDX = {}; _SCR = {}; _POOL = {}
 XG_CFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "xg.cfg"); _cfg = {"m": None, "on": True}
 def _xg_on():
@@ -136,6 +137,7 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
         xc = prep(x2[r0:r0 + ROWS]).contiguous(); m = xc.shape[0]; mp = (m + 31) // 32 * 32
         assert L.xg_quant(qp, xc.data_ptr(), Ap.data_ptr() + r0 * K, sa.data_ptr() + r0 * 4, m, mp, K) == 0
     if sg not in _PACKED:   # first use of this (re)loaded layer: self-check around the in-place repack
+        torch.xpu.synchronize(); _t1 = _t.perf_counter()
         R = 64 if Mp >= 64 else 32; KS = K // 32
         q = Ap[:R * K].view(R // 8, KS, 8, 8, 4).permute(0, 2, 1, 3, 4).reshape(R, K)
         ref = (torch._int_mm(q, weight.t()).float() * sa[:R, None] * sw[None, :] + b[None, :]).to(torch.bfloat16)
@@ -149,7 +151,7 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
             _slabs(weight, False)
             if preq is None: _NOFUSE.add(sg)   # a failing F1-fed check says nothing about the layer itself (bad pre-quantised data) -> do not poison the layer
             print(f"[xg] WARNING layer N={N} K={K}: fused self-check failed (rel err {err:.3g}, preq={preq is not None}); reverted to reference path", flush=True); return None
-        _PACKED.add(sg2)
+        _PACKED.add(sg2); torch.xpu.synchronize(); FIRSTUSE["s"] += _t.perf_counter() - _t1; FIRSTUSE["n"] += 1
     out = torch.empty((Mp, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, out, Mp, N, K)
     return out[:M] if Mp != M else out
 
