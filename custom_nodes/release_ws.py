@@ -6,7 +6,7 @@ if os.environ.get("RELEASE_WS", "1") == "1":
     _s = S.CFGGuider.sample
     def _release():
         n = 0
-        for mn, names in (("xfa_attn", ("_ws",)), ("int8fast", ("_POOL", "_SCR")), ("xfa_sparse2", ("_ws", "_WS", "_BUF", "_cache"))):
+        for mn, names in (("xfa_attn", ("_ws",)), ("int8fast", ("_POOL", "_SCR", "_SGC")), ("xfa_sparse2", ("_ws", "_WS", "_BUF", "_cache"))):
             for k, m in list(sys.modules.items()):
                 if k.split(".")[-1] == mn:
                     for a in names:

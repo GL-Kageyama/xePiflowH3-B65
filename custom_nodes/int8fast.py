@@ -82,15 +82,29 @@ def _xg():
             import ctypes
             L = ctypes.CDLL(p); L.xg_gemm.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 3; L.xg_quant.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 3; _XG = L
     return _XG
+_SGC = {}; _SGCF = {"m": None, "on": True}
+def _sgc_on():
+    cfg = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "sgc.cfg")
+    try: m = os.stat(cfg).st_mtime_ns
+    except FileNotFoundError: m = 0
+    if m != _SGCF["m"]: _SGCF["m"] = m; _SGCF["on"] = (open(cfg).read().strip() != "off") if m else True
+    return _SGCF["on"]
 def _sig(w):
-    """content signature from 4096 fixed sampled bytes (same positions for same numel): identifies a layer's packed / unpacked content independent of address."""
+    """content signature from 4096 fixed sampled bytes (same positions for same numel): identifies a layer's packed / unpacked content independent of address.
+    Cached per (data_ptr, numel) for the lifetime of a sampling run (the GPU->CPU read below is a full pipeline sync); invalidated by _slabs and cleared by release_ws after each run."""
+    if _sgc_on():
+        s = _SGC.get((w.data_ptr(), w.numel()))
+        if s is not None: return s
+        s = _sig_raw(w); _SGC[(w.data_ptr(), w.numel())] = s; return s
+    return _sig_raw(w)
+def _sig_raw(w):
     n = w.numel(); idx = _IDX.get((n, w.device))
     if idx is None:
         g = torch.Generator().manual_seed(n); idx = torch.randint(0, n, (4096,), generator=g).to(w.device); _IDX[(n, w.device)] = idx
     return hash((n, w.view(-1)[idx].cpu().numpy().tobytes()))
 def _slabs(w, pack):
     """in-place relayout of w[N,K] int8 <-> [N/16][K/32][dw=8][n=16][4] in slabs of 256 rows through a small shared scratch (no big alloc churn)."""
-    N, K = w.shape; KS = K // 32; R = 256
+    N, K = w.shape; KS = K // 32; R = 256; _SGC.pop((w.data_ptr(), w.numel()), None)
     scr = _SCR.get(w.device)
     if scr is None: scr = _SCR[w.device] = torch.empty(R * 14336, dtype=torch.int8, device=w.device)
     for r0 in range(0, N, R):
