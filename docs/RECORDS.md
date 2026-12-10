@@ -20,3 +20,8 @@ Launch-env note (2026-12-10): a restart WITHOUT `XPU_INT8=1 SPARSE_ATTN=1 MLP_CH
 - Speed: denoise 22.96-23.13 s (6 runs) = unchanged vs cursor version (22.95-23.04): the cursor wrapper was not a seconds-scale cost. Engine is now the base for layout/fusion work.
 - Pitfall: a first engine attempt without the sparse hook silently ran dense attention (hash 997bc280, 22.6 s) -- a faster-looking but different result; direct runs without the A/B script cfg give 24.1 s (dense torch attention). Always compare hashes.
 - Remaining Phase 3: offline weight packing + dedicated loader (needs bake through LakonLab adapter patches), HQ2->GEMM layout unification (GEMM-level measured no gain for out_proj/fc2).
+
+## 2026-12-10 Phase 3: load-phase prepack (card0 level_zero:0, 200 W; sparse.cfg {"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1]}, f1/hq/f1dpas/sgc on, 864x480x124, same seed, bench/prepack_ab.sh PAIRS=3)
+- block_f1.prepack_all: after weights are resident and BEFORE the first predict_noise, relayout the 100 fused-eligible layers (qkv, fc1) to the XG layout in place and self-check each against torch._int_mm with a synthetic activation (same 2e-3 criterion). Enabled by file /data/xepiflow/prepack.on (hook in release_ws predict_noise).
+- Result: [denoise] off 23.12/23.09/23.04 s -> on 22.45/22.51/22.40 s (-0.6 s), output hash 53e8fd50 identical in all 7 runs.
+- Honest accounting: the work is moved, not removed: load-phase prepack cost 0.77 s per model load (outside the [denoise] window, which by definition starts when weights are on device). Total load+denoise is 23.12 -> 23.2 s (no E2E gain); only the in-window metric improves. A true offline bake (packed weights on disk, no relayout at load) would remove the 0.77 s from load too -- not yet done.

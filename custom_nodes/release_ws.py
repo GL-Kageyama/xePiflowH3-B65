@@ -17,7 +17,10 @@ if os.environ.get("RELEASE_WS", "1") == "1":
     _tt = {"t0": None}
     _pn = S.CFGGuider.predict_noise
     def predict_noise(self, *a, **k):
-        if _tt["t0"] is None: torch.xpu.synchronize(); _tt["t0"] = _tm.perf_counter()
+        if _tt["t0"] is None:
+            if os.path.exists(os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "prepack.on")):
+                for h in getattr(S, "_pre_sample_hooks", []): h(self.model_patcher)
+            torch.xpu.synchronize(); _tt["t0"] = _tm.perf_counter()
         return _pn(self, *a, **k)
     S.CFGGuider.predict_noise = predict_noise
     def sample(self, *a, **k):

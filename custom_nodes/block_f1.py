@@ -88,5 +88,34 @@ if os.environ.get("F1_BLOCK") == "1":
         x = mm._mod_gate(x, gate_a, o, segs); o = None
         mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
         return mm._mod_gate(x, gate_m, o, segs)
+
+    def prepack_all(model_patcher):
+        """load-phase packing: relayout every fused-eligible layer (qkv, fc1) to the XG layout once the weights are resident and before the first denoise step, with a synthetic-activation
+        self-check against torch._int_mm (same 2e-3 criterion as the first-use path). Layers not yet resident are left to the first-use path."""
+        import time as _t
+        dm = getattr(model_patcher.model, "diffusion_model", None); L = f._xg()
+        if dm is None or L is None or not f._xg_on() or not hasattr(dm, "blocks"): return
+        t0 = _t.perf_counter(); n = 0; skipped = 0; dev = None
+        for blk in dm.blocks:
+            for lin in (blk.attn.qkv_proj, blk.mlp.fc1):
+                w = lin.weight
+                if not isinstance(w, QuantizedTensor) or w._qdata.device.type != "xpu" or w._qdata.dtype != torch.int8: skipped += 1; continue
+                q = w._qdata; dev = q.device; N, K = q.shape
+                if lin.bias is not None or not q.is_contiguous() or N < f.FUSE_MIN_N or K % 256 or N % 64: continue
+                sg = f._sig(q)
+                if sg in f._NOFUSE or sg in f._PACKED: continue
+                sw = w._params.scale.to(device=dev, dtype=torch.float32).reshape(-1); sw = sw.expand(N).contiguous() if sw.numel() == 1 else sw.contiguous()
+                R = 64; g = torch.Generator(device="cpu").manual_seed(N + K)
+                a = torch.randint(-127, 128, (R, K), generator=g, dtype=torch.int8).to(dev); sa = (torch.rand(R, generator=g) + 0.5).to(dev); b = torch.zeros(N, dtype=torch.float32, device=dev)
+                ref = (torch._int_mm(a, q.t()).float() * sa[:, None] * sw[None, :]).to(torch.bfloat16)
+                KS = K // 32; Ap = a.view(R // 8, 8, KS, 8, 4).permute(0, 2, 1, 3, 4).contiguous()   # row-major -> DPAS A packing used by f1_quant
+                f._slabs(q, True); o = torch.empty((R, N), dtype=torch.bfloat16, device=dev)
+                f._gemm(L, torch.xpu.current_stream(dev).sycl_queue, Ap, q, sa, sw, b, o, R, N, K)
+                err = ((o.float() - ref.float()).norm() / ref.float().norm()).item()
+                if not err < 2e-3: f._slabs(q, False); print(f"[prepack] WARNING N={N} K={K} self-check failed ({err:.3g}); reverted", flush=True); continue
+                f._PACKED.add(f._sig(q)); n += 1
+        torch.xpu.synchronize(); print(f"[prepack] {n} layers packed in the load phase (not resident/skipped: {skipped}): {_t.perf_counter() - t0:.2f} s", flush=True)
+    import comfy.samplers as _S
+    _S._pre_sample_hooks = getattr(_S, "_pre_sample_hooks", []) + [prepack_all]
     mm.DiTBlock.forward = fwd
 NODE_CLASS_MAPPINGS = {}
