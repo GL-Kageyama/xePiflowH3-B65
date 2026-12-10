@@ -30,3 +30,6 @@ E7 speed (26.0 s) must not be quoted as a quality-passing result.
 - Gate v2 rule (fixed before the n=8 data): PASS iff mean over 8 seeds of [LPIPS(approx,dense) − LPIPS(dense_xgoff,dense)] ≤ 0.02.
 - Result (bench/gate2.sh, bench/gate2_eval.py; seeds 1,3,4,5,6,7,8,9): E6 +0.0167 (SE 0.021, dPSNR −0.5 dB) PASS (low power: seed 3 +0.132); E7 +0.0282 (SE 0.019, −0.7 dB) FAIL (≈0.4 SE above the line, not decisive); E8 +0.1229 (SE 0.016, −3.7 dB) FAIL (all seeds worse). Note: SALT does not change outputs (float32 resolution) and run_pih3 argv[5] is the SEED (earlier "seed" experiments all ran seed 2).
 - Consequences: (1) previous E6-pass / E7-fail conclusions were made under a mis-specified noise floor; E6 remains the only config that passes, E7 is borderline (needs more seeds or a better statistic), E8 clearly fails. (2) Sparse-allocation search (T3) can now run against this gate; use head-wise/layer-wise allocations between E7 and E8 in strength.
+
+## F1 quality gate v2 (E6 + block F1, seeds 6-9, 2026-12-10)
+E6_F1on per-seed (LPIPS-floor) [-0.013, 0.024, -0.026, -0.006] mean -0.0051 (SE 0.011) n=4, dPSNR vs floor +0.4 dB -> PASS (E6 itself on the same 4 seeds: -0.021,0.062,-0.059,0.015; mean -0.0007). Low power (n=4); same pre-registered rule.

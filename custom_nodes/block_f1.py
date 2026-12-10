@@ -43,7 +43,7 @@ if os.environ.get("F1_BLOCK") == "1":
             def mat(r0, r1): return mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]
             f._PRE["on"] = True; f._PRE["mat"] = mat; f._PRE["K"] = K; f._PRE["cur"] = 0
             try: o1 = call(f.pre_marker(M, K, dev))
-            finally: f._PRE["on"] = False
+            finally: f._PRE["on"] = False; f._PRE["mat"] = None   # the closure holds x (166 MB): do not keep it alive after the call
             if _st.get("stage", 0) > 0:
                 _st["stage"] -= 1; o2 = call(mat(0, M)); fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
                 print(f"[block_f1] stage {type(norm).__name__} N={o1.shape[-1]}: nonfinite fused={fin(o1)} ref={fin(o2)} absmax {o1.float().nan_to_num(0,0,0).abs().max().item():.3g}/{o2.float().nan_to_num(0,0,0).abs().max().item():.3g}; qa absmax(x)={x.float().abs().max().item():.3g}", flush=True)
