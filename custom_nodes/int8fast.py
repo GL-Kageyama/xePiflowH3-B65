@@ -214,15 +214,20 @@ def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, gr
         if _acc['n'] % 77 == 0: open('/data/xepiflow/int8_time.txt', 'a').write(_j.dumps(_acc) + '\n')
     return out.reshape(*shp[:-1], N)
 
-_PRE = {"on": False, "mat": None}
+_PRE = {"on": False, "mat": None, "K": 0, "cur": 0}
 def pre_marker(M, K, dev):
     """zero-copy stand-in for the [M,K] bf16 activation that f1_quant already quantised into the F1 pool: strides (1,0), so x[r0:r1] carries r0 as storage_offset."""
     return torch.empty(M, dtype=torch.bfloat16, device=dev).as_strided((M, K), (1, 0))
 def _pre_linear(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt):
-    M, K = x.shape; r0 = x.storage_offset()
+    M, K = x.shape; r0 = _PRE["cur"]; _PRE["cur"] = r0 + M   # upstream ops materialise the marker (contiguous), so the F1 rows are consumed by a cursor instead of the stride/offset trick
     if _xg() and _xg_on() and weight.shape[0] >= FUSE_MIN_N and out_dtype == torch.bfloat16 and weight.dtype == torch.int8 and weight.is_contiguous() and K % 256 == 0 and weight.shape[0] % 64 == 0:
         r = fused_linear(None, weight, weight_scale.to(device=x.device, dtype=torch.float32).reshape(-1), bias, preq=(M, K), row0=r0)
-        if r is not None: return r
+        if r is not None:
+            if _PRE.get("dbg", 6) > 0 and os.environ.get("F1_DBG", "1") == "1":
+                _PRE["dbg"] = _PRE.get("dbg", 6) - 1; rr = _int8_linear_fast_impl(_PRE["mat"](r0, r0 + M), weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
+                fin = lambda t: int((~torch.isfinite(t.float())).sum().item()); d = (r.float() - rr.float()).nan_to_num(0, 0, 0)
+                print(f"[pre_linear] N={weight.shape[0]} M={M} row0={r0} nonfinite fused={fin(r)} ref={fin(rr)} absmax {r.float().nan_to_num(0,0,0).abs().max().item():.3g}/{rr.float().abs().max().item():.3g} relerr {(d.norm() / rr.float().norm()).item():.3e} weightstride {tuple(weight.stride())} wscale {tuple(weight_scale.shape)}{weight_scale.dtype}", flush=True)
+            return r
     return _int8_linear_fast_impl(_PRE["mat"](r0, r0 + M), weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)   # fallback: materialise the modulated rows with the original torch ops
 import membreak as _mb
 _ACT = os.environ.get("ACT_CAPTURE") == "1"; _ACT_CNT = {}; _ACT_DONE = set()
@@ -240,7 +245,7 @@ def _act_capture(x, weight):
         d = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "acts"); os.makedirs(d, exist_ok=True)
         torch.save(x.reshape(M, -1)[idx].detach().cpu(), f"{d}/blocks.{blk}.{_ACT_NAME[kind]}.pt"); _ACT_DONE.add((kind, blk))
 def int8_linear_fast(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
-    if _PRE["on"] and x.dim() == 2 and x.stride(1) == 0 and x.stride(0) == 1: return _pre_linear(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
+    if _PRE["on"] and x.dim() == 2 and x.shape[1] == _PRE["K"] and weight.shape[0] >= FUSE_MIN_N and weight.shape[1] == _PRE["K"]: return _pre_linear(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
     if _ACT: _act_capture(x, weight)
     if not _mb.ON: return _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)
     return _mb.track(f"linear N={weight.shape[0]} K={x.shape[-1]} M={x.numel() // x.shape[-1]}", _int8_linear_fast_impl, x, weight, weight_scale, bias, out_dtype, convrot, group, hmat, cache_wt)

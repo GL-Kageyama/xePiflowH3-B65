@@ -24,3 +24,9 @@ Scripts: bench/trace_ops.py (per-op shapes/TOPS), bench/trace_other.py (call-sit
 
 ## 5. Ordered plan with expected saving on the E6 baseline [見積もり] (each step verified by GPU1 unit test + deterministic gate v2)
 P1 F1 integration (+ `_sig` once-per-sample) −0.8; P2 fc1 swiglu epilogue −0.7; P3 gate/residual epilogue −0.5; P4 qkv rms_rope epilogue −0.7; P5 Sol/DWD rope+copies −0.6; P6 weight-cast removal verified by trace −≤1.1; P7 attention 52 %→75 % −2.0; P8 GEMM small shapes + bf16 out_proj −0.5. Sum ≈ −7 s from ≈25 s sample ⇒ ≈18 s + fixed ≈3 s. **Still above 14.6 s ⇒ in addition: all-INT8 attention (PV INT8) −1.2 s and sparse allocation (T3) −1…−1.5 s under the gate, each needing its own quality verdict.**
+
+## F1 block integration — measured (2026-12-10, GPU0 card0 200 W, E6 config, full load, --cache-none)
+* Bug found and fixed: the zero-copy stride marker did not survive comfy's Linear wrapper (arrives contiguous, uninitialised) -> F1 path ran on garbage (video mean 86.7/std 20 vs 38/45). Now the F1-fed linear layers (K match, N>=16384: qkv, fc1) consume the F1 pool through a cursor (`_PRE["cur"]`), fallback = original torch ops.
+* Numerics in the model: fused vs reference GEMM relL2 6.6e-5 .. 3.3e-4 (qkv, fc1 chunks); whole block output relL2 1.3e-3 .. 3.4e-3 (max|diff| 256 = 1 bf16 ulp at |x|~1e5). No non-finite values.
+* Determinism: f1=off hash identical in 2 runs (4bac07c2), f1=on identical in 2 runs (b1c75aea). PSNR(off, on) = 25.1 dB (> equivalence floor 23.3 dB from XGOFF-vs-dense).
+* Speed (memwatch "< sample", 4 alternating runs): off 32.77 / 32.77 s, on 32.37 / 32.48 s => **-0.3 s (-1 %)**, below the 0.5-1.3 s estimate. Quality gate v2 for F1 not yet run (needs seeds 6-9 paired runs).

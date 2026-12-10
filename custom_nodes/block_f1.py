@@ -24,8 +24,10 @@ if os.environ.get("F1_BLOCK") == "1":
         if md == "off" or attention is not None or x.dim() != 2 or x.dtype != torch.bfloat16 or not x.is_contiguous() or self.attn.to_gate_compress is not None or not os.environ.get("XF1_LIB"):
             return _orig(self, x, t_emb, mod_segments, rope_freqs, transformer_options, attention)
         if md == "check" and _st["n"] < 3:
-            _st["n"] += 1; xr = x.clone(); ref = _orig(self, xr, t_emb, mod_segments, rope_freqs, transformer_options, attention); xr = None
+            _st["n"] += 1; _st["stage"] = 2; xr = x.clone(); ref = _orig(self, xr, t_emb, mod_segments, rope_freqs, transformer_options, attention); xr = None
             out = fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options); d = (out.float() - ref.float())
+            fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
+            print(f"[block_f1] check: nonfinite fused={fin(out)} ref={fin(ref)} of {ref.numel()}; fused absmax {out.float().nan_to_num(0,0,0).abs().max().item():.3g} ref absmax {ref.float().nan_to_num(0,0,0).abs().max().item():.3g}", flush=True)
             print(f"[block_f1] check: rel err {(d.norm() / ref.float().norm()).item():.3e} max|diff| {d.abs().max().item():.3g}", flush=True); return out
         return fwd_fast(self, x, t_emb, mod_segments, rope_freqs, transformer_options)
     def fwd_fast(self, x, t_emb, segs, rope_freqs, topts):
@@ -39,9 +41,13 @@ if os.environ.get("F1_BLOCK") == "1":
                 print(f"[block_f1] dbg M={M} K={K} eps={eps} x{tuple(x.shape)}{x.dtype} nan/inf x={fin(x)} nw{tuple(nw.shape)} nan={fin(nw)} sc1{tuple(sc1.shape)} nan={fin(sc1)} sh{tuple(sh.shape)} nan={fin(sh)} "
                       f"shift {tuple(shift.shape)}{shift.dtype} stride{shift.stride()} midx[{int(mi.min())},{int(mi.max())}] rows={sc1.shape[0]} sa nan={fin(sa)} sa min={float(sa.min()):.3g} max={float(sa.max()):.3g}", flush=True)
             def mat(r0, r1): return mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]
-            f._PRE["on"] = True; f._PRE["mat"] = mat
-            try: return call(f.pre_marker(M, K, dev))
+            f._PRE["on"] = True; f._PRE["mat"] = mat; f._PRE["K"] = K; f._PRE["cur"] = 0
+            try: o1 = call(f.pre_marker(M, K, dev))
             finally: f._PRE["on"] = False
+            if _st.get("stage", 0) > 0:
+                _st["stage"] -= 1; o2 = call(mat(0, M)); fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
+                print(f"[block_f1] stage {type(norm).__name__} N={o1.shape[-1]}: nonfinite fused={fin(o1)} ref={fin(o2)} absmax {o1.float().nan_to_num(0,0,0).abs().max().item():.3g}/{o2.float().nan_to_num(0,0,0).abs().max().item():.3g}; qa absmax(x)={x.float().abs().max().item():.3g}", flush=True)
+            return o1
         o = run(self.norm1, shift_a, scale_a, lambda h: self.attn(h, rope_freqs=rope_freqs, transformer_options=topts)); x = mm._mod_gate(x, gate_a, o, segs); o = None
         o = run(self.norm2, shift_m, scale_m, lambda h: self.mlp(h)); return mm._mod_gate(x, gate_m, o, segs)
     mm.DiTBlock.forward = fwd
