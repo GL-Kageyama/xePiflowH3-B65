@@ -143,7 +143,9 @@ def fused_linear(x2, weight, ws, bias, prep=lambda c: c, preq=None, row0=0):
         o = torch.empty((R, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, o, R, N, K)
         err = ((o.float() - ref.float()).norm() / ref.float().norm()).item()
         if not err < 2e-3:
-            _slabs(weight, False); _NOFUSE.add(sg); print(f"[xg] WARNING layer N={N} K={K}: fused self-check failed (rel err {err:.3g}); reverted to reference path", flush=True); return None
+            _slabs(weight, False)
+            if preq is None: _NOFUSE.add(sg)   # a failing F1-fed check says nothing about the layer itself (bad pre-quantised data) -> do not poison the layer
+            print(f"[xg] WARNING layer N={N} K={K}: fused self-check failed (rel err {err:.3g}, preq={preq is not None}); reverted to reference path", flush=True); return None
         _PACKED.add(sg2)
     out = torch.empty((Mp, N), dtype=torch.bfloat16, device=dev); _gemm(L, qp, Ap, weight, sa, sw, b, out, Mp, N, K)
     return out[:M] if Mp != M else out

@@ -56,7 +56,9 @@ struct FAI2 {
       simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16);
 #pragma unroll
       for (int i = 0; i < 12; i++) {
+#ifndef ABL4
         { const int j = i + NB - 1; const int kbj = (j >= 12) ? (kb + 1 < nkb ? kb + 1 : kb) : kb; ring[j % NB] = ld(kp, vp, kbj, j % 12); }
+#endif
         if (i < 4) {
 #pragma unroll
           for (int g = 0; g < G; g++) S[g] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(S[g], ring[i % NB], qa[g][i]);
@@ -70,12 +72,36 @@ struct FAI2 {
               simd<float, 32> f2 = max(simd<float, 32>(f1.template bit_cast_view<float, 8, 8>().template select<8, 1, 4, 1>(0, 0)), simd<float, 32>(f1.template bit_cast_view<float, 8, 8>().template select<8, 1, 4, 1>(0, 4)));
               simd<float, 16> f3 = max(simd<float, 16>(f2.template bit_cast_view<float, 8, 4>().template select<8, 1, 2, 1>(0, 0)), simd<float, 16>(f2.template bit_cast_view<float, 8, 4>().template select<8, 1, 2, 1>(0, 2)));
               simd<float, 8> rm = max(simd<float, 8>(f3.template bit_cast_view<float, 8, 2>().template select<8, 1, 1, 1>(0, 0)), simd<float, 8>(f3.template bit_cast_view<float, 8, 2>().template select<8, 1, 1, 1>(0, 1)));
+#ifdef LAZY_TH
+              // lazy rescale (FA3-style): keep the stale row max unless some row max grew by more than LAZY_TH (log2 units); p = exp2(S - m_stale) <= 2^LAZY_TH is exact in fp32/bf16 range
+              simd<float, 8> mn = max(m[g], rm);
+              if ((mn - m[g] > float(LAZY_TH)).any()) {
+                simd<float, 128> ab = exp2(m[g] - mn).template replicate_vs_w_hs<8, 1, 16, 0>(0);
+                l[g] = l[g] * ab;
+#pragma unroll
+                for (int dn = 0; dn < 8; dn++) Oacc[g][dn] *= ab;
+                m[g] = mn;
+              }
+              simd<float, 128> p0 = exp2(Sf - m[g].template replicate_vs_w_hs<8, 1, 16, 0>(0));
+              l[g] += p0;
+#else
+#if defined(ABL3)   // timing-only ablation: no softmax at all (P = S)
+              simd<float, 128> p0 = Sf; (void)rm;
+#else
               simd<float, 8> mn = max(m[g], rm); simd<float, 8> alpha = exp2(m[g] - mn); m[g] = mn;
               simd<float, 128> ab = alpha.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#if defined(ABL2)   // no exp2 on the 128 scores
+              simd<float, 128> p0 = Sf - mn.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+#else
               simd<float, 128> p0 = exp2(Sf - mn.template replicate_vs_w_hs<8, 1, 16, 0>(0));
+#endif
               l[g] = l[g] * ab + p0;
+#if !defined(ABL1)  // ABL1: no O rescale
 #pragma unroll
               for (int dn = 0; dn < 8; dn++) Oacc[g][dn] *= ab;
+#endif
+#endif
+#endif
               simd<bf16, 128> b0 = convert<bf16>(p0);
               pa[g] = b0.template bit_cast_view<int32_t>();
             }
