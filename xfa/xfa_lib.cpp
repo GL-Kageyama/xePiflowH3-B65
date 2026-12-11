@@ -314,6 +314,7 @@ struct FAI5 {
 
 template <int GQ>
 struct FAI7 {
+  static_assert(8 % NB4 == 0, "FAI7: ring slot j%NB4 must continue across kb boundary -> NB4 must divide 8 (1,2,4,8); NB4=3 gives wrong results");
   const int32_t *Q8p, *K8p, *Vp; const float *sq, *sk, *bk; bf16 *Ob; int L; int ldo;
   inline simd<int32_t, 128> ld(const int32_t *kp, const int32_t *vp, int kb, int i, int p) const {
     return i < 4 ? block_load<int32_t, 128>(kp + size_t(kb * 4 + i) * 128) : block_load<int32_t, 128>(vp + size_t(kb * 8 + 4 * p + (i - 4)) * 128);
