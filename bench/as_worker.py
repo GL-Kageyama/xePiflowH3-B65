@@ -5,7 +5,7 @@ import xfa_attn as X
 G, NB = int(sys.argv[1]), int(sys.argv[2]); dev = "xpu"; F = "/data/xepiflow/qkv/s0_b10.pt"
 d = torch.load(F, map_location="cpu"); q, k, v = [d[x][0].transpose(0, 1).contiguous().to(dev) for x in ("q", "k", "v")]
 def run(): return X.xfa_attention(q, k, v, G, NB)
-o = run(); torch.xpu.synchronize(); t = time.time()
+o = run().clone(); torch.xpu.synchronize(); t = time.time()   # clone: the library returns a reused workspace view; judge correctness on the first call's output
 for _ in range(5): run()
 torch.xpu.synchronize(); ms = (time.time() - t) / 5 * 1000
 rows = torch.arange(0, q.shape[0], 97, device=dev)[:128]

@@ -1,1 +1,1 @@
-{"tag": "fai2", "defs": {"L2D": [null], "NC": [2, 3]}, "gn": [[2, 4], [1, 4]], "env": {"XFA_LP_ALIGN": [32]}, "base": []}
+{"tag": "fai2", "defs": {"L2D": ["OFF", null], "T2D": ["OFF", null], "DSPLIT": ["OFF", 2]}, "gn": [[2, 4], [1, 4]], "env": {"XFA_LP_ALIGN": [32]}, "base": []}
