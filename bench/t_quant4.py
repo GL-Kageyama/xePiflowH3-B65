@@ -20,9 +20,14 @@ for row in range(M):
             for i in range(8): v |= int(qq[kb, dw, i]) << (4 * i)
             ref[mg, kb, r, dw] = v
 got = Ap.cpu().numpy().view(np.uint32).reshape(Mpad // 8, KS, 8, 8)
-bad = int((got != ref).sum()); print(f"M={M} Mpad={Mpad} K={K}: packed dwords {ref.size}, mismatches {bad}")
+def unq(w, rows):   # packed dwords -> signed q [rows][K]
+    b = w.view(np.uint8); lo = (b & 0xF).astype(np.int16); hi = (b >> 4).astype(np.int16); lo = np.where(lo >= 8, lo - 16, lo); hi = np.where(hi >= 8, hi - 16, hi)
+    n = np.stack([lo, hi], -1).reshape(w.shape[0], w.shape[1], 8, 8, 8); return n.transpose(0, 2, 1, 3, 4).reshape(w.shape[0] * 8, -1)[:rows]
+qg = unq(got, M); qr = unq(ref, M); bad = int((got != ref).sum()); nel = int((qg != qr).sum())
+t = xf / s[:, None]; tie = np.abs(np.abs(t - np.floor(t)) - 0.5) < 1e-5   # exact (to 1e-5) half-way cases: CPU float32 rule rounds up, GPU reciprocal may land 1 ulp below
+expl = (qg != qr) & tie & (np.abs(qg - qr) == 1); unexpl = int(((qg != qr) & ~expl).sum())
+print(f"M={M} Mpad={Mpad} K={K}: dwords {ref.size}, differing dwords {bad}, differing elements {nel} of {M*K}; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): {int(expl.sum())}; UNEXPLAINED {unexpl}")
+if nel: i = np.argwhere(qg != qr)[:4]; print("  e.g. (row,k): got/ref/v/s:", [((int(r), int(c)), int(qg[r, c]), int(qr[r, c]), float(t[r, c])) for r, c in i])
 print("sentinel before/after intact:", bool((raw[:PAD] == 0x5A).all()), bool((raw[PAD + nbytes:] == 0x5A).all()), "| scale sentinels intact:", bool((sa[:32] == -777).all()), bool((sa[32 + Mpad:] == -777).all()))
-sg = sa[32:32 + Mpad].cpu().numpy(); print("scale mismatch rows:", int((np.abs(sg[:M] - s) > 1e-6 * s).sum()), "| pad-row scale all 1:", bool((sg[M:] == 1).all()))
-if bad:
-    idx = np.argwhere(got != ref)[:5]; print("first mismatches (mg,kb,r,dw: got/ref):", [(tuple(i), hex(got[tuple(i)]), hex(ref[tuple(i)])) for i in idx])
-sys.exit(1 if bad else 0)
+sg = sa[32:32 + Mpad].cpu().numpy(); print("scale mismatch rows:", int((np.abs(sg[:M] - s) > 1e-6 * s).sum()), "| pad-row scale all 1:", bool((sg[M:] == 1).all()), "| pad-row words all zero:", bool((unq(got, Mpad)[M:] == 0).all()))
+sys.exit(1 if unexpl else 0)

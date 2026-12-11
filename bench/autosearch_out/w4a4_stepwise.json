@@ -1,0 +1,140 @@
+[
+ {
+  "label": "A quant4 M=8 Mpad=8 K=256 rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=8 Mpad=8 K=256: dwords 256, differing dwords 4, differing elements 4 of 2048; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 4; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((3, 254), 1, 2, 1.5), ((7, 28), 3, 4, 3.5), ((7, 191), 1, 2, 1.5), ((7, 207), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=8 Mpad=8 K=256 rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=8 Mpad=8 K=256: dwords 256, differing dwords 4, differing elements 4 of 2048; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 4; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((3, 254), 1, 2, 1.5), ((7, 28), 3, 4, 3.5), ((7, 191), 1, 2, 1.5), ((7, 207), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=8 Mpad=8 K=256 rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=8 Mpad=8 K=256: dwords 256, differing dwords 4, differing elements 4 of 2048; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 4; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((3, 254), 1, 2, 1.5), ((7, 28), 3, 4, 3.5), ((7, 191), 1, 2, 1.5), ((7, 207), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=13 Mpad=16 K=512 rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=13 Mpad=16 K=512: dwords 1024, differing dwords 5, differing elements 5 of 6656; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 510), 1, 2, 1.5), ((3, 284), 3, 4, 3.5), ((3, 447), 1, 2, 1.5), ((3, 463), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=13 Mpad=16 K=512 rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=13 Mpad=16 K=512: dwords 1024, differing dwords 5, differing elements 5 of 6656; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 510), 1, 2, 1.5), ((3, 284), 3, 4, 3.5), ((3, 447), 1, 2, 1.5), ((3, 463), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=13 Mpad=16 K=512 rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=13 Mpad=16 K=512: dwords 1024, differing dwords 5, differing elements 5 of 6656; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 510), 1, 2, 1.5), ((3, 284), 3, 4, 3.5), ((3, 447), 1, 2, 1.5), ((3, 463), 3, 4, 3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=1000 Mpad=1024 K=5376 rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=1000 Mpad=1024 K=5376: dwords 688128, differing dwords 5361, differing elements 5418 of 5376000; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5418; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 44), 3, 4, 3.5), ((1, 1039), 3, 4, 3.5), ((1, 2472), 3, 4, 3.5), ((2, 97), -4, -3, -3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=1000 Mpad=1024 K=5376 rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=1000 Mpad=1024 K=5376: dwords 688128, differing dwords 5361, differing elements 5418 of 5376000; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5418; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 44), 3, 4, 3.5), ((1, 1039), 3, 4, 3.5), ((1, 2472), 3, 4, 3.5), ((2, 97), -4, -3, -3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "A quant4 M=1000 Mpad=1024 K=5376 rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "M=1000 Mpad=1024 K=5376: dwords 688128, differing dwords 5361, differing elements 5418 of 5376000; explained by exact ties (|dq|=1, v/s within 1e-5 of n+0.5): 5418; UNEXPLAINED 0\n  e.g. (row,k): got/ref/v/s: [((1, 44), 3, 4, 3.5), ((1, 1039), 3, 4, 3.5), ((1, 2472), 3, 4, 3.5), ((2, 97), -4, -3, -3.5)]\nsentinel before/after intact: True True | scale sentinels intact: True True\nscale mismatch rows: 0 | pad-row scale all 1: True | pad-row words all zero: True"
+ },
+ {
+  "label": "B s4gemm Klog=128 tern rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=tern: max|got-ref| 0, ref range [-26,27], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=128 tern rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=tern: max|got-ref| 0, ref range [-26,27], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=128 tern rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=tern: max|got-ref| 0, ref range [-26,27], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=128 full rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=full: max|got-ref| 2, ref range [-778,964], relL2 1.71e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=128 full rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=full: max|got-ref| 2, ref range [-778,964], relL2 1.71e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=128 full rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=128 case=full: max|got-ref| 2, ref range [-778,964], relL2 1.71e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 tern rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=tern: max|got-ref| 0, ref range [-71,66], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 tern rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=tern: max|got-ref| 0, ref range [-71,66], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 tern rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=tern: max|got-ref| 0, ref range [-71,66], relL2 0.00e+00\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 full rep0",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=full: max|got-ref| 7, ref range [-2026,2491], relL2 1.79e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 full rep1",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=full: max|got-ref| 7, ref range [-2026,2491], relL2 1.79e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "B s4gemm Klog=1024 full rep2",
+  "status": "ok",
+  "rc": 0,
+  "out": "s4 GEMM tile M=32 N=64 Klog=1024 case=full: max|got-ref| 7, ref range [-2026,2491], relL2 1.79e-03\nout sentinels intact: True True\nPASS"
+ },
+ {
+  "label": "C real shapes s8 (baseline, same harness)",
+  "status": "ok",
+  "rc": 0,
+  "out": "s8 exactness (small shape): relL2 1.70e-03\ns8 qkv        M=15491 N=21504 Klog=5376: GEMM 21.68 ms = 165 TOPS(logical) | act quant+pack 0.88 ms | x1.00\ns8 fc1 chunk  M=4096 N=28672 Klog=5376: GEMM 8.13 ms = 155 TOPS(logical) | act quant+pack 0.25 ms | x3.78\ns8 out_proj   M=15491 N=5376 Klog=7168: GEMM 8.01 ms = 149 TOPS(logical) | act quant+pack 1.17 ms | x1.00\ns8 fc2 chunk  M=4096 N=5376 Klog=14336: GEMM 4.69 ms = 135 TOPS(logical) | act quant+pack 0.79 ms | x3.78\ns8: GEMM+quant per block-step 84.1 ms (x96 = 8.08 s)"
+ },
+ {
+  "label": "C real shapes s4 rep0",
+  "status": "failed",
+  "rc": 2,
+  "out": "s4 exactness (small shape): relL2 7.98e-03\nEXACTNESS FAIL: real shapes NOT run"
+ }
+]
