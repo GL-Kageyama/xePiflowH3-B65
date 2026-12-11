@@ -1,0 +1,12 @@
+VRAM copy (r+w) 870 GB/s; read-reduce 185 GB/s
+FAI2 G=2 (Q-centric)               L1->GRF     323 GB  VRAM    0.0 GB  | VRAM-time>=    0.0 ms | bytes/row/kb=384; GRF-feasible=yes (prod)
+FAI2 G=3 (Q-centric)               L1->GRF     215 GB  VRAM    0.0 GB  | VRAM-time>=    0.0 ms | bytes/row/kb=256; GRF-feasible=NO: spills (Oacc 8KB*G/2 + Q + ring > 16KB GRF)
+FAI2 G=4 (Q-centric)               L1->GRF     161 GB  VRAM    0.0 GB  | VRAM-time>=    0.0 ms | bytes/row/kb=192; GRF-feasible=NO: spills (Oacc 8KB*G/2 + Q + ring > 16KB GRF)
+-> FAI2(2,*) 114.1 ms moves 323 GB L1->GRF = 2.83 TB/s (17.7 GB/s per XVE; per Xe core(8 XVE) 142 GB/s; B/clk @2.4GHz = 59, 見積もり assuming 20 Xe cores, 2.4 GHz)
+A Split-KV NS=2 G=2                L1->GRF     323 GB  VRAM    1.8 GB  | VRAM-time>=    2.1 ms | same L1->GRF as FAI2; adds partial-O round trip; helps only if occupancy-limited (it is not: 54264 threads vs ~1280 HW slots)
+A Split-KV NS=4 G=2                L1->GRF     323 GB  VRAM    3.6 GB  | VRAM-time>=    4.2 ms | same L1->GRF as FAI2; adds partial-O round trip; helps only if occupancy-limited (it is not: 54264 threads vs ~1280 HW slots)
+B KV-centric NK=16 keys in GRF     L1->GRF     983 GB  VRAM  982.6 GB  | VRAM-time>= 1130.0 ms | O-state r/w dominates: 73 B/row/key vs FAI2 24.0; (traffic via L2/VRAM if state not L1-resident)
+B KV-centric NK=32 keys in GRF     L1->GRF     491 GB  VRAM  490.8 GB  | VRAM-time>=  564.4 ms | O-state r/w dominates: 36 B/row/key vs FAI2 24.0; (traffic via L2/VRAM if state not L1-resident)
+C GEMM attn, P int8                L1->GRF       0 GB  VRAM   26.9 GB  | VRAM-time>=   31.0 ms | P write+read; plus QK/PV compute not overlapped
+C GEMM attn, P bf16                L1->GRF       0 GB  VRAM   53.8 GB  | VRAM-time>=   61.9 ms | P write+read; plus QK/PV compute not overlapped
+C GEMM attn, S int32 (torch _int_mm) L1->GRF       0 GB  VRAM  215.4 GB  | VRAM-time>=  247.7 ms | P write+read; plus QK/PV compute not overlapped
