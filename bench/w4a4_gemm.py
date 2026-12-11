@@ -19,7 +19,8 @@ f._slabs(w, True); ws = torch.rand(N, device=dev) * 0.01 + 0.001; b = torch.zero
 Ap = f._buf("A", M * Kp, dev); sa = f._buf("sa", M * 4, dev).view(torch.float32); assert quant(qp, x.data_ptr(), Ap.data_ptr(), sa.data_ptr(), M, M, K) == 0
 out = torch.empty((M, N), dtype=torch.bfloat16, device=dev); f._gemm(L, qp, Ap, w, sa, ws, b, out, M, N, Kp); torch.xpu.synchronize()
 xf = x.float(); s = xf.abs().amax(1, keepdim=True) / mx; xq = torch.floor(xf / s + 0.5).clamp(-mx - 1, mx)
-ref = (xq @ wq.float().t()) * s * ws[None]; print(f"{mode} exactness (small shape): relL2 {((out.float()-ref).norm()/ref.norm()).item():.2e}")
+ref = (xq @ wq.float().t()) * s * ws[None]; err = ((out.float()-ref).norm()/ref.norm()).item(); print(f"{mode} exactness (small shape): relL2 {err:.2e}")
+if err > 6e-3: print("EXACTNESS FAIL: real shapes NOT run"); sys.exit(2)
 # --- real shapes
 tot = 0
 for (m, n, k, nm, calls) in ((15491, 21504, 5376, "qkv", 1), (4096, 28672, 5376, "fc1 chunk", 15491 / 4096), (15491, 5376, 7168, "out_proj", 1), (4096, 5376, 14336, "fc2 chunk", 15491 / 4096)):
