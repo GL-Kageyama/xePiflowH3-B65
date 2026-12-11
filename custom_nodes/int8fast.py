@@ -82,6 +82,8 @@ def _xg():
             import ctypes
             L = ctypes.CDLL(p); L.xg_gemm.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 3; L.xg_quant.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 3
             if hasattr(L, "xg_quant4"): L.xg_quant4.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 3   # NEW kernel: without argtypes ctypes passes device pointers as 32-bit int (2026-12-11 card1 CAT errors)
+            if hasattr(L, "xg_gemm_g64"): L.xg_gemm_g64.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 3
+            if hasattr(L, "xg_quant4g"): L.xg_quant4g.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 3 + [ctypes.c_float]
             _XG = L
     return _XG
 _SGC = {}; _SGCF = {"m": None, "on": True}

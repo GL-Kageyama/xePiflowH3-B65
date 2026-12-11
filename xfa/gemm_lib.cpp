@@ -176,3 +176,78 @@ extern "C" int xg_quant4(void *qp, const void *x, void *Ap, void *sa, int M, int
   q.submit([&](handler &h) { XQ4 k{(const bf16 *)x, (int32_t *)Ap, (float *)sa, M, K, nmg}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
   return 0;
 }
+
+#ifdef S4
+// ---- K-group-64 W4A4: per-token scale per 64-element K group (= exactly one s4 dpas). Activation scales sag[mg][kb][r] (float, kb = K/64), weights keep one scale per output row (sw, epilogue).
+// out[row][col] = sw[col] * sum_kb sag[row][kb] * dot_int4(row, col, kb) + bias[col]; every dpas starts from a zero int32 accumulator, is converted to float and accumulated with the group scale (ALU work inside the K loop).
+struct XG64 {
+  const int32_t *Ap, *Wp; const float *sag, *sw, *bias; bf16 *out; int M, N, K, NT, total;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int tid = it.get_global_id(0); if (tid >= total) return;
+    int MT = total / NT, blk = tid / (SMR * NT), idx = tid % (SMR * NT), msz = min(SMR, MT - blk * SMR);
+    int mt = blk * SMR + idx % msz, nt = idx / msz, KS = K / 32;
+    const int32_t *ap0 = Ap + size_t(mt * GM * KS) * 64, *wp0 = Wp + size_t(nt * GN * KS) * 128; const float *sg0 = sag + size_t(mt * GM) * KS * 8;
+    simd<float, 128> accf[GM][GN];
+    _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++) accf[g][j] = 0;
+    simd<int32_t, 64> a[2][GM]; simd<int32_t, 128> b[2][GN]; simd<int32_t, 128> zero = 0;
+    _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = block_load<int32_t, 64>(AP(g));
+    _Pragma("unroll") for (int j = 0; j < GN; j++) b[0][j] = block_load<int32_t, 128>(WP(j));
+    for (int ks = 0; ks < KS; ks += 2) {
+      _Pragma("unroll") for (int g = 0; g < GM; g++) a[1][g] = block_load<int32_t, 64>(AP(g) + size_t(ks + 1) * 64);
+      _Pragma("unroll") for (int j = 0; j < GN; j++) b[1][j] = block_load<int32_t, 128>(WP(j) + size_t(ks + 1) * 128);
+      _Pragma("unroll") for (int g = 0; g < GM; g++) {
+        simd<float, 8> sv = block_load<float, 8>(sg0 + (size_t(g) * KS + ks) * 8); simd<float, 128> rs = sv.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+        _Pragma("unroll") for (int j = 0; j < GN; j++) { simd<int32_t, 128> t = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(zero, b[0][j], a[0][g]); accf[g][j] += convert<float>(t) * rs; }
+      }
+      if (ks + 2 < KS) {
+        _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = block_load<int32_t, 64>(AP(g) + size_t(ks + 2) * 64);
+        _Pragma("unroll") for (int j = 0; j < GN; j++) b[0][j] = block_load<int32_t, 128>(WP(j) + size_t(ks + 2) * 128);
+      }
+      _Pragma("unroll") for (int g = 0; g < GM; g++) {
+        simd<float, 8> sv = block_load<float, 8>(sg0 + (size_t(g) * KS + ks + 1) * 8); simd<float, 128> rs = sv.template replicate_vs_w_hs<8, 1, 16, 0>(0);
+        _Pragma("unroll") for (int j = 0; j < GN; j++) { simd<int32_t, 128> t = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(zero, b[1][j], a[1][g]); accf[g][j] += convert<float>(t) * rs; }
+      }
+    }
+    int colb = nt * GN * 16; simd<float, GN * 16> swv, bv;
+    _Pragma("unroll") for (int j = 0; j < GN; j++) { swv.template select<16, 1>(j * 16) = block_load<float, 16>(sw + colb + j * 16); bv.template select<16, 1>(j * 16) = bias ? simd<float, 16>(block_load<float, 16>(bias + colb + j * 16)) : simd<float, 16>(0.f); }
+    _Pragma("unroll") for (int g = 0; g < GM; g++) {
+      int row0 = (mt * GM + g) * 8;
+      _Pragma("unroll") for (int r = 0; r < 8; r++) {
+        simd<float, GN * 16> o;
+        _Pragma("unroll") for (int j = 0; j < GN; j++) o.template select<16, 1>(j * 16) = accf[g][j].template select<16, 1>(r * 16);
+        o = o * swv + bv; block_store<bf16, GN * 16>(out + size_t(row0 + r) * N + colb, convert<bf16>(o));
+      }
+    }
+  }
+};
+extern "C" int xg_gemm_g64(void *qp, const void *Ap, const void *Wp, const void *sag, const void *sw, const void *bias, void *out, int M, int N, int K) {
+  if (M % (8 * GM) || N % (16 * GN) || K % 64) return 1;
+  queue &q = *(queue *)qp; int NT = N / (16 * GN), MT = M / (8 * GM), total = NT * MT; size_t g = (size_t(total) + LWG - 1) / LWG * LWG;
+  q.submit([&](handler &h) { XG64 k{(const int32_t *)Ap, (const int32_t *)Wp, (const float *)sag, (const float *)sw, (const float *)bias, (bf16 *)out, M, N, K, NT, total}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(LWG)), k); });
+  return 0;
+}
+// ---- INT4 quantise + pack with a scale per 64-K group: s = max(amax_group * clip / 7, 1e-30), q = clamp(floor(v/s + .5), -8, 7). Rows >= M: zero words, scale 1.
+struct XQ4G {
+  const bf16 *x; int32_t *Ap; float *sag; int M, K, nmg; float clip;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int row = it.get_global_id(0); if (row >= nmg * 8) return;
+    int KS = K / 64, mg = row / 8, r = row % 8;
+    for (int kb = 0; kb < KS; kb++) {
+      size_t o = (size_t(mg * KS + kb) * 8 + r);
+      if (row >= M) { simd<int32_t, 8> z = 0; block_store<int32_t, 8>(Ap + o * 8, z); sag[o] = 1.f; continue; }
+      simd<float, 64> v = convert<float>(block_load<bf16, 64>(x + size_t(row) * K + kb * 64));
+      float s = hmax<float>(abs(v)) * clip / 7.f; s = s > 1e-30f ? s : 1e-30f; float inv = 1.f / s;
+      simd<float, 64> f = __ESIMD_NS::floor<float, 64>(v * inv + 0.5f); f = max(min(f, 7.f), -8.f);
+      simd<uint32_t, 64> u = convert<uint32_t>(convert<int32_t>(f)) & 0xFu; simd<uint32_t, 8> d = 0;
+      _Pragma("unroll") for (int i = 0; i < 8; i++) d |= (u.template select<8, 8>(i) << (4 * i));
+      block_store<int32_t, 8>(Ap + o * 8, d.template bit_cast_view<int32_t>()); sag[o] = s;
+    }
+  }
+};
+extern "C" int xg_quant4g(void *qp, const void *x, void *Ap, void *sag, int M, int Mpad, int K, float clip) {
+  if (K % 64 || Mpad % 8) return 1;
+  queue &q = *(queue *)qp; int nmg = Mpad / 8; size_t g = size_t(nmg) * 8;
+  q.submit([&](handler &h) { XQ4G k{(const bf16 *)x, (int32_t *)Ap, (float *)sag, M, K, nmg, clip}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
+  return 0;
+}
+#endif
