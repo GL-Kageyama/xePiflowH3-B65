@@ -1454,7 +1454,7 @@ struct FAI8 {
 template <int G, int NB> static void run_fai(queue &q, const int32_t *Q8p, const int32_t *K8p, const int32_t *Vp, const float *sq, const float *sk, const float *bk, bf16 *Ob, int H, int Lp) {
   size_t threads = size_t(H) * (Lp / (8 * G)); if (threads % LWG) { fprintf(stderr, "xfa: thread count %zu not a multiple of LWG=%d (use H multiple of 8)\n", threads, LWG); return; }
   #if defined(FAI8M)
-  { if ((Lp / 16) % FAI8M) { fprintf(stderr, "xfa: FAI8 needs Lp/16 %% M == 0\n"); return; }
+  { if ((Lp / 16) % FAI8M) { fprintf(stderr, "xfa: FAI8 needs Lp/16 %% M == 0 (Lp=%d H=%d M=%d)\n", Lp, H, int(FAI8M)); return; }
     q.parallel_for(nd_range<1>(range<1>(threads), range<1>(LWG)), FAI8<G, NB, FAI8M>{Q8p, K8p, Vp, sq, sk, bk, Ob, Lp, H * D}); }
 #elif defined(SB64)
   { if (Lp % 64) { fprintf(stderr, "xfa: SB64 needs Lp %% 64 == 0\n"); return; }
