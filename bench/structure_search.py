@@ -1,6 +1,7 @@
 """Cross-structure search on GPU1 (card1, 120 W): runs each attention STRUCTURE (FAI2 reference, FAI8 compressed Oacc, Split-KV FSK, K/V-centric KVC with SLM/global state, GEMM-style GK1/GK2) over its parameter grid;
 per point: kernel-error check (GPU error -> record culprit and abort), timing, relL2 gate (<0.02). Output: bench/autosearch_out/structures_card1_120W.{json,md}. Interruptible (results written after every point)."""
 import subprocess, json, os, re, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import gpu_guard as GG
 R = "/home/shi3z/xepiflow"; LIB = "/home/shi3z/xepiflow/xfa"; OUT = f"{R}/bench/autosearch_out"; os.makedirs(OUT, exist_ok=True)
 PY = "/data/xepiflow/.venv/bin/python"; ENV0 = {"HOME": os.environ["HOME"], "PATH": "/usr/bin:/bin", "ZE_AFFINITY_MASK": "1"}
 grid = []
@@ -11,11 +12,11 @@ for G, NQ, GS in ((1, 1, 0), (1, 2, 0), (1, 3, 0), (2, 1, 0), (1, 2, 1), (1, 3, 
 grid.append(("GEMM-style A", "RT2 KS12 G2 NB2=4 HC8", "gemm_attn.py", "2 4 12 2 4 8", "libxfa_search.so", 192))
 rows = []
 for fam, cfg, script, args, lib, al in grid:
-    subprocess.run(["bash", f"{R}/bench/kchk.sh", "mark"], capture_output=True)
     env = dict(ENV0, XFA_LP_ALIGN=str(al), XFA_LIB=f"{LIB}/{lib}")
-    t = time.time(); p = subprocess.run(["flock", "/tmp/b60_gpu1.lock", "timeout", "400", PY, f"{R}/bench/{script}"] + args.split(), env=env, capture_output=True, text=True)
-    out = (p.stdout + p.stderr).strip().splitlines()[-1] if (p.stdout + p.stderr).strip() else ""
-    chk = subprocess.run(["bash", f"{R}/bench/kchk.sh", "check"], capture_output=True, text=True)
+    rc_, so, se, st = GG.run(1, [PY, f"{R}/bench/{script}"] + args.split(), env=env, timeout=400, label=f"structure:{fam}:{cfg}")
+    out = (so + se).strip().splitlines()[-1] if (so + se).strip() else ""
+    if st == "REFUSED": print("card1 quarantined -> search stops (no job submitted)", flush=True); break
+    chk = type("C", (), {"returncode": 0 if st in ("ok", "failed") else 3, "stdout": st + " " + se[-300:]})()
     m = re.search(r"([0-9.]+) ms", out) if script != "gemm_attn.py" else re.search(r"total ([0-9.]+) ms", out); e = re.search(r"relL2 ([0-9.]+)", out)
     row = dict(family=fam, cfg=cfg, ms=float(m.group(1)) if m else None, relL2=float(e.group(1)) if e else None, lib=lib, align=al, raw=out[:200])
     row["gate_ok"] = bool(row["relL2"] is not None and row["relL2"] < 0.02)
