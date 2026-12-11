@@ -1,0 +1,152 @@
+[
+ {
+  "family": "FAI2",
+  "cfg": "G2 NB4",
+  "ms": 115.23,
+  "relL2": 0.00752,
+  "lib": "libxfa10.so",
+  "align": 16,
+  "raw": "115.23 ms relL2 0.00752",
+  "gate_ok": true
+ },
+ {
+  "family": "FAI2",
+  "cfg": "G2 NB3",
+  "ms": 113.89,
+  "relL2": 0.00752,
+  "lib": "libxfa10.so",
+  "align": 16,
+  "raw": "113.89 ms relL2 0.00752",
+  "gate_ok": true
+ },
+ {
+  "family": "FAI8(M=2,fp16 Oacc)",
+  "cfg": "G2 NB4",
+  "ms": 105.05,
+  "relL2": 0.00936,
+  "lib": "libxfa_f8m2.so",
+  "align": 64,
+  "raw": "105.05 ms relL2 0.00936",
+  "gate_ok": true
+ },
+ {
+  "family": "FAI8(M=2,fp16 Oacc)",
+  "cfg": "G2 NB3",
+  "ms": 110.02,
+  "relL2": 0.00936,
+  "lib": "libxfa_f8m2.so",
+  "align": 64,
+  "raw": "110.02 ms relL2 0.00936",
+  "gate_ok": true
+ },
+ {
+  "family": "Split-KV",
+  "cfg": "G2 NB4 KS1",
+  "ms": 116.0,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 192,
+  "raw": "FSK G2 NB4 KS1: 116.0 ms relL2 0.00752 | partial buffer 0.45 GB write+read 0.9 GB; keys/split 15552",
+  "gate_ok": true
+ },
+ {
+  "family": "Split-KV",
+  "cfg": "G2 NB4 KS2",
+  "ms": 115.5,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 192,
+  "raw": "FSK G2 NB4 KS2: 115.5 ms relL2 0.00752 | partial buffer 0.91 GB write+read 1.8 GB; keys/split 7776",
+  "gate_ok": true
+ },
+ {
+  "family": "Split-KV",
+  "cfg": "G2 NB4 KS4",
+  "ms": 114.7,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 192,
+  "raw": "FSK G2 NB4 KS4: 114.7 ms relL2 0.00752 | partial buffer 1.81 GB write+read 3.6 GB; keys/split 3888",
+  "gate_ok": true
+ },
+ {
+  "family": "Split-KV",
+  "cfg": "G2 NB4 KS12",
+  "ms": 161.8,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 192,
+  "raw": "FSK G2 NB4 KS12: 161.8 ms relL2 0.00752 | partial buffer 5.43 GB write+read 10.9 GB; keys/split 1296",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G1 NQ1 SLM",
+  "ms": 300.3,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G1 NQ1 state=SLM: 300.3 ms relL2 0.00752 | model: K/V L1->GRF 646 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 8",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G1 NQ2 SLM",
+  "ms": 466.2,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G1 NQ2 state=SLM: 466.2 ms relL2 0.00752 | model: K/V L1->GRF 323 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 16",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G1 NQ3 SLM",
+  "ms": 436.8,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G1 NQ3 state=SLM: 436.8 ms relL2 0.00752 | model: K/V L1->GRF 215 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 24",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G2 NQ1 SLM",
+  "ms": 518.1,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G2 NQ1 state=SLM: 518.1 ms relL2 0.00752 | model: K/V L1->GRF 323 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 16",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G1 NQ2 global",
+  "ms": 557.1,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G1 NQ2 state=global: 557.1 ms relL2 0.00752 | model: K/V L1->GRF 323 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 16",
+  "gate_ok": true
+ },
+ {
+  "family": "K/V-centric",
+  "cfg": "G1 NQ3 global",
+  "ms": 588.1,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 24,
+  "raw": "KVC G1 NQ3 state=global: 588.1 ms relL2 0.00752 | model: K/V L1->GRF 215 GB, Q reload 108 GB, state r+w 976 GB, rows/thread 24",
+  "gate_ok": true
+ },
+ {
+  "family": "GEMM-style A",
+  "cfg": "RT2 KS12 G2 NB2=4 HC8",
+  "ms": 242.7,
+  "relL2": 0.00752,
+  "lib": "libxfa_search.so",
+  "align": 192,
+  "raw": "RT2 NB1=4 KS12 | G2 NB2=4 HC8: K1 104.1 ms (33 TOPS) K2 138.6 ms (25 TFLOPS) total 242.7 ms relL2 0.00752  scores buf 3.87 GB",
+  "gate_ok": true
+ }
+]
