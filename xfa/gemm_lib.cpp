@@ -8,6 +8,11 @@ using namespace sycl;
 using namespace sycl::ext::intel::esimd;
 namespace xmx = sycl::ext::intel::esimd::xmx;
 using PT = xmx::dpas_argument_type;
+#ifdef S4
+#define XG_PT PT::s4   // W4A4: each dword holds 8 nibbles; K arguments below are PHYSICAL int8-equivalent K (= logical K / 2)
+#else
+#define XG_PT PT::s8
+#endif
 using bf16 = sycl::ext::oneapi::bfloat16;
 #ifndef GM
 #define GM 4
@@ -53,7 +58,7 @@ struct XG {
       _Pragma("unroll") for (int g = 0; g < GM; g++) a[1][g] = a[0][g] + ks; for (int j = 0; j < GN; j++) b[1][j] = b[0][j] + ks;
 #endif
       _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++)
-        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(acc[g][j], b[0][j], a[0][g]);
+        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(acc[g][j], b[0][j], a[0][g]);
 #ifndef NOLOAD
       if (ks + 2 < KS) {
         _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = BL(64, AP(g) + size_t(ks + 2) * 64);
@@ -63,7 +68,7 @@ struct XG {
       _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = a[1][g] + 1; for (int j = 0; j < GN; j++) b[0][j] = b[1][j] + 1;
 #endif
       _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++)
-        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(acc[g][j], b[1][j], a[1][g]);
+        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(acc[g][j], b[1][j], a[1][g]);
     }
     int colb = nt * GN * 16;
 #if EPI == 2
@@ -137,5 +142,37 @@ extern "C" int xg_quant(void *qp, const void *x, void *Ap, void *sa, int M, int 
   if (K % 256 || Mpad % 8) return 1;
   queue &q = *(queue *)qp; int nmg = Mpad / 8; size_t g = size_t(nmg) * 8;
   q.submit([&](handler &h) { XQ k{(const bf16 *)x, (int32_t *)Ap, (float *)sa, M, K, nmg}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
+  return 0;
+}
+
+// ---- INT4 activation quantisation + DPAS packing: x bf16 [M][K] (K % 512 == 0, logical) -> A4p laid out as the int8 slab with K/2 bytes: [Mpad/8][K/64][r=8][dw=8] (8 nibbles/dword along K), sa[Mpad]. q in [-8,7], s = amax/7.
+struct XQ4 {
+  const bf16 *x; int32_t *Ap; float *sa; int M, K, nmg;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int row = it.get_global_id(0); if (row >= nmg * 8) return;
+    int KS = K / 64, mg = row / 8, r = row % 8;
+    if (row >= M) { simd<int32_t, 8> z = 0; for (int kb = 0; kb < KS; kb++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb) * 8 + r) * 8, z); sa[row] = 1.f; return; }
+    const bf16 *xr = x + size_t(row) * K;
+    simd<float, 256> amx = 0.f;
+    for (int k = 0; k < K; k += 256) { simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k)); amx = max(amx, abs(v)); }
+    float s = hmax<float>(amx) / 7.f; s = s > 1e-30f ? s : 1e-30f; float inv = 1.f / s;
+    for (int k = 0; k < K; k += 256) {
+      simd<float, 256> v = convert<float>(block_load<bf16, 256>(xr + k));
+      simd<float, 256> f = __ESIMD_NS::floor<float, 256>(v * inv + 0.5f); f = max(min(f, 7.f), -8.f);
+      simd<uint32_t, 256> u = convert<uint32_t>(convert<int32_t>(f)) & 0xFu;
+      simd<uint32_t, 32> d = 0;
+#pragma unroll
+      for (int i = 0; i < 8; i++) d |= (u.template select<32, 8>(i) << (4 * i));
+      int kb0 = k / 64;
+#pragma unroll
+      for (int i = 0; i < 4; i++) block_store<int32_t, 8>(Ap + (size_t(mg * KS + kb0 + i) * 8 + r) * 8, d.template select<8, 1>(i * 8).template bit_cast_view<int32_t>());
+    }
+    sa[row] = s;
+  }
+};
+extern "C" int xg_quant4(void *qp, const void *x, void *Ap, void *sa, int M, int Mpad, int K) {
+  if (K % 256 || Mpad % 8) return 1;
+  queue &q = *(queue *)qp; int nmg = Mpad / 8; size_t g = size_t(nmg) * 8;
+  q.submit([&](handler &h) { XQ4 k{(const bf16 *)x, (int32_t *)Ap, (float *)sa, M, K, nmg}; h.parallel_for(nd_range<1>(range<1>(g), range<1>(8)), k); });
   return 0;
 }
