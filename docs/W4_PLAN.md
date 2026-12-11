@@ -30,7 +30,7 @@ Relative output L2 error on held-out rows. (a) plain, 12 layers (blocks 2/25/47 
 (h) **GEMM time budget** (bench/gemm_budget.py; all four are compute-bound): per block-step qkv 25.5 ms (32 %), fc1 30.7 (39 %), fc2 14.6 (18 %), out_proj 8.0 (10 %) = 78.8 ms; x96 = 7.56 s; 77 % of INT8 peak. Same-harness XG numbers (libxg_test.so, s8): qkv 21.70 ms (165 TOPS), fc1 chunk 8.13 (155), out 8.01 (149), fc2 chunk 4.70 (134; _int_mm path is 3.85).
 (i) **W4A4 kernel**: gemm_lib.cpp now has `-DS4` (dpas s4xs4, K arg = physical bytes = logical K/2) and a new `xg_quant4` (INT4 quantise + nibble pack in the slab layout). **The first run of the s4 build triggered a CCS engine reset on card1 (docs/GPU_RESETS.md, 2026-12-11 09:37 UTC). No W4A4 TOPS number exists yet.** Bisect needed before any further s4 run.
 
-## Result 3 (2026-12-11, A4 activation-scheme search, held-out rows, W8 weights isolate the A4 error) — computed on the CPU
+## Result 3 (SUPERSEDED by Result 5: scheme chosen and reported on the same rows) (2026-12-11, A4 activation-scheme search, held-out rows, W8 weights isolate the A4 error) — computed on the CPU
 The three layer files first produced on card1 (fc2/out_proj/fc1, written 09:38 UTC) overlapped the 09:37:29 CCS error window -> **invalid by the standing rule**, moved to bench/autosearch_out/INVALID_gpu_error_window/ and recomputed on the CPU (W4_DEV=cpu, seed 0; the random 4096-channel output subsample differs from the GPU one, so numbers differ by ~±0.003 from the pre-fault GPU qkv run: 0.1147/0.0661 GPU vs 0.1186/0.0684 CPU). Files: bench/autosearch_out/w4_actsearch_cpu_<layer>.json. Search grid: rotation {none, Hadamard 64…8192 where K divides, block-PCA-256} x K-group {full, 1024, 256, 64} x static clip {1, 0.9, 0.8} x SmoothQuant-style alpha {0, 0.3, 0.5}.
 | layer (K) | baseline Had256/full-row scale | best, full-row scale (kernel-simple) | best group-256 | best group-64 |
 |---|---|---|---|---|
@@ -53,3 +53,54 @@ Same harness, same GPU/power/shapes; TOPS counted with the LOGICAL K (2*M*N*K). 
 - GEMM + activation quant/pack per block-step: **s8 84.2 ms -> s4 41.4–41.7 ms** (x96 = 8.08 s -> 3.99 s; the GEMM-only part of the 7.56 s budget measured the same way). **The 280 TOPS initial target is met by the real-shape kernel (310–332 TOPS logical, ~2.0x s8).** Scale application (fused epilogue) costs 0.1–0.2 ms per block-step in total (EPI=1 build without scaling: 41.3–41.4 ms vs 41.4–41.7), i.e. <0.5 %.
 - What this is NOT: random data, no Hadamard prologue, no SwiGLU/bias epilogue, no residual correction, no K-group scales; the activations quantised with a single per-row scale have the A4 error of Result 3 (>= 0.06 relative, local budget ~0.03), so W4A4 on every GEMM does not pass the quality criterion as is. The speed headroom (~4 s of the 7.6 s GEMM time if everything were s4) is therefore an upper bound on what a partial W4A4 can buy; the useful fraction depends on how much of the GEMM work tolerates it (K-split f~0.1, layer/step selection: not evaluated end to end).
 - Verified on the GPU: xg_quant4 and the s4 GEMM are functionally correct on the tested shapes (exact for ternary input, bf16-rounding level otherwise); repeats stable (+-1 %). Unverified: end-to-end video quality, E2E time, behaviour with real weights/activations through the model path, K-group-scale kernels, mixed s4/s8 K-tile switching.
+
+
+## Result 5 (2026-12-11, CPU fp32, REAL int8-checkpoint weights, REAL captured activations; bench/w4_eval.py; data in /data/xepiflow/w4eval/) — W8A4 / W4A8 / W4A4 on the same inputs, independent TEST rows
+**Status of earlier tables**: Result 3 (and 2d/2e) chose the best scheme and reported its error on the SAME held-out rows, so its "best" numbers are selection-biased and describe the effect of A4 with W8 weights only (NOT W4A4). They are superseded by this table. Result 3's GPU-window files stay in bench/autosearch_out/INVALID_gpu_error_window/ (original records kept); the CPU recomputation is bench/autosearch_out/w4_actsearch_cpu_*.json (CPU, torch fp32, seed 0).
+**Definitions** (full text in the docstring of bench/w4_eval.py): error = ||Y_q - Y_ref||_F / ||Y_ref||_F on TEST rows over a fixed random 4096-output-channel subsample; Y_ref = fp32 matmul of the un-quantised captured activation with the DEQUANTISED INT8 CHECKPOINT weights (original fp weights unavailable, so W8A8 is not 0). Rows: 2048 random rows of ONE forward pass (first step, one prompt/seed) split 1024 calibration (GPTQ Hessian, channel-scale stats) / 512 selection (scheme choice) / 512 TEST (never used for any choice). Split indices, output-channel subsample, grid, chosen schemes and the W4 codes+scales are saved per layer. Test rows are independent rows, NOT another video/step/prompt. W4 = per-output-row 4-bit (RTN or GPTQ derived IN the scheme's basis); W8 = checkpoint weights unrequantised in the scheme's basis (isolates activation error). Scheme P = production Hadamard-256/full-row scale; F = best full-row-scale scheme chosen on the selection rows; G = best K-group-64 scheme chosen on the selection rows. The ~0.03 per-layer figure is only a working guideline; the criterion is the final-video gate (gate v2).
+| layer | scheme | W8A8 | W8A4 | W4A8 RTN | W4A8 GPTQ | W4A4 RTN | W4A4 GPTQ |
+|---|---|---|---|---|---|---|---|
+| b2.out | P: had256 a0 g0 c1.0 | 0.007 | 0.124 | 0.097 | 0.031 | 0.159 | 0.133 |
+| b2.out | F: had1024 a0.5 g0 c0.8 | 0.004 | 0.064 | 0.092 | 0.023 | 0.113 | 0.071 |
+| b2.out | G: had1024 a0.5 g64 c0.9 | 0.004 | 0.048 | 0.092 | 0.023 | 0.102 | 0.054 |
+| b2.qkv | P: had256 a0 g0 c1.0 | 0.004 | 0.071 | 0.069 | 0.012 | 0.099 | 0.073 |
+| b2.qkv | F: had256 a0.5 g0 c0.8 | 0.004 | 0.054 | 0.074 | 0.013 | 0.092 | 0.057 |
+| b2.qkv | G: had64 a0.5 g64 c0.9 | 0.004 | 0.042 | 0.076 | 0.013 | 0.087 | 0.045 |
+| b2.fc1 | P: had256 a0 g0 c1.0 | 0.006 | 0.117 | 0.118 | 0.018 | 0.167 | 0.120 |
+| b2.fc1 | F: had256 a0.5 g0 c0.8 | 0.006 | 0.086 | 0.118 | 0.018 | 0.147 | 0.089 |
+| b2.fc1 | G: had64 a0.5 g64 c0.9 | 0.006 | 0.068 | 0.121 | 0.018 | 0.138 | 0.071 |
+| b2.fc2 | P: had256 a0 g0 c1.0 | 0.008 | 0.136 | 0.118 | 0.054 | 0.181 | 0.149 |
+| b2.fc2 | F: had2048 a0.5 g0 c0.8 | 0.006 | 0.092 | 0.121 | 0.056 | 0.153 | 0.109 |
+| b2.fc2 | G: had64 a0 g64 c0.9 | 0.009 | 0.055 | 0.119 | 0.055 | 0.130 | 0.077 |
+| b25.out | P: had256 a0 g0 c1.0 | 0.012 | 0.216 | 0.143 | 0.035 | 0.260 | 0.223 |
+| b25.out | F: had1024 a0.5 g0 c0.8 | 0.007 | 0.099 | 0.142 | 0.035 | 0.173 | 0.107 |
+| b25.out | G: had1024 a0.5 g64 c0.9 | 0.007 | 0.076 | 0.142 | 0.035 | 0.160 | 0.085 |
+| b25.qkv | P: had256 a0 g0 c1.0 | 0.006 | 0.114 | 0.114 | 0.038 | 0.162 | 0.123 |
+| b25.qkv | F: had256 a0.5 g0 c0.8 | 0.006 | 0.081 | 0.118 | 0.042 | 0.143 | 0.093 |
+| b25.qkv | G: had64 a0.5 g64 c0.9 | 0.006 | 0.067 | 0.120 | 0.042 | 0.137 | 0.081 |
+| b25.fc1 | P: had256 a0 g0 c1.0 | 0.008 | 0.137 | 0.139 | 0.047 | 0.196 | 0.148 |
+| b25.fc1 | F: had256 a0.5 g0 c0.8 | 0.007 | 0.100 | 0.147 | 0.051 | 0.178 | 0.114 |
+| b25.fc1 | G: had64 a0.5 g64 c0.9 | 0.007 | 0.082 | 0.146 | 0.052 | 0.166 | 0.098 |
+| b25.fc2 | P: had256 a0 g0 c1.0 | 0.010 | 0.177 | 0.135 | 0.072 | 0.223 | 0.194 |
+| b25.fc2 | F: had2048 a0 g0 c0.8 | 0.008 | 0.112 | 0.135 | 0.072 | 0.176 | 0.135 |
+| b25.fc2 | G: had64 a0 g64 c0.9 | 0.015 | 0.064 | 0.136 | 0.074 | 0.148 | 0.097 |
+| b47.out | P: had256 a0 g0 c1.0 | 0.015 | 0.277 | 0.197 | 0.079 | 0.342 | 0.295 |
+| b47.out | F: had1024 a0.5 g0 c0.8 | 0.010 | 0.139 | 0.188 | 0.067 | 0.235 | 0.157 |
+| b47.out | G: had1024 a0.5 g64 c0.9 | 0.010 | 0.103 | 0.188 | 0.067 | 0.213 | 0.124 |
+| b47.qkv | P: had256 a0 g0 c1.0 | 0.005 | 0.099 | 0.100 | 0.058 | 0.141 | 0.116 |
+| b47.qkv | F: had256 a0.5 g0 c0.8 | 0.005 | 0.076 | 0.101 | 0.061 | 0.127 | 0.098 |
+| b47.qkv | G: had64 a0.5 g64 c0.9 | 0.005 | 0.062 | 0.102 | 0.061 | 0.119 | 0.087 |
+| b47.fc1 | P: had256 a0 g0 c1.0 | 0.008 | 0.144 | 0.145 | 0.082 | 0.205 | 0.168 |
+| b47.fc1 | F: had256 a0.5 g0 c0.8 | 0.008 | 0.113 | 0.148 | 0.085 | 0.187 | 0.143 |
+| b47.fc1 | G: had64 a0.5 g64 c0.9 | 0.008 | 0.091 | 0.150 | 0.087 | 0.174 | 0.126 |
+| b47.fc2 | P: had256 a0 g0 c1.0 | 0.011 | 0.192 | 0.183 | 0.117 | 0.266 | 0.228 |
+| b47.fc2 | F: had1024 a0 g0 c0.8 | 0.010 | 0.148 | 0.184 | 0.117 | 0.237 | 0.191 |
+| b47.fc2 | G: had64 a0 g64 c0.9 | 0.012 | 0.102 | 0.185 | 0.119 | 0.210 | 0.156 |
+
+Reading (12 layers = blocks 2/25/47 x qkv/out/fc1/fc2 of one capture; no generalisation to other blocks/steps/prompts):
+- W4A4 with GPTQ weights, TEST error: P 0.073–0.295 (median 0.148); F 0.057–0.191 (0.108); G 0.045–0.156 (0.086). **No layer reaches 0.03 under any scheme tried**; the best single case is b2 qkv with G (0.045).
+- W4A8 (GPTQ) alone is 0.012–0.119: below 0.03 only in b2 qkv/fc1/out (0.013/0.018/0.023–0.031); it is already above 0.03 in the deeper blocks (b47 up to 0.117). s4xs8 execution is not established, and weight-only 4-bit gives no compute gain on these compute-bound GEMMs.
+- Errors rise with block depth in these three blocks (b2 < b25 < b47 for most ops); fc2 and out_proj are the worst ops. Only three depths were measured.
+- Measured W4A4 (GPTQ) is within 1–4 % of sqrt(W8A4^2 + W4A8^2) in all 36 rows. This is an observation on these rows; it is NOT used as a predictor (every W4A4 number above is a direct measurement).
+- GPTQ lowers the W4 error 2–6x versus RTN for W4A8, but for W4A4 the A4 term dominates (RTN->GPTQ: 0.159->0.133 in P, 0.102->0.054 in b2 out with G).
+- Group-64 scheme G helps A4 by 1.2–1.8x vs the full-row scheme F but needs a per-64-K partial-sum rescale in the DPAS loop (kernel cost not yet measured; next step).
