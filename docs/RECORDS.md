@@ -32,3 +32,13 @@ Launch-env note (2026-12-10): a restart WITHOUT `XPU_INT8=1 SPARSE_ATTN=1 MLP_CH
 - Pitfall found: a process-global env flag made an UNbaked run skip relayout -> wrong output (hash 4123df6b). Replaced with per-model tag.
 - Results before the GPU error: baked runs [denoise] 22.42-22.64 s, hash 53e8fd50 identical to unbaked (7 of 8 runs); one baked run gave hash 35470d11 (cause unknown, not reproduced in 3 repeats, kchk clean at that time). load-phase relayout 0.76 s -> 0 layers; first-use repack 8 layers ~0.05 s remain.
 - 2026-12-10 09:08 UTC: card0 engine reset (ccs, timedout job seqno=80 in server pid) during an unbaked 'nby' run. Results from that point are INVALID; bake/loader acceptance needs re-verification after the human recovers the GPU. No SIGKILL / reset done by Claude.
+
+## 2026-12-11 bake re-verification on card1 (0000:08:00.0, 120 W -- NOT comparable with the 200 W rows above)
+sparse.cfg {"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1]}, f1/hq/f1dpas/sgc/prepack on, 864x480x124, seed 1, COND_CACHE=1, bench/bake_ab.sh (alternating nb = unbaked, bk = baked), kchk clean every run:
+| run | [denoise] | load-phase relayout | hash |
+|---|---|---|---|
+| warm (nb) | 32.37 s | 100 layers 2.56 s | 53e8fd50 |
+| nb1/nb2/nb3 | 25.76 / 26.19 / 26.29 s | 100 layers 0.77 s | 53e8fd50 x3 |
+| bk1/bk2/bk3 | 26.12 / 26.18 / 26.19 s | 0 layers 0.01 s | 53e8fd50 x3 |
+Result: baked output is bit-identical to the unbaked path (7/7 runs); denoise window equal (both prepacked); the 0.77 s load-phase relayout is gone. The earlier single 35470d11 hash (card0, before the engine reset) did NOT reproduce in 3 baked + 3 unbaked repeats here; cause unresolved (card0 data, not excluded to be related to the card0 fault).
+120 W baseline for this configuration: ~26.2 s.
