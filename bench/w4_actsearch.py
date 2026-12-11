@@ -10,7 +10,7 @@ fh = open(p, "rb"); n = struct.unpack("<Q", fh.read(8))[0]; hd = json.loads(fh.r
 def get(k):
     v = hd[k]; fh.seek(base + v["data_offsets"][0]); b = bytearray(fh.read(v["data_offsets"][1] - v["data_offsets"][0]))
     return torch.frombuffer(b, dtype={"I8": torch.int8, "F32": torch.float32}[v["dtype"]]).reshape(v["shape"])
-dev = "xpu"; torch.manual_seed(0); OUT = os.path.join(os.path.dirname(__file__), "autosearch_out")
+dev = os.environ.get("W4_DEV", "xpu"); torch.manual_seed(0); OUT = os.path.join(os.path.dirname(__file__), "autosearch_out")
 def qgroup(x, bits, group, clip):
     m = 2 ** (bits - 1) - 1; sh = x.shape; g = x.reshape(sh[0], -1, group) if group else x.reshape(sh[0], 1, -1)
     s = (g.abs().amax(-1, keepdim=True) * clip / m).clamp_(min=1e-10); return (torch.round(g / s).clamp_(-m, m) * s).reshape(sh)
@@ -50,7 +50,7 @@ for name in sys.argv[1:]:
                 if group and K % group: continue
                 for clip in (1.0, 0.9, 0.8):
                     e = rel(qgroup(xs, 4, group, clip) @ wsx.t(), refs); res.append(dict(rot=rn, alpha=alpha, group=group, clip=clip, err=e))
-    res.sort(key=lambda r: r["err"]); json.dump(res, open(f"{OUT}/w4_actsearch_{name}.json", "w"), indent=0)
+    res.sort(key=lambda r: r["err"]); json.dump(res, open(f"{OUT}/w4_actsearch{os.environ.get("W4_TAG","")}_{name}.json", "w"), indent=0)
     base_err = [r for r in res if r["rot"] == "had256" and r["alpha"] == 0 and r["group"] == 0 and r["clip"] == 1.0][0]["err"]
     print(f"{name} N={N} K={K}: baseline A4 had256/full/clip1/alpha0 = {base_err:.4f}; best 5:", " | ".join(f"{r['rot']} a{r['alpha']} g{r['group']} c{r['clip']} -> {r['err']:.4f}" for r in res[:5]), flush=True)
     for g in (0, 256, 64):
