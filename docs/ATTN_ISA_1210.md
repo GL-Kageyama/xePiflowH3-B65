@@ -286,3 +286,28 @@ The earlier statement "54 of the 87 movs are P repacks, upper bound ~6 ms" was a
 => the requested "write the BF16 result straight into Src2" is ALREADY what the compiler generates; no source change can remove P movs because there are none. No change was made for it.
 Measured bound for what IS there (timing-only ablation ABL5: row max taken from the first 8 scores instead of the tree; output relL2 0.00752 -> 0.00754 since the max only guards range; card1 120 W kernel-only, same worker): 115.69 -> **106.93 ms (−8.8 ms, −7.6 %)**. This bounds the cost of the horizontal row-max reduction INCLUDING its dependency chain (not just its 28 movs); it is a measured bound for removing the whole reduction, not an achievable saving of any specific code change. (Earlier ablations ABL1/ABL2/ABL3 removed rescale / exp / all softmax: 118.5 / 121.8 / 84.7 ms.)
 Root cause of the reduction/broadcast movs: S = dpas C tile has lanes = keys, registers = 8 query rows, so max/sum over keys is a cross-lane operation and the per-row scalars m, alpha, sq must be broadcast across lanes. Candidate (NOT yet implemented, needs its own correctness/ISA/timing check): transposed formulation S^T = K·Q^T (A = K rows as stored, B = Q^T packed; lanes = 16 queries, 16 registers = 16 keys): max over keys = vertical max over registers, m/l/alpha are per-lane vectors that multiply O^T registers without replicate, P^T bf16 pairs are formed by two stride-2 converts per register (same 16 converts as today), O^T = V^T·P^T with V pre-packed as V^T A-tiles. Counts per 16-key block per thread (G=2 equivalent = 16 queries), derived from the dpas shapes and not yet from ISA: dpas 24 -> 24, V/K bytes loaded unchanged, Oacc registers unchanged (16 d-blocks x 8 GRF), the 28 gather + 27 broadcast movs expected to drop to ~0 (replaced by 15 vertical max + a few per-lane ops); l is summed in a different order (fp32 reassociation, not bit-identical to the current kernel); a final O^T->O transpose store is needed once per thread; pack_q/pack_k/pack_v change layouts. Risk: unknown compiler scheduling (e.g. ABL1/ABL2 got SLOWER when work was removed).
+
+## 2026-12-12 — FAT: transposed-score attention prototype (xfa/fat_lib.cpp; card1 0000:08:00.0, 120 W cap; every number below is card1/120 W)
+Design (all of it in one small complete loop): S^T = K·Q^T (DPAS A = K tile 8 keys x 32 dims int8, B = Q^T slice 32 dims x 16 queries; lanes = 16 queries, 2 C tiles = 16 keys), same fp32 op order as FAI2 for the scores (`((acc*sq)*sk)+bk`, mask bias bk per key, padded keys -1e30); max over keys = vertical max over registers; m, l, alpha per-lane vectors; P = exp2(S - m) -> bf16 pairs of keys packed into one dword (two stride-2 converts per register) = DPAS B operand; O^T += V^T·P^T (A = V^T tile 8 dims x 16 keys bf16, C = 8 dims x 16 queries); epilogue: o/l then 32-bit scatters (bf16 pairs of adjacent dims) into the row-major output. New pack kernels: Q^T (B layout), K (A layout), V^T (A layout) — included in all FAT timings below.
+**ISA (loop body per 16-key block per thread, same 16 queries x 16 keys; docs/fat_vs_fai2_isa_1212.txt; loop = the BB with the DPAS):**
+| | FAI2<2,4> | FAT NB=12 | FAT NB=8 |
+|---|---|---|---|
+| instructions in loop | 336 | 326 | 329 |
+| dpas | 24 | 24 | 24 |
+| loads (load.ugm) | 26 | 26 | 26 |
+| mov | 87 | 30 | 30 |
+| add / mul / mad | 26 / 72 / 16 | 45 / 80 / 17 | 45 / 80 / 17 |
+| shl + or (mostly scalar 64-bit address arithmetic) | 17 + 10 | 29 + 22 | 29 + 22 |
+| sel | 23 | 14 | 14 |
+| math.exp | 10 | 9 | 9 |
+| sync (scoreboard waits) | 17 | 22 | 25 |
+| spills / numGRF | 0 / 256 | 0 / 256 | 0 / 256 (NB=24: 21 spills) |
+So 57 movs (the row-max gathers and the lane->row broadcasts) disappear, but the instruction count only falls 336 -> 326 because adds (+19: vertical max/sum trees, per-lane sum), shl/or (+24: address arithmetic for 24 smaller 256 B tile loads), sync (+5) and mul (+8) grow. DPAS count, load count and Oacc size are unchanged (confirmed in the generated code, not assumed). Loaded bytes per block unchanged by construction (K 8x256 B, V^T 16x256 B).
+**Accuracy (10 real q/k/v: steps 0/1 x blocks 2,10,25,40,48, S=15491, vs torch SDPA on 128 rows; bench/fat_acc.py):** relL2 FAT = FAI2 to 5 digits at every point (0.00535 … 0.01121), FAT-vs-FAI2 whole-output relL2 0.93e-4 … 1.12e-4, 99.82–99.93 % of the bf16 outputs bit-equal, no non-finite. (Only l's fp32 summation order differs.)
+**Time, pack + attention, S=15491 H=56, kernel-only worker (bench/fat_worker.py), single-shot 5-call mean:** FAI2 115.6 (as_worker, incl. pack) ; FAT NB=12 102.95 (attn 91.6 + pack 4.8), NB=8 105.3, NB=6 110.2, NB=4 114.9.
+**Sustained (250 back-to-back calls incl. pack, same card, alternating x3, bench/sust_worker.py; clock = act_freq sampled every 50 ms over the 2nd half, power = energy1 delta / time):**
+| | first5 | last20 | mean | act_freq | pkg power |
+|---|---|---|---|---|---|
+| FAI2 libxfa10 | 117.5 / 117.9 / 118.1 | 120.4 / 120.6 / 120.8 | 120.0 / 120.5 / 120.6 | 2108 / 2094 / 2089 MHz | 120.1 W (cap 120 W) |
+| FAT NB=12 | 99.9 / 100.3 / 100.5 | 106.9 / 109.4 / 109.4 | 106.8 / 108.1 / 109.0 | 1836 / 1802 / 1792 MHz | 120.3 W |
+=> −11.5…−13.7 ms per call (−9.6…−11.4 %) at the cap even though the clock is ~15 % lower (FAT does more useful work per clock; first5 -> last20 grows 6.9-9 ms vs 2.9-3.0 for FAI2). The ratio single-shot/sustained is not carried over from the prefetch experiment: here −12.7 (single) vs −12…−14 (sustained).

@@ -1,0 +1,6 @@
+ZTS4FAI2ILi2ELi4EE.asm loop BB_3 instr 336 {'mov': 87, 'mul': 72, 'add': 26, 'load.ugm': 26, 'dpas': 24, 'sel': 23, 'shl': 17, 'sync': 17, 'mad': 16, 'or': 10, 'math': 10, 'cmp': 4, 'and': 2, 'jmpi': 2}
+  whole kernel instr 1264
+ZTS3FATILi12EE.asm loop BB_3 instr 326 {'mul': 80, 'add': 45, 'mov': 30, 'shl': 29, 'load.ugm': 26, 'dpas': 24, 'sync': 22, 'or': 22, 'mad': 17, 'sel': 14, 'math': 9, 'cmp': 4, 'and': 2, 'jmpi': 2}
+  whole kernel instr 1041
+ZTS3FATILi8EE.asm loop BB_3 instr 329 {'mul': 80, 'add': 45, 'mov': 30, 'shl': 29, 'load.ugm': 26, 'sync': 25, 'dpas': 24, 'or': 22, 'mad': 17, 'sel': 14, 'math': 9, 'cmp': 4, 'and': 2, 'jmpi': 2}
+  whole kernel instr 1041

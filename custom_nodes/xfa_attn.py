@@ -15,8 +15,33 @@ def _L():
         _lib.xfa_attn8.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int]
     return _lib
 _ws = {}
+_fat = None
+def _FAT():
+    """transposed-score kernel (xfa/fat_lib.cpp), enabled only when env XFAT_LIB names the library; NB from XFAT_NB (default 12)."""
+    global _fat
+    if _fat is None:
+        _fat = ctypes.CDLL(os.environ["XFAT_LIB"]); P = ctypes.c_void_p
+        _fat.xfat_pack.argtypes = [P] * 4 + [ctypes.c_long, ctypes.c_int, ctypes.c_int, ctypes.c_int] + [P] * 6 + [ctypes.c_float]
+        _fat.xfat_attn.argtypes = [P] * 8 + [ctypes.c_int] * 3
+    return _fat
+def xfa_attention_T(q, k, v):
+    S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
+    _A = int(os.environ.get("XFA_LP_ALIGN", 16)); Lp = (S + _A - 1) // _A * _A
+    key = (q.device.index, H, Lp)    # same workspace layout sizes as the FAI2 path (QB/KA/VT use the Q8/K8/V buffers)
+    if key not in _ws:
+        dev = q.device; n = H * Lp * D
+        _ws[key] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev),
+                        V=mk((n // 2,), torch.int32, dev), sq=mk((H * Lp,), torch.float32, dev),
+                        sk=mk((H * Lp,), torch.float32, dev), bk=mk((Lp,), torch.float32, dev),
+                        O=mk((Lp, H * D,), torch.bfloat16, dev))
+    w = _ws[key]; qp = torch.xpu.current_stream(q.device).sycl_queue; L = _FAT()
+    L.xfat_pack(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, w["Q8"].data_ptr(), w["K8"].data_ptr(), w["V"].data_ptr(),
+                w["sq"].data_ptr(), w["sk"].data_ptr(), w["bk"].data_ptr(), (1.0 / math.sqrt(D)) * 1.4426950408889634)
+    L.xfat_attn(qp, w["Q8"].data_ptr(), w["K8"].data_ptr(), w["V"].data_ptr(), w["sq"].data_ptr(), w["sk"].data_ptr(), w["bk"].data_ptr(), w["O"].data_ptr(), H, Lp, int(os.environ.get("XFAT_NB", 12)))
+    return w["O"][:S]
 def xfa_attention(q, k, v, G=2, NB=4):
     """q,k,v: bf16 [S, H, 128] views (row stride may be larger than H*128, head dim contiguous). Returns bf16 [S, H*128]."""
+    if os.environ.get("XFAT_LIB"): return xfa_attention_T(q, k, v)
     S, H, D = q.shape; assert D == 128 and q.stride(2) == 1 and q.stride(1) == 128 and q.stride(0) == k.stride(0) == v.stride(0)
     _A = int(os.environ.get("XFA_LP_ALIGN", 16)); Lp = (S + _A - 1) // _A * _A   # SB64 builds need 64
     key = (q.device.index, H, Lp)
