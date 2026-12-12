@@ -1,0 +1,274 @@
+[
+ {
+  "name": "pf10",
+  "defs": {
+   "PFD": "OFF",
+   "PFSPREAD": "OFF",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.2,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "115.86 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 115.86,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf11",
+  "defs": {
+   "PFD": "OFF",
+   "PFSPREAD": null,
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.5,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "115.51 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 115.51,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf12",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": "OFF",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.4,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "111.70 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 111.7,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf13",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": null,
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.7,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "109.33 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 109.33,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf14",
+  "defs": {
+   "PFD": 2,
+   "PFSPREAD": "OFF",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.8,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "112.36 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 112.36,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf15",
+  "defs": {
+   "PFD": 2,
+   "PFSPREAD": null,
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.5,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "111.64 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 111.64,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf16",
+  "defs": {
+   "PFD": 3,
+   "PFSPREAD": "OFF",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.6,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "112.58 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 112.58,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf17",
+  "defs": {
+   "PFD": 3,
+   "PFSPREAD": null,
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.6,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "111.65 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 111.65,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ }
+]

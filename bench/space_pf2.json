@@ -1,0 +1,1 @@
+{"tag": "pf2", "defs": {"PFD": [1], "PFSPREAD": [null], "PFMASK": ["0x00F", "0xFF0", "0x0F0", "0xF00"], "L2D": ["OFF"], "T2D": ["OFF"], "DSPLIT": ["OFF"]}, "gn": [[2, 4]], "env": {"XFA_LP_ALIGN": [32]}, "base": []}

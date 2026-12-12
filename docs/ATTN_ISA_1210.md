@@ -255,3 +255,20 @@ HL(INT8 PV 12bit) の ALU 合成コストと整合: **FAI2 は ALU 追加にも�
 - 時間(見積もり): K ロード 2 KB/ブロックの削減分を SKIPV の実測(V −2 KB ≈ −13 ms)に比例させると、r=96 で −0.5 KB → **≈ −3 ms(2.7 %)**、r=64 で −1 KB → **≈ −6.5 ms(5.6 %)**。QK の DPAS 本数も 4→3/2 に減るが小さい。誤差は FAI2 の 0.0075 に対し 10〜100 倍で、採用に値する利得ではない。**実カーネルは未実装(誤差が先に不合格のため)**。
 - 固定射影の求め方: 層・ヘッドごとに SVD をオフラインで行い K 射影行列 P(128×r)を焼き込めば動的 SVD は不要。ただしキャリブレーションデータ依存(別プロンプトでの汎化は未検証)。
 - **QKV 射影との融合は不成立**: q/k は射影後に RMSNorm + RoPE(位置依存の回転)が掛かるため、固定射影 P は RoPE と可換でなく W_k に畳み込めない。P は RoPE 後に K へ掛ける別 GEMM(2·15.5k·128·r·56 ≈ 21 GFLOP, 無視できる)になる。
+
+## 2026-12-12 — current time breakdown and prefetch (PFD) re-examination, card1 (0000:08:00.0, 120 W only; nothing mixed with the 200 W numbers)
+**Breakdown, quality-passing config (E6+F1+HQ2+F1-DPAS, sparse.cfg dense_blocks[0]/xfa/sparse_steps[0,1], prepack on), torch-profiler XPU trace (profiled run is slower: 55 s; use only the shares), window = after the last weight-upload copy: span 27.1 s, device busy 25.8 s** (docs/prof_1212_card1_120W.txt is the key_averages table of the whole sample incl. upload):
+| part | s | share of busy |
+|---|---|---|
+| FAI2 attention (98 calls, mean 119.8 ms, min 107.8, max 121.4) | 11.74 | 45.5 % |
+| attn pack_q/k/v | 0.64 | 2.5 % |
+| XG GEMM (qkv, fc1; 372 calls) | 6.19 | 24.0 % |
+| gemm_kernel (_int_mm, bf16 mm; 2812) | 2.87 | 11.1 % |
+| elementwise/other (28k launches) | 2.15 | 8.3 % |
+| HQ2 0.47, triton _k2 0.41, _epilogue 0.38, micro_sdpa 0.38, memcpy 0.31, F1 0.27 | 2.2 | 8.6 % |
+=> attention incl. pack 12.4 s (48 %); non-attention 13.4 s. Unprofiled denoise at 120 W is ~26.2 s (bake_ab table). (The older prof_trace_f1on_1210 trace predates HQ2/F1-DPAS/prepack/engine and is not used.)
+
+**Prefetch (already existed as -DPFD; never in production; the earlier 2/4/8 scan only)**: kernel-only, FAI2<2,4>, card1 120 W, ms (same worker, `as_worker.py`): base 115.86/115.51 (two identical builds → ±0.35); PFD=1 top-of-block 111.70; PFD=2 112.36; PFD=3 112.58; with -DPFSPREAD (prefetch of tile i issued inside iteration i, interleaved with DPAS) PFD=1 **109.33**, PFD=2 111.64, PFD=3 111.65. 4 alternating repeats: base 115.56-115.69, PFD1+spread 109.26-109.37 (−6.3 ms, −5.5 %), relL2 unchanged 0.00752. Partial masks (PFMASK, PFD=1 spread): K tiles only 116.2, V tiles only 114.7, V tiles 4-7 only **124.4 (worse)**, V tiles 8-11 only 111.3 → not additive; all 12 tiles needed.
+ISA (loop body of FAI2<2,4>, base): 336 instr per 16-key block per thread: 24 dpas, 26 loads (2 per 512 B tile), 10 math.exp, 72 mul, 87 mov (54 int-typed repacks, 8 f→bf16 converts, 8 s32→f), 17 sync.allwr (scoreboard waits), 16 mad, 23 sel. Prefetch build: +24 prefetch instr/block, no change in loads/DPAS/mov counts (the compiler also peels a second copy of the loop for the `kb+PFD<nkb` guard). So what is removed is not instructions but L2→L1 first-touch wait time at the load-use syncs.
+**Sustained load (250 back-to-back calls incl. pack, same card, alternating ×2): libxfa10 first5 118.1/118.5, last20 120.6/120.7 ms; libxfa11 (PFD1+SPREAD) 113.2/113.4, last20 117.5/117.8 ms → the −6 ms single-shot gain shrinks to −3.1 ms (−2.6 %) at the 120 W cap.**
+**E2E (pf_e2e.sh, server restarted per lib, seed 6, NB=4, same config as gate_kernel; warm run discarded): libxfa11 25.99 / 26.33 / 26.44 s; libxfa10 25.99 / 26.42 / 26.42 s; hash 5b341e45 in all 8 runs (bit-identical), 0 xfa errors.** Expected from the sustained number: 98 x 3.1 ms = 0.3 s — below the run-to-run spread of n=3 (≈0.2 s), so NO E2E gain was demonstrated. Not claimed.

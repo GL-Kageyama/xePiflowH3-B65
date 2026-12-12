@@ -1,0 +1,142 @@
+[
+ {
+  "name": "pf20",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": null,
+   "PFMASK": "0x00F",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 23.3,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "116.16 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 116.16,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf21",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": null,
+   "PFMASK": "0xFF0",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.7,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "114.69 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 114.69,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf22",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": null,
+   "PFMASK": "0x0F0",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 23.1,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "124.40 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 124.4,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "pf23",
+  "defs": {
+   "PFD": 1,
+   "PFSPREAD": null,
+   "PFMASK": "0xF00",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.7,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "111.27 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 111.27,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ }
+]
