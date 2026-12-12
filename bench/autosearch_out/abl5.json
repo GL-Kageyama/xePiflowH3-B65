@@ -1,0 +1,68 @@
+[
+ {
+  "name": "abl50",
+  "defs": {
+   "ABL5": "OFF",
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 26.7,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "115.69 ms relL2 0.00752",
+    "rc": 0,
+    "status": "ok",
+    "ms": 115.69,
+    "relL2": 0.00752,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "name": "abl51",
+  "defs": {
+   "ABL5": null,
+   "L2D": "OFF",
+   "T2D": "OFF",
+   "DSPLIT": "OFF"
+  },
+  "build_rc": 0,
+  "build_s": 22.7,
+  "spills": {
+   "2,4": {
+    "_ZTS4FAI2ILi2ELi4EE": 0
+   }
+  },
+  "runs": [
+   {
+    "gn": [
+     2,
+     4
+    ],
+    "env": {
+     "XFA_LP_ALIGN": 32
+    },
+    "out": "106.93 ms relL2 0.00754",
+    "rc": 0,
+    "status": "ok",
+    "ms": 106.93,
+    "relL2": 0.00754,
+    "correct": true
+   }
+  ]
+ }
+]

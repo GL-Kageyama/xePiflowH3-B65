@@ -107,7 +107,11 @@ struct FAI2 {
               simd<float, 64> f1 = max(simd<float, 64>(Sf.template bit_cast_view<float, 8, 16>().template select<8, 1, 8, 1>(0, 0)), simd<float, 64>(Sf.template bit_cast_view<float, 8, 16>().template select<8, 1, 8, 1>(0, 8)));
               simd<float, 32> f2 = max(simd<float, 32>(f1.template bit_cast_view<float, 8, 8>().template select<8, 1, 4, 1>(0, 0)), simd<float, 32>(f1.template bit_cast_view<float, 8, 8>().template select<8, 1, 4, 1>(0, 4)));
               simd<float, 16> f3 = max(simd<float, 16>(f2.template bit_cast_view<float, 8, 4>().template select<8, 1, 2, 1>(0, 0)), simd<float, 16>(f2.template bit_cast_view<float, 8, 4>().template select<8, 1, 2, 1>(0, 2)));
+#ifdef ABL5   // timing-only ablation: no row-max tree (rm = first 8 scores; wrong output)
+              simd<float, 8> rm = Sf.template select<8, 1>(0); (void)f3;
+#else
               simd<float, 8> rm = max(simd<float, 8>(f3.template bit_cast_view<float, 8, 2>().template select<8, 1, 1, 1>(0, 0)), simd<float, 8>(f3.template bit_cast_view<float, 8, 2>().template select<8, 1, 1, 1>(0, 1)));
+#endif
 #ifdef LAZY_TH
               // lazy rescale (FA3-style): keep the stale row max unless some row max grew by more than LAZY_TH (log2 units); p = exp2(S - m_stale) <= 2^LAZY_TH is exact in fp32/bf16 range
               simd<float, 8> mn = max(m[g], rm);
