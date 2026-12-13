@@ -303,6 +303,36 @@ struct LIST {
     CNT[hg] = cn;
   }
 };
+struct LISTH {
+  const float *MASS; int32_t *LST, *CNT; const int32_t *KH; int G, NH, nkb, nkb0, maxl;
+  inline simd<float, 16> ld(const float *m0, int kb0) const { simd<float, 16> v = block_load<float, 16>(m0 + kb0); if (NH > 1) v += block_load<float, 16>(m0 + nkb + kb0); return v; }
+  void operator()(nd_item<1> nit) const SYCL_ESIMD_KERNEL {
+    const int hg = int(nit.get_global_id(0)); const int K = KH[hg / G]; const float *m0 = MASS + size_t(hg) * NH * nkb; const int nch = (nkb0 + 15) / 16;
+    simd<float, 16> mxv = 0.f;
+    for (int c = 0; c < nch; c++) mxv = max(mxv, ld(m0, c * 16));
+    float mxs = 0.f;
+#pragma unroll
+    for (int i = 0; i < 16; i++) mxs = mxs > float(mxv[i]) ? mxs : float(mxv[i]);
+    // bisection in the LOG domain: thr = mxs * 2^-t, t in [0, 24] octaves (block masses span many octaves; a linear bisection needs >14 steps); finds the smallest t with #{mass >= thr} >= K
+    float lo = 0.f, hi = 24.f;
+    for (int it = 0; it < LNIT; it++) {
+      const float mid = 0.5f * (lo + hi); const float thr = mxs * sycl::exp2(-mid); simd<int32_t, 16> acc = 0;
+      for (int c = 0; c < nch; c++) { const simd<float, 16> v = ld(m0, c * 16); const int rem = nkb0 - c * 16; simd<int32_t, 16> one = 1; simd<int32_t, 16> lane(0, 1); acc.merge(acc + one, (v >= thr) & (lane < rem)); }
+      int cnt = 0;
+#pragma unroll
+      for (int i = 0; i < 16; i++) cnt += int(acc[i]);
+      if (cnt >= K) hi = mid; else lo = mid;
+    }
+    lo = mxs * sycl::exp2(-hi);
+    int32_t *l = LST + size_t(hg) * maxl; int cn = 0;
+    for (int c = 0; c < nch; c++) {
+      simd<float, 16> v = ld(m0, c * 16);
+#pragma unroll
+      for (int i = 0; i < 16; i++) { const int kb = c * 16 + i; const float x = v[i]; if (kb < nkb0 && ((x >= lo && x > 0.f) || kb == nkb0 - 1 || K >= nkb0) && cn < maxl) l[cn++] = kb; }
+    }
+    CNT[hg] = cn;
+  }
+};
 extern "C" {
 // H heads, G groups (128 queries) per head, NH halves of 16 sampled queries per group, nkb blocks (multiple of 16), kbT = fully valid blocks
 void xsel_mass(void *qptr, const void *PQ, const void *PK, const void *SQ, const void *SKB, const void *BK, void *MASS, int H, int G, int NH, int nkb, int kbT) {
@@ -321,5 +351,9 @@ void xsel_projk(void *qptr, const void *X, const void *PTm, void *PK, void *SKB,
 void xsel_projq(void *qptr, const void *X, const void *PTm, void *PQ, void *SQ, long srow, int Lv, int H, int G, int NH, int rstride, int roff, float sqmul) {
   queue &q = *reinterpret_cast<queue *>(qptr); size_t th = size_t(H) * G * NH; if (th % LWG) { fprintf(stderr, "xsel_projq: th %% LWG\n"); return; }
   q.parallel_for(nd_range<1>(range<1>(th), range<1>(LWG)), PROJQ{(const uint16_t *)X, (const int32_t *)PTm, (int32_t *)PQ, (float *)SQ, srow, Lv, G, NH, rstride, roff, sqmul});
+}
+void xsel_list_h(void *qptr, const void *MASS, void *LST, void *CNT, const void *KH, int HG, int G, int NH, int nkb, int nkb0, int maxl) {
+  queue &q = *reinterpret_cast<queue *>(qptr); if (HG % LWG) { fprintf(stderr, "xsel_list_h: HG %% LWG\n"); return; }
+  q.parallel_for(nd_range<1>(range<1>(size_t(HG)), range<1>(LWG)), LISTH{(const float *)MASS, (int32_t *)LST, (int32_t *)CNT, (const int32_t *)KH, G, NH, nkb, nkb0, maxl});
 }
 }

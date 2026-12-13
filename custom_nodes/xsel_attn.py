@@ -2,7 +2,7 @@
  calibrate(q, k, step, blk)  : accumulate per-head second moments Sq = q^T q, Sk = k^T k (bf16 [1,H,S,128] sdpa layout) into $XSEL_DIR/mom_{step}_{blk}.pt   (calibration seed only)
  attention(q, k, v, step, blk, keep, m): projection (bf16 DPAS) -> selector -> count-threshold list -> pack -> sparse FAT; returns [1,H,S,128] like sdpa.
 Projection matrices: $XSEL_DIR/P_{step}_{blk}.pt = {"PA": [H,128,32], "PB": [H,128,32]} produced offline by bench/xsel_train.py from the moments (train seed != eval seed)."""
-import os, ctypes, math, torch, sys
+import os, ctypes, math, time, json, logging, torch, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xfa_guard import mk
 XSEL_DIR = os.environ.get("XSEL_DIR", "/data/xepiflow/xsel"); P = ctypes.c_void_p; I = ctypes.c_int
@@ -11,7 +11,7 @@ def _libs():
     if not _L:
         sel = ctypes.CDLL(os.environ["XSEL_LIB"]); fat = ctypes.CDLL(os.environ["XFAT_SP_LIB"])
         sel.xsel_projk.argtypes = [P] * 5 + [ctypes.c_long, I, I, I]; sel.xsel_projq.argtypes = [P] * 5 + [ctypes.c_long, I, I, I, I, I, I, ctypes.c_float]
-        sel.xsel_mass.argtypes = [P] * 7 + [I] * 5; sel.xsel_list.argtypes = [P] * 4 + [I] * 6
+        sel.xsel_mass.argtypes = [P] * 7 + [I] * 5; sel.xsel_list.argtypes = [P] * 4 + [I] * 6; sel.xsel_list_h.argtypes = [P] * 5 + [I] * 6
         fat.xfat_pack.argtypes = [P] * 4 + [ctypes.c_long, I, I, I] + [P] * 6 + [ctypes.c_float]; fat.xfat_attn_sp.argtypes = [P] * 8 + [I] * 3 + [P, P, I]
         _L.update(sel=sel, fat=fat)
     return _L["sel"], _L["fat"]
@@ -29,8 +29,31 @@ def _proj(step, blk, dev):
     if key not in _P:
         d = torch.load(f"{XSEL_DIR}/P_{step}_{blk}.pt", map_location="cpu"); _P[key] = (_packT(d["PA"], dev), _packT(d["PB"], dev))
     return _P[key]
-def attention(q, k, v, step, blk, keep=0.5, m=16):
-    """q,k,v: [1,H,S,128] bf16 (sdpa layout, any strides)."""
+def _errfile():
+    f = XSEL_DIR + '/diag.on'
+    return open(f).read().strip() if os.path.exists(f) else None   # diag.on contains the output jsonl path
+_T = {}; _TN = [0]; _logged = [False]
+def _t(name, f):
+    if not os.path.exists(XSEL_DIR + "/time.on"): return f()
+    torch.xpu.synchronize(); t0 = time.time(); r = f(); torch.xpu.synchronize(); a = _T.setdefault(name, [0, 0.0]); a[0] += 1; a[1] += time.time() - t0; return r
+def _report():
+    if os.path.exists(XSEL_DIR + "/time.on") and _TN[0] % 96 == 0: logging.info("XSEL_TIME (ms/call, synchronised stages) " + " ".join(f"{k}: {v[1]/v[0]*1e3:.2f}" for k, v in _T.items()))
+def _kh(keep, H, nkb0, dev):
+    """keep: float, or per-head list (values >= 1.0 -> that head runs dense)"""
+    kl = [keep] * H if isinstance(keep, (int, float)) else list(keep)
+    return torch.tensor([nkb0 if x >= 1.0 else max(1, int(round(x * nkb0))) for x in kl], dtype=torch.int32, device=dev)
+def attention(q, k, v, step, blk, keep=0.5, m=16, _full=False):
+    """q,k,v: [1,H,S,128] bf16 (sdpa layout, any strides). keep: float or per-head list. XSEL_ERR=<file>: also compute the dense (keep=1) output and append per-head relL2 of this call (diagnostic, slow)."""
+    out = _attention(q, k, v, step, blk, 1.0 if _full else keep, m)
+    if not _full and _errfile():
+        H = q.shape[1]; S = q.shape[2]; w = _ws[(q.device.index, H, (S + 31) // 32 * 32, m)]; osp = w["O"][:S].cpu()
+        ref = _attention(q, k, v, step, blk, 1.0, m); errs = []
+        for h in range(H):
+            r_ = ref[0, h].float(); o_ = osp.view(S, H, 128)[:, h].to(q.device).float(); errs.append(((r_ - o_).norm() / r_.norm()).item())
+        w["O"][:S].copy_(osp.to(q.device)); out = w["O"][:S].view(S, H, 128).transpose(0, 1).unsqueeze(0)
+        with open(_errfile(), "a") as f: f.write(json.dumps({"step": step, "blk": blk, "keep": keep if isinstance(keep, (int, float)) else "per-head", "m": m, "err": errs}) + "\n")
+    return out
+def _attention(q, k, v, step, blk, keep, m):
     sel, fat = _libs(); dev = q.device; _, H, S, D = q.shape; assert D == 128 and m in (16, 32)
     qs = q[0].transpose(0, 1); ks = k[0].transpose(0, 1); vs = v[0].transpose(0, 1)
     assert qs.stride(2) == 1 and qs.stride(1) == 128 and qs.stride(0) == ks.stride(0) == vs.stride(0)
@@ -44,10 +67,12 @@ def attention(q, k, v, step, blk, keep=0.5, m=16):
                         BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
         w = _ws[key]; w["BK"].fill_(0); w["BK"][S:] = -1e30
     w = _ws[key]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
-    fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul)
-    sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), H * D, S, H, nkb)
-    sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), H * D, S, H, G, NH, 128 // m, 128 // m // 2, mul)
-    sel.xsel_mass(qp, p("PQ"), p("PK"), p("SQ"), p("SKB"), p("BK"), p("MASS"), H, G, NH, nkb, kbT)
-    sel.xsel_list(qp, p("MASS"), p("LST"), p("CNT"), H * G, NH, nkb, nkb0, int(round(keep * nkb0)), nkb0)
-    fat.xfat_attn_sp(qp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), p("O"), H, Lp, int(os.environ.get("XFAT_NB", 12)), p("LST"), p("CNT"), nkb0)
+    _t('pack', lambda: fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul))
+    _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), H * D, S, H, nkb))
+    _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), H * D, S, H, G, NH, 128 // m, 128 // m // 2, mul))
+    _t('mass', lambda: sel.xsel_mass(qp, p("PQ"), p("PK"), p("SQ"), p("SKB"), p("BK"), p("MASS"), H, G, NH, nkb, kbT))
+    KH = _kh(keep, H, nkb0, dev); _t('list', lambda: sel.xsel_list_h(qp, p("MASS"), p("LST"), p("CNT"), KH.data_ptr(), H * G, G, NH, nkb, nkb0, nkb0))
+    _t('attn', lambda: fat.xfat_attn_sp(qp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), p("O"), H, Lp, int(os.environ.get("XFAT_NB", 12)), p("LST"), p("CNT"), nkb0))
+    _TN[0] += 1; _report()
+    if not _logged[0]: _logged[0] = True; logging.info(f"xsel_attn ACTIVE: H={H} S={S} m={m} keep={keep if isinstance(keep,(int,float)) else 'per-head'} step={step} blk={blk}")
     return w["O"][:S].view(S, H, D).transpose(0, 1).unsqueeze(0)
