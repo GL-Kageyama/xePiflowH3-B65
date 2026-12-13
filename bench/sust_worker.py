@@ -17,7 +17,7 @@ else:
         lib.xfat_pack(qp, q.data_ptr(), k.data_ptr(), v.data_ptr(), q.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul)
         lib.xfat_attn(qp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), p("O"), H, Lp, NB); return w["O"][:S]
 base = "/sys/class/drm/card1/device"; hw = glob.glob(base + "/hwmon/*")[0]; rd = lambda f: int(open(f).read())
-o = run().clone(); torch.xpu.synchronize(); torch.save(o.cpu(), f"/tmp/out_{eng}.pt")
+o = run().clone(); torch.xpu.synchronize(); torch.save(o.cpu(), f"/tmp/out_{os.environ.get('OUTTAG', eng)}.pt")
 for _ in range(3): run()
 torch.xpu.synchronize(); fr = []; stop = False
 def samp():

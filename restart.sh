@@ -9,6 +9,10 @@ if [ "$XF_IGNORE_RECENT" != "1" ] && recent_err | head -3 | grep .; then echo "r
 # let the driver finish tearing down the old context before a new H2D load starts, then require a quiet kernel log
 sleep ${XF_SETTLE:-45}
 if ! "$D/bench/kchk.sh" check || { [ "$XF_IGNORE_RECENT" != "1" ] && recent_err | grep -q .; }; then echo "restart.sh: GPU error in the kernel log since the stop began; NOT starting a new server (report to the human)"; exit 2; fi
+# attention kernel: FAT (transposed-score, xfa/libfat.so; adopted 2026-12-13 after E2E -1.09 s @120 W and gate v2 PASS n=4) is the default.
+# SWITCH BACK to the previous FAI2 path (hash 5b341e45): XFAT_OFF=1 ./restart.sh   (XFA_LIB must still point at libxfa10.so as before)
+if [ "$XFAT_OFF" = "1" ]; then unset XFAT_LIB XFAT_NB; else export XFAT_LIB=${XFAT_LIB:-$(cd "$D" && pwd)/xfa/libfat.so} XFAT_NB=${XFAT_NB:-12}; fi
+echo "restart.sh: attention path = $([ -n "$XFAT_LIB" ] && echo "FAT $XFAT_LIB NB=$XFAT_NB" || echo "FAI2 (XFAT_OFF)")"
 export INT8_CHUNK_MB=${INT8_CHUNK_MB:-256}   # keeps the working set inside 24 GB VRAM (768 spilled ~1.5 GB to system RAM -> drift)
 cd ${XEPI_ROOT:-/data/xepiflow}/ComfyUI
 ONEAPI_DEVICE_SELECTOR=${ONEAPI_DEVICE_SELECTOR:-level_zero:1} SYCL_CACHE_PERSISTENT=1 SYCL_CACHE_DIR=${XEPI_ROOT:-/data/xepiflow}/sycl_cache systemd-run --user --scope --quiet --unit=xepi-comfy-$RANDOM -p OOMPolicy=continue -p MemoryMax=${XF_MEM_MAX:-52G} -p MemorySwapMax=${XF_SWAP_MAX:-0} flock -w ${XF_LOCK_WAIT:-900} ${XF_GPU_LOCK:-/tmp/b60.lock} ../.venv/bin/python main.py --listen 127.0.0.1 --port 8189 $COMFY_ARGS > ../comfy.log 2>&1 < /dev/null &

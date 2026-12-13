@@ -25,9 +25,16 @@ struct FAT {
   const int32_t *QBp, *KAp, *VTp; const float *sq, *sk, *bk; bf16 *Ob; int L; int ldo;
   static_assert(24 % NB == 0, "ring depth must divide the 24 tiles per block");
   inline simd<int32_t, 64> ld(const int32_t *kp, const int32_t *vp, int kb, int i) const {   // i in [0,24): 8 K tiles (s*2+t) then 16 V^T tiles
+#ifdef ADDR3   // 32-bit element offsets (per-head offsets < 2^31): kb*512 / kb*1024 plus a compile-time constant, one 64-bit add with the base
+    return i < 8 ? block_load<int32_t, 64>(kp + (kb * 512 + i * 64)) : block_load<int32_t, 64>(vp + (kb * 1024 + (i - 8) * 64));
+#else
     return i < 8 ? block_load<int32_t, 64>(kp + size_t(kb * 8 + i) * 64) : block_load<int32_t, 64>(vp + size_t(kb * 16 + (i - 8)) * 64);
+#endif
   }
   void operator()(nd_item<1> nit) const SYCL_ESIMD_KERNEL { const id<1> id(nit.get_global_id(0));
+#ifdef SLMST
+    slm_init<LWG * 4096>();
+#endif
     const int NQT = L / 16; const int h = int(id[0]) / NQT; const int qb = int(id[0]) % NQT;
     const int32_t *qp = QBp + (size_t(h) * NQT + qb) * 4 * 128;
     const int32_t *kp = KAp + size_t(h) * (L / 16) * 8 * 64;
@@ -46,11 +53,18 @@ struct FAT {
 #pragma unroll
     for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, 0, i);
     for (int kb = 0; kb < nkb; kb++) {
+#ifdef ADDR2   // A: tile addresses = per-block base pointer (current block, clamped next block) + compile-time offsets; no per-load 64-bit index arithmetic
+      const int32_t *kc = kp + size_t(kb) * 512, *vc = vp + size_t(kb) * 1024; const int32_t *kn = (kb + 1 < nkb) ? kc + 512 : kc, *vn = (kb + 1 < nkb) ? vc + 1024 : vc;
+#endif
       simd<int32_t, 128> S[2]; S[0] = 0; S[1] = 0; simd<int32_t, 128> pB;
       const simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); const simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16);
 #pragma unroll
       for (int i = 0; i < 24; i++) {
+#ifdef ADDR2
+        { const int j = i + NB - 1; const int32_t *kb_ = (j >= 24) ? kn : kc, *vb_ = (j >= 24) ? vn : vc; const int jj = j % 24; ring[j % NB] = jj < 8 ? block_load<int32_t, 64>(kb_ + jj * 64) : block_load<int32_t, 64>(vb_ + (jj - 8) * 64); }
+#else
         { const int j = i + NB - 1; const int kbj = (j >= 24) ? (kb + 1 < nkb ? kb + 1 : kb) : kb; ring[j % NB] = ld(kp, vp, kbj, j % 24); }
+#endif
         if (i < 8) {
           const int t = i & 1, s = i >> 1;
           S[t] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(S[t], qB[s], ring[i % NB]);
@@ -96,6 +110,31 @@ struct FAT {
     const simd<float, 16> ib = 1.0f / l; const simd<float, 128> ibb = ib.template replicate<8>();
     const size_t row0 = size_t(qb) * 16; const simd<uint32_t, 16> qoff = simd<uint32_t, 16>(0, 1) * 0u + simd<uint32_t, 16>(0u);
     simd<uint32_t, 16> offs = (simd<uint32_t, 16>(row0) + simd<uint32_t, 16>(0, 1)) * uint32_t(ldo) * 2u + uint32_t(h * D) * 2u;
+#ifdef NOSTORE   // timing-only ablation: no output write-back except a reduction of Oacc into one scatter (wrong output)
+    { simd<float, 128> acc = Oacc[0] * ibb;
+#pragma unroll
+      for (int j = 1; j < 16; j++) acc += Oacc[j] * ibb;
+      simd<bf16, 32> pk; pk.template select<16, 2>(0) = convert<bf16>(simd<float, 16>(acc.template select<16, 1>(0))); pk.template select<16, 2>(1) = convert<bf16>(simd<float, 16>(acc.template select<16, 1>(16)));
+      scatter<int32_t, 16>(reinterpret_cast<int32_t *>(Ob), offs, pk.template bit_cast_view<int32_t>()); }
+    return;
+#endif
+#ifdef SLMST   // B: transpose O^T -> O through SLM (per-thread 16 queries x 256 B), then 16 contiguous 256 B global block stores
+    { const uint32_t tbase = uint32_t(nit.get_local_id(0)) * 4096u; const simd<uint32_t, 16> n256 = simd<uint32_t, 16>(0, 1) * 256u + tbase;
+#pragma unroll
+      for (int j = 0; j < 16; j++) {
+        simd<float, 128> o = Oacc[j] * ibb;
+#pragma unroll
+        for (int rp = 0; rp < 4; rp++) {
+          simd<bf16, 32> pk; pk.template select<16, 2>(0) = convert<bf16>(simd<float, 16>(o.template select<16, 1>(2 * rp * 16))); pk.template select<16, 2>(1) = convert<bf16>(simd<float, 16>(o.template select<16, 1>((2 * rp + 1) * 16)));
+          slm_scatter<int32_t, 16>(n256 + uint32_t((8 * j + 2 * rp) * 2), pk.template bit_cast_view<int32_t>());
+        }
+      }
+      barrier();
+#pragma unroll
+      for (int n = 0; n < 16; n++) block_store<int32_t, 64>(reinterpret_cast<int32_t *>(Ob) + (row0 + n) * size_t(ldo) / 2 + size_t(h) * 64, slm_block_load<int32_t, 64>(tbase + uint32_t(n) * 256u));
+    }
+    return;
+#endif
 #pragma unroll
     for (int j = 0; j < 16; j++) {
       simd<float, 128> o = Oacc[j] * ibb;

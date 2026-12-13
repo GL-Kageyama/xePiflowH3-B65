@@ -1,0 +1,4 @@
+base: ZTS3FATILi12EE.asm loop BB_3 instr 326 {'mul': 80, 'add': 45, 'mov': 30, 'shl': 29, 'load.ugm': 26, 'dpas': 24, 'sync': 22, 'or': 22, 'mad': 17, 'sel': 14, 'math': 9, 'cmp': 4, 'and': 2, 'jmpi': 2}
+a2: ZTS3FATILi12EE.asm loop BB_3 instr 263 {'mul': 80, 'mov': 34, 'load.ugm': 26, 'add': 24, 'dpas': 24, 'sync': 20, 'mad': 17, 'sel': 15, 'math': 9, 'shl': 6, 'cmp': 4, 'and': 2, 'jmpi': 2}
+a3: ZTS3FATILi12EE.asm loop BB_3 instr 254 {'mul': 80, 'mov': 30, 'load.ugm': 26, 'dpas': 24, 'add': 24, 'mad': 17, 'sync': 14, 'sel': 14, 'math': 9, 'shl': 8, 'cmp': 4, 'and': 2, 'jmpi': 2}
+b1: ZTS3FATILi12EE.asm loop BB_3 instr 254 {'mul': 80, 'mov': 30, 'load.ugm': 26, 'dpas': 24, 'add': 24, 'mad': 17, 'sync': 14, 'sel': 14, 'math': 9, 'shl': 8, 'cmp': 4, 'and': 2, 'jmpi': 2}
