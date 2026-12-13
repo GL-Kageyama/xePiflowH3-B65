@@ -311,3 +311,15 @@ So 57 movs (the row-max gathers and the lane->row broadcasts) disappear, but the
 | FAI2 libxfa10 | 117.5 / 117.9 / 118.1 | 120.4 / 120.6 / 120.8 | 120.0 / 120.5 / 120.6 | 2108 / 2094 / 2089 MHz | 120.1 W (cap 120 W) |
 | FAT NB=12 | 99.9 / 100.3 / 100.5 | 106.9 / 109.4 / 109.4 | 106.8 / 108.1 / 109.0 | 1836 / 1802 / 1792 MHz | 120.3 W |
 => −11.5…−13.7 ms per call (−9.6…−11.4 %) at the cap even though the clock is ~15 % lower (FAT does more useful work per clock; first5 -> last20 grows 6.9-9 ms vs 2.9-3.0 for FAI2). The ratio single-shot/sustained is not carried over from the prefetch experiment: here −12.7 (single) vs −12…−14 (sustained).
+
+### FAT in production (card1 0000:08:00.0, 120 W; config E6+F1+HQ2+F1-DPAS, sparse.cfg {"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1],"NB":4}, seed 6, XFA_LP_ALIGN=32; server restarted per library; run0 = warm-up discarded)
+Enabled only by server env `XFAT_LIB=$REPO/xfa/libfat.so XFAT_NB=12` (xfa_attn.py gate; unset = old FAI2 path unchanged; deployed copy in /data/xepiflow/ComfyUI/custom_nodes/xfa_attn.py).
+| block | [denoise] s (runs 1-3) | hash |
+|---|---|---|
+| FAT A1 | 25.07 / 25.25 / 25.26 | 64c56a2b |
+| FAI2 B1 | 26.03 / 26.37 / 26.39 | 5b341e45 |
+| FAT A2 | 24.93 / 25.25 / 25.24 | 64c56a2b |
+| FAI2 B2 | 25.99 / 26.39 / 26.35 | 5b341e45 |
+=> mean FAT 25.17 s vs FAI2 26.25 s: **−1.09 s (−4.1 %)** at 120 W; 0 xfa errors; libfat.so mapped in the server (preflight); the hash differs from FAI2 (different fp32 l-sum order) and is deterministic (64c56a2b in 8/8 runs). Expected from sustained kernel numbers: 98 calls x ~12 ms = ~1.2 s; observed 1.09 s.
+**Quality gate v2 (pre-registered rule unchanged: PASS iff mean over seeds of [LPIPS(approx,dense_a) − LPIPS(XGOFF,dense_a)] ≤ 0.02), seeds 6-9, preflight run proved libfat.so mapped and hash ≠ FAI2:** E6_FAT12 per-seed [−0.016, +0.025, −0.007, +0.007], **mean +0.0023 (SE 0.009), dPSNR −0.3 dB → PASS (n=4)**; same-seed reference E6_F1HQ2on (FAI2) mean −0.0123 (SE 0.005). Gate denoise times 25.24/25.28/25.25/25.31 s. Caveats: n=4 not 8; the equivalence floor itself is large (LPIPS 0.154, 23.3 dB) because tiny numeric changes are amplified by the 2-step sampler; the kernel-level change is 1e-4 relL2 vs FAI2.
+Restore point: production env without XFAT_LIB reproduces the previous quality-passing FAI2 configuration (hash 5b341e45).
