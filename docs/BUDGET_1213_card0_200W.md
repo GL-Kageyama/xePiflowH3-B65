@@ -1,0 +1,46 @@
+# Time budget of the FAT production run, card0 0000:03:00.0, 200 W (2026-12-13)
+Trace: PROF=1 PROF_RUN=2 PROF_STACK=1 PROF_TRACE=1 (CPU+XPU profiler, shapes+stacks), server restart.sh default (FAT, XFAT_NB=12), seed 6, same config as pf_e2e.sh. Runs of the same server: run0 26.76 s (warm-up, not used), run1 (profiled) , run2 (unprofiled, same server) **20.67 s** (baseline 20.60 s, n=6). Files: /data/xepiflow/prof_trace.json (card0), prof.txt, prof_stack.txt (the card1/120 W traces were renamed *_1212_card1*). Scripts: bench/c0_budget.py (window), bench/c0_classify.py (classes, FLOP, bytes), bench/trace_other_win.py (call sites, window-restricted).
+
+## Window and overheads (what is counted, what is not)
+- Window = first F1 kernel (start of the first block of the first predict_noise) to the last kernel before the 295 ms gap that ends the sample. Events before it (22 938 events, 0.446 s device time) are the load-phase prepack self-check (outside [denoise]; excluded).
+- Device time in window: sum of kernel durations 20.176 s; union (overlapping events counted once) 20.095 s => **0.081 s is concurrent (copy engine under compute), not double counted below by using the union only in this sentence; the class table uses sums, so it over-counts by ≤0.08 s (0.4 %)**.
+- Profiled device timeline span 20.47 s: idle between kernels 0.38 s (1.8 %). Unprofiled wall 20.67 s: the profiled span is within 1 % of it, i.e. the profiler (CPU+XPU+shapes+stacks) does not lengthen the device timeline measurably (the GPU runs behind the host, host ≥ not the bottleneck). The only profiler cost is outside the window (the profiled call took 143 s wall incl. profiler start/stop/analysis; not used).
+- => **CPU/GPU synchronisation + host gaps ≤ 0.57 s of 20.67 s (2.8 %): upper bound on any host-side saving. Nothing here is sync-bound.** The 70 D2H copies (0.214 s) are the visible sync points.
+
+## Budget by class (device time inside the window; n = kernel launches; FLOP/bytes from traced shapes; elementwise bytes assume bf16 = 見積もり)
+| class | s | % | n | work | effective | bound | omit-completely bound | realistic (見積もり) |
+|---|---|---|---|---|---|---|---|---|
+| Attention FAT (98 calls, 81.0 ms mean) | 7.935 | 39.3 | 98 | 6.88 TFLOP-eq/call (QK int8 3.44 + PV bf16 3.44) = 674 T | 85 TOPS-eq; ideal at peak 52.6 ms (QK 17.5 + PV 35) => 65 % of peak | compute (XMX + softmax ALU); ABL5/NOSTORE ablations: not store-bound | 7.9 | −0.5…−1.0 (kernel work so far: PIPE, LWG, SLM, ADDR all ≤0.1 s) |
+| XG GEMM qkv/fc1 (int8) | 5.287 | 26.2 | 272 | 836 T | 158 TOPS (qkv 160, fc1 165 on the large calls) vs 197 peak = 80 % | compute (0.04 TB/s of 0.456) | 5.3 | −0.5…−0.9 (ideal at 197 TOPS 4.24 s) |
+| gemm_kernel (_int_mm out_proj/fc2, small, bf16 mm) | 2.359 | 11.7 | 2 697 | 328 T | 139 TOPS (large shapes 170-178) | compute | 2.4 | −0.2…−0.4 (earlier XG-for-out/fc2 test: no gain) |
+| Quant + Hadamard (HQ2, F1) | 0.672 | 3.3 | 2 760 | – | – | latency/bandwidth mix | 0.7 | −0.1 |
+| Attention pack q/k/v | 0.591 | 2.9 | 294 | read 3x222 MB, write packed | ≈ 4.8 ms/call | bandwidth | 0.59 | −0.3 (fuse into rope/qkv epilogue) |
+| Elementwise swiglu (silu, mul_) | 0.577 | 2.9 | 282 | ≈220 GB | ≈380 GB/s = 84 % of 456 | bandwidth | 0.58 | −0.35…−0.45 (fuse into fc1 epilogue / HQ2 prologue) |
+| Other elementwise/reduce | 0.456 | 2.3 | 9 245 | 40 GB | 88 GB/s, 49 µs mean | launch/latency | 0.46 | −0.2 |
+| Norm + RoPE (_k2, rms) | 0.427 | 2.1 | 339 | 8 GB | 19 GB/s | latency (1.26 ms/call) | 0.43 | −0.1 |
+| cat/index/gather | 0.385 | 1.9 | 1 964 | (shape-based bytes unreliable: 509 GB/s > peak) | – | bandwidth/launch | 0.39 | −0.2 |
+| int8 dequant epilogue (_epilogue) | 0.365 | 1.8 | 2 320 | – | 157 µs/call | bandwidth | 0.37 | −0.3 (absorb in GEMM) |
+| micro_sdpa (Sol/DWD decoder) | 0.353 | 1.7 | 450 | small shapes | – | latency | 0.35 | −0.1 |
+| modulate/gate addcmul | 0.311 | 1.5 | 1 050 | 102 GB | 330 GB/s | bandwidth | 0.31 | −0.2 (fuse) |
+| copy_ dtype/layout | 0.230 | 1.1 | 3 419 | 58 GB | 250 GB/s | bandwidth/launch | 0.23 | −0.15 |
+| D2H copy (sync points) | 0.214 | 1.1 | 70 | – | 3 ms mean | **sync** | 0.21 | −0.2 |
+| H2D/D2D memcpy | 0.014 | 0.1 | 790 | | | | 0.01 | 0 |
+| sum of device durations | 20.176 | | | | | | | |
+| host gaps / not device-busy (20.67 − 20.095) | ≈0.57 | 2.8 | | | | sync/host | 0.57 | −0.2 |
+
+Call sites of the non-GEMM/attention time in the window (1.97 s attributed, bench/trace_other_win.py): swiglu `apply_input_act` mul_/silu 0.28+0.20+0.05+0.04 s; `uncast_bias_weight` copy_ 0.22 s (375 copies; weight-cast machinery still present in the window); `_mod_row` addcmul_ 0.21 s; rope for the Sol/DWD decoder `_rms_rope1` (copy/mul/cat/mean/pow/addcmul) ≈0.45 s; `refine@sol_h3` ≈0.13 s; rope_freqs cat 0.06 s.
+
+## Time budget for the remaining −6.0 s (20.60 -> 14.6 s)
+Lossless / equivalence-only items (numerics differ only in rounding; gate v2 reruns once for the final stack): realistic sum of the column above ≈ −2.5 s (optimistic −3.8 s): attention kernel −0.5…−1.0, XG/_int_mm −0.7…−1.3, fusions (pack, swiglu, epilogue/dequant, modulate, rope, copies, D2H) −1.5…−2.0 — every item needs its own kernel work, each is 0.1…0.5 s, i.e. at or below the E2E resolution (±0.15 s) individually.
+=> 14.6 s is NOT reachable by lossless kernel work alone: ≥ 2.2 s must come from reducing the computation itself.
+
+## The five compute-reduction hypotheses against the evidence (this session's measurements marked *)
+1. **Adaptive attention sparsification** (attention = 8.9 s incl. pack/decoder). Prior gate v2 results (E6 stack): E7 (step 2 sparse rho 0.4) +0.0282 (SE 0.019, n=8, FAIL by 0.4 SE), E8 (0.6/0.4) +0.1229 FAIL; speed of E7 vs E6 −1.8 s. Only this lever has a plausible 2-2.5 s. Being retested on the FAT stack in this session (see results appended below).
+2. **Inter-step reuse** (PiFlow has 2 steps): *measured relL2 between step-0 and step-1 q/k/v of the same block, 5 blocks (s0_/s1_ captures, S=15491): q 0.57-0.93, k 0.56-0.83, v 0.66-1.39 => step-1 tensors are NOT close to step-0 ones; reuse of K/V, scores or block outputs has no basis. Rejected, not implemented.
+3. **Layer/step-wise INT4/INT8**: existing results (W4_PLAN Results 2-5): W4A4 layer error 0.06-0.35 (budget ≈0.03), W8A4 with the best scheme 0.04-0.2, only W4A8-GPTQ reaches 0.012-0.055 but there is no s4xs8 DPAS (no compute saving), K-split f=0.1 on qkv only saves ≈0.15 s. INT8-PV (attention) failed gate v2 (+0.028/+0.032). Not repeated.
+4. **MLP activation sparsity**: *measured on real fc2 inputs (blocks 2/25/47, 2048 rows x 14336, raw basis): dropping the lowest-energy tiles of 256 channels x {1, 32, 128} rows gives activation error 0.14-0.29 at 10 % dropped and 0.25-0.42 at 20 % (per-token 1 x 256 tiles are the best case and are not DPAS-friendly). Budget ≈ 0.03 => rejected by ~5-10x.
+5. **Removing inter-kernel data movement**: the whole movement/elementwise/epilogue/launch cluster is 3.2 s (16 %); realistic removal ≈ −1.5…−2.0 s (table). Lossless; this is the largest safe item.
+
+## Result of the E7-on-FAT retest (card0 0000:03:00.0, 200 W) and a GPU fault — STOPPED at the fault
+Config E7 = {"dense_blocks":[0],"step_cfg":{"0":{"mode":"xfa"},"1":{"mode":"xfa_sparse","rho":0.4}}} on the FAT stack (libfat.so mapped, hash 30ceebc7 != dense FAT 64c56a2b, 0 xfa errors). Completed before the fault: preflight run 22.66 s, seed 6 **21.65 s** (dense FAT baseline 20.60 s) => the existing sparse path (xfa_sparse2 + FAS kernel of the FAI2 lineage + selection staging) is **0.9-1.1 s SLOWER than dense FAT**; its earlier −1.8 s gain was measured against the slower FAI2 dense kernel. Hypothesis 1 therefore needs a FAT-based sparse kernel to have any speed value, and its quality status is unchanged (E7 +0.0282 n=8 FAIL, E8 FAIL). No gate score was produced (seed 7 job never completed).
+**03:37:06 UTC card0: "Engine memory CAT error [18] class=ccs guc_id=9" + 862 "Fault response: Unsuccessful -ENOENT" lines, devcoredump created** during the seed-7 generation of that gate (the server then hung; client + gate scripts were SIGTERMed by me, the server was NOT touched, no SIGKILL, no reset/rebind). Evidence: /data/xepiflow/quarantine/evidence_*_card0_E7FAT_seed7/ (kernel log, logs; devcoredump not readable by this user). Results overlapping the window are invalid by the standing rule; seed 6 + preflight were completed before it. Cause not identified: the job was running the sparse config for the first time on this stack, but a fault in the sparse kernel is a hypothesis, not a finding.
