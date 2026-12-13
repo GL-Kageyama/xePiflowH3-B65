@@ -1,0 +1,10 @@
+{
+ "lib": "xfa/libfat.so",
+ "md5_12": "8b630c36efe0",
+ "NB": 12,
+ "build": "icpx -fsycl -O2 -std=c++20 -fPIC -shared -fsycl-targets=spir64_gen -Xsycl-target-backend=spir64_gen \"-device bmg -options -ze-opt-large-register-file\" xfa/fat_lib.cpp -o xfa/libfat.so (no -D macros; LWG=8 default; oneAPI from /opt/intel/oneapi/setvars.sh)",
+ "source_commit": "1b997f5 (xfa/fat_lib.cpp unchanged since)",
+ "tested_env": "XFAT_LIB=/home/shi3z/xepiflow/xfa/libfat.so XFAT_NB=12 XFA_LIB=xfa/libxfa10.so XFA_LP_ALIGN=32 XG_LIB=xfa/libxg.so XF1_LIB=XHQ_LIB=xfa/libf1v2.so XPU_INT8=1 SPARSE_ATTN=1 MLP_CHUNK=4096 MLP_CHUNK_RT=1 F1_BLOCK=1 --cache-none",
+ "deployed_python": "custom_nodes/xfa_attn.py (xfa_attention_T; copied to /data/xepiflow/ComfyUI/custom_nodes)",
+ "rollback": "XFAT_OFF=1 ./restart.sh (or unset XFAT_LIB); previous hash 5b341e45"
+}
