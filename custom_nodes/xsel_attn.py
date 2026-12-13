@@ -18,8 +18,10 @@ def _libs():
 def calibrate(q, k, step, blk):
     key = (step, blk); H = q.shape[1]
     if key not in _mom: _mom[key] = [torch.zeros(H, 128, 128, dtype=torch.float32, device=q.device), torch.zeros(H, 128, 128, dtype=torch.float32, device=q.device), 0]
-    m = _mom[key]; qf = q[0].float(); kf = k[0].float()   # [H,S,128]
-    m[0] += torch.bmm(qf.transpose(1, 2), qf); m[1] += torch.bmm(kf.transpose(1, 2), kf); m[2] += q.shape[2]
+    m = _mom[key]
+    for s0 in range(0, q.shape[2], 2048):   # chunked: the 24 GB card is nearly full, no full-size fp32 copies
+        qf = q[0, :, s0:s0 + 2048].float(); kf = k[0, :, s0:s0 + 2048].float(); m[0] += torch.bmm(qf.transpose(1, 2), qf); m[1] += torch.bmm(kf.transpose(1, 2), kf)
+    m[2] += q.shape[2]
     os.makedirs(XSEL_DIR, exist_ok=True); torch.save({"Sq": m[0].cpu(), "Sk": m[1].cpu(), "n": m[2]}, f"{XSEL_DIR}/mom_{step}_{blk}.pt")
 def _packT(Pm, dev): return Pm.to(dev).view(Pm.shape[0], 8, 8, 2, 4, 8).permute(0, 4, 1, 5, 2, 3).contiguous().to(torch.bfloat16).view(torch.int32).contiguous()
 def _proj(step, blk, dev):

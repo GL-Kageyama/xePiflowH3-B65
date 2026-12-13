@@ -1,0 +1,4 @@
+# Restore the best known production configuration (saved 2026-12-13 before the xsel E2E work)
+Files + md5: /data/xepiflow/best_1213/ (MANIFEST.md5): libfat.so (FAT, md5 8b630c36efe0..), libxg.so (INT8 GEMM), libxfa10.so, libf1v2.so, all *.cfg, and the pre-xsel sparse_xpu.py (git 456fb44).
+Restore: copy the libs back to xfa/, the cfgs to /data/xepiflow/, `git checkout 456fb44 -- custom_nodes/sparse_xpu.py` (xsel modes are inactive by default anyway), then
+`MLP_CHUNK=4096 MLP_CHUNK_RT=1 MEMWATCH=1 XG_LIB=$PWD/xfa/libxg.so ONEAPI_DEVICE_SELECTOR=level_zero:<0|1> XPU_INT8=1 SPARSE_ATTN=1 XFA_LIB=$PWD/xfa/libxfa10.so COMFY_ARGS=--cache-none F1_BLOCK=1 XF1_LIB=$PWD/xfa/libf1v2.so XHQ_LIB=$PWD/xfa/libf1v2.so ./restart.sh` (FAT is the default attention; XFAT_OFF=1 for the old FAI2). sparse.cfg for the dense FAT baseline: {"dense_blocks":[0],"mode":"xfa","sparse_steps":[0,1],"NB":4}; baselines 20.60 s card0/200 W, ~25.2 s card1/120 W.
