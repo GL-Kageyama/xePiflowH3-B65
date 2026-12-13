@@ -1,0 +1,16 @@
+m=32 exact  fp32  topf : 0.0443  0.499
+m=32 exact  fp32  hist : 0.0406  0.561
+m=32 exact  fp16  topf : 0.0444  0.499
+m=32 exact  fp16  hist : 0.0406  0.561
+m=32 max    fp32  topf : 0.0463  0.499
+m=32 max    fp32  hist : 0.0424  0.560
+m=32 sub4   fp32  topf : 0.0447  0.499
+m=32 sub4   fp32  hist : 0.0408  0.561
+m=16 exact  fp32  topf : 0.0528  0.499
+m=16 exact  fp32  hist : 0.0486  0.561
+m=16 exact  fp16  topf : 0.0528  0.499
+m=16 exact  fp16  hist : 0.0486  0.561
+m=16 max    fp32  topf : 0.0548  0.499
+m=16 max    fp32  hist : 0.0506  0.560
+m=16 sub4   fp32  topf : 0.0531  0.499
+m=16 sub4   fp32  hist : 0.0489  0.562
