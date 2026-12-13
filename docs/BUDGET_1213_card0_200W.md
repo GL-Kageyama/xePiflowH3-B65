@@ -67,3 +67,29 @@ card0 recovery check: NOT recovered — the server from the E7 gate (pid 1318024
 | sampled m=32 (25 % of QK work) top-f | 0.75 / 0.50 / 0.25 | 0.018 / 0.047 / 0.114 |
 | sampled m=32 top-p δ=0.005 / 0.02 / 0.05 | 0.70 / 0.54 / 0.41 | 0.012 / 0.030 / 0.061 |
 Reading (this data only): even the exact-mass oracle at this granularity needs keep ≈0.55 for relL2 0.019; the cheap estimators lose a factor 1.5-3 in error at equal keep; the estimator, not the kernel, is the bottleneck. Per-head spread is large (earlier sparse_alloc.json: p10 head error ≈0.00-0.02 at rho 0.4 vs median 0.06-0.15), so head-adaptive keep is the lever. Whether a given relL2 passes gate v2 is NOT known (E7 FAS rho 0.4: median relL2 0.04-0.15, gate +0.0282 FAIL at n=8).
+
+## 2026-12-13 offline granularity / selector studies (card1 0000:08:00.0, fp32 torch, 10 captured (step,block) files x 6-8 heads, ONE generation (seed 6); no kernel change, no server; files docs/sp_gran_1213.txt, docs/sp_proj_1213.txt; scripts bench/sp_gran.py, sp_gran_eval.py, sp_proj.py)
+**Oracle keep fraction at equal error vs query-group size QG and KV tile KT** (exact block mass, smallest set covering 1-delta; upper bound for any selector; 60 head-samples; mean keep at attention relL2 <= 0.01 / 0.02 / 0.04):
+| QG \ KT=16 | 0.01 | 0.02 | 0.04 | KT=32 @0.02 | KT=64 @0.02 |
+|---|---|---|---|---|---|
+| 128 | 0.660 | 0.565 | 0.450 | 0.595 | 0.621 |
+| 64 | 0.621 | 0.524 | 0.412 | 0.556 | 0.584 |
+| 32 | 0.595 | 0.498 | 0.385 | 0.531 | 0.560 |
+| 16 | 0.564 | 0.468 | 0.359 | 0.506 | 0.537 |
+| 8 | 0.523 | 0.430 | 0.326 | 0.475 | 0.507 |
+=> shrinking QG 128 -> 8 lowers the oracle keep at relL2 0.02 from 0.565 to 0.430 (−24 % relative, −0.135 absolute); larger KV tiles are worse (16 -> 64: +0.056). No granularity gives a large step: the "union of KV tiles grows with the Q group" effect exists but is moderate; the oracle itself needs keep ≈ 0.43-0.57 for 0.02 error. Out_proj view (head contribution / ||Y_total||, same grid): keep for 0.005 is 0.395 (QG128,KT16) ... 0.276 (QG8,KT16); NB per-head contributions of different heads add roughly in quadrature (56 heads: x ~7.5 if all heads are sparsified at the same level). Per file (QG128/KT16, 0.02): 0.42 (s1_b2) ... 0.79 (s0_b40 first run)/0.66 (s1_b40): block 40 is the least sparse, block 2 the most. Residual-stream error NOT evaluated (hidden states/gates were not captured). Even/odd query-group parity: relL2 0.0235 vs 0.0246 (a consistency check only; NOT a seed split — a seed split needs captures from a second generation).
+**Low-dimensional selector (QG128, KT16, top-p delta 0.02 on estimated mass; m strided sampled queries per group; selector cost = m/128 * d/128 of the dense QK work):**
+| estimator | keep | mean relL2 (p90) | cost |
+|---|---|---|---|
+| oracle (reference) | 0.55 | 0.019 | exact P |
+| PCA(K) d=128, m=32 | 0.540 | 0.030 (0.057) | 25 % |
+| PCA d=64, m=32 | 0.588 | 0.027 (0.039) | 12.5 % |
+| PCA d=32, m=32 | 0.626 | 0.035 (0.049) | 6.3 % |
+| PCA d=16, m=32 | 0.685 | 0.037 (0.066) | 3.1 % |
+| PCA d=8, m=32 | 0.757 | 0.047 (0.112) | 1.6 % |
+| PCA d=64, m=8 | 0.550 | 0.055 (0.103) | 3.1 % |
+| random proj d=64, m=32 | 0.507 | 0.075 (0.115) | 12.5 % |
+| top-variance channels d=64, m=32 | 0.263 | 0.190 (0.478) | 12.5 % |
+(Random / channel selectors under-estimate mass and stop early at the same delta; at equal error they would need far more keep than PCA — PCA dominates in this data, d=64 loses nothing vs d=128, d<=16 degrades; random d<=16 and channels are unusable.)
+**Back-of-envelope, NOT a measurement:** PCA d=64, m=32: keep 0.59 + selector ~12.5 % of the QK third of the attention (~4 %) => attention ≈ 0.63 x dense => ≈ −30 ms x 98 calls ≈ −2.9 s (120 W units from the micro-benchmark proportionality; not measured at 200 W, projection / mask / PCA-basis / list-build cost not yet measured), at relL2 ≈ 0.027 (3.6x the dense INT8 kernel's 0.0075; the earlier E7 FAS runs had median 0.04-0.15 and FAILED gate v2 at +0.0282). With the −2.5 s lossless estimate that is ≈ 15.2 s: still above 14.6 s and with unknown gate outcome.
+**Blocked / not done:** full-layer/step capture and per-(layer, head, step) Pareto + budget optimisation need a server run (the hung card0 server still occupies the single-server slot; stopping it was not authorised by the answer given) ; seed-separated calibration/evaluation; residual-stream error; fusion/data-movement E2E; selector fusion into FAT; skipping the packing of unused KV tiles.
