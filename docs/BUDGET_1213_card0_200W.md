@@ -183,3 +183,7 @@ Reading: at equal exp cost the two-stage rule is only ~0.0035 better than fixed 
 ### pack rewrite (card1/120 W, kernel-only, bit-compared against the production pack on s0_b10)
 - `-DPVT2` (thread per (head, 16-key block), 16 contiguous 256 B row loads, register transpose, contiguous 4 KB store): pack_vt 2.45 -> 1.29 ms, output **bit-identical** (VT compared word by word); whole xfat_pack 4.73 -> 3.57 ms (-1.16 ms/call ≈ -0.1 s E2E at 200 W, ESTIMATE). Not rebuilt into the production libfat.so (needs md5 change + gate/E2E decision).
 - `-DPQK2` (ESIMD thread-per-row qb/ka): REJECTED: 6.5 ms each (5x slower, per-row scalar reductions) and not bit-identical (scales differ) -> do not use.
+
+### m=8 lane-packing (two groups per 16-lane set): decided not to build (analysis from measured numbers)
+Selector kernel m=16 = ~3.5 ms (120 W); packing two groups' 8 queries each into one lane set would halve it (~1.8 ms, -1.7 ms/call = -2.7 % of the 63.5 ms chain). CPU error at f=0.5: m=8 0.0639-0.067 vs m=16 0.0530 (+0.011..0.014). Spending the same 1.7 ms on keep instead (0.5 -> ~0.527 on the sparse attention slope, 0.9 ms per +0.01 keep... ) lowers the error by ~0.004-0.005. Net: m=8 saves 2.7 % time for +0.011 relL2; not a good trade at the error levels that matter, so m=16/32 stay.
+The sparse FAT call itself (45 ms at keep 0.507 vs ~102 ms dense) already scales slightly better than linear in keep; remaining speed-ups now need keep to drop, i.e. selection quality / per-layer allocation / gate, which need the model server.
