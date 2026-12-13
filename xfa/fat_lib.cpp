@@ -321,6 +321,11 @@ void xfat_pack(void *qptr, const void *q_, const void *k_, const void *v_, long 
   queue &q = *reinterpret_cast<queue *>(qptr);
   pack_qb(q, (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)QB, (float *)sq, mul); pack_ka(q, (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)KA, (float *)sk, (float *)bk); pack_vt(q, (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)VT);
 }
+#ifdef PACKPARTS   // bench only: the three pack kernels separately
+void xfat_pack_qb(void *qptr, const void *q_, long srow, int H, int Lv, int Lp, void *QB, void *sq, float mul) { pack_qb(*reinterpret_cast<queue *>(qptr), (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)QB, (float *)sq, mul); }
+void xfat_pack_ka(void *qptr, const void *k_, long srow, int H, int Lv, int Lp, void *KA, void *sk, void *bk) { pack_ka(*reinterpret_cast<queue *>(qptr), (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)KA, (float *)sk, (float *)bk); }
+void xfat_pack_vt(void *qptr, const void *v_, long srow, int H, int Lv, int Lp, void *VT) { pack_vt(*reinterpret_cast<queue *>(qptr), (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)VT); }
+#endif
 void xfat_attn(void *qptr, const void *QB, const void *KA, const void *VT, const void *sq, const void *sk, const void *bk, void *Ob, int H, int Lp, int NB) {
   queue &q = *reinterpret_cast<queue *>(qptr); size_t th = size_t(H) * (Lp / 16); if (th % LWG || Lp % 16 || (PIPE_ON && Lp % 32)) { fprintf(stderr, "xfat: threads %% LWG or Lp %% 16\n"); return; }
 #define RT(N) if (NB == N) { q.parallel_for(nd_range<1>(range<1>(th), range<1>(LWG)), FAT<N>{(const int32_t *)QB, (const int32_t *)KA, (const int32_t *)VT, (const float *)sq, (const float *)sk, (const float *)bk, (bf16 *)Ob, Lp, H * D}); return; }

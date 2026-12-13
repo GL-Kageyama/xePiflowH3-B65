@@ -175,3 +175,7 @@ Stage 1 = 8 sampled queries; top `ck` of tiles confident-keep, bottom `cd` confi
 | 2-stage ck=cd=0.35 | 0.0515 | 0.475 | 0.042 |
 | 2-stage ck=0.2, cd=0.4 | 0.0551 | 0.55 | 0.062 |
 Reading: at equal exp cost the two-stage rule is only ~0.0035 better than fixed m (0.0495 @0.55 vs 0.0530 @0.50), and it would add a second, irregular pass (re-scoring only the uncertain tiles, list-driven) to a kernel that is already issue-bound; the stage-1 confident-drop set loses 2-4 % of the oracle tiles. NOT adopted; a better lever is the non-uniform keep per layer/head (docs/sp_alloc_1213.txt: -0.07..-0.10 keep at equal error energy) and the cost of the selector is already ~5 ms/call at 120 W.
+
+### Pack split and adaptive top-p (2026-12-13, after the selector)
+- Pack parts (card1/120 W, s0_b10, kernel-only, `bench/pack_parts.py`, lib built with -DPACKPARTS): pack_qb 1.04 ms, pack_ka 1.25 ms, pack_vt 2.45 ms (sum 4.72 ms). Bandwidth bound for qb/ka ~0.6 ms, vt ~1.0 ms (reads 222 MB each, vt also writes 222 MB): potential ~2 ms/call (~0.18 s E2E at 200 W, ESTIMATE), mostly pack_vt (scalar 2-byte strided reads, one thread per (h,kb,j)). Not implemented.
+- Adaptive top-p on the selector mass (CPU, docs/sp_phase1e_1213.txt, 40 head-samples, same-generation split): at equal mean keep it is NOT better than fixed-f (m=16: top-p 0.409 keep -> 0.0752 vs fixed 0.4 -> 0.0747; top-p 0.300 keep -> 0.1249 vs fixed 0.3 -> 0.1079). With a per-group variable list length it would also add load imbalance. Not adopted; fixed count threshold stays.
