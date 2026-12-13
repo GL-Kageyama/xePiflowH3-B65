@@ -277,6 +277,39 @@ struct FAT {
   }
 };
 // ---------------- packing (plain SYCL) ----------------
+#ifdef PQK2   // thread per row (ESIMD): one 256 B row load, vector abs-max / quantise (rndne), 32 packed dwords
+static inline simd<int32_t, 32> quant_row(const bf16 *p, bool valid, float &sc) {
+  simd<float, 128> v; if (valid) v = convert<float>(block_load<bf16, 128>(p)); else v = 0.f;
+  simd<float, 64> a64 = max(simd<float, 64>(abs(v).template select<64, 1>(0)), simd<float, 64>(abs(v).template select<64, 1>(64)));
+  simd<float, 32> a32 = max(simd<float, 32>(a64.template select<32, 1>(0)), simd<float, 32>(a64.template select<32, 1>(32)));
+  simd<float, 16> a16 = max(simd<float, 16>(a32.template select<16, 1>(0)), simd<float, 16>(a32.template select<16, 1>(16)));
+  float mx = 0.f;
+#pragma unroll
+  for (int i = 0; i < 16; i++) { const float t_ = float(a16[i]); mx = mx > t_ ? mx : t_; }
+  float s = mx / 127.f; if (s == 0.f) s = 1.f; const float inv = 1.f / s; sc = s;
+  simd<int32_t, 128> qi = convert<int32_t>(simd<float, 128>(simd<float, 128>(v * inv + 12582912.f) - 12582912.f)); simd<int8_t, 128> q8 = convert<int8_t>(qi);
+  return q8.template bit_cast_view<int32_t>();
+}
+static void pack_qb(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *QB, float *sq, float mul) {
+  const size_t n = size_t(H) * Lp;
+  q.parallel_for(nd_range<1>(range<1>((n + 7) / 8 * 8), range<1>(8)), [=](nd_item<1> it) SYCL_ESIMD_KERNEL { size_t gi = it.get_global_id(0); if (gi >= n) return;
+    const int h = int(gi / Lp), row = int(gi % Lp); const int kb = row / 16, nn = row % 16; float s;
+    simd<int32_t, 32> w = quant_row(x + size_t(row) * srow + h * D, row < Lv, s); sq[gi] = s * mul;
+    simd<uint32_t, 32> off; for (int s4 = 0; s4 < 4; s4++) for (int dw = 0; dw < 8; dw++) off[s4 * 8 + dw] = uint32_t(s4 * 128 + dw * 16 + nn);
+    scatter<int32_t, 32>(QB + (size_t(h) * (Lp / 16) + kb) * 512, off * 4u, w);
+  });
+}
+static void pack_ka(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *KA, float *sk, float *bk) {
+  const size_t n = size_t(H) * Lp;
+  q.parallel_for(nd_range<1>(range<1>((n + 7) / 8 * 8), range<1>(8)), [=](nd_item<1> it) SYCL_ESIMD_KERNEL { size_t gi = it.get_global_id(0); if (gi >= n) return;
+    const int h = int(gi / Lp), row = int(gi % Lp); const int kb = row / 16, t = (row / 8) & 1, r = row % 8; float s;
+    simd<int32_t, 32> w = quant_row(x + size_t(row) * srow + h * D, row < Lv, s); sk[gi] = s; if (h == 0) bk[row] = row < Lv ? 0.f : -1e30f;
+    int32_t *o = KA + (size_t(h) * (Lp / 16) + kb) * 512;
+#pragma unroll
+    for (int s4 = 0; s4 < 4; s4++) block_store<int32_t, 8>(o + (s4 * 2 + t) * 64 + r * 8, w.template select<8, 1>(s4 * 8));
+  });
+}
+#else
 static void pack_qb(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *QB, float *sq, float mul) {
   q.parallel_for(nd_range<1>(range<1>((size_t(H) * Lp + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= size_t(H) * Lp) return;
     int h = int(gi / Lp), row = int(gi % Lp); const int kb = row / 16, n = row % 16;
@@ -299,6 +332,27 @@ static void pack_ka(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, i
       KA[((size_t(h) * (Lp / 16) + kb) * 8 + (s4 * 2 + t)) * 64 + r * 8 + dw] = int32_t(w); }
   });
 }
+#endif
+#ifdef PVT2   // thread per (h, 16-key block): 16 contiguous 256 B row loads, register transpose, one contiguous 4 KB tile store
+static void pack_vt(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *VT) {
+  const size_t n = size_t(H) * (Lp / 16);
+  q.parallel_for(nd_range<1>(range<1>((n + 7) / 8 * 8), range<1>(8)), [=](nd_item<1> it) SYCL_ESIMD_KERNEL { size_t gi = it.get_global_id(0); if (gi >= n) return;
+    const int kb = int(gi % (Lp / 16)); const int h = int(gi / (Lp / 16));
+    simd<bf16, 128> R[16];
+#pragma unroll
+    for (int r = 0; r < 16; r++) { const int key = kb * 16 + r; if (key < Lv) R[r] = block_load<bf16, 128>(x + size_t(key) * srow + h * D); else R[r] = bf16(0.f); }
+    simd<int32_t, 1024> O;
+#pragma unroll
+    for (int dw = 0; dw < 8; dw++) {
+      simd<bf16, 256> t; t.template select<128, 2>(0) = R[2 * dw]; t.template select<128, 2>(1) = R[2 * dw + 1];
+      O.template select<128, 8>(dw) = t.template bit_cast_view<int32_t>();
+    }
+    int32_t *o = VT + gi * 1024;
+#pragma unroll
+    for (int c = 0; c < 8; c++) block_store<int32_t, 128>(o + c * 128, O.template select<128, 1>(c * 128));
+  });
+}
+#else
 static void pack_vt(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, int32_t *VT) {
   const size_t n = size_t(H) * (Lp / 16) * 16;
   q.parallel_for(nd_range<1>(range<1>((n + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { size_t gi = it.get_global_id(0); if (gi >= n) return;   // item = (h, kb, j)
@@ -308,6 +362,7 @@ static void pack_vt(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, i
       VT[((size_t(h) * (Lp / 16) + kb) * 16 + j) * 64 + r * 8 + dw] = int32_t(uint32_t(sycl::bit_cast<uint16_t>(a)) | (uint32_t(sycl::bit_cast<uint16_t>(b)) << 16)); }
   });
 }
+#endif
 #ifdef PIPE
 #define PIPE_ON 1
 #else

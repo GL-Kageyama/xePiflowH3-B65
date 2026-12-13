@@ -17,3 +17,8 @@ for nm in ("xfat_pack", "xfat_pack_qb", "xfat_pack_ka", "xfat_pack_vt"):
     call(); torch.xpu.synchronize(); t = time.time()
     for _ in range(10): call()
     torch.xpu.synchronize(); print(f"{nm}: {(time.time()-t)/10*1000:.3f} ms")
+if len(sys.argv) > 2:   # compare all pack outputs with a saved reference (first run: save)
+    torch.xpu.synchronize(); cur = {k_: w[k_].cpu() for k_ in ("QB", "KA", "VT", "sq", "sk", "bk")}
+    if sys.argv[2] == "save": torch.save(cur, "/tmp/pack_ref.pt"); print("saved")
+    else:
+        ref = torch.load("/tmp/pack_ref.pt"); print("identical to reference:", {k_: bool((cur[k_] == ref[k_]).all()) for k_ in cur})

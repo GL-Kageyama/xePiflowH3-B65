@@ -179,3 +179,7 @@ Reading: at equal exp cost the two-stage rule is only ~0.0035 better than fixed 
 ### Pack split and adaptive top-p (2026-12-13, after the selector)
 - Pack parts (card1/120 W, s0_b10, kernel-only, `bench/pack_parts.py`, lib built with -DPACKPARTS): pack_qb 1.04 ms, pack_ka 1.25 ms, pack_vt 2.45 ms (sum 4.72 ms). Bandwidth bound for qb/ka ~0.6 ms, vt ~1.0 ms (reads 222 MB each, vt also writes 222 MB): potential ~2 ms/call (~0.18 s E2E at 200 W, ESTIMATE), mostly pack_vt (scalar 2-byte strided reads, one thread per (h,kb,j)). Not implemented.
 - Adaptive top-p on the selector mass (CPU, docs/sp_phase1e_1213.txt, 40 head-samples, same-generation split): at equal mean keep it is NOT better than fixed-f (m=16: top-p 0.409 keep -> 0.0752 vs fixed 0.4 -> 0.0747; top-p 0.300 keep -> 0.1249 vs fixed 0.3 -> 0.1079). With a per-group variable list length it would also add load imbalance. Not adopted; fixed count threshold stays.
+
+### pack rewrite (card1/120 W, kernel-only, bit-compared against the production pack on s0_b10)
+- `-DPVT2` (thread per (head, 16-key block), 16 contiguous 256 B row loads, register transpose, contiguous 4 KB store): pack_vt 2.45 -> 1.29 ms, output **bit-identical** (VT compared word by word); whole xfat_pack 4.73 -> 3.57 ms (-1.16 ms/call ≈ -0.1 s E2E at 200 W, ESTIMATE). Not rebuilt into the production libfat.so (needs md5 change + gate/E2E decision).
+- `-DPQK2` (ESIMD thread-per-row qb/ka): REJECTED: 6.5 ms each (5x slower, per-row scalar reductions) and not bit-identical (scales differ) -> do not use.
