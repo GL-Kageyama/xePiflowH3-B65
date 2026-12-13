@@ -39,6 +39,9 @@ static inline simd<float, 16> EXP2(simd<float, 16> x) { return exp2(x); }
 #ifndef QMAXK
 #define QMAXK 127.f
 #endif
+#ifndef LNIT
+#define LNIT 14
+#endif
 #ifndef QHD
 #define QHD 2
 #endif
@@ -277,17 +280,20 @@ struct LIST {
     const int hg = int(nit.get_global_id(0)); const float *m0 = MASS + size_t(hg) * NH * nkb; const int nch = (nkb0 + 15) / 16;
     simd<float, 16> mxv = 0.f;
     for (int c = 0; c < nch; c++) mxv = max(mxv, ld(m0, c * 16));
-    float lo = 0.f, hi = 0.f;
+    float mxs = 0.f;
 #pragma unroll
-    for (int i = 0; i < 16; i++) hi = hi > float(mxv[i]) ? hi : float(mxv[i]);
-    for (int it = 0; it < 14; it++) {
-      const float mid = 0.5f * (lo + hi); simd<int32_t, 16> acc = 0;
-      for (int c = 0; c < nch; c++) { const simd<float, 16> v = ld(m0, c * 16); const int rem = nkb0 - c * 16; simd<int32_t, 16> one = 1; simd<int32_t, 16> lane(0, 1); acc.merge(acc + one, (v >= mid) & (lane < rem)); }
+    for (int i = 0; i < 16; i++) mxs = mxs > float(mxv[i]) ? mxs : float(mxv[i]);
+    // bisection in the LOG domain: thr = mxs * 2^-t, t in [0, 24] octaves (block masses span many octaves; a linear bisection needs >14 steps); finds the smallest t with #{mass >= thr} >= K
+    float lo = 0.f, hi = 24.f;
+    for (int it = 0; it < LNIT; it++) {
+      const float mid = 0.5f * (lo + hi); const float thr = mxs * sycl::exp2(-mid); simd<int32_t, 16> acc = 0;
+      for (int c = 0; c < nch; c++) { const simd<float, 16> v = ld(m0, c * 16); const int rem = nkb0 - c * 16; simd<int32_t, 16> one = 1; simd<int32_t, 16> lane(0, 1); acc.merge(acc + one, (v >= thr) & (lane < rem)); }
       int cnt = 0;
 #pragma unroll
       for (int i = 0; i < 16; i++) cnt += int(acc[i]);
-      if (cnt >= K) lo = mid; else hi = mid;
+      if (cnt >= K) hi = mid; else lo = mid;
     }
+    lo = mxs * sycl::exp2(-hi);
     int32_t *l = LST + size_t(hg) * maxl; int cn = 0;
     for (int c = 0; c < nch; c++) {
       simd<float, 16> v = ld(m0, c * 16);

@@ -123,3 +123,55 @@ Bilinear d=32 projection (even groups train, odd groups evaluated; same generati
 | 0.5 | 0.0302 | 0.0444 | 0.0443 | 0.0528 | 0.0672 |
 | 0.6 | 0.0190 | 0.0300 | 0.0299 | 0.0373 | 0.0477 |
 => per-row INT8 quantisation of the projected sampled queries and keys costs nothing measurable (0.0443 vs 0.0444): the selector can run on INT8 DPAS. Halving the sampled rows costs about +0.008 (m 32 -> 16) and +0.023 (-> 8) at f=0.5; the exp work of the selector is proportional to m. Reading (error only): f=0.6/m=16 (0.0373) is more accurate than f=0.5/m=32 (0.0443) and halves the selector's exp work; with the unmeasured selector-cost estimate of ~10 ms per 32 rows (200 W) the attention cost per call would be f*81 + 10*m/32 ms: f0.5/m32 ≈ 50 ms, f0.6/m16 ≈ 54 ms, f0.5/m16 ≈ 46 ms (estimate only, selector cost unmeasured). The error budget that gate v2 tolerates is still unknown, so no operating point is chosen.
+
+## 2026-12-13 PM: fused INT8-DPAS tile selector (card1/120 W kernel-only; NO 200 W measurement, NO E2E, NO quality gate)
+Conditions: card1 (0000:08:00.0, 120 W), gpu_guard/flock, capture s0_b10 (H=56, L=15491, nkb=970, 122 groups of 8 blocks), bilinear d=32 projections trained on EVEN query groups of the same capture (not a seed split). All ms below are card1/120 W kernel timings (mean of 10 calls). Dense FAT-sp (keep 100 %) incl. pack = 107.5 ms on the same card.
+Server: the hung card0 server was stopped with bench/safe_stop.sh (SIGTERM) after the human's authorisation. At 12:39:31 UTC (right after the SIGTERM) card0 logged `Engine reset engine_class=bcs guc_id=13` + `Fault response -ENOENT`; card0 is QUARANTINED (/data/xepiflow/quarantine/card0.json, evidence_20261213_1239_card0_server_stop_enginereset); no job was submitted to it. No error on card1 (0000:08:00.0) during any of the runs below.
+
+### Kernels (xfa/sel_lib.cpp, not production)
+- `xsel_mass`: S^T = K·Q^T, ONE int8 DPAS K-step (d=32), 2 DPAS / 16-key block / 16 sampled queries; logits stay in registers. Pass A: per-lane max over an SA-strided block sample (reference only), pass B: normaliser l over an SB-strided sample, pass C: p = exp2(s - (max + log2 l)) (normalisation folded into the exponent: one mad per row), per-block lane sum and a 16-block butterfly lane reduction -> block mass (fp32, 16 contiguous blocks per store). No logits buffer in global memory. Keys are quantised with ONE scale per 16-key block (so the per-row key scale disappears from the inner loop).
+- `xsel_projk` / `xsel_projq`: bilinear projection as bf16 DPAS (32 DPAS per 16 rows), per-block (keys) / per-query (sampled queries) int8 quantisation and the DPAS-ready layout written directly.
+- `xsel_list`: log-domain bisection (8 steps) for the count threshold (no sort), ascending compaction of kept block indices, last block always kept; writes the LST/CNT format of the FAT-native sparse kernel.
+### Correctness
+- SA=SB=1 (exact normaliser): block mass relL2 vs a torch fp32 reference on the same quantised data = 0.0000 (heads 3 and 31). SA=SB=4: mass relL2 0.15-0.25 (normaliser estimate) but the selected tiles overlap 0.96-0.97 with the exact selection; the CPU study (docs/sp_phase1c_1213.txt) shows the output-error cost of the sub-4 normaliser is +0.0004 relL2 (0.0447 vs 0.0443 at m=32, f=0.5), fp16 exp is lossless, a max-only normaliser costs +0.002.
+- Projection kernels: keys relL2 0.0083 vs fp32 projection (same as the unfused torch path), sampled queries 0.0051 vs the torch path.
+### Selector timing (m=16 sampled queries, kernel only, 120 W)
+| step | ms |
+|---|---|
+| first version (256 GRF), m=32 | 12.6 |
+| 128-GRF mode (8 threads/EU instead of 4) m=32 / m=16 | 9.0 / 5.5 |
+| pass A on every 4th block (max is only a reference) m=16 | 4.08 |
+| branch-free fast chunk + K-tile register ring PD=2 (ISA showed a per-block branch that serialised load->DPAS->math) m=16 | 3.5-3.6 |
+| m=32, one thread handles 2 halves (K tile loaded once for 4 DPAS) | 5.7 (m=32 one half/thread 6.5) |
+Ablations: removing exp2 from pass C does not change the time (4.06 vs 4.17 ms): the kernel is issue/latency-bound (~64 instr per 16-key block, 2 of them DPAS: DPAS-pipe occupancy ~8 %), not math-bound; fp16 exp/mad gave no speed-up (4.07 vs 4.09). m=8 gives no hardware saving with 16-lane DPAS (needs two groups packed in one lane set; not implemented). No spill in any variant (128 GRF).
+### Projection and list
+| | torch, unfused | ESIMD (120 W) |
+|---|---|---|
+| keys (56 heads x 15491 rows) | ~9.5 ms (all torch ops incl. layout) | 0.84 ms |
+| sampled queries (m=16 / 32) | (included above) | 0.12 / 0.25 ms |
+| tile list (8-step log bisection + compaction) | - | 0.90 ms |
+### Total chain, one attention call (card1/120 W, projection+selector+list+pack+sparse FAT; error = per-head mean of relL2 of the sparse output vs dense, this capture)
+| m | keep target (actual) | out relL2 mean / max-head | proj+sel+list+sparse attn | +pack | vs dense 107.5 ms |
+|---|---|---|---|---|---|
+| 16 | 0.3 (0.308) | 0.0948 / 0.238 | 35.6 | 42.6 | -60 % |
+| 16 | 0.4 (0.408) | 0.0675 / 0.202 | 46.0 | 53.2 | -51 % |
+| 16 | 0.5 (0.507) | 0.0492 / 0.184 | 56.6 | 63.5 | -41 % |
+| 16 | 0.6 (0.607) | 0.0353 / 0.172 | 66.8 | 73.8 | -31 % |
+| 32 | 0.4 (0.408) | 0.0612 / 0.170 | 48.9 | 55.9 | -48 % |
+| 32 | 0.5 (0.508) | 0.0438 / 0.152 | 59.2 | 66.1 | -38 % |
+Selector chain alone (projection + selector + list) m=16: ~4.3 + 0.1 + 0.9 = ~5.3 ms at 120 W (kernel-only selector 3.5). 200 W figures would be ~0.82x (the FAT 120 W -> 200 W ratio 25.2 -> 20.6 s) = about 4.3 ms: ESTIMATE only, not measured.
+### What this does and does not show
+- Measured: the selector costs ~5 ms/call at 120 W, i.e. ~7-8 % of a dense attention call and the sparse chain is -41 % at keep ~0.5 (m=16). Time is linear in keep as in the fixed-mask benchmark.
+- NOT measured / unknown: gate-v2 pass at any keep (the relL2 above is a local metric), the per-layer/step behaviour (one capture, one layer, one step), the pack cost reduction (the union of kept tiles over 122 groups covers ~all key blocks, so skipping the packing of unused KV tiles gives ~nothing at these keep rates), E2E time. Estimated E2E at 200 W if every call behaved like s0_b10 at keep 0.5/m=16: attention+pack 8.5 s -> ~5.3 s, 20.6 -> ~17.4 s (ESTIMATE; 14.6 s needs keep ~0.25-0.3 on average, where the local error is 0.09-0.1+).
+
+### Two-stage adaptive selection (CPU, docs/sp_phase1d_1213.txt; 40 head-samples, odd groups of the same generation, f=0.5, bilinear d=32 INT8)
+Stage 1 = 8 sampled queries; top `ck` of tiles confident-keep, bottom `cd` confident-drop, the middle (u) re-scored with +24 queries and fills the keep budget. Cost = exp work relative to fixed m=32 = (8+24u)/32.
+| config | relL2 | cost | oracle top-f tiles lost (stage-1 confident-drop set; for fixed rows: all tiles missed) |
+|---|---|---|---|
+| oracle | 0.0302 | - | 0 |
+| fixed m=8 / 16 / 32 | 0.0639 / 0.0530 / 0.0443 | 0.25 / 0.50 / 1.0 | 0.131 / 0.100 / 0.077 |
+| 2-stage ck=cd=0.25 | 0.0481 | 0.625 | 0.018 |
+| 2-stage ck=cd=0.30 | 0.0495 | 0.55 | 0.028 |
+| 2-stage ck=cd=0.35 | 0.0515 | 0.475 | 0.042 |
+| 2-stage ck=0.2, cd=0.4 | 0.0551 | 0.55 | 0.062 |
+Reading: at equal exp cost the two-stage rule is only ~0.0035 better than fixed m (0.0495 @0.55 vs 0.0530 @0.50), and it would add a second, irregular pass (re-scoring only the uncertain tiles, list-driven) to a kernel that is already issue-bound; the stage-1 confident-drop set loses 2-4 % of the oracle tiles. NOT adopted; a better lever is the non-uniform keep per layer/head (docs/sp_alloc_1213.txt: -0.07..-0.10 keep at equal error energy) and the cost of the selector is already ~5 ms/call at 120 W.

@@ -1,0 +1,9 @@
+config                   relL2   keep  oracle-tiles-lost  cost(exp work vs m=32)   [40 head-samples, F=0.50]
+oracle                   0.0302  0.499  0.0000            1.000
+fixed m=8                0.0639  0.499  0.1306            0.250
+fixed m=16               0.0530  0.499  0.0996            0.500
+fixed m=32               0.0443  0.499  0.0770            1.000
+2stage ck=0.25 cd=0.25   0.0481  0.499  0.0177            0.625
+2stage ck=0.3 cd=0.3     0.0495  0.499  0.0276            0.550
+2stage ck=0.35 cd=0.35   0.0515  0.499  0.0416            0.475
+2stage ck=0.2 cd=0.4     0.0551  0.499  0.0618            0.550
