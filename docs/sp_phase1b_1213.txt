@@ -1,0 +1,21 @@
+config                       relL2 (odd groups, 40 head-samples)
+oracle_f0.3                  0.0725
+bil32_m32_fp_f0.3            0.0945
+bil32_m32_int8_f0.3          0.0945
+bil32_m16_int8_f0.3          0.1079
+bil32_m8_int8_f0.3           0.1270
+oracle_f0.4                  0.0465
+bil32_m32_fp_f0.4            0.0642
+bil32_m32_int8_f0.4          0.0641
+bil32_m16_int8_f0.4          0.0747
+bil32_m8_int8_f0.4           0.0913
+oracle_f0.5                  0.0302
+bil32_m32_fp_f0.5            0.0444
+bil32_m32_int8_f0.5          0.0443
+bil32_m16_int8_f0.5          0.0528
+bil32_m8_int8_f0.5           0.0672
+oracle_f0.6                  0.0190
+bil32_m32_fp_f0.6            0.0300
+bil32_m32_int8_f0.6          0.0299
+bil32_m16_int8_f0.6          0.0373
+bil32_m8_int8_f0.6           0.0477
