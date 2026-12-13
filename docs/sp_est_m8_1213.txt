@@ -1,0 +1,28 @@
+s0_b10 done
+s0_b2 done
+s0_b25 done
+s0_b40 done
+s0_b48 done
+s1_b10 done
+s1_b2 done
+s1_b25 done
+s1_b40 done
+s1_b48 done
+rule               mean relL2 / mean keep / median relL2 / p90 relL2  (80 head-samples)
+oracle_f0.75       0.0123  keep 0.750  med 0.0085  p90 0.0312
+pooled_f0.75       0.0396  keep 0.750  med 0.0286  p90 0.0721
+sampled_f0.75      0.0304  keep 0.750  med 0.0232  p90 0.0545
+oracle_f0.5        0.0387  keep 0.499  med 0.0310  p90 0.0932
+pooled_f0.5        0.0833  keep 0.499  med 0.0726  p90 0.1523
+sampled_f0.5       0.0663  keep 0.499  med 0.0573  p90 0.1261
+oracle_f0.25       0.1002  keep 0.250  med 0.0891  p90 0.2185
+pooled_f0.25       0.1733  keep 0.250  med 0.1664  p90 0.3203
+sampled_f0.25      0.1400  keep 0.250  med 0.1317  p90 0.2671
+oracleP_d0.005     0.0056  keep 0.711  med 0.0048  p90 0.0091
+sampledP_d0.005    0.0327  keep 0.659  med 0.0232  p90 0.0732
+oracleP_d0.02      0.0190  keep 0.550  med 0.0160  p90 0.0291
+sampledP_d0.02     0.0629  keep 0.500  med 0.0491  p90 0.1466
+oracleP_d0.05      0.0446  keep 0.418  med 0.0362  p90 0.0696
+sampledP_d0.05     0.1050  keep 0.374  med 0.0824  p90 0.2221
+oracleP_d0.1       0.0823  keep 0.310  med 0.0666  p90 0.1395
+sampledP_d0.1      0.1589  keep 0.272  med 0.1249  p90 0.3164

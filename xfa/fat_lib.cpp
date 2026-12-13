@@ -17,12 +17,18 @@ namespace xmx = sycl::ext::intel::esimd::xmx;
 using PT = xmx::dpas_argument_type;
 using bf16 = sycl::ext::oneapi::bfloat16;
 constexpr int D = 128;
+#ifndef QGS
+#define QGS 8   // query blocks (16 queries each) sharing one KV-block list
+#endif
 #ifndef LWG
 #define LWG 8
 #endif
 template <int NB>
 struct FAT {
   const int32_t *QBp, *KAp, *VTp; const float *sq, *sk, *bk; bf16 *Ob; int L; int ldo;
+#ifdef SPARSE
+  const int32_t *LST, *CNT; int maxl;   // per (head, group of QGS query blocks): compact list of kept 16-key blocks + count
+#endif
   static_assert(24 % NB == 0, "ring depth must divide the 24 tiles per block");
   inline simd<int32_t, 64> ld(const int32_t *kp, const int32_t *vp, int kb, int i) const {   // i in [0,24): 8 K tiles (s*2+t) then 16 V^T tiles
 #ifdef ADDR3   // 32-bit element offsets (per-head offsets < 2^31): kb*512 / kb*1024 plus a compile-time constant, one 64-bit add with the base
@@ -107,6 +113,69 @@ struct FAT {
       }
     };
     for (int kb = 0; kb < nkb; kb += 2) { step(kb, Sa, Sb); step(kb + 1, Sb, Sa); }
+#elif defined(SPARSE)
+    const int nkb = L / 16; const int NQG = (nkb + QGS - 1) / QGS; const int32_t *lst = LST + (size_t(h) * NQG + qb / QGS) * maxl; const int cnt = CNT[h * NQG + qb / QGS];
+    int kcur = lst[0], knext = lst[cnt > 1 ? 1 : 0], knn = lst[cnt > 2 ? 2 : cnt - 1];
+    simd<int32_t, 64> ring[NB];
+#pragma unroll
+    for (int i = 0; i < NB - 1; i++) ring[i] = ld(kp, vp, kcur, i);
+    for (int jb = 0; jb < cnt; jb++) {
+      const int kb = kcur; const int kn_ = knext;
+#ifdef ADDR2   // A: tile addresses = per-block base pointer (current block, clamped next block) + compile-time offsets; no per-load 64-bit index arithmetic
+      const int32_t *kc = kp + size_t(kb) * 512, *vc = vp + size_t(kb) * 1024; const int32_t *kn = (kb + 1 < nkb) ? kc + 512 : kc, *vn = (kb + 1 < nkb) ? vc + 1024 : vc;
+#endif
+      simd<int32_t, 128> S[2]; S[0] = 0; S[1] = 0; simd<int32_t, 128> pB;
+      const simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); const simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16);
+#pragma unroll
+      for (int i = 0; i < 24; i++) {
+#ifdef ADDR2
+        { const int j = i + NB - 1; const int32_t *kb_ = (j >= 24) ? kn : kc, *vb_ = (j >= 24) ? vn : vc; const int jj = j % 24; ring[j % NB] = jj < 8 ? block_load<int32_t, 64>(kb_ + jj * 64) : block_load<int32_t, 64>(vb_ + (jj - 8) * 64); }
+#else
+        { const int j = i + NB - 1; const int kbj = (j >= 24) ? kn_ : kb; ring[j % NB] = ld(kp, vp, kbj, j % 24); }
+#endif
+        if (i < 8) {
+          const int t = i & 1, s = i >> 1;
+          S[t] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(S[t], qB[s], ring[i % NB]);
+        } else {
+          if (i == 8) {
+            simd<float, 128> A[2];
+#pragma unroll
+            for (int t = 0; t < 2; t++) {
+              simd<float, 128> Sf = convert<float>(S[t]);
+#pragma unroll
+              for (int r = 0; r < 8; r++) { const float sk_r = skv[t * 8 + r], bk_r = bkv[t * 8 + r]; A[t].template select<16, 1>(r * 16) = (Sf.template select<16, 1>(r * 16) * sqv) * sk_r + bk_r; }
+            }
+            simd<float, 128> mx = max(A[0], A[1]);
+            simd<float, 64> a64 = max(simd<float, 64>(mx.template select<64, 1>(0)), simd<float, 64>(mx.template select<64, 1>(64)));
+            simd<float, 32> a32 = max(simd<float, 32>(a64.template select<32, 1>(0)), simd<float, 32>(a64.template select<32, 1>(32)));
+            simd<float, 16> rm = max(simd<float, 16>(a32.template select<16, 1>(0)), simd<float, 16>(a32.template select<16, 1>(16)));
+            const simd<float, 16> mn = max(m, rm); const simd<float, 16> alpha = exp2(m - mn); m = mn;
+            const simd<float, 128> mnb = mn.template replicate<8>();
+            simd<float, 128> p0 = exp2(A[0] - mnb), p1 = exp2(A[1] - mnb);
+            simd<float, 128> u = p0 + p1;
+            simd<float, 64> u64 = simd<float, 64>(u.template select<64, 1>(0)) + simd<float, 64>(u.template select<64, 1>(64));
+            simd<float, 32> u32 = simd<float, 32>(u64.template select<32, 1>(0)) + simd<float, 32>(u64.template select<32, 1>(32));
+            simd<float, 16> u16 = simd<float, 16>(u32.template select<16, 1>(0)) + simd<float, 16>(u32.template select<16, 1>(16));
+            l = l * alpha + u16;
+            const simd<float, 128> ab = alpha.template replicate<8>();
+#pragma unroll
+            for (int j = 0; j < 16; j++) Oacc[j] *= ab;
+            simd<bf16, 256> pbf;
+#pragma unroll
+            for (int dw = 0; dw < 8; dw++) {
+              const int rr = 2 * (dw & 3);
+              simd<float, 128> &pt = (dw < 4) ? p0 : p1;
+              pbf.template select<16, 2>(dw * 32) = convert<bf16>(simd<float, 16>(pt.template select<16, 1>(rr * 16)));
+              pbf.template select<16, 2>(dw * 32 + 1) = convert<bf16>(simd<float, 16>(pt.template select<16, 1>((rr + 1) * 16)));
+            }
+            pB = pbf.template bit_cast_view<int32_t>();
+          }
+          const int jd = i - 8;
+          Oacc[jd] = xmx::dpas<8, 8, float, float, int32_t, int32_t, PT::bf16, PT::bf16>(Oacc[jd], pB, ring[i % NB]);
+        }
+      }
+      kcur = knext; knext = knn; knn = lst[(jb + 3 < cnt) ? jb + 3 : cnt - 1];
+    }
 #else
     const int nkb = L / 16;
     simd<int32_t, 64> ring[NB];
@@ -244,6 +313,9 @@ static void pack_vt(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, i
 #else
 #define PIPE_ON 0
 #endif
+#ifdef SPARSE
+static inline uint32_t hsh(uint32_t x) { x ^= x >> 16; x *= 0x7feb352dU; x ^= x >> 15; x *= 0x846ca68bU; x ^= x >> 16; return x; }
+#endif
 extern "C" {
 void xfat_pack(void *qptr, const void *q_, const void *k_, const void *v_, long srow, int H, int Lv, int Lp, void *QB, void *KA, void *VT, void *sq, void *sk, void *bk, float mul) {
   queue &q = *reinterpret_cast<queue *>(qptr);
@@ -255,4 +327,19 @@ void xfat_attn(void *qptr, const void *QB, const void *KA, const void *VT, const
   RT(24) RT(12) RT(8) RT(6) RT(4) RT(3) RT(2)
   fprintf(stderr, "xfat_attn: unsupported NB\n");
 }
+#ifdef SPARSE
+// fixed pseudo-random mask generator (micro-benchmark only, NOT a quality-passing mask): per (head, query group) keep pct % of the 16-key blocks in runs of `run` blocks; last block always kept (cnt >= 1)
+void xfat_mklist(void *qptr, void *LST, void *CNT, int H, int Lp, int pct, int run, int maxl) {
+  queue &q = *reinterpret_cast<queue *>(qptr); const int nkb = Lp / 16, NQG = (nkb + QGS - 1) / QGS; int32_t *lst = (int32_t *)LST, *cnt = (int32_t *)CNT;
+  const size_t nhg = size_t(H) * NQG; q.parallel_for(nd_range<1>(range<1>((nhg + 63) / 64 * 64), range<1>(64)), [=](nd_item<1> it) { const size_t g0 = it.get_global_id(0); if (g0 >= nhg) return; const int hg = int(g0); int c = 0; int32_t *l = lst + size_t(hg) * maxl;
+    for (int kb = 0; kb < nkb; kb++) { const bool keep = (hsh(uint32_t(hg) * 7919u + uint32_t(kb / run)) % 100u) < uint32_t(pct) || kb == nkb - 1; if (keep) l[c++] = kb; }
+    cnt[hg] = c; });
+}
+void xfat_attn_sp(void *qptr, const void *QB, const void *KA, const void *VT, const void *sq, const void *sk, const void *bk, void *Ob, int H, int Lp, int NB, const void *LST, const void *CNT, int maxl) {
+  queue &q = *reinterpret_cast<queue *>(qptr); size_t th = size_t(H) * (Lp / 16); if (th % LWG || Lp % 16) { fprintf(stderr, "xfat: threads %% LWG or Lp %% 16\n"); return; }
+#define RTS(N) if (NB == N) { q.parallel_for(nd_range<1>(range<1>(th), range<1>(LWG)), FAT<N>{(const int32_t *)QB, (const int32_t *)KA, (const int32_t *)VT, (const float *)sq, (const float *)sk, (const float *)bk, (bf16 *)Ob, Lp, H * D, (const int32_t *)LST, (const int32_t *)CNT, maxl}); return; }
+  RTS(12) RTS(8) RTS(6) RTS(4)
+  fprintf(stderr, "xfat_attn_sp: unsupported NB\n");
+}
+#endif
 }
