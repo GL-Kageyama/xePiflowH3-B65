@@ -35,6 +35,9 @@ struct FAT {
 #ifdef SLMST
     slm_init<LWG * 4096>();
 #endif
+#ifdef SLMINIT   // occupancy probe: allocate SLM of SLMINIT bytes per work-group, never used (normal global epilogue)
+    slm_init<SLMINIT>();
+#endif
     const int NQT = L / 16; const int h = int(id[0]) / NQT; const int qb = int(id[0]) % NQT;
     const int32_t *qp = QBp + (size_t(h) * NQT + qb) * 4 * 128;
     const int32_t *kp = KAp + size_t(h) * (L / 16) * 8 * 64;
@@ -48,6 +51,63 @@ struct FAT {
     simd<float, 128> Oacc[16];
 #pragma unroll
     for (int j = 0; j < 16; j++) Oacc[j] = 0.f;
+#ifdef PIPE   // software-pipelined: QK(block kb+1) is issued before softmax(kb) so the softmax chain overlaps the in-flight DPAS; S double-buffered by 2x unrolling (nkb even)
+    const int nkb = L / 16;
+    simd<int32_t, 64> ring[NB];
+    simd<int32_t, 128> Sa[2], Sb[2]; Sa[0] = 0; Sa[1] = 0;
+#pragma unroll
+    for (int i = 0; i < 8; i++) Sa[i & 1] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(Sa[i & 1], qB[i >> 1], block_load<int32_t, 64>(kp + size_t(i) * 64));
+    auto tl = [&](int it, int idx) SYCL_ESIMD_FUNCTION -> simd<int32_t, 64> { return idx < 8 ? block_load<int32_t, 64>(kp + size_t((it + 1 < nkb ? it + 1 : nkb - 1) * 8 + idx) * 64) : block_load<int32_t, 64>(vp + size_t((it < nkb ? it : nkb - 1) * 16 + (idx - 8)) * 64); };
+#pragma unroll
+    for (int i = 0; i < NB - 1; i++) ring[i] = tl(0, i);
+    auto step = [&](int kb, simd<int32_t, 128> (&Sc)[2], simd<int32_t, 128> (&Sn)[2]) SYCL_ESIMD_FUNCTION {
+      Sn[0] = 0; Sn[1] = 0; simd<int32_t, 128> pB;
+      const simd<float, 16> skv = block_load<float, 16>(skp + kb * 16); const simd<float, 16> bkv = block_load<float, 16>(bk + kb * 16);
+#pragma unroll
+      for (int i = 0; i < 24; i++) {
+        { const int j = i + NB - 1; ring[j % NB] = tl(j >= 24 ? kb + 1 : kb, j % 24); }
+        if (i < 8) { Sn[i & 1] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, PT::s8, PT::s8>(Sn[i & 1], qB[i >> 1], ring[i % NB]); }
+        else {
+          if (i == 8) {
+            simd<float, 128> A[2];
+#pragma unroll
+            for (int t = 0; t < 2; t++) {
+              simd<float, 128> Sf = convert<float>(Sc[t]);
+#pragma unroll
+              for (int r = 0; r < 8; r++) { const float sk_r = skv[t * 8 + r], bk_r = bkv[t * 8 + r]; A[t].template select<16, 1>(r * 16) = (Sf.template select<16, 1>(r * 16) * sqv) * sk_r + bk_r; }
+            }
+            simd<float, 128> mx = max(A[0], A[1]);
+            simd<float, 64> a64 = max(simd<float, 64>(mx.template select<64, 1>(0)), simd<float, 64>(mx.template select<64, 1>(64)));
+            simd<float, 32> a32 = max(simd<float, 32>(a64.template select<32, 1>(0)), simd<float, 32>(a64.template select<32, 1>(32)));
+            simd<float, 16> rm = max(simd<float, 16>(a32.template select<16, 1>(0)), simd<float, 16>(a32.template select<16, 1>(16)));
+            const simd<float, 16> mn = max(m, rm); const simd<float, 16> alpha = exp2(m - mn); m = mn;
+            const simd<float, 128> mnb = mn.template replicate<8>();
+            simd<float, 128> p0 = exp2(A[0] - mnb), p1 = exp2(A[1] - mnb);
+            simd<float, 128> u = p0 + p1;
+            simd<float, 64> u64 = simd<float, 64>(u.template select<64, 1>(0)) + simd<float, 64>(u.template select<64, 1>(64));
+            simd<float, 32> u32 = simd<float, 32>(u64.template select<32, 1>(0)) + simd<float, 32>(u64.template select<32, 1>(32));
+            simd<float, 16> u16 = simd<float, 16>(u32.template select<16, 1>(0)) + simd<float, 16>(u32.template select<16, 1>(16));
+            l = l * alpha + u16;
+            const simd<float, 128> ab = alpha.template replicate<8>();
+#pragma unroll
+            for (int j = 0; j < 16; j++) Oacc[j] *= ab;
+            simd<bf16, 256> pbf;
+#pragma unroll
+            for (int dw = 0; dw < 8; dw++) {
+              const int rr = 2 * (dw & 3);
+              simd<float, 128> &pt = (dw < 4) ? p0 : p1;
+              pbf.template select<16, 2>(dw * 32) = convert<bf16>(simd<float, 16>(pt.template select<16, 1>(rr * 16)));
+              pbf.template select<16, 2>(dw * 32 + 1) = convert<bf16>(simd<float, 16>(pt.template select<16, 1>((rr + 1) * 16)));
+            }
+            pB = pbf.template bit_cast_view<int32_t>();
+          }
+          const int jd = i - 8;
+          Oacc[jd] = xmx::dpas<8, 8, float, float, int32_t, int32_t, PT::bf16, PT::bf16>(Oacc[jd], pB, ring[i % NB]);
+        }
+      }
+    };
+    for (int kb = 0; kb < nkb; kb += 2) { step(kb, Sa, Sb); step(kb + 1, Sb, Sa); }
+#else
     const int nkb = L / 16;
     simd<int32_t, 64> ring[NB];
 #pragma unroll
@@ -107,6 +167,7 @@ struct FAT {
         }
       }
     }
+#endif
     const simd<float, 16> ib = 1.0f / l; const simd<float, 128> ibb = ib.template replicate<8>();
     const size_t row0 = size_t(qb) * 16; const simd<uint32_t, 16> qoff = simd<uint32_t, 16>(0, 1) * 0u + simd<uint32_t, 16>(0u);
     simd<uint32_t, 16> offs = (simd<uint32_t, 16>(row0) + simd<uint32_t, 16>(0, 1)) * uint32_t(ldo) * 2u + uint32_t(h * D) * 2u;
@@ -178,13 +239,18 @@ static void pack_vt(queue &q, const bf16 *x, long srow, int H, int Lv, int Lp, i
       VT[((size_t(h) * (Lp / 16) + kb) * 16 + j) * 64 + r * 8 + dw] = int32_t(uint32_t(sycl::bit_cast<uint16_t>(a)) | (uint32_t(sycl::bit_cast<uint16_t>(b)) << 16)); }
   });
 }
+#ifdef PIPE
+#define PIPE_ON 1
+#else
+#define PIPE_ON 0
+#endif
 extern "C" {
 void xfat_pack(void *qptr, const void *q_, const void *k_, const void *v_, long srow, int H, int Lv, int Lp, void *QB, void *KA, void *VT, void *sq, void *sk, void *bk, float mul) {
   queue &q = *reinterpret_cast<queue *>(qptr);
   pack_qb(q, (const bf16 *)q_, srow, H, Lv, Lp, (int32_t *)QB, (float *)sq, mul); pack_ka(q, (const bf16 *)k_, srow, H, Lv, Lp, (int32_t *)KA, (float *)sk, (float *)bk); pack_vt(q, (const bf16 *)v_, srow, H, Lv, Lp, (int32_t *)VT);
 }
 void xfat_attn(void *qptr, const void *QB, const void *KA, const void *VT, const void *sq, const void *sk, const void *bk, void *Ob, int H, int Lp, int NB) {
-  queue &q = *reinterpret_cast<queue *>(qptr); size_t th = size_t(H) * (Lp / 16); if (th % LWG || Lp % 16) { fprintf(stderr, "xfat: threads %% LWG or Lp %% 16\n"); return; }
+  queue &q = *reinterpret_cast<queue *>(qptr); size_t th = size_t(H) * (Lp / 16); if (th % LWG || Lp % 16 || (PIPE_ON && Lp % 32)) { fprintf(stderr, "xfat: threads %% LWG or Lp %% 16\n"); return; }
 #define RT(N) if (NB == N) { q.parallel_for(nd_range<1>(range<1>(th), range<1>(LWG)), FAT<N>{(const int32_t *)QB, (const int32_t *)KA, (const int32_t *)VT, (const float *)sq, (const float *)sk, (const float *)bk, (bf16 *)Ob, Lp, H * D}); return; }
   RT(24) RT(12) RT(8) RT(6) RT(4) RT(3) RT(2)
   fprintf(stderr, "xfat_attn: unsupported NB\n");
