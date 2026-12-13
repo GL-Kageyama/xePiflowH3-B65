@@ -58,6 +58,11 @@ if os.environ.get("SPARSE_ATTN", "0") == "1":
                         return o.view(S, q.shape[1], q.shape[3]).transpose(0, 1).unsqueeze(0)
                     v0_ = st["v0"] if st["v0"] is not None else c.get("v0", 506)
                     return timed("xfa_sparse", xfa_sparse2, q, k, v, v0_, c.get("rho", 0.2))
+                if c.get("mode") == "xsel_calib":   # calibration seed only: accumulate q/k second moments, then run the normal dense FAT path
+                    import xsel_attn; xsel_attn.calibrate(q, k, step, st["blk"]); return timed("xfa", _xfa_call, q, k, v, c)
+                if c.get("mode") == "xsel":   # fused INT8-DPAS selector + FAT-native sparse attention (xfa/libsel_*.so, libfat_sp.so); per-(step,block) keep via keep_map
+                    import xsel_attn; kp = c.get("keep_map", {}).get(f"{step}_{st['blk']}", c.get("keep", 0.5))
+                    return timed("xsel", xsel_attn.attention, q, k, v, step, st["blk"], kp, c.get("m", 16))
                 if c.get("mode") == "xfa":
                     from xfa_attn import xfa_attention
                     if st["blk"] in c.get("int8_blocks", ()):   # mixed precision: INT8 P.V (xfa8) on the listed blocks, bf16 PV elsewhere

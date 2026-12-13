@@ -1,0 +1,51 @@
+"""Fused INT8-DPAS tile selector + FAT-native sparse attention bridge (xfa/libsel_*.so + xfa/libfat_sp.so). NOT production; inactive unless sparse.cfg mode is "xsel" / "xsel_calib".
+ calibrate(q, k, step, blk)  : accumulate per-head second moments Sq = q^T q, Sk = k^T k (bf16 [1,H,S,128] sdpa layout) into $XSEL_DIR/mom_{step}_{blk}.pt   (calibration seed only)
+ attention(q, k, v, step, blk, keep, m): projection (bf16 DPAS) -> selector -> count-threshold list -> pack -> sparse FAT; returns [1,H,S,128] like sdpa.
+Projection matrices: $XSEL_DIR/P_{step}_{blk}.pt = {"PA": [H,128,32], "PB": [H,128,32]} produced offline by bench/xsel_train.py from the moments (train seed != eval seed)."""
+import os, ctypes, math, torch, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xfa_guard import mk
+XSEL_DIR = os.environ.get("XSEL_DIR", "/data/xepiflow/xsel"); P = ctypes.c_void_p; I = ctypes.c_int
+_L = {}; _ws = {}; _P = {}; _mom = {}
+def _libs():
+    if not _L:
+        sel = ctypes.CDLL(os.environ["XSEL_LIB"]); fat = ctypes.CDLL(os.environ["XFAT_SP_LIB"])
+        sel.xsel_projk.argtypes = [P] * 5 + [ctypes.c_long, I, I, I]; sel.xsel_projq.argtypes = [P] * 5 + [ctypes.c_long, I, I, I, I, I, I, ctypes.c_float]
+        sel.xsel_mass.argtypes = [P] * 7 + [I] * 5; sel.xsel_list.argtypes = [P] * 4 + [I] * 6
+        fat.xfat_pack.argtypes = [P] * 4 + [ctypes.c_long, I, I, I] + [P] * 6 + [ctypes.c_float]; fat.xfat_attn_sp.argtypes = [P] * 8 + [I] * 3 + [P, P, I]
+        _L.update(sel=sel, fat=fat)
+    return _L["sel"], _L["fat"]
+def calibrate(q, k, step, blk):
+    key = (step, blk); H = q.shape[1]
+    if key not in _mom: _mom[key] = [torch.zeros(H, 128, 128, dtype=torch.float32, device=q.device), torch.zeros(H, 128, 128, dtype=torch.float32, device=q.device), 0]
+    m = _mom[key]; qf = q[0].float(); kf = k[0].float()   # [H,S,128]
+    m[0] += torch.bmm(qf.transpose(1, 2), qf); m[1] += torch.bmm(kf.transpose(1, 2), kf); m[2] += q.shape[2]
+    os.makedirs(XSEL_DIR, exist_ok=True); torch.save({"Sq": m[0].cpu(), "Sk": m[1].cpu(), "n": m[2]}, f"{XSEL_DIR}/mom_{step}_{blk}.pt")
+def _packT(Pm, dev): return Pm.to(dev).view(Pm.shape[0], 8, 8, 2, 4, 8).permute(0, 4, 1, 5, 2, 3).contiguous().to(torch.bfloat16).view(torch.int32).contiguous()
+def _proj(step, blk, dev):
+    key = (step, blk, dev.index)
+    if key not in _P:
+        d = torch.load(f"{XSEL_DIR}/P_{step}_{blk}.pt", map_location="cpu"); _P[key] = (_packT(d["PA"], dev), _packT(d["PB"], dev))
+    return _P[key]
+def attention(q, k, v, step, blk, keep=0.5, m=16):
+    """q,k,v: [1,H,S,128] bf16 (sdpa layout, any strides)."""
+    sel, fat = _libs(); dev = q.device; _, H, S, D = q.shape; assert D == 128 and m in (16, 32)
+    qs = q[0].transpose(0, 1); ks = k[0].transpose(0, 1); vs = v[0].transpose(0, 1)
+    assert qs.stride(2) == 1 and qs.stride(1) == 128 and qs.stride(0) == ks.stride(0) == vs.stride(0)
+    Lp = (S + 31) // 32 * 32; nkb0 = Lp // 16; nkb = (nkb0 + 15) // 16 * 16; G = (S + 127) // 128; NH = m // 16; kbT = S // 16; assert (nkb0 + 7) // 8 == G
+    key = (dev.index, H, Lp, m)
+    if key not in _ws:
+        n = H * Lp * D
+        _ws[key] = dict(QB=mk((n // 4,), torch.int32, dev), KA=mk((nkb * 16 * H * D // 4,), torch.int32, dev), VT=mk((n // 2,), torch.int32, dev), sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), bk=mk((Lp,), torch.float32, dev),
+                        O=mk((Lp, H * D), torch.bfloat16, dev), LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev),
+                        PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev), PK=mk((H * nkb * 16 * 8,), torch.int32, dev), SKB=mk((H * nkb,), torch.float32, dev),
+                        BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
+        w = _ws[key]; w["BK"].fill_(0); w["BK"][S:] = -1e30
+    w = _ws[key]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
+    fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul)
+    sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), H * D, S, H, nkb)
+    sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), H * D, S, H, G, NH, 128 // m, 128 // m // 2, mul)
+    sel.xsel_mass(qp, p("PQ"), p("PK"), p("SQ"), p("SKB"), p("BK"), p("MASS"), H, G, NH, nkb, kbT)
+    sel.xsel_list(qp, p("MASS"), p("LST"), p("CNT"), H * G, NH, nkb, nkb0, int(round(keep * nkb0)), nkb0)
+    fat.xfat_attn_sp(qp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), p("O"), H, Lp, int(os.environ.get("XFAT_NB", 12)), p("LST"), p("CNT"), nkb0)
+    return w["O"][:S].view(S, H, D).transpose(0, 1).unsqueeze(0)
