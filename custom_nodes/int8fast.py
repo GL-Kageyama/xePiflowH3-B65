@@ -1,6 +1,6 @@
 """Fused INT8 ConvRot linear for Intel XPU (torch._int_mm + Triton fused quant / epilogue)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import torch, triton, triton.language as tl
+import ctypes, torch, triton, triton.language as tl
 
 @triton.jit
 def _quant_rows(x_ptr, q_ptr, s_ptr, K, BLOCK: tl.constexpr):
@@ -231,6 +231,26 @@ def _hq_on(convrot, group, x2):
         L = ctypes.CDLL(lib); L.hq2_prep.argtypes = [ctypes.c_void_p] * 5 + [ctypes.c_int] * 2; _HQ["lib"] = L
         _get_hb(x2.device)
     return True
+def int8_swiglu_linear(g, weight, weight_scale, bias, out_dtype=torch.bfloat16):
+    """fc2 with the swiglu fused into the HQ2 prologue (hq2s_prep: x = bf16(bf16(silu(gate)) * up) in registers, no K-wide swiglu tensor). g: [M, 2K] bf16 contiguous ([gate|up]).
+    Returns None if this layer/shape/env cannot take the path (caller falls back to apply_input_act + linear). Runtime switch: file /data/xepiflow/hqs.off disables."""
+    if os.path.exists(os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "hqs.off")) or g.dtype != torch.bfloat16 or not g.is_contiguous() or g.dim() != 2 or weight.dtype != torch.int8 or not weight.is_contiguous() or out_dtype != torch.bfloat16: return None
+    K = g.shape[1] // 2
+    if K % 256 or weight.shape[1] != K or not _hq_on(True, 256, g[:1, :K]): return None
+    if not hasattr(_HQ["lib"], "hq2s_prep"): return None
+    if _xg() and _sig(weight) in _PACKED: return None
+    L = _HQ["lib"]
+    if "s_ok" not in _HQ: L.hq2s_prep.argtypes = [ctypes.c_void_p] * 5 + [ctypes.c_int] * 2; _HQ["s_ok"] = True
+    M = g.shape[0]; N = weight.shape[0]; dev = g.device; ws = weight_scale.to(device=dev, dtype=torch.float32).reshape(-1)
+    out = torch.empty((M, N), dtype=out_dtype, device=dev); wt = weight.t(); b = bias if bias is not None else ws
+    rows = min(max(256, (CHUNK_BYTES // (N * 4)) // 256 * 256), max(256, _rows()))
+    for r0 in range(0, M, rows):
+        gs = g[r0:r0 + rows]; m = gs.shape[0]
+        q = torch.empty((m, K), dtype=torch.int8, device=dev); sc = torch.empty(m, dtype=torch.float32, device=dev)
+        assert L.hq2s_prep(torch.xpu.current_stream(dev).sycl_queue, gs.data_ptr(), q.data_ptr(), sc.data_ptr(), _HQ["hb"].data_ptr(), m, K) == 0
+        acc = torch._int_mm(q, wt)
+        _epilogue[(m,)](acc, sc, ws, b, out[r0:r0 + rows], N, HAS_B=bias is not None, W_PER_CH=ws.numel() > 1, BLOCK=2048)
+    return out
 def _int8_linear_fast_impl(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat=None, cache_wt=True):
     shp = x.shape; K = shp[-1]; x2 = x.reshape(-1, K)
     if convrot and _KIND.get((weight.shape[0], K)) in _w4a4_kinds(): return w4a4_emulated(x, weight, weight_scale, bias, out_dtype, convrot, group, hmat)

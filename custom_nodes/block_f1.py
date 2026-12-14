@@ -73,7 +73,11 @@ if os.environ.get("F1_BLOCK") == "1":
             m = min(ch, M - r0)
             g = xg_pre(ml.fc1, x_ref, m, K, r0)
             if g is None: g = ml.fc1(mat(r0, r0 + m))
-            y = lin(ml.fc2, eq._apply_input_act(g, "swiglu", None, 0.0)); g = None
+            y = None
+            if g.dim() == 2 and isinstance(ml.fc2.weight, QuantizedTensor):
+                with _ctx(ml.fc2, g) as (w2, b2): y = f.int8_swiglu_linear(g, w2._qdata, w2._params.scale, b2)
+            if y is None: y = lin(ml.fc2, eq._apply_input_act(g, "swiglu", None, 0.0))
+            g = None
             if ch == M: return y
             if out is None: out = torch.empty((M, y.shape[-1]), dtype=y.dtype, device=y.device)
             out[r0:r0 + m] = y

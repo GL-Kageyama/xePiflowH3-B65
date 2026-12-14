@@ -109,6 +109,67 @@ extern "C" int xg_gemm(void *qp, const void *Ap, const void *Wp, const void *sa,
   return 0;
 }
 
+// ---- fc1 GEMM + SwiGLU epilogue (no [M][2*Nff] intermediate): W is the ordinary fc1 packed weight [N=2*Nff rows = gate | up]. A thread tile covers GN/2 gate 16-col groups (slabs nt*GN/2+j)
+// and the matching GN/2 up groups (slabs Nff/16 + nt*GN/2+j) -- pure pointer arithmetic, the packed weights are NOT re-laid-out. Epilogue per row: g = bf16(acc*sw*sa), u likewise,
+// out = bf16(bf16(silu(g)) * u)  (== silu(gate).mul_(up) of the bf16 torch path) -> out[M][Nff] bf16. Needs bias == null (fc1 has none), GN even.
+struct XGS {
+  const int32_t *Ap, *Wp; const float *sa, *sw; bf16 *out; int M, Nff, K, NT, total;
+  void operator()(nd_item<1> it) const SYCL_ESIMD_KERNEL {
+    int tid = it.get_global_id(0); if (tid >= total) return;
+    int MT = total / NT, blk = tid / (SMR * NT), idx = tid % (SMR * NT), msz = min(SMR, MT - blk * SMR);
+    int mt = blk * SMR + idx % msz, nt = idx / msz, KS = K / 32; constexpr int GH = GN / 2;
+    const int32_t *ap0 = Ap + size_t(mt * GM * KS) * 64;
+    const int32_t *wg0 = Wp + size_t(nt * GH * KS) * 128, *wu0 = Wp + size_t(Nff / 16 + nt * GH) * KS * 128;
+#define AP(g) (ap0 + size_t(g) * KS * 64)
+#define WPS(j) ((j) < GH ? wg0 + size_t(j) * KS * 128 : wu0 + size_t((j) - GH) * KS * 128)
+    simd<int32_t, 128> acc[GM][GN];
+    _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++) acc[g][j] = 0;
+    simd<int32_t, 64> a[2][GM]; simd<int32_t, 128> b[2][GN];
+    _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = BL(64, AP(g));
+    _Pragma("unroll") for (int j = 0; j < GN; j++) b[0][j] = BL(128, WPS(j));
+    for (int ks = 0; ks < KS; ks += 2) {
+      _Pragma("unroll") for (int g = 0; g < GM; g++) a[1][g] = BL(64, AP(g) + size_t(ks + 1) * 64);
+      _Pragma("unroll") for (int j = 0; j < GN; j++) b[1][j] = BL(128, WPS(j) + size_t(ks + 1) * 128);
+      _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++)
+        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(acc[g][j], b[0][j], a[0][g]);
+      if (ks + 2 < KS) {
+        _Pragma("unroll") for (int g = 0; g < GM; g++) a[0][g] = BL(64, AP(g) + size_t(ks + 2) * 64);
+        _Pragma("unroll") for (int j = 0; j < GN; j++) b[0][j] = BL(128, WPS(j) + size_t(ks + 2) * 128);
+      }
+      _Pragma("unroll") for (int g = 0; g < GM; g++) for (int j = 0; j < GN; j++)
+        acc[g][j] = xmx::dpas<8, 8, int32_t, int32_t, int32_t, int32_t, XG_PT, XG_PT>(acc[g][j], b[1][j], a[1][g]);
+    }
+    int colb = nt * GH * 16;
+    simd<float, GH * 16> swg, swu;
+    _Pragma("unroll") for (int j = 0; j < GH; j++) { swg.template select<16, 1>(j * 16) = block_load<float, 16>(sw + colb + j * 16); swu.template select<16, 1>(j * 16) = block_load<float, 16>(sw + Nff + colb + j * 16); }
+    _Pragma("unroll") for (int g = 0; g < GM; g++) {
+      int row0 = (mt * GM + g) * 8; simd<float, 8> sav = block_load<float, 8>(sa + row0);
+      _Pragma("unroll") for (int r = 0; r < 8; r++) {
+        simd<float, GH * 16> og, ou;
+        _Pragma("unroll") for (int j = 0; j < GH; j++) {
+          og.template select<16, 1>(j * 16) = simd<float, 16>(acc[g][j].template select<16, 1>(r * 16));
+          ou.template select<16, 1>(j * 16) = simd<float, 16>(acc[g][j + GH].template select<16, 1>(r * 16));
+        }
+        og = convert<float>(convert<bf16>(og * swg * float(sav[r]))); ou = convert<float>(convert<bf16>(ou * swu * float(sav[r])));
+        simd<float, GH * 16> e = __ESIMD_NS::exp<float, GH * 16>(-og);
+        simd<float, GH * 16> sg = convert<float>(convert<bf16>(og / (1.f + e)));
+        block_store<bf16, GH * 16>(out + size_t(row0 + r) * Nff + colb, convert<bf16>(sg * ou));
+      }
+    }
+#undef WPS
+  }
+};
+extern "C" int xg_gemm_sw(void *qp, const void *Ap, const void *Wp, const void *sa, const void *sw, void *out, int M, int Nff, int K) {
+  if (M % (8 * GM) || Nff % (16 * GN / 2) || K % 64 || GN % 2) return 1;
+  queue &q = *(queue *)qp; int NT = Nff / (16 * GN / 2), MT = M / (8 * GM), total = NT * MT;
+  size_t g = (size_t(total) + LWG - 1) / LWG * LWG;
+  q.submit([&](handler &h) {
+    XGS k{(const int32_t *)Ap, (const int32_t *)Wp, (const float *)sa, (const float *)sw, (bf16 *)out, M, Nff, K, NT, total};
+    h.parallel_for(nd_range<1>(range<1>(g), range<1>(LWG)), k);
+  });
+  return 0;
+}
+
 // ---- activation quantisation + DPAS packing: x bf16 [M][K] (K % 256 == 0) -> A8p [Mpad/8][K/32][r=8][dw=8], sa[Mpad]; rows >= M are zero (scale 1).
 // same math as the Triton _quant_rows: s = max(amax/127, 1e-30); q = clamp(floor(x/s + 0.5), -128, 127)
 struct XQ {
