@@ -93,3 +93,6 @@ Weights 21.6 GB of 24.48 GB VRAM; with INT8_CHUNK_MB=768 the torch *reserved* si
 
 ## 2026-12-14 12:56:01 UTC card1 (0000:08:00.0): CAT error ccs guc_id=2 + engine reset during depth-skip sweep run (skip block 35, pass 0)
 Evidence /data/xepiflow/quarantine/evidence_20261214_1256_card1_CAT_depth_skip35. Server hung (queue_running), not killed; sweep driver SIGTERMed. Third CAT on card1 in 24 h (02:42 dense baseline, 06:34 xsel step-1, 12:56 depth skip) on three different code paths incl. the dense production path; earlier hung servers needed SIGTERM (exit after ~minutes, bcs engine reset logged at teardown). Pattern: ~1 per 4-6 h of continuous load.
+
+## 2026-12-14 13:30:29 UTC card1: ccs engine reset + server abort (Level Zero direct_submission_hw.inl:862) during floor_xg run (xg.cfg=off on the F1+HQ2S stack), 2 min after a clean restart following the 13:26 health pass
+Evidence /data/xepiflow/quarantine/evidence_20261214_1330_card1_abort_xgoff. Server process is gone (nothing to stop). The xg.cfg=off path had not been run on the F1-engine stack before; it is the prime suspect but unproven (4th fault of the day: 02:42, 06:34, 12:56, 13:30; the first three on other paths). The 'floor' for latent comparisons was taken with hqs.off+rr1.off instead (floor_hq).
