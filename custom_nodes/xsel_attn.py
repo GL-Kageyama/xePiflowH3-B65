@@ -32,7 +32,7 @@ def _proj(step, blk, dev):
 def _errfile():
     f = XSEL_DIR + '/diag.on'
     return open(f).read().strip() if os.path.exists(f) else None   # diag.on contains the output jsonl path
-_T = {}; _TN = [0]; _logged = [False]
+_last = [None]; _T = {}; _TN = [0]; _logged = [False]
 def _t(name, f):
     if not os.path.exists(XSEL_DIR + "/time.on"): return f()
     torch.xpu.synchronize(); t0 = time.time(); r = f(); torch.xpu.synchronize(); a = _T.setdefault(name, [0, 0.0]); a[0] += 1; a[1] += time.time() - t0; return r
@@ -45,28 +45,33 @@ def _kh(keep, H, nkb0, dev):
 def attention(q, k, v, step, blk, keep=0.5, m=16, _full=False):
     """q,k,v: [1,H,S,128] bf16 (sdpa layout, any strides). keep: float or per-head list. XSEL_ERR=<file>: also compute the dense (keep=1) output and append per-head relL2 of this call (diagnostic, slow)."""
     out = _attention(q, k, v, step, blk, 1.0 if _full else keep, m)
+    if not _full and os.path.exists(XSEL_DIR + '/dump.on') and not os.path.exists(f'{XSEL_DIR}/dump_{step}_{blk}.pt') and (step, blk) == (0, 10):   # one-shot debug dump (q,k,v inputs and the sparse output)
+        torch.save({'q': q.cpu(), 'k': k.cpu(), 'v': v.cpu(), 'o': _last[0][:q.shape[2]].cpu(), 'keep': keep, 'm': m}, f'{XSEL_DIR}/dump_{step}_{blk}.pt')
     if not _full and _errfile():
-        H = q.shape[1]; S = q.shape[2]; w = _ws[(q.device.index, H, (S + 31) // 32 * 32, m)]; osp = w["O"][:S].cpu()
+        H = q.shape[1]; S = q.shape[2]; Ob = _last[0]; osp = Ob[:S].cpu()
         ref = _attention(q, k, v, step, blk, 1.0, m); errs = []
         for h in range(H):
             r_ = ref[0, h].float(); o_ = osp.view(S, H, 128)[:, h].to(q.device).float(); errs.append(((r_ - o_).norm() / r_.norm()).item())
-        w["O"][:S].copy_(osp.to(q.device)); out = w["O"][:S].view(S, H, 128).transpose(0, 1).unsqueeze(0)
+        Ob[:S].copy_(osp.to(q.device)); out = Ob[:S].view(S, H, 128).transpose(0, 1).unsqueeze(0)
         with open(_errfile(), "a") as f: f.write(json.dumps({"step": step, "blk": blk, "keep": keep if isinstance(keep, (int, float)) else "per-head", "m": m, "err": errs}) + "\n")
     return out
 def _attention(q, k, v, step, blk, keep, m):
     sel, fat = _libs(); dev = q.device; _, H, S, D = q.shape; assert D == 128 and m in (16, 32)
     qs = q[0].transpose(0, 1); ks = k[0].transpose(0, 1); vs = v[0].transpose(0, 1)
     assert qs.stride(2) == 1 and qs.stride(1) == 128 and qs.stride(0) == ks.stride(0) == vs.stride(0)
-    Lp = (S + 31) // 32 * 32; nkb0 = Lp // 16; nkb = (nkb0 + 15) // 16 * 16; G = (S + 127) // 128; NH = m // 16; kbT = S // 16; assert (nkb0 + 7) // 8 == G
-    key = (dev.index, H, Lp, m)
+    _A = int(os.environ.get("XFA_LP_ALIGN", 16)); Lp = (S + _A - 1) // _A * _A; assert Lp % 16 == 0
+    nkb0 = Lp // 16; nkb = (nkb0 + 15) // 16 * 16; G = (S + 127) // 128; NH = m // 16; kbT = S // 16; assert (nkb0 + 7) // 8 == G
+    # share the big pack workspaces (QB/KA/VT/sq/sk/bk/O) with xfa_attn: the card is ~full, a second copy (0.8 GB) pushes the model into a partial load
+    from xfa_attn import _ws as XW
+    xk = (dev.index, H, Lp)
+    if xk not in XW:
+        n = H * Lp * D; XW[xk] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev), V=mk((n // 2,), torch.int32, dev), sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), bk=mk((Lp,), torch.float32, dev), O=mk((Lp, H * D), torch.bfloat16, dev))
+    X = XW[xk]; key = (dev.index, H, Lp, m)
     if key not in _ws:
-        n = H * Lp * D
-        _ws[key] = dict(QB=mk((n // 4,), torch.int32, dev), KA=mk((nkb * 16 * H * D // 4,), torch.int32, dev), VT=mk((n // 2,), torch.int32, dev), sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), bk=mk((Lp,), torch.float32, dev),
-                        O=mk((Lp, H * D), torch.bfloat16, dev), LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev),
-                        PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev), PK=mk((H * nkb * 16 * 8,), torch.int32, dev), SKB=mk((H * nkb,), torch.float32, dev),
-                        BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
-        w = _ws[key]; w["BK"].fill_(0); w["BK"][S:] = -1e30
-    w = _ws[key]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
+        _ws[key] = dict(LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev), PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev),
+                        PK=mk((H * nkb * 16 * 8,), torch.int32, dev), SKB=mk((H * nkb,), torch.float32, dev), BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
+        _ws[key]["BK"].fill_(0); _ws[key]["BK"][S:] = -1e30
+    w = dict(_ws[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
     _t('pack', lambda: fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul))
     _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), H * D, S, H, nkb))
     _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), H * D, S, H, G, NH, 128 // m, 128 // m // 2, mul))

@@ -17,3 +17,6 @@ od = X.attention(q, k, v, 0, 10, keep=1.0, m=16).float().clone()
 for keep, m in ((0.5, 16), (0.4, 16), (0.5, 32)):
     o = X.attention(q, k, v, 0, 10, keep=keep, m=m).float(); rl = [((o[0, h] - od[0, h]).norm() / od[0, h].norm()).item() for h in range(H)]
     print(f"keep {keep} m={m}: relL2 vs keep=1.0 mean {sum(rl)/H:.4f} max {max(rl):.4f}   call {T(lambda: X.attention(q, k, v, 0, 10, keep=keep, m=m)):.1f} ms (keep=1.0: {T(lambda: X.attention(q, k, v, 0, 10, keep=1.0, m=m)):.1f} ms)")
+print("sweep (10-call mean, interleaved x2):")
+for rep in range(2):
+    print("  " + " | ".join(f"keep {kp}: {T(lambda: X.attention(q, k, v, 0, 10, keep=kp, m=16), 10):.1f} ms" for kp in (0.3, 0.4, 0.5, 0.6, 1.0)))
