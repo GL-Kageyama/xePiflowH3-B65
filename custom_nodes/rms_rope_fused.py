@@ -71,3 +71,27 @@ def rms_rope_split_half_(q, k, freqs, qw, kw, epsilon=1e-6, rot_dim=0):
         if HG and H % HG == 0 and (HG & (HG - 1)) == 0: _k2[(S, H // HG)](x, f, w, S, H, epsilon, x.stride(1), x.stride(2), D=D, ROT=rot, HP=triton.next_power_of_2(rot // 2), BR=BR, HG=HG)
         else: _k[(S * H,)](x, f, w, S, H, epsilon, x.stride(1), x.stride(2), D=D, ROT=rot, HP=triton.next_power_of_2(rot // 2), BR=BR)
     return q, k
+
+# ---- interleaved-pair variant: replaces comfy_kitchen eager rms_rope1 (RMSNorm -> apply_rope1) used by the Lumina-type decoder (GQA: q and k handled one by one), out of place
+@triton.jit
+def _k1(X, O, FR, W, S, H, eps, sx, sh, ox, oh, D: tl.constexpr):
+    s = tl.program_id(0); hs = tl.program_id(1) * 8 + tl.arange(0, 8)
+    base = X + s * sx + hs[:, None] * sh; ob = O + s * ox + hs[:, None] * oh
+    d = tl.arange(0, D)
+    x = tl.load(base + d[None, :]).to(tl.float32)
+    r = tl.rsqrt(tl.sum(x * x, 1) / D + eps)[:, None]
+    i = tl.arange(0, D // 2)
+    x0 = tl.load(base + 2 * i[None, :]).to(tl.float32); x1 = tl.load(base + 2 * i[None, :] + 1).to(tl.float32)
+    w0 = tl.load(W + 2 * i).to(tl.float32)[None, :]; w1 = tl.load(W + 2 * i + 1).to(tl.float32)[None, :]
+    n0 = (x0 * r * w0).to(tl.bfloat16).to(tl.float32); n1 = (x1 * r * w1).to(tl.bfloat16).to(tl.float32)   # eager rounds the norm output to bf16
+    f = FR + s * (D // 2 * 4) + i * 4        # [i][a][c]: out[2i+a] = f[i,a,0]*n0 + f[i,a,1]*n1
+    f00 = tl.load(f)[None, :]; f01 = tl.load(f + 1)[None, :]; f10 = tl.load(f + 2)[None, :]; f11 = tl.load(f + 3)[None, :]
+    tl.store(ob + 2 * i[None, :], (f00 * n0 + f01 * n1).to(tl.bfloat16))
+    tl.store(ob + 2 * i[None, :] + 1, (f10 * n0 + f11 * n1).to(tl.bfloat16))
+
+def rms_rope1(x, freqs, w, epsilon=1e-6):
+    """x [1,S,H,D] bf16 (head dim contiguous, any row/head strides), freqs [..,S|1,D/2,2,2]-like (see _prep with rot=D). Returns a new contiguous tensor. Caller guarantees H % 8 == 0."""
+    B, S, H, D = x.shape; assert B == 1 and H % 8 == 0 and x.stride(3) == 1
+    f = _prep(freqs, S, D); out = torch.empty((B, S, H, D), dtype=x.dtype, device=x.device)
+    _k1[(S, H // 8)](x, out, f, w, S, H, epsilon, x.stride(1), x.stride(2), out.stride(1), out.stride(2), D=D)
+    return out
