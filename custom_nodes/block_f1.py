@@ -19,6 +19,26 @@ if os.environ.get("F1_BLOCK") == "1":
         for a, b, row in segs: mi[a:b] = row if isinstance(row, int) else row.to(torch.int32)
         _st["midx"] = (segs, mi, M); return mi
     def _w(n, dev): return mm_.cast_to(n.weight, device=dev, dtype=torch.bfloat16).contiguous()
+    # ---------------- depth-redundancy analysis (Phase 1): /data/xepiflow/depth.cfg {"tag":..,"skip":[[pass,block,"all|attn|mlp"],..],"stats":true,"dump_out":true}; absent file = off (zero overhead beyond one stat)
+    import json as _json
+    DCFG = os.path.join(os.environ.get("XEPI_ROOT", "/data/xepiflow"), "depth.cfg"); _D = {"mt": None, "cfg": None, "pass": -1, "rows": [], "prev": None, "n": 0}
+    def dcfg():
+        try: m = os.stat(DCFG).st_mtime_ns
+        except FileNotFoundError: m = 0
+        if m != _D["mt"]:
+            _D["mt"] = m; _D["cfg"] = _json.load(open(DCFG)) if m else None; _D.update({"pass": -1, "rows": [], "prev": None, "n": 0})
+            if _D["cfg"]: _D["skip"] = {(int(a), int(b)): c for a, b, c in _D["cfg"].get("skip", [])}
+        return _D["cfg"]
+    def _dstat(x0, x1, x2, blk):
+        """chunked (2048 rows) float32 sums, no host sync: [blk, |x|, |dattn|, |dmlp|, |dblock|, cos(dblock, dblock_prev), cos(dattn, dmlp), |x_out|]"""
+        acc = torch.zeros(8, dtype=torch.float32, device=x0.device); M = x0.shape[0]; pv = _D["prev"]; new_prev = torch.empty_like(x0)
+        for r in range(0, M, 2048):
+            a0 = x0[r:r + 2048].float(); a1 = x1[r:r + 2048].float(); a2 = x2[r:r + 2048].float(); d1 = a1 - a0; d2 = a2 - a1; d = a2 - a0
+            new_prev[r:r + 2048] = d.to(x0.dtype); p_ = pv[r:r + 2048].float() if pv is not None else None
+            acc[0] += (a0 * a0).sum(); acc[1] += (d1 * d1).sum(); acc[2] += (d2 * d2).sum(); acc[3] += (d * d).sum(); acc[4] += (a2 * a2).sum(); acc[5] += (d1 * d2).sum()
+            if p_ is not None: acc[6] += (d * p_).sum(); acc[7] += (p_ * p_).sum()
+        n = acc.sqrt(); cs = acc[6] / (n[3] * n[7] + 1e-30) if pv is not None else torch.zeros((), device=acc.device); ca = acc[5] / (n[1] * n[2] + 1e-30)
+        _D["rows"].append(torch.stack([torch.tensor(float(blk), device=acc.device), n[0], n[1], n[2], n[3], cs, ca, n[4]])); _D["prev"] = new_prev
     def fwd(self, x, t_emb, mod_segments, rope_freqs, transformer_options={}, attention=None):
         md = mode()
         if md == "off" or attention is not None or x.dim() != 2 or x.dtype != torch.bfloat16 or not x.is_contiguous() or self.attn.to_gate_compress is not None or not os.environ.get("XF1_LIB"):
@@ -29,6 +49,11 @@ if os.environ.get("F1_BLOCK") == "1":
             fin = lambda t: int((~torch.isfinite(t.float())).sum().item())
             print(f"[block_f1] check: nonfinite fused={fin(out)} ref={fin(ref)} of {ref.numel()}; fused absmax {out.float().nan_to_num(0,0,0).abs().max().item():.3g} ref absmax {ref.float().nan_to_num(0,0,0).abs().max().item():.3g}", flush=True)
             print(f"[block_f1] check: rel err {(d.norm() / ref.float().norm()).item():.3e} max|diff| {d.abs().max().item():.3g}", flush=True); return out
+        dc = dcfg(); _D["cur"] = None
+        if dc is not None:
+            blk = int(transformer_options.get("block_index", 0))
+            if blk == 0: _D["pass"] += 1
+            sk = _D["skip"].get((_D["pass"], blk)); _D["cur"] = {"blk": blk, "skip": sk, "stats": bool(dc.get("stats"))}
         return fwd_engine(self, x, t_emb, mod_segments, rope_freqs, transformer_options)
     # ---------------- explicit engine path (no cursor / no stride marker): kernels are called directly with explicit buffers and row offsets ----------------
     import comfy.ops as cops
@@ -83,15 +108,27 @@ if os.environ.get("F1_BLOCK") == "1":
             out[r0:r0 + m] = y
         return out
     def fwd_engine(self, x, t_emb, segs, rope_freqs, topts):
-        dev = x.device; M, K = x.shape; shift_a, scale_a, gate_a, shift_m, scale_m, gate_m = self.adaln_proj(t_emb); mi = _midx(segs, M, dev)
+        dev = x.device; M, K = x.shape; cur = _D.get("cur") if "_D" in globals() else None; sk = cur["skip"] if cur else None
+        if sk == "all": return x
+        shift_a, scale_a, gate_a, shift_m, scale_m, gate_m = self.adaln_proj(t_emb); mi = _midx(segs, M, dev)
         def prep(norm, shift, scale):
             sc1 = (1.0 + scale.to(torch.bfloat16)).contiguous(); sh = shift.to(torch.bfloat16).contiguous()
             f.f1_quant(x, _w(norm, dev), sc1, sh, mi, norm.eps if hasattr(norm, "eps") else 1e-6, dev)
             return lambda r0, r1: mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]   # fallback only (layer not fusable)
-        mat = prep(self.norm1, shift_a, scale_a); o = attn_core(self.attn, x, M, K, rope_freqs, topts, mat); mat = None
-        x = mm._mod_gate(x, gate_a, o, segs); o = None
-        mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
-        return mm._mod_gate(x, gate_m, o, segs)
+        st = bool(cur and cur["stats"]); x0 = x.clone() if st else None
+        if sk != "attn":
+            mat = prep(self.norm1, shift_a, scale_a); o = attn_core(self.attn, x, M, K, rope_freqs, topts, mat); mat = None
+            x = mm._mod_gate(x, gate_a, o, segs); o = None
+        x1 = x.clone() if st else None
+        if sk != "mlp":
+            mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
+            x = mm._mod_gate(x, gate_m, o, segs)
+        if st:
+            _dstat(x0, x1, x, cur["blk"])
+            if cur["blk"] == int(_D["cfg"].get("nblk", 50)) - 1:   # end of a pass: one sync, append the rows
+                rows = torch.stack(_D["rows"]).cpu().tolist(); _D["rows"] = []; _D["prev"] = None
+                open(_D["cfg"]["stats_out"], "a").write(_json.dumps({"pass": _D["pass"], "rows": rows}) + "\n")
+        return x
 
 
     BAKE_PATH = os.environ.get("BAKED_PATH", "/data/xepiflow/baked/h3_pi2step_xg")
