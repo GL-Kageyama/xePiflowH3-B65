@@ -96,3 +96,6 @@ Evidence /data/xepiflow/quarantine/evidence_20261214_1256_card1_CAT_depth_skip35
 
 ## 2026-12-14 13:30:29 UTC card1: ccs engine reset + server abort (Level Zero direct_submission_hw.inl:862) during floor_xg run (xg.cfg=off on the F1+HQ2S stack), 2 min after a clean restart following the 13:26 health pass
 Evidence /data/xepiflow/quarantine/evidence_20261214_1330_card1_abort_xgoff. Server process is gone (nothing to stop). The xg.cfg=off path had not been run on the F1-engine stack before; it is the prime suspect but unproven (4th fault of the day: 02:42, 06:34, 12:56, 13:30; the first three on other paths). The 'floor' for latent comparisons was taken with hqs.off+rr1.off instead (floor_hq).
+
+## 2026-12-14 14:22:11 UTC card1: CAT error ccs guc_id=2 + engine reset + Timedout job (python 137215) during depth sweep run sw_mlp_1_12 (skip mlp, block 12, pass 1)
+Evidence /data/xepiflow/quarantine/evidence_20261214_1422_card1_CAT_mlp_skip. Server hung (queue_running), not killed; driver SIGTERMed. 5th fault of the day. Both sweep CATs came after 40-55 consecutive generations in one server session (VRAM >95 % warning every run). Skip configs themselves are unlikely the trigger (hundreds of ordinary configs ran cleanly; block 12 mlp skip is nothing special) -- unproven.

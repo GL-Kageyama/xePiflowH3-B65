@@ -37,3 +37,18 @@ Training estimate (見積もり, to be verified): teacher-state generation needs
 Overheads (見積もり): a merged block replaced by one block: 0; low-rank correction rank r on the 4 linears: 2*r*(K+N)/(2*K*N) of each GEMM => r=256: ~7 % of the merged block time (≈ +0.014 s per merged block-pass); a step-1-only light transformer replaces 50 blocks by its own cost.
 Needed: 14.6 s needs -6.0 s. Implementation-only (lossless) work gives -0.32 s measured at 120 W (24.84 -> 24.52), estimated total -2.0...-2.5 s; the remainder -3.5...-4.0 s needs ~18-20 % fewer block-passes (~9-10 blocks per pass) **if** the error of removing them stays inside gate v2 — unknown; the single-block skip data above says plain removal is not enough (0.30-0.64 final-latent error before the floor is known).
 Separation of effects: lossless implementation work (reported in PARETO_1214.md) vs model changes (this document) are tracked independently and never added before both are measured on the same stack.
+
+## Phase 1, part 2: attn-only / mlp-only single skips, step 0 vs step 1 (seed 6, final-latent relL2 vs unskipped; floor = video 0.221 / audio 0.064; 実測, card1 120 W)
+Files: docs/depth_skip_attn_s6_b5-20.jsonl (blocks 5-20, both passes, 32 runs), docs/depth_skip_mlp_s6_partial.jsonl (pass 0: blocks 5-20; pass 1: blocks 5-11 only, run stopped by a fault).
+| skipped part | pass | n | video min / median / max | audio min / median / max |
+|---|---|---|---|---|
+| attn | 0 (step 0) | 16 | 0.28 / 0.40 / 0.50 | 0.08 / 0.17 / 1.45 |
+| attn | 1 (step 1) | 16 | **0.10 / 0.12 / 0.16** | 0.04 / 0.12 / 1.13 |
+| mlp  | 0 (step 0) | 16 | 0.24 / 0.36 / 0.46 | 0.07 / 0.13 / 0.36 |
+| mlp  | 1 (step 1) | 7  | **0.07 / 0.09 / 0.11** | 0.04 / 0.06 / 0.08 |
+- Step 1 is much less sensitive than step 0: every single attn-only or mlp-only skip in blocks 5-20 of step 1 changes the final video latent by less than the numerical floor (0.22). Step 0 skips are 1.1-2.3x the floor. (Part of this is structural: the step-1 policy output enters the final latent with the final step size, the step-0 output also determines the step-1 input.)
+- Audio latent: most step-1 skips 0.04-0.12 (floor 0.064), outliers when attn is skipped in blocks 5 (1.13), 12 (0.59), 14 (0.32), 18 (0.37), 20 (0.40); block 5 attn also hurts audio in step 0 (1.45) -> keep blocks <= 5 and these attention blocks.
+- **Consequence for the time budget**: removing work in step 1 only is the promising direction (a per-step depth schedule / "step-1-only light transformer"). Single skips are NOT additive: multi-block step-1 skips (all, attn-only, mlp-only; e.g. blocks 6-20, 5-29) must be measured next (bench/depth_multi.py is ready), then the gate (LPIPS-floor, 8 seeds) for the candidates that stay near the floor. Estimated saving of k blocks removed in step 1 only: k x 0.196 s (200 W basis; 見積もり): 10 blocks 1.96 s, 15 blocks 2.9 s, 25 blocks 4.9 s; attention-only skips save about 0.125 s per block (見積もり: FAT 81 ms + pack + qkv/out GEMMs).
+
+## Fault log of the study (card1, all on the 120 W card; card0 remains quarantined)
+12:56 CAT (skip all block 35, pass 0, after 40 runs of the server session); 13:30 abort (xg.cfg off, 3rd run of the session); **14:22 CAT (skip mlp block 12, pass 1, after ~55 runs of the session)**. With the 02:42 and 06:34 faults: 5 faults in 12 h. Observation (not a proof): CAT 12:56 and 14:22 each occurred after ~40-55 consecutive full generations in one server session with the model reloaded each time (--cache-none, ~20 GB weights streamed per run; peak reserved 24.5-25.1 GB of 25.7 GB = >95 % warning on every run). Hypothesis to test later: resource/fragmentation drift over many reload cycles. Mitigation to try: restart the server every <= 20 runs (costs ~2.5 min each).
