@@ -55,6 +55,7 @@ def attention(q, k, v, step, blk, keep=0.5, m=16, _full=False):
             r_ = ref[0, h].float(); o_ = osp.view(S, H, 128)[:, h].to(q.device).float(); errs.append(((r_ - o_).norm() / r_.norm()).item())
         Ob[:S].copy_(osp.to(q.device)); out = Ob[:S].view(S, H, 128).transpose(0, 1).unsqueeze(0)
         with open(_errfile(), "a") as f: f.write(json.dumps({"step": step, "blk": blk, "keep": keep if isinstance(keep, (int, float)) else "per-head", "m": m, "err": errs}) + "\n")
+    _last[0] = None   # never keep a reference to the workspace (release_ws must be able to free it)
     return out
 def _attention(q, k, v, step, blk, keep, m):
     sel, fat = _libs(); dev = q.device; _, H, S, D = q.shape; assert D == 128 and m in (16, 32)
@@ -72,7 +73,7 @@ def _attention(q, k, v, step, blk, keep, m):
         XW[key] = dict(LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev), PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev),
                         PK=mk((H * nkb * 16 * 8,), torch.int32, dev), SKB=mk((H * nkb,), torch.float32, dev), BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
         XW[key]["BK"].fill_(0); XW[key]["BK"][S:] = -1e30
-    w = dict(XW[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
+    w = dict(XW[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"] if (_errfile() or os.path.exists(XSEL_DIR + "/dump.on")) else None; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
     _t('pack', lambda: fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul))
     _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), ks.stride(0), S, H, nkb))
     _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), qs.stride(0), S, H, G, NH, 128 // m, 128 // m // 2, mul))
