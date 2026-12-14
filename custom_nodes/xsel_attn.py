@@ -25,10 +25,11 @@ def calibrate(q, k, step, blk):
     os.makedirs(XSEL_DIR, exist_ok=True); torch.save({"Sq": m[0].cpu(), "Sk": m[1].cpu(), "n": m[2]}, f"{XSEL_DIR}/mom_{step}_{blk}.pt")
 def _packT(Pm, dev): return Pm.to(dev).view(Pm.shape[0], 8, 8, 2, 4, 8).permute(0, 4, 1, 5, 2, 3).contiguous().to(torch.bfloat16).view(torch.int32).contiguous()
 def _proj(step, blk, dev):
-    key = (step, blk, dev.index)
-    if key not in _P:
-        d = torch.load(f"{XSEL_DIR}/P_{step}_{blk}.pt", map_location="cpu"); _P[key] = (_packT(d["PA"], dev), _packT(d["PB"], dev))
-    return _P[key]
+    from xfa_attn import _ws as XW   # cached INSIDE xfa_attn._ws so that release_ws frees it after every sampling run (the card is full; a resident copy forces a partial model load)
+    key = ("xsel_P", step, blk, dev.index)
+    if key not in XW:
+        d = torch.load(f"{XSEL_DIR}/P_{step}_{blk}.pt", map_location="cpu"); XW[key] = (_packT(d["PA"], dev), _packT(d["PB"], dev))
+    return XW[key]
 def _errfile():
     f = XSEL_DIR + '/diag.on'
     return open(f).read().strip() if os.path.exists(f) else None   # diag.on contains the output jsonl path
@@ -66,12 +67,12 @@ def _attention(q, k, v, step, blk, keep, m):
     xk = (dev.index, H, Lp)
     if xk not in XW:
         n = H * Lp * D; XW[xk] = dict(Q8=mk((n // 4,), torch.int32, dev), K8=mk((n // 4,), torch.int32, dev), V=mk((n // 2,), torch.int32, dev), sq=mk((H * Lp,), torch.float32, dev), sk=mk((H * Lp,), torch.float32, dev), bk=mk((Lp,), torch.float32, dev), O=mk((Lp, H * D), torch.bfloat16, dev))
-    X = XW[xk]; key = (dev.index, H, Lp, m)
-    if key not in _ws:
-        _ws[key] = dict(LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev), PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev),
+    X = XW[xk]; key = ("xsel", dev.index, H, Lp, m)
+    if key not in XW:
+        XW[key] = dict(LST=mk((H * G * nkb0,), torch.int32, dev), CNT=mk((H * G,), torch.int32, dev), PQ=mk((H * G * NH * 128,), torch.int32, dev), SQ=mk((H * G * NH * 16,), torch.float32, dev),
                         PK=mk((H * nkb * 16 * 8,), torch.int32, dev), SKB=mk((H * nkb,), torch.float32, dev), BK=mk((nkb * 16,), torch.float32, dev), MASS=mk((H * G * NH * nkb,), torch.float32, dev))
-        _ws[key]["BK"].fill_(0); _ws[key]["BK"][S:] = -1e30
-    w = dict(_ws[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
+        XW[key]["BK"].fill_(0); XW[key]["BK"][S:] = -1e30
+    w = dict(XW[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
     _t('pack', lambda: fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul))
     _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), ks.stride(0), S, H, nkb))
     _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), qs.stride(0), S, H, G, NH, 128 // m, 128 // m // 2, mul))
