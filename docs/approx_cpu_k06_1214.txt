@@ -1,0 +1,23 @@
+step0 blk10 head3: sparse=0.0556 agg_mean=0.0508 agg_cumulant=0.4962 lowrank_all_V=0.0347 int4_qk_omit=0.0193 int8lr_kept_exact+omit_lr=0.0353
+step0 blk10 head17: sparse=0.0317 agg_mean=0.0301 agg_cumulant=0.8449 lowrank_all_V=0.0165 int4_qk_omit=0.0164 int8lr_kept_exact+omit_lr=0.0183
+step0 blk10 head31: sparse=0.0531 agg_mean=0.0525 agg_cumulant=1.5178 lowrank_all_V=0.0221 int4_qk_omit=0.0326 int8lr_kept_exact+omit_lr=0.0302
+step0 blk10 head45: sparse=0.0159 agg_mean=0.0146 agg_cumulant=0.1702 lowrank_all_V=0.0088 int4_qk_omit=0.0070 int8lr_kept_exact+omit_lr=0.0093
+step1 blk10 head3: sparse=0.0523 agg_mean=0.0473 agg_cumulant=0.7603 lowrank_all_V=0.0262 int4_qk_omit=0.0180 int8lr_kept_exact+omit_lr=0.0278
+step1 blk10 head17: sparse=0.0208 agg_mean=0.0201 agg_cumulant=1.1978 lowrank_all_V=0.0078 int4_qk_omit=0.0115 int8lr_kept_exact+omit_lr=0.0130
+step1 blk10 head31: sparse=0.0567 agg_mean=0.0564 agg_cumulant=1.8381 lowrank_all_V=0.0221 int4_qk_omit=0.0439 int8lr_kept_exact+omit_lr=0.0351
+step1 blk10 head45: sparse=0.0050 agg_mean=0.0045 agg_cumulant=0.4744 lowrank_all_V=0.0018 int4_qk_omit=0.0026 int8lr_kept_exact+omit_lr=0.0022
+step0 blk40 head3: sparse=0.1154 agg_mean=0.1152 agg_cumulant=2.1527 lowrank_all_V=0.0863 int4_qk_omit=0.0596 int8lr_kept_exact+omit_lr=0.0878
+step0 blk40 head17: sparse=0.0446 agg_mean=0.0415 agg_cumulant=0.4205 lowrank_all_V=0.0210 int4_qk_omit=0.0265 int8lr_kept_exact+omit_lr=0.0285
+step0 blk40 head31: sparse=0.0614 agg_mean=0.0580 agg_cumulant=1.5706 lowrank_all_V=0.0230 int4_qk_omit=0.0360 int8lr_kept_exact+omit_lr=0.0302
+step0 blk40 head45: sparse=0.0755 agg_mean=0.0752 agg_cumulant=1.3711 lowrank_all_V=0.0546 int4_qk_omit=0.0422 int8lr_kept_exact+omit_lr=0.0578
+step1 blk40 head3: sparse=0.1758 agg_mean=0.1757 agg_cumulant=1.6047 lowrank_all_V=0.1482 int4_qk_omit=0.0669 int8lr_kept_exact+omit_lr=0.1462
+step1 blk40 head17: sparse=0.0128 agg_mean=0.0109 agg_cumulant=0.1247 lowrank_all_V=0.0056 int4_qk_omit=0.0065 int8lr_kept_exact+omit_lr=0.0084
+step1 blk40 head31: sparse=0.0348 agg_mean=0.0297 agg_cumulant=0.0943 lowrank_all_V=0.0121 int4_qk_omit=0.0209 int8lr_kept_exact+omit_lr=0.0149
+step1 blk40 head45: sparse=0.0615 agg_mean=0.0611 agg_cumulant=0.6528 lowrank_all_V=0.0511 int4_qk_omit=0.0359 int8lr_kept_exact+omit_lr=0.0510
+MEAN over 16 (head,layer,step) cases, keep 0.6
+  sparse                       0.0546
+  agg_mean                     0.0527
+  agg_cumulant                 0.9557
+  lowrank_all_V                0.0339
+  int4_qk_omit                 0.0279
+  int8lr_kept_exact+omit_lr    0.0372

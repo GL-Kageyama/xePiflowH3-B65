@@ -1,0 +1,24 @@
+step0 blk10 head3: sparse=0.0725 agg_mean=0.0652 oracle_mass_meanV=0.0395 oracle_mass_tilt_cov=0.0372 cum_lam0.1=0.0625 cum_lam0.25=0.0573 cum_lam0.5=0.1778
+step0 blk10 head17: sparse=0.0490 agg_mean=0.0463 oracle_mass_meanV=0.0324 oracle_mass_tilt_cov=0.0325 cum_lam0.1=0.0451 cum_lam0.25=0.0423 cum_lam0.5=0.3298
+step0 blk10 head31: sparse=0.0738 agg_mean=0.0729 oracle_mass_meanV=0.0824 oracle_mass_tilt_cov=0.0701 cum_lam0.1=0.0721 cum_lam0.25=0.1459 cum_lam0.5=0.7381
+step0 blk10 head45: sparse=0.0249 agg_mean=0.0230 oracle_mass_meanV=0.0142 oracle_mass_tilt_cov=0.0106 cum_lam0.1=0.0223 cum_lam0.25=0.0202 cum_lam0.5=0.1187
+step1 blk10 head3: sparse=0.0756 agg_mean=0.0686 oracle_mass_meanV=0.0552 oracle_mass_tilt_cov=0.0479 cum_lam0.1=0.0657 cum_lam0.25=0.0650 cum_lam0.5=0.3242
+step1 blk10 head17: sparse=0.0345 agg_mean=0.0334 oracle_mass_meanV=0.0369 oracle_mass_tilt_cov=0.0332 cum_lam0.1=0.0329 cum_lam0.25=0.0424 cum_lam0.5=0.5226
+step1 blk10 head31: sparse=0.0819 agg_mean=0.0815 oracle_mass_meanV=0.0931 oracle_mass_tilt_cov=0.0862 cum_lam0.1=0.0810 cum_lam0.25=0.1971 cum_lam0.5=0.7201
+step1 blk10 head45: sparse=0.0086 agg_mean=0.0079 oracle_mass_meanV=0.0065 oracle_mass_tilt_cov=0.0046 cum_lam0.1=0.0077 cum_lam0.25=0.0072 cum_lam0.5=0.2290
+step0 blk40 head3: sparse=0.1501 agg_mean=0.1499 oracle_mass_meanV=0.2195 oracle_mass_tilt_cov=0.2255 cum_lam0.1=0.1495 cum_lam0.25=0.2271 cum_lam0.5=0.7592
+step0 blk40 head17: sparse=0.0623 agg_mean=0.0580 oracle_mass_meanV=0.1022 oracle_mass_tilt_cov=0.0812 cum_lam0.1=0.0568 cum_lam0.25=0.0594 cum_lam0.5=0.2459
+step0 blk40 head31: sparse=0.0860 agg_mean=0.0810 oracle_mass_meanV=0.1033 oracle_mass_tilt_cov=0.0784 cum_lam0.1=0.0785 cum_lam0.25=0.0776 cum_lam0.5=0.5454
+step0 blk40 head45: sparse=0.1027 agg_mean=0.1021 oracle_mass_meanV=0.1659 oracle_mass_tilt_cov=0.1285 cum_lam0.1=0.1016 cum_lam0.25=0.1224 cum_lam0.5=0.5968
+step1 blk40 head3: sparse=0.2338 agg_mean=0.2336 oracle_mass_meanV=0.2365 oracle_mass_tilt_cov=0.2534 cum_lam0.1=0.2335 cum_lam0.25=0.2326 cum_lam0.5=0.7003
+step1 blk40 head17: sparse=0.0200 agg_mean=0.0172 oracle_mass_meanV=0.0252 oracle_mass_tilt_cov=0.0172 cum_lam0.1=0.0164 cum_lam0.25=0.0154 cum_lam0.5=0.0536
+step1 blk40 head31: sparse=0.0520 agg_mean=0.0446 oracle_mass_meanV=0.0421 oracle_mass_tilt_cov=0.0227 cum_lam0.1=0.0425 cum_lam0.25=0.0383 cum_lam0.5=0.0844
+step1 blk40 head45: sparse=0.0946 agg_mean=0.0940 oracle_mass_meanV=0.1281 oracle_mass_tilt_cov=0.0983 cum_lam0.1=0.0937 cum_lam0.25=0.0979 cum_lam0.5=0.3356
+MEAN over 16 (head,layer,step) cases, keep 0.5
+  sparse                       0.0764
+  agg_mean                     0.0737
+  oracle_mass_meanV            0.0864
+  oracle_mass_tilt_cov         0.0767
+  cum_lam0.1                   0.0726
+  cum_lam0.25                  0.0905
+  cum_lam0.5                   0.4051

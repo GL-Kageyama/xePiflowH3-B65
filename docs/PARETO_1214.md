@@ -1,0 +1,34 @@
+# 2026-12-14 sensitivity / approximate-compute study (card1, 120 W; nothing here is a 200 W number)
+
+## Measured: dense FAT baseline, same session as the xsel runs (card1 120 W, seed 6, warm-up excluded)
+24.75 / 24.88 / 24.85 s (warm-up run 29.96 s). Earlier note of 25.2 s was a different session.
+
+## Measured: gate v2 (seeds 6-9, LPIPS mean minus floor; threshold 0.02) and denoise time, xsel both steps, card1 120 W
+| config | LPIPS excess | dPSNR | denoise | vs dense 24.83 s |
+|---|---|---|---|---|
+| dense FAT | (reference config, passes) | | 24.83 s | 0 |
+| xsel keep 0.6 m16 | +0.125 FAIL | -3.8 dB | 22.06 s | -2.77 s |
+| xsel keep 0.5 m16 | +0.155 FAIL | -4.3 dB | 21.06 s | -3.77 s |
+| xsel keep 0.5 m32 | +0.161 FAIL | -4.2 dB | 21.49 s | -3.34 s |
+| xsel keep 0.4 m16 | +0.192 FAIL | -4.9 dB | 20.22 s | -4.61 s |
+Older (gate v2, n=8, 200 W-era selector): E7 = step 0 dense/qk8, step 1 sparse rho 0.4: +0.0282 (SE 0.019) FAIL by 0.4 SE; E8 = step 0 sparse 0.6 + step 1 0.4: +0.1229 FAIL.
+
+## Sensitivity (from existing E2E data; only whole-step granularity is observable - no per-layer/per-head E2E ablation exists)
+- Sparsifying step 0 (first denoise step) is what breaks the gate: E7 -> E8 adds +0.095 by adding step-0 sparsity at 0.6. Step 1 alone at 0.4 costs about +0.03 (within noise, borderline).
+- Non-uniform allocation by step therefore means "step 0 dense, step 1 sparse". Time effect (見積もり from the measured per-step savings above, half of the both-steps saving): about -1.4 s (keep 0.6) .. -2.3 s (keep 0.4) at 120 W, i.e. ~22.5-23.4 s of 24.83 s; not near 14.6 s-equivalent, and E7 shows keep 0.4 on step 1 is already marginal.
+- Layer/head: no E2E data. Local error (seed 12, keep 0.5, m16; docs/xsel_err_s12_k50_m16.txt) is concentrated in blocks 34-49 (p99 up to 0.87, max 1.11 in blk 42-49) and a few heads (head 3 relL2 0.15-0.23 at blk 40); the E2E effect of these is unmeasured.
+- Local relL2 vs final quality (CPU, 16 head x layer x step cases, relL2 at keep; E2E excess): keep 0.6: 0.055 -> +0.125; keep 0.5: 0.076 -> +0.155; keep 0.4: 0.105 -> +0.192. Monotone but the intercept is large: extrapolating, local error ~0.03 would still sit at ~+0.09, so local relL2 is a poor predictor of the gate (the gate is dominated by step 0 error accumulation), and even halving the local error is not evidence of passing.
+
+## CPU study of approximate compute for the omitted tiles (bench/approx_cpu.py, approx_cpu2.py; seed 6 captures, P from seed 11; relL2 of attention output; mean over 4 heads x 4 (step,block))
+| method (omitted tiles) | keep 0.6 | keep 0.5 | keep 0.4 | PV work on omitted |
+|---|---|---|---|---|
+| drop (sparse) | 0.0546 | 0.0764 | 0.1046 | none |
+| tile mean-K mass + mean-V | 0.0527 | 0.0737 | 0.1007 | per tile |
+| ORACLE exact tile mass + mean-V (ceiling of tile aggregation) | - | 0.0864 | - | per tile |
+| ORACLE mass + first-order cov(v,k) tilt | - | 0.0767 | - | per tile |
+| Gaussian cumulant mass (exp(mu+var/2)) | 0.96 | 1.09 | 1.20 | per tile (BROKEN: heavy-tailed logits) |
+| per-key int8 d=32 bilinear logits, exact V | 0.0339 | 0.0454 | 0.0593 | FULL |
+| per-key INT4 full-d logits, exact V | 0.0279 | 0.0369 | 0.0474 | FULL |
+Conclusions: (1) aggregating omitted tiles (mean V, even with exact per-row masses) does not beat dropping them - V information is not recoverable from tile summaries; restoring only the mass fixes the denominator, not the numerator. (2) The only approximations that help (error -40..-55 %) keep an exact-V PV over all keys, so PV (half of the attention DPAS work, 3.44 TFLOP-eq of 6.88 per call) is not reduced; they only make QK cheaper for omitted tiles. (3) Not tested yet: INT4 DPAS on PV (needs P and V in 4 bit; W4A4 layer error history 0.06-0.35 is not encouraging), and any kernel/DPAS timing of INT4 (hardware support and throughput on Xe2 unmeasured here).
+
+## Budget reality (card0 200 W trace, FAT 20.60 s): attention 7.94 s (39 %), XG int8 GEMM 5.29 s (26 %), rest ~7.4 s. Reaching 14.6 s needs -6.0 s: removing the whole attention would give ~12.7 s but any approximation here saves a fraction of it, and gate-passing configs found so far save 0 s.
