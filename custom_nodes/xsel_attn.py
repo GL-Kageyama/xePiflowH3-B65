@@ -73,8 +73,8 @@ def _attention(q, k, v, step, blk, keep, m):
         _ws[key]["BK"].fill_(0); _ws[key]["BK"][S:] = -1e30
     w = dict(_ws[key], QB=X["Q8"], KA=X["K8"], VT=X["V"], sq=X["sq"], sk=X["sk"], bk=X["bk"], O=X["O"]); _last[0] = w["O"]; qp = torch.xpu.current_stream(dev).sycl_queue; p = lambda n_: w[n_].data_ptr(); PA, PB = _proj(step, blk, dev); mul = (1.0 / math.sqrt(D)) * 1.4426950408889634
     _t('pack', lambda: fat.xfat_pack(qp, qs.data_ptr(), ks.data_ptr(), vs.data_ptr(), qs.stride(0), H, S, Lp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), mul))
-    _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), H * D, S, H, nkb))
-    _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), H * D, S, H, G, NH, 128 // m, 128 // m // 2, mul))
+    _t('projk', lambda: sel.xsel_projk(qp, ks.data_ptr(), PB.data_ptr(), p("PK"), p("SKB"), ks.stride(0), S, H, nkb))
+    _t('projq', lambda: sel.xsel_projq(qp, qs.data_ptr(), PA.data_ptr(), p("PQ"), p("SQ"), qs.stride(0), S, H, G, NH, 128 // m, 128 // m // 2, mul))
     _t('mass', lambda: sel.xsel_mass(qp, p("PQ"), p("PK"), p("SQ"), p("SKB"), p("BK"), p("MASS"), H, G, NH, nkb, kbT))
     KH = _kh(keep, H, nkb0, dev); _t('list', lambda: sel.xsel_list_h(qp, p("MASS"), p("LST"), p("CNT"), KH.data_ptr(), H * G, G, NH, nkb, nkb0, nkb0))
     _t('attn', lambda: fat.xfat_attn_sp(qp, p("QB"), p("KA"), p("VT"), p("sq"), p("sk"), p("bk"), p("O"), H, Lp, int(os.environ.get("XFAT_NB", 12)), p("LST"), p("CNT"), nkb0))
