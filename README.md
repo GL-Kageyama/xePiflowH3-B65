@@ -35,6 +35,18 @@ ops are not deterministic and int8 activation quantization adds noise), but cont
 Prompt (MiniMax H3 prompting format) is in `run_pih3.py`.
 Generated with MiniMax H3 / pi-H3 weights: see the licenses below.
 
+## Current status (2026-12-15) — read this first
+
+The 38.0 s figures above are from the earlier stack. The current production stack (FAT attention + fused INT8 ESIMD GEMMs + fused F1/HQ2 prologues/epilogues) runs the **same model** at **20.60 s** (card0, 200 W) and **~24.5 s** (card1, 120 W power-limited); the goal (single B60 faster than an RTX 3090's 14.6 s, quality gate v2 unchanged) is **not reached**. Details: `docs/PARETO_1214.md`, `docs/DEPTH_1214.md`, `docs/GPU_RESETS.md`.
+
+**Quality samples** (seed 6, 864x480, 5 s, with audio; `samples/quality_seed6/`): dense reference, the numerical floor (dense with the custom GEMM off: only rounding-level differences, yet LPIPS 0.154 / 23.3 dB mean over 8 seeds because the 2-step sampler amplifies them) and the current best lossless stack (EL2, gate v2 PASS: LPIPS-floor +0.0138, SE 0.012, n=8).
+
+| dense reference | numerical floor | EL2 (current best stack) |
+|---|---|---|
+| [`dense_reference_seed6.mp4`](samples/quality_seed6/dense_reference_seed6.mp4) | [`dense_xgoff_numerical_floor_seed6.mp4`](samples/quality_seed6/dense_xgoff_numerical_floor_seed6.mp4) | [`EL2_current_best_stack_seed6.mp4`](samples/quality_seed6/EL2_current_best_stack_seed6.mp4) |
+
+**Depth-direction research (step 1 only; latent screening, gate v2 not yet run for these):** the single-stream DiT packs `[text 92 | audio 414 | video 14985]` rows through shared weights. Skipping whole blocks in step 1 is cheap for the video latent up to ~10 blocks, but skipping the *audio rows* too collapses audio (block 17: 0.12 -> 0.60 relL2). Skipping only the video rows (text/audio rows and video K/V still computed) keeps both modalities near the floor for 10-15 blocks (video 0.18-0.24, audio 0.12-0.15 vs floor 0.22 / 0.064). Estimated saving ~0.17-0.18 s per block (200 W basis, not measured; the skip is currently an exact emulation, no time is saved yet). See `docs/DEPTH_1214.md`.
+
 ## What was done
 
 1. **Port.** ComfyUI 0.47 + ComfyUI-piFlow run on XPU unmodified. Pipeline: `pi_h3_1_5_2step_dwd_adapter_int8_convrot` on the
