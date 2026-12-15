@@ -72,3 +72,20 @@ Step 0 untouched. Values = relL2 of the final latent vs the unskipped run of the
 
 Findings: (1) video stays at/below the floor up to ~10 blocks, leaves it at 15 (0.24), 1.8x floor at 20; (2) audio is NOT additive: block 17 alone raises audio 0.12 -> 0.60 -> protect 17 (and 15,16 mildly: ~0.21); (3) non-contiguous beats contiguous for audio (M3 0.146 vs M2 0.426); (4) the gate (LPIPS-floor, PSNR) has NOT yet been run for any candidate: latent relL2 is only a screening metric. Time numbers here are whole-job wall clock (incl. load), not the E2E metric.
 Server note: first prompt after a restart once failed with "The program was built for 1 devices" (JIT, no kernel error); a retry passed. card1: SIGTERM stop of the hung server 137215 produced a bcs engine reset at 08:42:36 (teardown); guard PASS at 08:53.
+
+## Modality-asymmetric skips (daf4 #4), step 1 only, seed 6, card1/120 W  [measured: latent relL2; EMULATION, no time saved yet]
+Model structure (read from comfy/ldm/minimax/model.py): ONE packed stream [text 92 | cond | audio 414 | video 14985] = 15491 rows, shared weights in all 50 blocks; modality enters only via the adaLN tag (3 mod rows) and RoPE positions. Video = 96.7 % of rows, audio 2.7 %. Video rows are the LAST segment -> "non-video rows" = contiguous slice x[:va]. MLP/norm/out_proj are row-wise, so a video-row skip drops them exactly; audio queries need K/V of ALL rows, so K/V (2/3 of the qkv GEMM output = 20 % of the block GEMM MACs) of video rows must still be produced.
+Modes (custom_nodes/block_f1.py, exact emulation of the real implementation: video rows keep their value, text/audio rows run the full block, K/V of video rows still computed): vmlp = video MLP update skipped; vattn = video attention update skipped; vall = both.
+| id | spec (step 1) | video | audio |
+|---|---|---|---|
+| V1 | vmlp 6-20 | 0.155 | 0.104 |
+| V2 | vattn 6-20 | 0.218 | 0.109 |
+| V3 | vall 6-20 (15 blocks) | 0.236 | 0.154 |
+| V4 | vall 6-11,13,15-17 (10 blocks, incl. 17) | 0.175 | 0.123 |
+| V5 | vall 6-29 (24 blocks) | 0.636 | 0.526 |
+| V6 | vall 6-34 (29 blocks) | 0.425 | 0.493 |
+| V7 | vall 5-34 (30 blocks) | 0.438 | 0.509 |
+Comparison, same blocks, whole-row skip (all rows incl. audio): N10 audio 0.619 vs V4 audio 0.123 -> the audio collapse came from skipping the AUDIO rows, not from the video update. M2 (mlp, all rows, 6-20) audio 0.426 vs V1 0.104.
+Estimated saving per fully skipped video-row block (vall), 200 W basis, NOT measured: per block-pass 0.196 s minus the K/V GEMM (~20 % of GEMM MACs) minus the 506-row audio/text work -> ~0.17-0.18 s; V4 (10 blocks) ~1.7-1.8 s, V3 (15 blocks) ~2.6 s. Implementation still to do: sliced rows for MLP/out_proj (M=506), K/V-only qkv (needs a weight-row-sliced or split GEMM), q_len=506 attention (FAT assumes q_len = kv_len; fallback SDPA 506x15491 per head).
+Non-monotone: V5 (6-29) is worse than V6 (6-34): errors interact; blocks 21-29 hurt video. Not yet gated: LPIPS-floor/PSNR for any V-config.
+Process note: the server loads custom nodes from /data/xepiflow/ComfyUI/custom_nodes/ (a COPY, not the repo): copy block_f1.py there before restart (first V1/V2 runs without the copy were no-ops, relL2 exactly 0, discarded).

@@ -116,13 +116,19 @@ if os.environ.get("F1_BLOCK") == "1":
             f.f1_quant(x, _w(norm, dev), sc1, sh, mi, norm.eps if hasattr(norm, "eps") else 1e-6, dev)
             return lambda r0, r1: mm._mod_scale_shift(norm(x), shift, scale, segs)[r0:r1]   # fallback only (layer not fusable)
         st = bool(cur and cur["stats"]); x0 = x.clone() if st else None
+        vm = sk in ("vmlp", "vattn", "vall")   # modality-asymmetric EMULATION (exact: video rows keep their value, text/audio rows run fully, K/V of video rows are still produced)
+        if vm:
+            va = next(a_ for a_, b_, k_ in topts["minimax_h3_layout"].segments if k_ == "video"); xv0 = x[va:].clone()
         if sk != "attn":
             mat = prep(self.norm1, shift_a, scale_a); o = attn_core(self.attn, x, M, K, rope_freqs, topts, mat); mat = None
             x = mm._mod_gate(x, gate_a, o, segs); o = None
+            if vm and sk in ("vattn", "vall"): x[va:] = xv0
         x1 = x.clone() if st else None
+        if vm: xm0 = x[va:].clone()
         if sk != "mlp":
             mat = prep(self.norm2, shift_m, scale_m); o = mlp_core(self.mlp, x, M, K, mat); mat = None
             x = mm._mod_gate(x, gate_m, o, segs)
+            if vm and sk in ("vmlp", "vall"): x[va:] = xv0 if sk == "vall" else xm0
         if st:
             _dstat(x0, x1, x, cur["blk"])
             if cur["blk"] == int(_D["cfg"].get("nblk", 50)) - 1:   # end of a pass: one sync, append the rows

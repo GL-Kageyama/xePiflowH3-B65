@@ -12,3 +12,10 @@
 {"name": "P15", "seed": 6, "spec": "1:6-11:all,1:15:all", "rel_video": 0.18418920040130615, "rel_audio": 0.20676234364509583, "wall": 40.1}
 {"name": "P16", "seed": 6, "spec": "1:6-11:all,1:16:all", "rel_video": 0.17865325510501862, "rel_audio": 0.2079908847808838, "wall": 40.0}
 {"name": "P17", "seed": 6, "spec": "1:6-11:all,1:17:all", "rel_video": 0.185153529047966, "rel_audio": 0.6038112640380859, "wall": 40.1}
+{"name": "V1", "seed": 6, "spec": "1:6-20:vmlp", "rel_video": 0.15530447661876678, "rel_audio": 0.10369008034467697, "wall": 51.1}
+{"name": "V2", "seed": 6, "spec": "1:6-20:vattn", "rel_video": 0.21835987269878387, "rel_audio": 0.10875500738620758, "wall": 41.1}
+{"name": "V3", "seed": 6, "spec": "1:6-20:vall", "rel_video": 0.23612061142921448, "rel_audio": 0.15368755161762238, "wall": 41.0}
+{"name": "V4", "seed": 6, "spec": "1:6-11:vall,1:13:vall,1:15-17:vall", "rel_video": 0.17469382286071777, "rel_audio": 0.12252210825681686, "wall": 42.1}
+{"name": "V5", "seed": 6, "spec": "1:6-29:vall", "rel_video": 0.6359773874282837, "rel_audio": 0.5263944864273071, "wall": 41.0}
+{"name": "V6", "seed": 6, "spec": "1:6-34:vall", "rel_video": 0.4246503710746765, "rel_audio": 0.4932205080986023, "wall": 41.2}
+{"name": "V7", "seed": 6, "spec": "1:5-34:vall", "rel_video": 0.43817806243896484, "rel_audio": 0.508547842502594, "wall": 42.2}
