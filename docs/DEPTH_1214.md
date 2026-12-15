@@ -52,3 +52,23 @@ Files: docs/depth_skip_attn_s6_b5-20.jsonl (blocks 5-20, both passes, 32 runs), 
 
 ## Fault log of the study (card1, all on the 120 W card; card0 remains quarantined)
 12:56 CAT (skip all block 35, pass 0, after 40 runs of the server session); 13:30 abort (xg.cfg off, 3rd run of the session); **14:22 CAT (skip mlp block 12, pass 1, after ~55 runs of the session)**. With the 02:42 and 06:34 faults: 5 faults in 12 h. Observation (not a proof): CAT 12:56 and 14:22 each occurred after ~40-55 consecutive full generations in one server session with the model reloaded each time (--cache-none, ~20 GB weights streamed per run; peak reserved 24.5-25.1 GB of 25.7 GB = >95 % warning on every run). Hypothesis to test later: resource/fragmentation drift over many reload cycles. Mitigation to try: restart the server every <= 20 runs (costs ~2.5 min each).
+
+## Phase 1 (daf4 #3): multi-block skips in step 1 only (seed 6, measured 2026-12-15, card1/120 W)
+Step 0 untouched. Values = relL2 of the final latent vs the unskipped run of the same seed (floor: video 0.221, audio 0.064). Protected (never skipped): attn of 5,12,14,18,20. Raw: docs/depth_multi_s6.jsonl.
+
+| id | skipped in step 1 | #blocks (all-equiv.) | video | audio |
+|---|---|---|---|---|
+| A1 | attn 6-11 | 6 attn | 0.174 | 0.131 |
+| A2 | attn 6-21 minus protected | 12 attn | 0.193 | 0.451 |
+| M1 | mlp 6-11 | 6 mlp | 0.142 | 0.150 |
+| M2 | mlp 6-20 (contiguous) | 15 mlp | 0.162 | 0.426 |
+| M3 | mlp 6,8,..,20 (non-contiguous) | 8 mlp | 0.151 | 0.146 |
+| B1 | all 6-11 | 6 | 0.183 | 0.124 |
+| P13/P15/P16/P17 | B1 + one block | 7 | 0.181/0.184/0.179/0.185 | 0.129/0.207/0.208/**0.604** |
+| N10 | all 6-11,13,15-17 | 10 | 0.188 | 0.619 |
+| N15 | N10 + 19,21-24 | 15 | 0.239 | 0.544 |
+| N20 | N15 + 25-29 | 20 | 0.398 | 0.718 |
+| N25 | N20 + 30-34 | 25 | 0.430 | 0.630 |
+
+Findings: (1) video stays at/below the floor up to ~10 blocks, leaves it at 15 (0.24), 1.8x floor at 20; (2) audio is NOT additive: block 17 alone raises audio 0.12 -> 0.60 -> protect 17 (and 15,16 mildly: ~0.21); (3) non-contiguous beats contiguous for audio (M3 0.146 vs M2 0.426); (4) the gate (LPIPS-floor, PSNR) has NOT yet been run for any candidate: latent relL2 is only a screening metric. Time numbers here are whole-job wall clock (incl. load), not the E2E metric.
+Server note: first prompt after a restart once failed with "The program was built for 1 devices" (JIT, no kernel error); a retry passed. card1: SIGTERM stop of the hung server 137215 produced a bcs engine reset at 08:42:36 (teardown); guard PASS at 08:53.

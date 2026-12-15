@@ -1,0 +1,14 @@
+{"name": "A1", "seed": 6, "spec": "1:6-11:attn", "rel_video": 0.1743210405111313, "rel_audio": 0.13052138686180115, "wall": 41.1}
+{"name": "A2", "seed": 6, "spec": "1:6-11:attn,1:13:attn,1:15-17:attn,1:19:attn,1:21:attn", "rel_video": 0.19251872599124908, "rel_audio": 0.4512491226196289, "wall": 40.2}
+{"name": "M1", "seed": 6, "spec": "1:6-11:mlp", "rel_video": 0.14232617616653442, "rel_audio": 0.1502283811569214, "wall": 41.1}
+{"name": "M2", "seed": 6, "spec": "1:6-20:mlp", "rel_video": 0.1615220010280609, "rel_audio": 0.4257863163948059, "wall": 40.2}
+{"name": "M3", "seed": 6, "spec": "1:6:mlp,1:8:mlp,1:10:mlp,1:12:mlp,1:14:mlp,1:16:mlp,1:18:mlp,1:20:mlp", "rel_video": 0.1509580910205841, "rel_audio": 0.14552342891693115, "wall": 41.0}
+{"name": "B1", "seed": 6, "spec": "1:6-11:all", "rel_video": 0.18289168179035187, "rel_audio": 0.12378393858671188, "wall": 40.0}
+{"name": "N10", "seed": 6, "spec": "1:6-11:all,1:13:all,1:15-17:all", "rel_video": 0.18752902746200562, "rel_audio": 0.6191462874412537, "wall": 39.1}
+{"name": "N15", "seed": 6, "spec": "1:6-11:all,1:13:all,1:15-17:all,1:19:all,1:21-24:all", "rel_video": 0.2392144352197647, "rel_audio": 0.5444362163543701, "wall": 38.0}
+{"name": "N20", "seed": 6, "spec": "1:6-11:all,1:13:all,1:15-17:all,1:19:all,1:21-24:all,1:25-29:all", "rel_video": 0.39777788519859314, "rel_audio": 0.7183455228805542, "wall": 37.1}
+{"name": "N25", "seed": 6, "spec": "1:6-11:all,1:13:all,1:15-17:all,1:19:all,1:21-24:all,1:25-29:all,1:30-34:all", "rel_video": 0.43033021688461304, "rel_audio": 0.6299974918365479, "wall": 36.3}
+{"name": "P13", "seed": 6, "spec": "1:6-11:all,1:13:all", "rel_video": 0.18062922358512878, "rel_audio": 0.12859311699867249, "wall": 40.1}
+{"name": "P15", "seed": 6, "spec": "1:6-11:all,1:15:all", "rel_video": 0.18418920040130615, "rel_audio": 0.20676234364509583, "wall": 40.1}
+{"name": "P16", "seed": 6, "spec": "1:6-11:all,1:16:all", "rel_video": 0.17865325510501862, "rel_audio": 0.2079908847808838, "wall": 40.0}
+{"name": "P17", "seed": 6, "spec": "1:6-11:all,1:17:all", "rel_video": 0.185153529047966, "rel_audio": 0.6038112640380859, "wall": 40.1}
