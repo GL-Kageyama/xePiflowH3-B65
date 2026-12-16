@@ -22,7 +22,7 @@
 - 実行環境・モデル: `<HDD>/xepiflow`（`XEPI_ROOT`）
   - `<HDD>/xepiflow/ComfyUI`（ピン `237920dcc`）＋ `custom_nodes/ComfyUI-piFlow`（`f259c78`）
   - `<HDD>/xepiflow/.venv`（Python 3.12 / torch XPU / triton）
-  - モデル: DiT int8 20.97GB / Qwen3-VL-32B int8 27.14GB / video VAE int8 2.81GB / audio VAE 0.61GB / pi-H3 2-step adapter 2.19GB（計 約53.7GB、ディスク計 約70GB）
+  - モデル: DiT int8 20.97GB / Qwen3-VL-32B int8 27.14GB / video VAE int8 2.81GB / audio VAE 0.61GB / pi-H3 2-step adapter 2.19GB / **4-step adapter 2.19GB**（GUIのpi-H3サブグラフが2step/4step両方の存在を確認するため必須。`Load LakonLab Adapter`エラー時は不足を確認）
   - HF/uv キャッシュ: `<HDD>/hf_cache`, `<HDD>/uv_cache`
 
 ## この機体向けの上書き設定
