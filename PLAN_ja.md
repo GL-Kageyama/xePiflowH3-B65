@@ -104,6 +104,22 @@
 | 再起動で未完DLが消える | ダウンロード中は定期sync、再実行で再開 |
 | 2-step蒸留の品質 | 4-step adapter / 8-step Turbo LoRAと比較 |
 
+## ComfyUI GUI での使い方（2026-12-17 追加）
+- 起動＋ブラウザ自動オープン: `~/xePiflowH3-B65/open_h3_comfyui.sh`
+  - HDD未マウントなら自動マウント、サーバー未起動なら `start_h3.sh` で起動し、`http://127.0.0.1:8189/` を開く
+- デスクトップショートカット: `~/デスクトップ/ComfyUI-H3.desktop`（実行: `open_h3_comfyui.sh`）
+- 直接URL: `http://127.0.0.1:8189/`（起動中サーバーのComfyUI GUI。F5でワークフロー一覧更新）
+- GUIワークフロー（`~/xePiflowH3-B65/workflows/` に保存し、`<XEPI_ROOT>/ComfyUI/user/default/workflows/` に配置済み）:
+  1. `piH3_1_5_DWD_B65_cached.json` — **高速キャッシュ版（推奨）**。H3CondLoadで条件付けを読むためTEをロードしない。既定 864×480/124f/2step、ウォーム約42秒。Promptはキャッシュ済み文面と完全一致させること
+  2. `piH3_1_5_DWD_B65_full.json` — 任意プロンプト用フル版。CLIPLoader=`qwen3vl_32b_minimax_h3_int8_convrot.safetensors`、CUDA専用SparseAttentionは除去、ResolutionSelector megapixels=0.42（≒864×480）。初回TE+DiTロードで約10分・RAM 30GB環境では毎回遅い
+  3. `piH3_encode_cond_B65.json` — 新プロンプトの条件付け保存（CLIPLoader + H3CondSave、TEを1回ロード約3.5分）
+- 新しいプロンプトのGUI手順:
+  1) `piH3_encode_cond_B65.json` を開き、プロンプトを入れて Queue（保存完了まで待つ）
+  2) `piH3_1_5_DWD_B65_cached.json` を開き、**同じ文面**を Prompt に入れて Queue
+- 生成物: `<XEPI_ROOT>/ComfyUI/output/pih3/gui_cached_*.mp4` / `gui_full_*.mp4`（音声付き）
+- ワークフロー再生成: `cd ~/xePiflowH3-B65 && python3 make_b65_workflows.py`
+- 注意: GUIワークフローは公式 `ComfyUI-piFlow/workflows/pi-H3-1_5-DWD.json` をベースに生成。通常ComfyUI(8188)とは同時起動しない。
+
 ## 運用コマンド（確定版・2026-12-17 検証済み）
 - HDDマウント: `udisksctl mount -b /dev/sdb`
 - サーバー起動（port 8189）: `~/xePiflowH3-B65/start_h3.sh`（内部で `restart_local.sh` を呼ぶ。環境変数は検証済み設定）

@@ -1,0 +1,158 @@
+{
+ "id": "piH3-encode-cond-B65",
+ "revision": 0,
+ "last_node_id": 3,
+ "last_link_id": 1,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CLIPLoader",
+   "pos": [
+    30,
+    30
+   ],
+   "size": [
+    360,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "H3CondSave",
+   "pos": [
+    430,
+    30
+   ],
+   "size": [
+    520,
+    260
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "title": "H3CondSave (writes $XEPI_ROOT/cond/<sha1>.pt)",
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "H3CondSave"
+   },
+   "widgets_values": [
+    "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a slow push-in through a dim server room overgrown with cobwebs, a single old computer monitor glowing at the center showing a progress bar stuck at \"99%\", dust drifting through a shaft of cold light.\n\noverall_soundscape: A low electrical hum and the slow creak of an office chair.\n\nnon_diegetic_music: Ominous low brass builds slowly."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    30,
+    330
+   ],
+   "size": [
+    920,
+    230
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "B65 Notes",
+   "properties": {},
+   "widgets_values": [
+    "## Precompute text conditioning (H3CondSave)\n\n- Paste the prompt, then Queue. Loads Qwen3-VL-32B int8 once (~3.5 min) and saves\n  $XEPI_ROOT/cond/<sha1(prompt)>.pt.\n- After it finishes, open `piH3_1_5_DWD_B65_cached.json`, paste the SAME prompt, and Queue.\n- Stop the normal ComfyUI (port 8188) while using this H3 server (port 8189).\n- Output video is written only by the cached/full workflows, not by this encode workflow."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "CLIP"
+  ]
+ ],
+ "groups": [],
+ "definitions": {},
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.45,
+   "offset": [
+    680,
+    120
+   ]
+  }
+ },
+ "version": 0.4
+}
