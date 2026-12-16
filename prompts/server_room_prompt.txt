@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a slow push-in through a dim server room overgrown with cobwebs, a single old computer monitor glowing at the center showing a progress bar stuck at "99%", dust drifting through a shaft of cold light.
+
+overall_soundscape: A low electrical hum and the slow creak of an office chair.
+
+non_diegetic_music: Ominous low brass builds slowly.

@@ -83,6 +83,9 @@
      | **GUI: piH3_encode_cond_B65** (TE load + cond save) | — | success | **218.1s** | — |
      | **GUI: cached workflow** (TE残存でDiT部分offload) | 864×480 5s | success | **253.2s** | 94.7s (47.4s/it) |
      - GUI実測補足（2026-12-17）: encode_cond = 08:05:37→08:09:15 (218.14s)、直後のcached = 08:17:56→08:22:09 (253.23s、Prompt executed in 253.23s)。出力 `<XEPI_ROOT>/ComfyUI/output/pih3/gui_cached_00001_.mp4`。TEがVRAMに残るとDiTが13.8GB+7.1GB offload（lowvram patches 91）になるため、encode後はサーバー再起動推奨（再起動後ウォーム42.1s）。
+     | **GUI: cached (新プロンプト気球, 再起動後初回)** | 864×480 5s | success | **240.8s** | 46.9s |
+     | CLI: balloon_test (ウォーム) | 864×480 5s | success | server 43.2s（client wall 287.2s=GUI待ち含む） | 40.3s (20.2s/it) |
+     - 新プロンプト（2026-12-17）: `prompts/default_prompt.txt` を気球＋AI VFXに更新（旧: `prompts/server_room_prompt.txt`）。cond=`07d50f6b5672878df15d001162bdcc6d48558e2a.pt`（8.48MB、保存208.2s）。出力 `gui_cached_00002_.mp4`（2.4MB）、`balloon_test_00001_.mp4`（2.7MB）。
 3. 注意: コンパイラ無しでは `RMSROPE=0` / `XPU_INT8_FUSED=0` が必要（TritonカーネルがCコンパイラを要求するため）。高速化を有効化したい場合は gcc等（または zig cc ラッパー）を入れて `RMSROPE=1 XPU_INT8_FUSED=1`
 
 ### Phase 5: 品質・解像度の拡張（任意）
