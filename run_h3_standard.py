@@ -23,8 +23,9 @@ prompt = os.environ.get("H3_PROMPT", "")
 LORA = os.environ.get("LORA")
 LORA_STRENGTH = float(os.environ.get("LORA_STRENGTH", "1.0"))
 
+default_unet = "minimax_h3_ref2va_pruned_int8_convrot.safetensors" if cond_type == "r2v" else "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 g = {
-    "1": {"class_type": "UNETLoader", "inputs": {"unet_name": os.environ.get("UNET", "minimax_h3_fl2va_pruned_int8_convrot.safetensors"), "weight_dtype": "default"}},
+    "1": {"class_type": "UNETLoader", "inputs": {"unet_name": os.environ.get("UNET", default_unet), "weight_dtype": "default"}},
     "3": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": sampler}},
     "4": {"class_type": "RandomNoise", "inputs": {"noise_seed": seed}},
     "5": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"}},
@@ -41,6 +42,8 @@ if cond_type == "frame":
     g["2"] = {"class_type": "H3FrameCondLoad", "inputs": {"name": cond_name, "width": W, "height": H, "length": L}}
 elif cond_type == "i2v":
     g["2"] = {"class_type": "H3I2VCondLoad", "inputs": {"name": cond_name, "width": W, "height": H, "length": L}}
+elif cond_type == "r2v":
+    g["2"] = {"class_type": "H3R2VCondLoad", "inputs": {"name": cond_name, "width": W, "height": H, "length": L}}
 else:
     g["2"] = {"class_type": "H3CondLoad", "inputs": {"prompt": prompt, "width": W, "height": H, "length": L}}
 if LORA:

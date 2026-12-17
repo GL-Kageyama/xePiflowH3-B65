@@ -76,12 +76,18 @@ def i2v_cond_path(name):
     return os.path.join(ROOT, "cond_i2v", name + ".pt")
 
 
+def r2v_cond_path(name):
+    return os.path.join(ROOT, "cond_r2v", name + ".pt")
+
+
 def case_cond_path(case, prompt):
     ct = case.get("cond_type", "t2v")
     if ct == "frame":
         return frame_cond_path(case["cond_name"])
     if ct == "i2v":
         return i2v_cond_path(case["cond_name"])
+    if ct == "r2v":
+        return r2v_cond_path(case["cond_name"])
     return cond_path(prompt)
 
 
@@ -312,6 +318,8 @@ def cmd_run(args):
         if mode == "standard":
             env["COND_TYPE"] = cond_type
             env["COND_NAME"] = case.get("cond_name") or ""
+            if cond_type == "r2v":
+                env.setdefault("UNET", "minimax_h3_ref2va_pruned_int8_convrot.safetensors")
             if cond_type == "t2v":
                 env.update({"H3_PROMPT": prompt, "COND_CACHE": "1"})
             cmd = [sys.executable, RUN_STD, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]

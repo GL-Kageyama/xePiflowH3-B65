@@ -1,0 +1,17 @@
+{
+ "prompt_file": "prompts/express/s2_r2v_addguide.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "guides": [
+  {
+   "image": "express/fl2_first.png",
+   "frame_idx": 0
+  },
+  {
+   "image": "express/fl2_last.png",
+   "frame_idx": 120
+  }
+ ],
+ "name": "s2_r2v_addguide"
+}

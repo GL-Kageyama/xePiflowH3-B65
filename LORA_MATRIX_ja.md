@@ -37,7 +37,9 @@
 | s1_std_larry_6 | larryvrh | minimax_h3_turbo_v4_step600_ema.safetensors | FL2VA | なし | 1.0 | Turbo v4 6step（6-8step推奨） | OK | 167.3s | 105.43s | 12.82 | -15.3/-1.2 | `h3_express_s1_std_larry_6_larry_6step.json` |
 | s1_std_rzgar_4 | rzgar | minimax-h3_fl2v_4Step_motion_enhancer.safetensors | FL2VA | なし | 1.0 | 4stepモーション強化 | OK | 136.6s | 70.25s | 15.73 | -17.7/-1.2 | `h3_express_s1_std_rzgar_4_rzgar_motion_4step.json` |
 
-## Stage 2 予定LoRA（未検証・DL予定）
+## Stage 2 LoRA（DL済み・R2Vコア検証済み／LoRA個別検証は未実施）
+
+- Stage2モデル・LoRAはすべてDL済み。R2V条件付けキャッシュ（`cond_r2v/`）とRef2VA Turbo 4step経路で、画像identity・スタイル（LoRAなし/ Style Transfer DS 1.0）・動画モーション・音声声質・AddGuide2点の6ケースが成功。下記5本の個別検証は次回実施。
 
 | LoRA | 提供元 | ファイル | 対応 | トリガー/備考 |
 |---|---|---|---|---|

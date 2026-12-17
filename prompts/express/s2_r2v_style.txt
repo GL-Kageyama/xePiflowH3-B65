@@ -1,0 +1,19 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the style reference: a 2D-animated Japanese anime illustration with clean line art, flat cel shading and vibrant colors.
+<Subject 1> is a small orange cat sitting on a garden wall.
+
+summary:
+[style reference + new content] Render <Subject 1> in the exact visual style of <Picture 1>, using the reference only for style, not its subject.
+
+retention_analysis:
+<Picture 1>: reference - style only (line art, cel-shaded colors, background rendering); its subject is not copied.
+<Subject 1>: new - a small orange cat sitting on a sunlit garden wall.
+
+detailed_description:
+The target video is in 2D anime illustration style.
+[Shot 1] <Subject 1>, a small orange cat with bright eyes, sits on a sunlit stone garden wall beside blooming flowers and gently flicks its tail. The camera slowly pushes in with small amplitude at slow speed.
+
+overall_soundscape: Gentle breeze through leaves, soft birdsong, and a quiet garden ambience.
+
+non_diegetic_music: A light, playful acoustic melody.

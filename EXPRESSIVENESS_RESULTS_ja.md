@@ -191,3 +191,36 @@
 - Stage 2（Ref2VA / AddGuide / Fun ControlNet Union 2.0 / R2V LoRA 5本）はDL・検証とも未着手（`bash dl_express.sh stage2` 準備済み、約32.8GB）。
 - 変更スクリプト: `run_pih3.py` / `run_pih3_i2v_cached.py` / `run_pih3_framed_cached.py` にLORA環境変数、`run_h3_standard.py` 新規追加、`make_expressiveness_workflows.py` にLoRA注入・I2V cond・標準経路ワークフロー生成を追加。
 
+## Stage 2: R2V / 条件付けキャッシュ（コア検証）
+
+### 2A. Stage 2 DL（完了）
+- 完了: `minimax_h3_ref2va_pruned_int8_convrot.safetensors`（20.97GB）、`minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors`（1.96GB）、`minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors`（4.53GB）、SDPose 2点（1.92+0.12GB）、R2V LoRA 5本（計3.34GB）。ログ `$XEPI_ROOT/dl_express/dl_stage2.log`。
+- 実装: `custom_nodes/h3_r2v_cond_cache.py`（`H3R2VCondSave` / `H3R2VCondLoad`、`cond_r2v/<name>.pt`）。`MiniMaxH3ReferenceToVideo`（およびAddGuide込み）の positive conditioning を保存し、TE/VAE なしで DiT サンプリング可能。`encode_r2v_cond.py`（画像・動画・音声・AddGuide対応）、`run_h3_standard.py` に `COND_TYPE=r2v`（Ref2VA base + optional LoRA）を追加。
+- 条件付け保存: identity 265.6s（初回TE+VAEロード込み）、style 7.1s、video 34.0s、audio 10.0s、addguide 4.0s（TEが残っている間は高速）。5件すべて `cond_r2v/` に保存済み。
+
+### 2B. R2Vコア6ケース（Ref2VA + Ref2V Turbo 4step、5s/864×480、6/6成功）
+| ID | 参照 | wall | denoise | diff avg / last10 | audio mean/max dB | ワークフロー |
+|---|---|---|---|---|---|---|
+| s2_r2v_identity | 画像（portrait_first）で同一性参照 | 341.9s（初回モデルロード込み） | 79.70s | 10.52 / 6.39 | -39.4 / -23.4 | `h3_express_s2_r2v_identity_r2v_identity.json` |
+| s2_r2v_style_base | 画像（anime2dフレーム）でスタイル参照、LoRAなし | 114.2s | 74.31s | 4.59 / 5.05 | -37.3 / -18.9 | `h3_express_s2_r2v_style_base_r2v_style_base.json` |
+| s2_r2v_style_lora | 同条件＋Style Transfer DS LoRA 1.0 | 182.3s | 74.15s | 6.28 / 1.51 | -51.6 / -38.0 | `h3_express_s2_r2v_style_lora_r2v_style_lora.json` |
+| s2_r2v_video | 3秒パン動画（ref_pan.mp4）でカメラ/モーション参照 | 244.3s | 149.04s | 26.02 / 19.80 | -28.2 / -14.9 | `h3_express_s2_r2v_video_r2v_video_motion.json` |
+| s2_r2v_audio | 日本語音声（voice_ref.wav）で声質参照＋新規台詞 | 112.2s | 72.26s | 4.47 / 4.10 | -24.1 / -7.5 | `h3_express_s2_r2v_audio_r2v_audio_voice.json` |
+| s2_r2v_addguide | AddGuide: fl2_first@frame0＋fl2_last@frame120 | 114.2s | 74.09s | 12.90 / 13.37 | -19.9 / -5.6 | `h3_express_s2_r2v_addguide_r2v_addguide.json` |
+
+- 全ケース 124f（5.167s）、864×480、音声 AAC 2ch/32kHz、音声尺一致、OOM/GPUエラーなし。
+- **R2Vが機能**: 画像参照・動画参照・音声参照・AddGuide込みの条件付けがすべて生成成功。TE/VAEなしのキャッシュ経路で DiT サンプリングできることを確認。
+- **スタイル統計**: 参照画像（anime2d）は輝度105.2/彩度0.348/エッジ0.044。LoRAなしR2V出力は輝度111.5/彩度0.388/エッジ0.041で参照に近い。Style Transfer LoRA併用時は輝度153.2/彩度0.285/エッジ0.025と大きく変化（LoRAが効いているが、参照スタイルへの一致度は目視確認が必要）。
+- **AddGuide**: 先頭フレームはguide0と PSNR 32.31dB（guide1とは9.98dB）、末尾はguide1と PSNR 17.58dB（guide0とは10.25dB）。先頭アンカーは強く一致、末尾アンカーは中程度の一致（4step turboのためか、ガイド強度/ステップ余地あり）。
+- **動画参照**: diff平均26.02（大きいカメラ/被写体運動）で、動画参照が動きに影響。denoise149秒と長い（参照動画トークン増で4stepでも時間増）。
+- **音声参照**: 新規日本語台詞を生成、音声mean -24.1dB。声質類似・発話内容の精度は聴取確認が必要。
+- 制限: 今回はすべて **Ref2V Turbo 4step** で実施。カード推奨の20〜25stepとの品質比較は未実施。Style TransferはRef2VAで動作したが、R2V LoRA 5本（Character Swap / CrossView Warp / ref2va motion enhancer / Anime2Realism / Wushu R2V）と **Fun ControlNet Union 2.0（Pose/Depth/Canny/Inpaint）** は未検証。
+- 成果物: 出力 `$XEPI_ROOT/ComfyUI/output/pih3/expr_s2_*.mp4`、評価コンタクトシート `$XEPI_ROOT/verify_express/eval/contact_expr_s2_*.png`、検証済みワークフロー6本（`workflows/h3_express_s2_*.json`、実環境にも配置）。
+
+### 2C. 次のステップ
+1. Fun ControlNet Union 2.0＋SDPose の Pose/Depth/Canny とマスクインペイント検証。
+2. R2V LoRA 5本の検証、Character Swap 用のタイムライン簡易WF、Style TransferのA/B目視評価。
+3. R2V 20step vs Turbo 4step の品質比較（同一cond）。
+4. Latent Upscaler 3D、Anti-Burn長尺、360 Orbit正方形入力。
+5. Stage2結果を踏まえたワークフロー・`LORA_MATRIX_ja.md`更新。
+

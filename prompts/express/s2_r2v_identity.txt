@@ -1,0 +1,18 @@
+subject_definitions:
+<Subject 1> is the young woman with short dark hair and dark eyes shown in <Picture 1>.
+<Picture 1> is the identity reference for <Subject 1>.
+
+summary:
+[reference image + new scene] <Subject 1> walks through a narrow rain-soaked neon street at night; her identity, short dark hair, facial features and natural skin texture are preserved from <Picture 1>.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - retains identity, short dark hair, face shape, dark eyes and natural skin texture from <Picture 1>.
+<Picture 1>: reference - identity reference only; clothing and background may change.
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] A medium shot of <Subject 1>, wearing a dark green coat, walking slowly through a narrow rain-soaked street lined with glowing neon signs at night. She looks toward the camera with a calm expression while reflections shimmer on the wet pavement. The camera tracks alongside her with small amplitude at slow speed.
+
+overall_soundscape: Light rain on the pavement, footsteps in puddles, distant traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

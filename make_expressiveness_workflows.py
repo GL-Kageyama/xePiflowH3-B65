@@ -39,6 +39,10 @@ def i2v_cond_path(name):
     return os.path.join(ROOT, "cond_i2v", name + ".pt")
 
 
+def r2v_cond_path(name):
+    return os.path.join(ROOT, "cond_r2v", name + ".pt")
+
+
 def validate_workflow(wf, case, rec):
     errs = []
     nodes = wf["nodes"]
@@ -61,18 +65,18 @@ def validate_workflow(wf, case, rec):
         elif byid[t]["inputs"][tslot].get("link") != lid:
             errs.append(f"link {lid}: target input mismatch")
     ct = case.get("cond_type", "t2v")
-    ntype = {"frame": "H3FrameCondLoad", "i2v": "H3I2VCondLoad"}.get(ct, "H3CondLoad")
+    ntype = {"frame": "H3FrameCondLoad", "i2v": "H3I2VCondLoad", "r2v": "H3R2VCondLoad"}.get(ct, "H3CondLoad")
     node = find_node(wf, ntype)
     if not node:
         errs.append(f"{ntype} node missing")
     else:
         wv = node.get("widgets_values") or []
-        if ct in ("frame", "i2v"):
+        if ct in ("frame", "i2v", "r2v"):
             if len(wv) < 4 or wv[0] != case["cond_name"]:
                 errs.append("cond name mismatch")
             if len(wv) < 4 or wv[3] != int(case["frames"]):
                 errs.append("cond length mismatch")
-            cp = frame_cond_path(case["cond_name"]) if ct == "frame" else i2v_cond_path(case["cond_name"])
+            cp = {"frame": frame_cond_path, "i2v": i2v_cond_path, "r2v": r2v_cond_path}[ct](case["cond_name"])
             if not os.path.exists(cp):
                 errs.append("cond cache missing: " + cp)
         else:
@@ -141,8 +145,8 @@ def build_standard_workflow(case, prompt, rec):
     nodes = []
     nodes.append(clone(base["nodes"], "UNETLoader", 1, ["minimax_h3_fl2va_pruned_int8_convrot.safetensors", "default"]))
     n2 = clone(base["nodes"], "H3CondLoad", 2)
-    if cond_type in ("frame", "i2v"):
-        ntype = "H3FrameCondLoad" if cond_type == "frame" else "H3I2VCondLoad"
+    if cond_type in ("frame", "i2v", "r2v"):
+        ntype = {"frame": "H3FrameCondLoad", "i2v": "H3I2VCondLoad", "r2v": "H3R2VCondLoad"}[cond_type]
         n2["type"] = ntype
         n2["properties"] = {"Node name for S&R": ntype}
         n2["title"] = f"Conditioning cache: {case['cond_name']} + W/H/frames"

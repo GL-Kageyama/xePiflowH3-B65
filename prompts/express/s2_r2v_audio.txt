@@ -1,0 +1,18 @@
+subject_definitions:
+<Audio 1> is a voice timbre reference: a warm, calm Japanese female voice.
+<Subject 1> is a Japanese woman in her thirties with shoulder-length black hair.
+
+summary:
+[audio reference + new dialogue] <Subject 1> speaks a new Japanese greeting to the camera, following the warm, calm female voice timbre of <Audio 1>.
+
+retention_analysis:
+<Audio 1>: reference - only voice timbre, pacing and calm delivery are referenced; the original words are not copied.
+<Subject 1>: new - appears in [Shot 1].
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] A close-up of <Subject 1> sitting at a wooden kitchen table in warm morning light. She looks into the camera and smiles gently. In a warm, calm, natural voice matching the timbre of <Audio 1>, (S1) says, <d>[Japanese] おはようございます。今日はいい天気ですね。一緒に朝ごはんを食べましょう。</d> Her lips move in sync with each word.
+
+overall_soundscape: Quiet kitchen room tone, soft clink of a spoon on a ceramic bowl, and gentle birdsong outside.
+
+non_diegetic_music: N/A

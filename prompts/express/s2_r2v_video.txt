@@ -1,0 +1,18 @@
+subject_definitions:
+<Video 1> is the motion and camera reference: a continuous pan-right shot down a rainy neon street.
+<Subject 1> is a small white delivery robot with a glowing blue display.
+
+summary:
+[reference video + new subject] Generate a new video of <Subject 1> moving through a quiet street while following the camera motion and pacing of <Video 1>.
+
+retention_analysis:
+<Video 1>: reference - camera pans right with large amplitude at slow speed; street atmosphere and motion rhythm are referenced.
+<Subject 1>: new - a small white delivery robot with a glowing blue display.
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] A small white delivery robot with a glowing blue display rolls along a wet cobblestone street lined with small shops at night. The camera pans right with large amplitude at slow speed, matching the camera motion of <Video 1> and revealing a warmly lit flower stall.
+
+overall_soundscape: Light rain, soft wheel hum, distant city traffic, and gentle shop ambience.
+
+non_diegetic_music: A light, curious synth melody.

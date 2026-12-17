@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial sequence above a mirror-calm alpine lake at golden hour ringed by autumn mountains. Dozens of jewel-toned hot-air balloons drift slowly above the water, their reflections shimmering on the glassy surface. Starting from the framing of the first guide image, the nearest balloon's fabric ripples like liquid mercury, bursts into thousands of luminous golden particles, and the particles swirl upward into a colossal bioluminescent sky-whale-shaped balloon with glowing cyan veins. A vertical rift of aurora ribbons opens in the sky, ghostly afterimages trail neon light, and the camera settles into the framing of the final guide image.
+
+overall_soundscape: Calm wind, water ripples, soft balloon rope creaks, a crystalline whoosh, shimmering sparkles, and a resonant whale-like song.
+
+non_diegetic_music: Dreamy ethereal synth pads with airy choir and sparkling arpeggios.

@@ -1,0 +1,10 @@
+{
+ "prompt_file": "prompts/express/s2_r2v_audio.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "audios": [
+  "express/voice_ref.wav"
+ ],
+ "name": "s2_r2v_audio"
+}
