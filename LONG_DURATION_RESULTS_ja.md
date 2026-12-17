@@ -15,7 +15,7 @@
 - *memory.peak / memory.swap.peak は scope 累積値（リセット不可のため同値）。実行ごとのメモリはログのVRAM loaded/offloadedとcgroup currentで補足。
 - 計測は ComfyUI キャッシュ回避のため `SALT=1`（shift_video を微差化、結果への影響は軽微）で実行。プロンプト cond は既存気球 `07d50f6b…` を共用（TE未ロード、COND_CACHE=1）。
 - 生成ファイル: `long_balloon_124f_s42_salt1_00001_.mp4`、`long_balloon_209f_s42_salt1_00001_.mp4`
-| 277 | 11.54s | | | | | | | | | | | |
+| 277 | 11.54s | OK | 133.2s | 123.0s | 61.5 | loaded 577MB (usable 10817MB, lowvram 0) | 27.48GB* | 3.07GB* | 5.44MB | 277 | 11.54s | `piH3_1_5_DWD_B65_cached_277f_11.5s.json` |
 | 362 | 15.08s | | | | | | | | | | | |
 
 ## Phase 2: 品質・音声同期・モチーフ横断
