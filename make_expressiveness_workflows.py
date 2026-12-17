@@ -161,6 +161,10 @@ def build_standard_workflow(case, prompt, rec):
     if case.get("lora"):
         lora_id = 3
         nodes.append(clone(full["nodes"], "LoraLoaderModelOnly", lora_id, [case["lora"], float(case.get("lora_strength", 1.0))]))
+    lora2_id = None
+    if case.get("lora2"):
+        lora2_id = 21
+        nodes.append(clone(full["nodes"], "LoraLoaderModelOnly", lora2_id, [case["lora2"], float(case.get("lora2_strength", 1.0))]))
     nodes.append(clone(base["nodes"], "KSamplerSelect", 4, [case.get("sampler", "res_multistep")]))
     nodes.append({
         "id": 5, "type": "BasicScheduler", "pos": [420, 120], "size": [270, 106], "flags": {}, "order": 5, "mode": 0,
@@ -203,10 +207,12 @@ def build_standard_workflow(case, prompt, rec):
     ]
     note["widgets_values"] = ["\n".join(orig + extra)]
     nodes.append(note)
-    model_id = lora_id or 1
+    model_id = lora2_id or lora_id or 1
     conns = []
     if lora_id:
         conns.append((1, 0, lora_id, 0, "MODEL"))
+    if lora2_id:
+        conns.append((lora_id if lora_id else 1, 0, lora2_id, 0, "MODEL"))
     conns += [
         (model_id, 0, 5, 0, "MODEL"), (model_id, 0, 6, 0, "MODEL"),
         (2, 0, 6, 1, "CONDITIONING"), (2, 1, 8, 4, "LATENT"),

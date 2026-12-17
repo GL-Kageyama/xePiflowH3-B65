@@ -1,0 +1,11 @@
+{
+ "images": [
+  "express/portrait_first.png"
+ ],
+ "name": "s2_r2v_wushu",
+ "prompt_file": "prompts/express/s2_r2v_wushu.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match"
+}

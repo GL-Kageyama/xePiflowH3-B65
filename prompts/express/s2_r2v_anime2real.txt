@@ -1,0 +1,18 @@
+subject_definitions:
+<Picture 1> is the style reference: a 2D anime girl in a red coat in a rainy neon street.
+<Subject 1> is a real young woman in a red coat in a rainy neon street.
+
+summary:
+[reference + realism style transfer] Convert the anime character and scene from <Picture 1> into a realistic live-action cinematic video with a real person matching the same red coat, short dark hair, rainy neon street and composition.
+
+retention_analysis:
+<Picture 1>: reference - pose, composition and style elements are transformed from anime to realism.
+<Subject 1>: new - realistic live-action person matching the reference.
+
+detailed_description:
+The target video is in realistic live-action cinematic style with natural skin texture and film lighting.
+[Shot 1] A real young woman with short dark hair and a red coat walks through a narrow rain-soaked neon street at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed, matching the framing and motion of <Picture 1>.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

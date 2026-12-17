@@ -235,10 +235,30 @@
 - 実装: `run_h3_controlnet.py`（`MiniMaxH3FunControlNetApply`＋`ModelPatchLoader`、制御/マスク/ソース動画対応）、`make_expressiveness_workflows.py` にControlNet用GUIワークフロー生成（`h3_express_s2_cn_*.json` 4本）を追加。`MiniMaxH3ReferenceToVideo`のダイナミック入力はAPIでは `ref_images.ref_image_0` 等のドット記法で渡せることを確認。
 - 注意: ControlNet実行は1本150〜450秒（初回ロード込み）。Poseは事前抽出済み制御動画で検証し、SDPoseサブグラフ自体は未使用（SDPoseモデルはDL済み）。InpaintはImageToMask(red)でMASK化。Canny/Depthの音声は非常に小さい（-61.6/-47.3dB）。
 
-### 2D. 次のステップ
-1. R2V LoRA 5本の検証（Character Swap、CrossView Warp、ref2va 8step motion enhancer、Anime2Realism、Wushu R2V v7）、Style TransferのA/B目視評価。
-2. R2V 20step vs Turbo 4step の品質比較（同一cond）。
-3. SDPose前処理サブグラフを使ったPose抽出からControlNetまでの一気通貫検証（今回は事前抽出pose動画で検証）。
-4. Latent Upscaler 3D、Anti-Burn長尺、360 Orbit正方形入力。
-5. Stage2結果を踏まえた`LORA_MATRIX_ja.md`更新（Style TransferはR2V Style LoRAで動作確認済み）。
+### 2D. R2V LoRA 5本＋20step比較（6/6成功）
+すべてRef2VA base＋条件付けキャッシュ（TE/VAEなし）で実行。LoRA 5本はTurbo 4step併用（motion enhancerのみ8step単体）。
+
+| ID | LoRA / 設定 | wall | denoise | diff avg | audio mean/max dB | ワークフロー |
+|---|---|---|---|---|---|---|
+| s2_r2v_charswap | Character Swap V1.5 1.0 ＋ Turbo 4step（動画ref_pan＋画像portrait） | 409.0s（初回ロード込み） | 157.76s | 22.00 | -24.9/-4.9 | `h3_express_s2_r2v_charswap_charswap_1.0.json` |
+| s2_r2v_crossview | CrossView Warp 0.8 ＋ Turbo 4step（trigger crossview） | 136.5s | 76.59s | 7.60 | -23.9/-10.3 | `h3_express_s2_r2v_crossview_crossview_0.8.json` |
+| s2_r2v_anime2real | Anime2Realism 1.0 ＋ Turbo 4step（animeフレーム参照） | 149.7s | 77.01s | 16.18 | -47.0/-28.0 | `h3_express_s2_r2v_anime2real_anime2real_1.0.json` |
+| s2_r2v_wushu | Wushu R2V v7 0.8 ＋ Turbo 4step（wushu_action） | 131.3s | 75.90s | 8.51 | -14.1/-0.1 | `h3_express_s2_r2v_wushu_wushu_r2v_0.8.json` |
+| s2_r2v_motion8 | Ref2VA 8Step Motion Enhancer 1.0（8step単体） | 213.9s | 152.09s | 6.41 | -35.1/-13.9 | `h3_express_s2_r2v_motion8_motion_enhancer_8step.json` |
+| s2_r2v_identity_20step | 20step（LoRAなし、identity cond） | 449.5s | 380.75s | 11.34 | -41.1/-15.5 | `h3_express_s2_r2v_identity_20step_r2v_identity_20step.json` |
+
+- 全6件 success（124f/5.167s、864×480、音声AAC 2ch/32kHz、尺一致、OOM/GPUエラーなし）。Stage 2合計 **16/16成功**、検証済みワークフロー **16本**（`workflows/h3_express_s2_*.json`）。
+- **Character Swap V1.5**: 2段LoRA（Character Swap→Turbo 4step）で動作。source `<Video 1>`（ref_pan.mp4）＋`<Picture 1>`（portrait_first.png）。diff平均22.00と大きい。
+- **CrossView Warp**: trigger `crossview`＋画像参照で生成成功。本来のマゼンタ未観測領域マスクは未使用のため、視点変更の本来性能はマスク入力で再検証余地あり。
+- **Anime2Realism**: animeフレーム参照から実写風出力を生成（diff16.18）。
+- **Wushu R2V v7**: カードは未pruned int8 DiT向けだが、pruned ref2va＋Turbo4stepでもロード・生成成功。音声mean -14.1dBと強い。
+- **Ref2VA 8Step Motion Enhancer**: 8step単体で成功（wall213.9s、denoise152.1s）。Turbo4stepより遅い。
+- **20step比較**: 20step（wall449.5s、denoise380.75s）はTurbo4step（identity wall341.9s、denoise79.7s）の約 **4.8倍のdenoise時間**。20step出力は別途保存済み（`expr_s2_r2v_identity_20step_*`）。品質差の目視評価は要確認。
+
+### 2E. 次のステップ
+1. SDPose前処理サブグラフを使ったPose抽出→ControlNetの一気通貫検証（今回は事前抽出pose動画で検証）。
+2. Latent Upscaler 3Dのアップスケール＋低denoise仕上げ検証。
+3. Anti-Burn長尺（30.5秒 D追加、10連結）と360° Orbit正方形入力での終端一致再試験。
+4. R2V/Center系の目視評価（Character Swap同一性、CrossView視点、Anime2Realism、20step vs 4step品質、Style Transfer A/B）。
+5. 必要ならR2V LoRAの強度・ステップ調整とワークフローNote更新。
 

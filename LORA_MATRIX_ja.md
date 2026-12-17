@@ -37,17 +37,20 @@
 | s1_std_larry_6 | larryvrh | minimax_h3_turbo_v4_step600_ema.safetensors | FL2VA | なし | 1.0 | Turbo v4 6step（6-8step推奨） | OK | 167.3s | 105.43s | 12.82 | -15.3/-1.2 | `h3_express_s1_std_larry_6_larry_6step.json` |
 | s1_std_rzgar_4 | rzgar | minimax-h3_fl2v_4Step_motion_enhancer.safetensors | FL2VA | なし | 1.0 | 4stepモーション強化 | OK | 136.6s | 70.25s | 15.73 | -17.7/-1.2 | `h3_express_s1_std_rzgar_4_rzgar_motion_4step.json` |
 
-## Stage 2 LoRA（DL済み・R2Vコア検証済み／LoRA個別検証は未実施）
+## Stage 2 LoRA（個別検証完了・全5本成功）
 
-- Stage2モデル・LoRAはすべてDL済み。R2V条件付けキャッシュ（`cond_r2v/`）とRef2VA Turbo 4step経路で、画像identity・スタイル（LoRAなし/ Style Transfer DS 1.0）・動画モーション・音声声質・AddGuide2点の6ケース、およびFun ControlNet Union 2.0（Canny/Depth/Pose/Inpaint）4ケースが成功。Style Transfer DSはRef2VA+R2Vで動作確認済み（統計変化あり、目視評価は要）。下記5本の個別検証は次回実施。
+- Stage2モデル・LoRAはすべてDL済み。R2V条件付けキャッシュ（`cond_r2v/`）＋Ref2VA baseで、R2Vコア6、ControlNet 4、R2V LoRA/20step 6の **合計16/16成功**、検証済みWF 16本（`h3_express_s2_*.json`）。Style Transfer DSはRef2VA+R2Vのstyle_loraケースで動作確認済み（統計変化あり、目視評価は要）。
 
-| LoRA | 提供元 | ファイル | 対応 | トリガー/備考 |
-|---|---|---|---|---|
-| Character Swap V1.5 | akatz-ai | `h3_character_swap_v1.5.safetensors` | Ref2VA | `<Video 1>`＋`<Picture 1>`、強度1.0。差し替え同一性・タイミングは実験的 |
-| CrossView Warp v1 | Cseti | `MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1_3500.safetensors` | Ref2VA | trigger `crossview`、0.8推奨。視点変更 |
-| Ref2VA 8Step Motion Enhancer | rzgar | `minimax-h3_ref2va_8Step_motion_enhancer.safetensors` | Ref2VA | 8step、vanilla LightX2Vを無効化して使用 |
-| Anime 2 Realism | LiseTY | `Anime2Realsim__H3.safetensors` | Ref2VA | アニメ参照→実写風 |
-| Wushu R2V v7 | Jojocodex | `wushu_h3_r2v_v7_2000.safetensors` | Ref2VA | trigger `wushu_action`。全量int8 DiT向け版（prunedでは要検証） |
+| ケースID | LoRA | 提供元 | ファイル | 対応/トリガー | 設定 | 結果 | wall | denoise | diff | audio mean/max | ワークフロー |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| s2_r2v_charswap | Character Swap V1.5 | akatz-ai | `h3_character_swap_v1.5.safetensors` | Ref2VA / `<Video 1>`＋`<Picture 1>` | 1.0＋Turbo4step | OK | 409.0s | 157.76s | 22.00 | -24.9/-4.9 | `h3_express_s2_r2v_charswap_charswap_1.0.json` |
+| s2_r2v_crossview | CrossView Warp v1 | Cseti | `MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1_3500.safetensors` | Ref2VA / `crossview` | 0.8＋Turbo4step | OK（マゼンタマスク未使用のため本来性能は再検証余地） | 136.5s | 76.59s | 7.60 | -23.9/-10.3 | `h3_express_s2_r2v_crossview_crossview_0.8.json` |
+| s2_r2v_anime2real | Anime 2 Realism | LiseTY | `Anime2Realsim__H3.safetensors` | Ref2VA / アニメ参照→実写 | 1.0＋Turbo4step | OK | 149.7s | 77.01s | 16.18 | -47.0/-28.0 | `h3_express_s2_r2v_anime2real_anime2real_1.0.json` |
+| s2_r2v_wushu | Wushu R2V v7 | Jojocodex | `wushu_h3_r2v_v7_2000.safetensors` | Ref2VA / `wushu_action` | 0.8＋Turbo4step | OK（pruned ref2vaでも動作） | 131.3s | 75.90s | 8.51 | -14.1/-0.1 | `h3_express_s2_r2v_wushu_wushu_r2v_0.8.json` |
+| s2_r2v_motion8 | Ref2VA 8Step Motion Enhancer | rzgar | `minimax-h3_ref2va_8Step_motion_enhancer.safetensors` | Ref2VA / 8step単体 | 1.0・8step | OK | 213.9s | 152.09s | 6.41 | -35.1/-13.9 | `h3_express_s2_r2v_motion8_motion_enhancer_8step.json` |
+
+- 参考: `s2_r2v_style_base` / `s2_r2v_style_lora`（Style_transfer_DS_step1080 1.0）も成功（Stage2 R2Vコア参照）。
+- 20step比較: `s2_r2v_identity_20step`（LoRAなし）wall449.5s/denoise380.75s vs Turbo4step wall341.9s/denoise79.7s（denoise約4.8倍）。`h3_express_s2_r2v_identity_20step_r2v_identity_20step.json`。
 
 ## 取得不可・保留
 

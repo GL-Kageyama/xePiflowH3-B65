@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the woman in the red coat walking through the rainy neon street in <Video 1>.
+<Picture 1> is the character reference for the person to swap in.
+<Video 1> is the source performance video.
+
+summary:
+[video editing + character swap] Replace the selected person in <Video 1> with the character in <Picture 1>, preserving the source motion, camera movement and background.
+
+retention_analysis:
+<Subject 1>: replaced - the selected person's identity is replaced by the character in <Picture 1>.
+<Picture 1>: reference - identity reference for the replacement character.
+<Video 1>: reference - source motion, camera pan and rainy neon street background are preserved.
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] <Subject 1> (now the character from <Picture 1>) walks through the rain-soaked neon street at night, moving with the same pace and path as <Video 1>. The camera pans right with large amplitude at slow speed, matching <Video 1>.
+
+overall_soundscape: Light rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

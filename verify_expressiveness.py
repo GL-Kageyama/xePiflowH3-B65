@@ -296,6 +296,7 @@ def cmd_run(args):
             "prompt_file": case["prompt_file"], "prompt_sha1": sha1_text(prompt), "prompt": prompt,
             "cond_type": cond_type, "cond_name": case.get("cond_name"), "cond": cp,
             "mode": mode, "lora": case.get("lora"), "lora_strength": case.get("lora_strength"),
+            "lora2": case.get("lora2"), "lora2_strength": case.get("lora2_strength"),
             "width": int(case["width"]), "height": int(case["height"]), "frames": int(case["frames"]),
             "seed": int(case.get("seed", 42)), "steps": int(case.get("steps", 2)),
             "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "output": out,
@@ -316,6 +317,9 @@ def cmd_run(args):
         if case.get("lora"):
             env["LORA"] = case["lora"]
             env["LORA_STRENGTH"] = str(case.get("lora_strength", 1.0))
+        if case.get("lora2"):
+            env["LORA2"] = case["lora2"]
+            env["LORA2_STRENGTH"] = str(case.get("lora2_strength", 1.0))
         if mode == "standard":
             env["COND_TYPE"] = cond_type
             env["COND_NAME"] = case.get("cond_name") or ""

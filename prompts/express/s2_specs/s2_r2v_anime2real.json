@@ -1,0 +1,11 @@
+{
+ "images": [
+  "express/style_ref_anime.png"
+ ],
+ "name": "s2_r2v_anime2real",
+ "prompt_file": "prompts/express/s2_r2v_anime2real.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match"
+}
