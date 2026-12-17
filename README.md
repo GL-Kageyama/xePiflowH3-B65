@@ -35,6 +35,57 @@ ops are not deterministic and int8 activation quantization adds noise), but cont
 Prompt (MiniMax H3 prompting format) is in `run_pih3.py`.
 Generated with MiniMax H3 / pi-H3 weights: see the licenses below.
 
+## B65 local setup (this fork — 2026-12-17)
+
+This working copy is the **B65 fork** `GL-Kageyama/xePiflowH3-B65` (upstream `shi3z/xePiflowH3` is read-only; do not edit/commit upstream).
+It runs on **Intel Arc Pro B65 (32 GB VRAM) / 30 GB RAM / Ubuntu 26.04 / PyTorch 2.15.0+xpu** with an independent ComfyUI 0.47.0 in
+`/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow` (`XEPI_ROOT`, HDD). Detailed records (Japanese):
+
+- `PLAN_ja.md` — install plan / environment / measurements / GUI instructions
+- `VERIFY_MATRIX_ja.md` — 4 motifs × 4 styles = 16-case CLI verification (16/16 success)
+- `DURATION_RESEARCH_ja.md` — 15-second limit research (official + GIGAZINE sources) and local 17k+5 frame grid
+- `LONG_DURATION_PLAN_ja.md` / `LONG_DURATION_RESULTS_ja.md` — long-duration (up to 15 s and >15 s via I2V continuation) verification
+- Full machine runbook: `/home/kage/ComfyUI/RUNBOOK.md` (section "MiniMax H3 動画生成")
+
+### Quick start
+```bash
+# HDD must be mounted: udisksctl mount -b /dev/sdb
+~/xePiflowH3-B65/open_h3_comfyui.sh      # start ComfyUI on :8189 + open browser (desktop: ~/デスクトップ/ComfyUI-H3.desktop)
+~/xePiflowH3-B65/start_h3.sh             # server only (port 8189, ready ~25-35 s)
+~/xePiflowH3-B65/gen_h3.sh NAME 864 480 124 42   # CLI generation using cached conditioning (5 s)
+~/xePiflowH3-B65/gen_h3.sh long15 768 448 362 42 # 15 s clip (768x448 recommended)
+pkill -f 'main.py --listen 127.0.0.1 --port 8189' # stop
+```
+- Validated launch env (`start_h3.sh`): `--fast-disk`, `XF_MEM_MAX=26G`, `XF_SWAP_MAX=8G`, `ONEAPI_DEVICE_SELECTOR=level_zero:0`, `XPU_INT8=1`, `XPU_INT8_FUSED=0`, `RMSROPE=0` (no C compiler, so Triton fused kernels are disabled).
+- Keep **torch 2.15.0+xpu** (2.16 breaks ComfyUI-piFlow with `torch.jit.script` errors):
+  `uv pip install --python $XEPI_ROOT/.venv/bin/python --index-url https://download.pytorch.org/whl/xpu 'torch==2.15.0+xpu'`
+- Do not run together with the normal ComfyUI (`~/ComfyUI`, port 8188).
+
+### GUI workflows (`workflows/` and `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
+| File | Purpose |
+|---|---|
+| `piH3_1_5_DWD_B65_cached.json` | 5 s cached T2V (no text encoder; default balloon+VFX prompt) |
+| `piH3_1_5_DWD_B65_full.json` | Any prompt (loads TE; slow on 30 GB RAM) |
+| `piH3_encode_cond_B65.json` | Precompute conditioning for a new prompt (CLIPLoader + H3CondSave) |
+| `piH3_1_5_DWD_B65_cached_209f_8.7s.json` | 8.71 s cached workflow |
+| `piH3_1_5_DWD_B65_cached_277f_11.5s.json` | 11.54 s cached workflow |
+| `piH3_1_5_DWD_B65_cached_294f_12.3s.json` | 12.25 s cached workflow (practical max candidate at 864×480) |
+| `piH3_1_5_DWD_B65_cached_362f_15.1s_768x448.json` | **15.08 s** cached workflow (768×448) |
+| `piH3_1_5_DWD_B65_i2v_continuation_cached.json` | I2V continuation clip using I2V conditioning cache (`H3I2VCondLoad`) |
+
+### Measured results on B65 (summary)
+- 5 s @864×480 warm: **~42 s** (denoise ~38 s); 8.7 s: 92 s; 11.5 s: 133 s; 12.25 s @864×480: 361 s cold (denoise 149.6 s).
+- **15.08 s @768×448 (362f)**: **156.3 s warm** (denoise 142.6 s), audio 15.075 s, 4-motif cross-check 4/4 success.
+- **16-case matrix**: 4 motifs (balloon / deep sea / neon city / sakura shrine) × 4 styles (live-action / anime / illustration / 3D) = 16/16 success, warm avg **44.4 s/clip** (`verify_batch.py`).
+- **>15 s**: I2V continuation via cached conditioning (`custom_nodes/h3_i2v_cond_cache.py`, `encode_i2v_cond.py`, `run_pih3_i2v_cached.py`) + `concat_long_clips.sh` → **A(15.08s)+B(5.17s)+C(5.17s) = 25.42 s** (`long_concat_A_B_C_25s.mp4`).
+- **Stability warning**: 864×480 above ~294f (311f/345f/362f) and high-frame I2V (362f) caused XPU engine resets / device lost / OS kernel crashes (`/var/crash`). Avoid >294f at 864×480 and avoid consecutive high-frame runs; always restart the server cleanly (`start_h3.sh`) and prefer 5 s (124f) I2V continuation segments for >15 s.
+- Note: `--fast-disk` + 8 GB swap + `XF_MEM_MAX=26G` are required on 30 GB RAM; `cond/` and `cond_i2v/` must not be deleted.
+
+### B65 helper scripts
+`start_h3.sh`, `restart_local.sh`, `open_h3_comfyui.sh`, `gen_h3.sh`, `encode_cond.py`, `make_b65_workflows.py`,
+`verify_batch.py`, `make_verify_prompts.py`, `verify_long.py`, `make_long_workflows.py`,
+`encode_i2v_cond.py`, `run_pih3_i2v.py`, `run_pih3_i2v_cached.py`, `concat_long_clips.sh`, `bench/safe_stop_local.sh`.
+
 ## Current status (2026-12-15) — read this first
 
 The 38.0 s figures above are from the earlier stack. The current production stack (FAT attention + fused INT8 ESIMD GEMMs + fused F1/HQ2 prologues/epilogues) runs the **same model** at **20.60 s** (card0, 200 W) and **~24.5 s** (card1, 120 W power-limited); the goal (single B60 faster than an RTX 3090's 14.6 s, quality gate v2 unchanged) is **not reached**. Details: `docs/PARETO_1214.md`, `docs/DEPTH_1214.md`, `docs/GPU_RESETS.md`.
