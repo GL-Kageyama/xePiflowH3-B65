@@ -37,6 +37,14 @@
 | `COND_CACHE` | `1`（Phase 4以降） | TEをロードせず条件付けを再利用（RAM/時間節約） |
 | `INT8_CHUNK_MB` | `256`（既定） | 作業領域制御 |
 
+## 検証マトリクス結果（2026-12-17）
+- 4モチーフ（気球と鏡面湖 / 深海のクラゲとクジラ / 雨のネオン未来都市 / 夜桜と狐の神社）×4スタイル（実写シネマ / 日本アニメ / イラスト・絵本 / 3Dアニメ・トイ）= **16本をCLIで順次生成し 16/16 success**
+- 詳細計画・結果: `~/xePiflowH3-B65/VERIFY_MATRIX_ja.md`
+- 実測: Phase A条件付け（TEロード込み初回217.2秒、2回目149.8秒、3回目以降4〜6秒）、Phase B生成（01 DiTロード込み250.0秒、02〜16平均44.4秒/本・最小44.1・最大46.1秒、864×480/5s/2step）
+- 出力: `<XEPI_ROOT>/ComfyUI/output/pih3/01_balloon_live_00001_.mp4` 〜 `16_sakura_3dcg_00001_.mp4`（全件映像＋音声、合計55.8MB）
+- 実行スクリプト: `make_verify_prompts.py`（プロンプト生成）、`verify_batch.py`（encode/generate/status）
+- 注意: encode前にDiTがVRAMに残っているとTEが部分搭載になり遅い（encode前にサーバー再起動）
+
 ## リポジトリ運用ルール（2026-12-17 追記）
 - 上流 `shi3z/xePiflowH3` は他者のリポジトリなので **直接編集・コミットしない**（読み取り専用として扱う）。
 - ローカル改造・計画・ラッパーは、フォーク `GL-Kageyama/xePiflowH3-B65` の作業コピー **`/home/kage/xePiflowH3-B65`** に置き、コミットも B65 側のみで行う。
