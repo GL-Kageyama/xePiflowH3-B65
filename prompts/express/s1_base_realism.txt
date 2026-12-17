@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up portrait of a young woman with freckles and shoulder-length brown hair sitting by a window in soft afternoon light. She looks toward the camera with a calm, natural expression, subtle skin texture visible, and the camera slowly pushes in with small amplitude at slow speed.
+
+overall_soundscape: Quiet room tone and faint city ambience outside the window.
+
+non_diegetic_music: A soft ambient piano note.

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up of a wooden crate sliding across a smooth stone table and tumbling onto a stack of boxes, with realistic weight, collisions, and small dust puffs. The camera holds a static shot.
+
+overall_soundscape: Wood scraping on stone, a heavy thud, and the rattle of loose objects.
+
+non_diegetic_music: N/A

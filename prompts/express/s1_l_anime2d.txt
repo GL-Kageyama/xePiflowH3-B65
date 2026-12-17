@@ -1,0 +1,5 @@
+2danime, integrated_multimodal_description: [Shot 1] 2D anime style, hand-drawn cel animation with clean line art and vibrant colors, a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

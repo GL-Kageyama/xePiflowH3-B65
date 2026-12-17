@@ -1,0 +1,5 @@
+embedding:minimaxh3_four_seasons integrated_multimodal_description: [Shot 1] A single tall tree stands in an open meadow as the scene transitions smoothly through spring blossoms, summer green, autumn gold, and winter snow. The camera holds a static shot.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

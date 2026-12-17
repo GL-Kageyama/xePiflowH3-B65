@@ -1,0 +1,5 @@
+embedding:minimaxh3_storm_magic integrated_multimodal_description: [Shot 1] A mage in a dark cloak stands on a rocky cliff raising a staff as storm clouds gather and bright lightning arcs across the sky. The camera pulls out with large amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

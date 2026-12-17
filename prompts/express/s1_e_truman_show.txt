@@ -1,0 +1,5 @@
+embedding:minimaxh3_truman_show integrated_multimodal_description: [Shot 1] A man in a neat suit walks through a sunlit suburban street that looks like a perfectly arranged television set, smiling at neighbors while the camera tracks alongside him with small amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

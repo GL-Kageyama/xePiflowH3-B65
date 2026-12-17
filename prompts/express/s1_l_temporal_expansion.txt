@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a full-body wide shot of a martial artist in a black outfit executing a spinning kick in a sunlit wooden training hall. Chalk dust hangs in the air. The camera pans right with large amplitude at slow speed, following the motion.
+
+overall_soundscape: The snap of cloth, a quick breath, and the thud of bare feet on wooden floorboards.
+
+non_diegetic_music: A rhythmic low percussion pulse.

@@ -1,0 +1,5 @@
+embedding:minimaxh3_spiral_ascent integrated_multimodal_description: [Shot 1] A spiraling stone staircase rises through drifting clouds toward a glowing tower in the sky. The camera ascends along the spiral with small amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

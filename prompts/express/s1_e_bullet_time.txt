@@ -1,0 +1,5 @@
+embedding:minimaxh3_bullet_time integrated_multimodal_description: [Shot 1] A glass cup shatters in mid-air above a wooden table, crystal droplets frozen in time as the camera circles around the suspended fragments with a slow arc shot.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

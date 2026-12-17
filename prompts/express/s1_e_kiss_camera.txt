@@ -1,0 +1,5 @@
+embedding:minimaxh3_kiss_camera integrated_multimodal_description: [Shot 1] A romantic couple stands on a city bridge at sunset, leaning slowly toward each other for a gentle kiss as warm light reflects on the river. The camera slowly orbits them with small amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

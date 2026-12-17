@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a young man in a yellow raincoat runs through a narrow neon-lit alley at night, splashing through shallow puddles while the camera follows him with strong handheld shake, small amplitude, and fast speed. Wet asphalt reflects pink and blue signs.
+
+overall_soundscape: Heavy rain, splashing footsteps, breath, and distant city traffic.
+
+non_diegetic_music: A tense electronic pulse.

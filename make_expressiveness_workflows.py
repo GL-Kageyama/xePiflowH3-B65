@@ -35,6 +35,10 @@ def frame_cond_path(name):
     return os.path.join(ROOT, "cond_frame", name + ".pt")
 
 
+def i2v_cond_path(name):
+    return os.path.join(ROOT, "cond_i2v", name + ".pt")
+
+
 def validate_workflow(wf, case, rec):
     errs = []
     nodes = wf["nodes"]
@@ -56,19 +60,21 @@ def validate_workflow(wf, case, rec):
             errs.append(f"link {lid}: target slot invalid")
         elif byid[t]["inputs"][tslot].get("link") != lid:
             errs.append(f"link {lid}: target input mismatch")
-    ntype = "H3FrameCondLoad" if case.get("cond_type") == "frame" else "H3CondLoad"
+    ct = case.get("cond_type", "t2v")
+    ntype = {"frame": "H3FrameCondLoad", "i2v": "H3I2VCondLoad"}.get(ct, "H3CondLoad")
     node = find_node(wf, ntype)
     if not node:
         errs.append(f"{ntype} node missing")
     else:
         wv = node.get("widgets_values") or []
-        if case.get("cond_type") == "frame":
+        if ct in ("frame", "i2v"):
             if len(wv) < 4 or wv[0] != case["cond_name"]:
-                errs.append("frame cond name mismatch")
+                errs.append("cond name mismatch")
             if len(wv) < 4 or wv[3] != int(case["frames"]):
-                errs.append("frame cond length mismatch")
-            if not os.path.exists(frame_cond_path(case["cond_name"])):
-                errs.append("cond_frame cache missing: " + frame_cond_path(case["cond_name"]))
+                errs.append("cond length mismatch")
+            cp = frame_cond_path(case["cond_name"]) if ct == "frame" else i2v_cond_path(case["cond_name"])
+            if not os.path.exists(cp):
+                errs.append("cond cache missing: " + cp)
         else:
             if len(wv) < 4 or wv[3] != int(case["frames"]):
                 errs.append("H3CondLoad length mismatch")
@@ -81,10 +87,147 @@ def validate_workflow(wf, case, rec):
         steps = int(case.get("steps", 2))
         if wv and wv[0] != steps:
             errs.append(f"adapter steps {wv[0]} != {steps}")
+    if case.get("lora"):
+        lnode = find_node(wf, "LoraLoaderModelOnly")
+        if not lnode:
+            errs.append("LoRA node missing")
+        else:
+            wv = lnode.get("widgets_values") or []
+            if not wv or wv[0] != case["lora"]:
+                errs.append("LoRA name mismatch")
+            if len(wv) < 2 or abs(float(wv[1]) - float(case.get("lora_strength", 1.0))) > 1e-4:
+                errs.append("LoRA strength mismatch")
+            lp = os.path.join(ROOT, "ComfyUI", "models", "loras", case["lora"])
+            if not os.path.exists(lp):
+                errs.append("LoRA file missing: " + lp)
     return errs
 
 
+def _rewire_nodes(nodes, connections):
+    for n in nodes:
+        for inp in n.get("inputs", []):
+            inp["link"] = None
+        for out in n.get("outputs", []):
+            out["links"] = []
+    byid = {n["id"]: n for n in nodes}
+    links = []
+    for i, (o, oslot, t, tslot, typ) in enumerate(connections, start=1):
+        links.append([i, o, oslot, t, tslot, typ])
+        byid[o]["outputs"][oslot]["links"].append(i)
+        byid[t]["inputs"][tslot]["link"] = i
+    return links
+
+
+def build_standard_workflow(case, prompt, rec):
+    base = json.load(open(BASE_WF, encoding="utf-8"))
+    full = json.load(open(os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_full.json"), encoding="utf-8"))
+    wf = copy.deepcopy(base)
+
+    def clone(src_nodes, ntype, new_id, widgets=None):
+        src = next(n for n in src_nodes if n.get("type") == ntype)
+        n = copy.deepcopy(src)
+        n["id"] = new_id
+        n["mode"] = 0
+        if widgets is not None:
+            n["widgets_values"] = widgets
+        return n
+
+    frames = int(case.get("frames", 124))
+    width = int(case.get("width", 864))
+    height = int(case.get("height", 480))
+    seed = int(case.get("seed", 42))
+    steps = int(case.get("steps", 4))
+    cond_type = case.get("cond_type", "t2v")
+    nodes = []
+    nodes.append(clone(base["nodes"], "UNETLoader", 1, ["minimax_h3_fl2va_pruned_int8_convrot.safetensors", "default"]))
+    n2 = clone(base["nodes"], "H3CondLoad", 2)
+    if cond_type in ("frame", "i2v"):
+        ntype = "H3FrameCondLoad" if cond_type == "frame" else "H3I2VCondLoad"
+        n2["type"] = ntype
+        n2["properties"] = {"Node name for S&R": ntype}
+        n2["title"] = f"Conditioning cache: {case['cond_name']} + W/H/frames"
+        for inp, nm in zip(n2.get("inputs", []), ["name", "width", "height", "length"]):
+            inp["name"] = inp["localized_name"] = nm
+            inp["widget"] = {"name": nm}
+        n2["widgets_values"] = [case["cond_name"], width, height, frames]
+    else:
+        n2["widgets_values"] = [prompt, width, height, frames]
+    nodes.append(n2)
+    lora_id = None
+    if case.get("lora"):
+        lora_id = 3
+        nodes.append(clone(full["nodes"], "LoraLoaderModelOnly", lora_id, [case["lora"], float(case.get("lora_strength", 1.0))]))
+    nodes.append(clone(base["nodes"], "KSamplerSelect", 4, [case.get("sampler", "res_multistep")]))
+    nodes.append({
+        "id": 5, "type": "BasicScheduler", "pos": [420, 120], "size": [270, 106], "flags": {}, "order": 5, "mode": 0,
+        "inputs": [
+            {"localized_name": "model", "name": "model", "type": "MODEL", "link": None},
+            {"localized_name": "steps", "name": "steps", "type": "INT", "widget": {"name": "steps"}, "link": None},
+        ],
+        "outputs": [{"localized_name": "SIGMAS", "name": "SIGMAS", "type": "SIGMAS", "links": []}],
+        "properties": {"Node name for S&R": "BasicScheduler"},
+        "widgets_values": [case.get("scheduler", "simple"), steps, 1],
+    })
+    nodes.append(clone(base["nodes"], "BasicGuider", 6))
+    nodes.append(clone(base["nodes"], "RandomNoise", 7, [seed, "fixed"]))
+    nodes.append(clone(base["nodes"], "SamplerCustomAdvanced", 8))
+    nodes.append(clone(base["nodes"], "VAELoader", 9, ["minimax_h3_video_vae_int8_convrot.safetensors"]))
+    nodes.append(clone(base["nodes"], "VAELoader", 10, ["minimax_h3_audio_vae_fp32.safetensors"]))
+    nodes.append({
+        "id": 11, "type": "VAEDecode", "pos": [900, 240], "size": [210, 46], "flags": {}, "order": 11, "mode": 0,
+        "inputs": [
+            {"localized_name": "samples", "name": "samples", "type": "LATENT", "link": None},
+            {"localized_name": "vae", "name": "vae", "type": "VAE", "link": None},
+        ],
+        "outputs": [{"localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": []}],
+        "properties": {"Node name for S&R": "VAEDecode"}, "widgets_values": None,
+    })
+    nodes.append(clone(base["nodes"], "VAEDecodeAudio", 12))
+    nodes.append(clone(base["nodes"], "CreateVideo", 13))
+    nodes.append(clone(base["nodes"], "SaveVideo", 14, [f"pih3/gui_expr_{case['id']}", "auto", "auto", "auto"]))
+    note = clone(base["nodes"], "MarkdownNote", 15)
+    orig = note["widgets_values"][0].splitlines() if note.get("widgets_values") else []
+    extra = [
+        "", "=== 表現検証 Stage 1 標準経路（LightX2V/Turbo, 検証済み） ===",
+        f"- case: {case['id']} / {case.get('name', '')} / {cond_type} / steps={steps} / sampler={case.get('sampler', 'res_multistep')} / scheduler={case.get('scheduler', 'simple')}",
+        f"- prompt file: {case.get('prompt_file', '')}",
+        f"- LoRA: {case.get('lora') or 'none'} / strength={case.get('lora_strength')}",
+        f"- settings: {width}x{height} / {frames}f ({frames / 24:.2f}s) / seed={seed}",
+        f"- result: {rec.get('status')} / wall={rec.get('wall')}s / denoise={rec.get('denoise_s')}s / output={os.path.basename(rec.get('output', ''))}",
+        "- 注意: 標準経路は VAE デコード込みのため pi-H3 DWD より遅い。cond はキャッシュ済みテキスト条件付けを使用。",
+        "", "--- prompt ---", prompt,
+    ]
+    note["widgets_values"] = ["\n".join(orig + extra)]
+    nodes.append(note)
+    model_id = lora_id or 1
+    conns = []
+    if lora_id:
+        conns.append((1, 0, lora_id, 0, "MODEL"))
+    conns += [
+        (model_id, 0, 5, 0, "MODEL"), (model_id, 0, 6, 0, "MODEL"),
+        (2, 0, 6, 1, "CONDITIONING"), (2, 1, 8, 4, "LATENT"),
+        (7, 0, 8, 0, "NOISE"), (6, 0, 8, 1, "GUIDER"), (4, 0, 8, 2, "SAMPLER"), (5, 0, 8, 3, "SIGMAS"),
+        (8, 0, 11, 0, "LATENT"), (8, 0, 12, 0, "LATENT"),
+        (9, 0, 11, 1, "VAE"), (10, 0, 12, 1, "VAE"),
+        (11, 0, 13, 0, "IMAGE"), (12, 0, 13, 1, "AUDIO"), (13, 0, 14, 0, "VIDEO"),
+    ]
+    wf["nodes"] = nodes
+    wf["links"] = _rewire_nodes(nodes, conns)
+    wf["definitions"] = {"subgraphs": []}
+    wf["groups"] = []
+    wf["last_node_id"] = max(n["id"] for n in nodes)
+    wf["last_link_id"] = len(wf["links"])
+    wf["id"] = f"h3-express-standard-{case['id']}"
+    name = f"h3_express_{case['id']}_{case.get('name', 'case')}.json"
+    errs = validate_workflow(wf, case, rec)
+    if errs:
+        raise RuntimeError(f"invalid workflow {name}: {errs}")
+    return name, wf
+
+
 def build_case_workflow(case, prompt, rec):
+    if case.get("mode") == "standard":
+        return build_standard_workflow(case, prompt, rec)
     base = json.load(open(BASE_WF, encoding="utf-8"))
     wf = copy.deepcopy(base)
     frames = int(case.get("frames", 124))
@@ -94,11 +237,12 @@ def build_case_workflow(case, prompt, rec):
     steps = int(case.get("steps", 2))
     cond_type = case.get("cond_type", "t2v")
     n6 = find_node(wf, "H3CondLoad")
-    if cond_type == "frame":
+    if cond_type in ("frame", "i2v"):
         cname = case["cond_name"]
-        n6["type"] = "H3FrameCondLoad"
-        n6["title"] = f"Frame conditioning cache: {cname} + W/H/frames"
-        n6["properties"] = {"Node name for S&R": "H3FrameCondLoad"}
+        ntype = "H3FrameCondLoad" if cond_type == "frame" else "H3I2VCondLoad"
+        n6["type"] = ntype
+        n6["title"] = f"Conditioning cache: {cname} + W/H/frames"
+        n6["properties"] = {"Node name for S&R": ntype}
         for inp, nm in zip(n6.get("inputs", []), ["name", "width", "height", "length"]):
             inp["name"] = nm
             inp["localized_name"] = nm
@@ -112,6 +256,33 @@ def build_case_workflow(case, prompt, rec):
         wv = list(n39.get("widgets_values") or [2, "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors", "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors"])
         wv[0] = steps
         n39["widgets_values"] = wv
+    if case.get("lora") and n39 is not None:
+        unet = find_node(wf, "UNETLoader")
+        new_id = max(n["id"] for n in wf["nodes"]) + 1
+        new_lid = max(l[0] for l in wf["links"]) + 1
+        old_lid = unet["outputs"][0]["links"][0]
+        lnode = {
+            "id": new_id, "type": "LoraLoaderModelOnly", "pos": [30, 182], "size": [270, 82],
+            "flags": {}, "order": 11, "mode": 0, "title": f"LoRA: {case['lora']} ({case.get('lora_strength', 1.0)})",
+            "inputs": [
+                {"localized_name": "model", "name": "model", "type": "MODEL", "link": old_lid},
+                {"localized_name": "lora_name", "name": "lora_name", "type": "COMBO", "widget": {"name": "lora_name"}, "link": None},
+                {"localized_name": "strength_model", "name": "strength_model", "type": "FLOAT", "widget": {"name": "strength_model"}, "link": None},
+            ],
+            "outputs": [{"localized_name": "MODEL", "name": "MODEL", "type": "MODEL", "links": [new_lid]}],
+            "properties": {"Node name for S&R": "LoraLoaderModelOnly"},
+            "widgets_values": [case["lora"], float(case.get("lora_strength", 1.0))],
+        }
+        for i, l in enumerate(wf["links"]):
+            if l[0] == old_lid:
+                wf["links"][i] = [old_lid, unet["id"], 0, new_id, 0, "MODEL"]
+                break
+        wf["links"].append([new_lid, new_id, 0, n39["id"], 0, "MODEL"])
+        unet["outputs"][0]["links"] = [old_lid]
+        n39["inputs"][0]["link"] = new_lid
+        wf["nodes"].append(lnode)
+        wf["last_node_id"] = max(wf.get("last_node_id", 0), new_id)
+        wf["last_link_id"] = max(wf.get("last_link_id", 0), new_lid)
     n8 = find_node(wf, "pi-Flow Scheduler")
     if n8 and n8.get("widgets_values"):
         n8["widgets_values"][0] = steps
@@ -131,6 +302,7 @@ def build_case_workflow(case, prompt, rec):
             f"- prompt file: {case.get('prompt_file', '')}",
             f"- cond: {('cond_frame/' + case.get('cond_name', '') + '.pt') if cond_type == 'frame' else ('cond/' + hashlib.sha1(prompt.encode()).hexdigest() + '.pt')}",
             f"- settings: {width}x{height} / {frames}f ({frames / 24:.2f}s) / seed={seed} / steps={steps} / pi-H3 1.5 DWD",
+            f"- LoRA: {case.get('lora') or 'none'} / strength={case.get('lora_strength')}",
             f"- result: {rec.get('status')} / wall={rec.get('wall')}s / denoise={rec.get('denoise_s')}s / size={rec.get('size')} bytes",
             f"- output: {os.path.basename(rec.get('output', ''))} / video_frames={rec.get('video_frames')} / audio_dur={rec.get('audio_duration')}s",
             f"- frame diff mean={rec.get('diff_mean')} last10={rec.get('diff_last10_mean')} / contact={rec.get('contact_sheet', '')}",

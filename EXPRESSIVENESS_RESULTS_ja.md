@@ -135,3 +135,59 @@
 | s0_i2 | 4step_ja_dialogue | 4 | 864x480 | 124 | 77.2s | 73.95s | 1.20MB | 1.99 / 0.79 | -18.4 / -2.0 | `piH3_1_5_DWD_B65_express_s0_i2_4step_ja_dialogue.json` |
 | s0_i3 | 4step_screen_text | 4 | 864x480 | 124 | 78.1s | 73.81s | 2.08MB | 7.21 / 6.86 | -14.0 / -2.1 | `piH3_1_5_DWD_B65_express_s0_i3_4step_screen_text.json` |
 | s0_i4 | 4step_camera_arc | 4 | 864x480 | 124 | 77.2s | 73.78s | 2.22MB | 14.37 / 16.34 | -20.2 / -4.5 | `piH3_1_5_DWD_B65_express_s0_i4_4step_camera_arc.json` |
+
+## Stage 1: Embedding / LoRA / 標準Turbo / 継続補正（41/41 成功）
+
+- 追加DL: Stage 1 36ファイル中35ファイル取得（**SOLRICKS/3D-Animation-Style** のみ HF 401 gated で取得不可）。内訳: Embeddings 10、Latent Upscaler 3D、LoRA 24本。DLログ `$XEPI_ROOT/dl_express/dl_stage1.log`。
+- 検証: `verify_expressiveness.py run --phase s1`。**41/41 最終成功**（うち s1_l_horror20s_10 は初回 `UR_RESULT_ERROR_DEVICE_LOST`、クリーン再起動後の再試行で成功）。成功時は即ワークフロー化し、**41本**（pi-H3系37本＋標準経路4本）を配置。
+- 詳細なLoRA別結果・トリガー・推奨強度・対応ワークフローは **`LORA_MATRIX_ja.md`** に記載。
+
+### 1A. Embeddings 10種（pi-H3 2step、5s/864×480、すべてOK）
+`embedding:minimaxh3_<name>` をプロンプト先頭に付与して生成。全10種が normal にエンコード・生成され、各エフェクトのシーンが生成された（wall 42〜43秒、初回のみDiTロード込み217.5秒）。
+
+| 埋め込み | wall | denoise | diff avg | audio mean/max dB | ワークフロー |
+|---|---|---|---|---|---|
+| art_is_explosion | 217.5s（初回ロード込み） | 48.65s | 6.44 | -14.0/-1.7 | `piH3_1_5_DWD_B65_express_s1_e01_art_is_explosion.json` |
+| blooming_flowers | 42.2s | 38.68s | 2.95 | -16.9/-1.6 | `piH3_1_5_DWD_B65_express_s1_e02_blooming_flowers.json` |
+| bullet_time | 42.1s | 38.47s | 5.16 | -17.8/-1.9 | `piH3_1_5_DWD_B65_express_s1_e03_bullet_time.json` |
+| dark_magic | 42.2s | 38.58s | 11.22 | -18.4/-3.2 | `piH3_1_5_DWD_B65_express_s1_e04_dark_magic.json` |
+| fire_breath | 43.2s | 39.16s | 2.68 | -29.2/-15.1 | `piH3_1_5_DWD_B65_express_s1_e05_fire_breath.json` |
+| four_seasons | 43.3s | 39.31s | 2.72 | -16.0/-3.2 | `piH3_1_5_DWD_B65_express_s1_e06_four_seasons.json` |
+| kiss_camera | 42.1s | 38.51s | 3.23 | -18.9/-2.2 | `piH3_1_5_DWD_B65_express_s1_e07_kiss_camera.json` |
+| spiral_ascent | 42.1s | 38.68s | 6.71 | -30.8/-16.1 | `piH3_1_5_DWD_B65_express_s1_e08_spiral_ascent.json` |
+| storm_magic | 42.1s | 38.55s | 4.17 | -16.9/-2.0 | `piH3_1_5_DWD_B65_express_s1_e09_storm_magic.json` |
+| truman_show | 42.1s | 38.52s | 9.29 | -46.2/-24.6 | `piH3_1_5_DWD_B65_express_s1_e10_truman_show.json` |
+
+### 1B. LoRA 検証（Stage 1 24本）
+- **全24本がロード・生成成功**。ベース（FL2VA pruned int8）＋pi-H3 1.5 DWD 2step で外部LoRAが併用可能。
+- 適用順序の改善: `UNETLoader → pi-H3 Adapter → LoraLoaderModelOnly` の順に変更したことで、LoRA切替時のwallが165秒→**63〜165秒**（denoiseは38〜48秒でほぼ一定）に短縮。切替ごとにモデル再ロードが発生するため、多数LoRAの一括検証は時間がかかる。
+- 代表的な所見:
+  - **360° Orbit LoRA**: 同一画像を first/last に与えた比較で diff平均 **3.26（ベース）→19.30（LoRA）** と大きく増加し、カメラオービットが活性化。※入力が非正方形（864×480→768×768）で first=stretch / last=center crop の幾何が一致しなかったため、**終端フレーム一致の検証は正方形入力で再試験が必要**。
+  - **スタイル系**（s1_l_*）: 画像統計で明確に分離。anime2d は輝度104.9/エッジ0.040、sketch は輝度107.6/彩度0.285/エッジ0.048、horror80s は輝度33.0、horror20s は彩度0.036（白黒）、monet は輝度95.2/エッジ0.034、claymation は彩度0.559。ベース（s0_f1: 輝度67.3/彩度0.480/エッジ0.023）と差が出た。
+  - **Realism系**: realism_people は 0.6/1.0 とも成功（diff 1.21/1.44 vs base 0.95）、facial_realism 0.8（diff 1.53）、digicam 1.0（diff 2.96）。音声・尺は正常。
+  - **Camera/Action系**: camera_motion 0.8（diff 13.62、音声 -16.1）、handheld 1.0（diff 8.50）、wushu_action 0.5（diff 5.21）、fight_flow 1.0（diff 10.36）、spatial_physics 0.5（diff 4.81）、temporal_expansion 1.0（diff 8.76）。temporal_expansion は本来 de-rope/windowed パス前提のため、本パイプラインでの効果は限定的と見られる。
+  - **Style Transfer**: Ref2VA専用のためStage1のT2Vテストはロード互換確認のみ（統計変化も小さい）。本検証はStage2でRef2VAと組み合わせて実施。
+  - **Anti-Burn / Motion Repair（継続B cond）**: baseline・motion_repair 0.9・antiburn 0.5/0.6 すべて成功。5秒単区間では diff（18.71→18.58〜19.06）・音声に大きな差は出ず、**顔焼け低減の本評価は長い連結チェーン（10クリップ等）で要検証**。
+  - **1920s Horror**: 初回 `UR_RESULT_ERROR_DEVICE_LOST`（05:28頃）。クリーン再起動後の再試行で成功（wall 187.9s、denoise 48.09s）。再現性にやや注意。
+- 出力: `$XEPI_ROOT/ComfyUI/output/pih3/expr_s1_*.mp4`、評価 `$XEPI_ROOT/verify_express/eval/`、モンタージュ作成済み（`/tmp/s1_*.jpg` は一時、永続化は `verify_express/eval/`）。
+
+### 1C. 標準経路（LightX2V / larry Turbo / rzgar motion enhancer）
+`run_h3_standard.py`（res_multistep + simple + VAEデコード、LoRAあり）で検証。すべて success。pi-H3 DWD（42〜46秒）より遅いが、**外部LoRA互換のフォールバック経路**として確立。
+
+| ケース | steps | LoRA | wall | denoise | diff avg | audio mean/max | ワークフロー |
+|---|---|---|---|---|---|---|---|
+| s1_std_lightx_4 | 4 | LightX2V 4step v1.3 | 160.8s | 70.5s | 9.18 | -35.8/-19.2 | `h3_express_s1_std_lightx_4_lightx2v_4step.json` |
+| s1_std_lightx_8 | 8 | LightX2V 8step v1.2 | 242.8s | 140.83s | 6.27 | -19.2/-1.3 | `h3_express_s1_std_lightx_8_lightx2v_8step.json` |
+| s1_std_larry_6 | 6 | larry Turbo v4 step600 EMA | 167.3s | 105.43s | 12.82 | -15.3/-1.2 | `h3_express_s1_std_larry_6_larry_6step.json` |
+| s1_std_rzgar_4 | 4 | rzgar 4Step motion enhancer | 136.6s | 70.25s | 15.73 | -17.7/-1.2 | `h3_express_s1_std_rzgar_4_rzgar_motion_4step.json` |
+
+- 8step（LightX2V v1.2）は4stepより音声meanが +16.6dB 強く（-35.8→-19.2）、台詞・音声重視では8stepが有利。速度は約1.5倍（denoise 70.5→140.8秒）。
+- 標準経路のワークフローはGUIで再現可能な構成（UNETLoader→LoRA→BasicScheduler/Guider→SamplerCustomAdvanced→VAEDecode/VAEDecodeAudio→CreateVideo→SaveVideo）で生成済み。
+
+### 1D. Stage 1 の未完了・申し送り
+- **Latent Upscaler 3D**（0.69GB）はDL済みだが、実際のアップスケール＋低denoise仕上げの検証は未実施（次回、標準経路のlatentを `MiniMaxH3LatentUpscaleWithModel` に通すテストを行う）。
+- **Anti-Burnの長尺効果**（30.5秒 D追加、10連結）と **360° Orbitの正方形入力での終端一致** は追加検証が必要。
+- **Style Transfer** はStage2（Ref2VA）で本検証。
+- Stage 2（Ref2VA / AddGuide / Fun ControlNet Union 2.0 / R2V LoRA 5本）はDL・検証とも未着手（`bash dl_express.sh stage2` 準備済み、約32.8GB）。
+- 変更スクリプト: `run_pih3.py` / `run_pih3_i2v_cached.py` / `run_pih3_framed_cached.py` にLORA環境変数、`run_h3_standard.py` 新規追加、`make_expressiveness_workflows.py` にLoRA注入・I2V cond・標準経路ワークフロー生成を追加。
+

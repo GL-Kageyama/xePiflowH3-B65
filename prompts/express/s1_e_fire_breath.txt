@@ -1,0 +1,5 @@
+embedding:minimaxh3_fire_breath integrated_multimodal_description: [Shot 1] A great dragon stands on a windswept mountain ridge at night and breathes a long stream of bright fire into the dark sky, sparks scattering in the wind. The camera pushes in with small amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

@@ -1,0 +1,5 @@
+embedding:minimaxh3_art_is_explosion integrated_multimodal_description: [Shot 1] A lone figure stands at the center of a vast surreal canvas as the composition erupts into dynamic shards of color, swirling golden and crimson fragments radiating outward from the figure. The camera pushes in with small amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

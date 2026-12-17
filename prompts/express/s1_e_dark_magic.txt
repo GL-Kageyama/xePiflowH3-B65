@@ -1,0 +1,5 @@
+embedding:minimaxh3_dark_magic integrated_multimodal_description: [Shot 1] A sorcerer in a dark forest raises both hands as swirling black smoke and glowing purple runes spiral around him, illuminating twisted tree roots. The camera slowly arcs around the figure with large amplitude at slow speed.
+
+overall_soundscape: Natural ambient sound matching the scene, with subtle movement and atmosphere.
+
+non_diegetic_music: A gentle cinematic underscore.

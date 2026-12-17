@@ -1,0 +1,5 @@
+claymation, integrated_multimodal_description: [Shot 1] Claymation, stop-motion look, handmade clay figures and miniature sets with visible fingerprints, a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

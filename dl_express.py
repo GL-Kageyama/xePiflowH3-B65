@@ -131,7 +131,10 @@ def main():
         with open(os.path.join(LOG_DIR, f"dl_{name}.log"), "a", encoding="utf-8") as logf:
             log_line(logf, f"=== {name}: {len(entries)} files ===")
             for e in entries:
-                download(e, logf)
+                try:
+                    download(e, logf)
+                except Exception as ex:
+                    log_line(logf, f"SKIP_FAILED {e[3]}: {ex}")
             log_line(logf, f"=== {name} DONE ===")
 
 

@@ -1,0 +1,5 @@
+Unarmed combat interaction, integrated_multimodal_description: [Shot 1] Live-action, cinematic, two athletic fighters exchange rapid punches, blocks, and dodges in a gritty urban gym, full-body wide shot. The camera tracks left and right with small amplitude at normal speed, keeping both fighters in frame.
+
+overall_soundscape: Impact sounds of punches and blocks, rhythmic breathing, and the creak of the gym floor.
+
+non_diegetic_music: A hard-hitting percussive beat.

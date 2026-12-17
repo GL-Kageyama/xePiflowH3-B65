@@ -29,6 +29,8 @@ RESULTS = os.path.join(EXP_DIR, "results.jsonl")
 COMFY_LOG = os.path.join(ROOT, "comfy.log")
 RUN_T2V = os.path.join(HERE, "run_pih3.py")
 RUN_FRAME = os.path.join(HERE, "run_pih3_framed_cached.py")
+RUN_I2V = os.path.join(HERE, "run_pih3_i2v_cached.py")
+RUN_STD = os.path.join(HERE, "run_h3_standard.py")
 FRAME_INPUTS = {
     "s0_g1_fl2va": {"first": "express/fl2_first.png", "last": "express/fl2_last.png"},
     "s0_g2_l2va": {"last": "express/fl2_last.png"},
@@ -68,6 +70,19 @@ def cond_path(prompt):
 
 def frame_cond_path(name):
     return os.path.join(ROOT, "cond_frame", name + ".pt")
+
+
+def i2v_cond_path(name):
+    return os.path.join(ROOT, "cond_i2v", name + ".pt")
+
+
+def case_cond_path(case, prompt):
+    ct = case.get("cond_type", "t2v")
+    if ct == "frame":
+        return frame_cond_path(case["cond_name"])
+    if ct == "i2v":
+        return i2v_cond_path(case["cond_name"])
+    return cond_path(prompt)
 
 
 def load_manifest(phase):
@@ -113,9 +128,9 @@ def cmd_encode(args):
         run_graph(graph, f"{phase}_text")
         missing_now = [sha for sha, p in missing_text if not os.path.exists(cond_path(p))]
         log(f"ENCODE text saved={len(missing_text) - len(missing_now)} missing_after={len(missing_now)}")
-    frame_cases = [c for c in cases if c.get("cond_type") == "frame"]
-    missing_frames = [c for c in frame_cases if not os.path.exists(frame_cond_path(c["cond_name"]))]
-    log(f"ENCODE {phase}: frame cases={len(frame_cases)} missing={len(missing_frames)}")
+    frame_cases = [c for c in cases if c.get("cond_type") in ("frame", "i2v")]
+    missing_frames = [c for c in frame_cases if not os.path.exists(case_cond_path(c, prompt_text(c["prompt_file"])))]
+    log(f"ENCODE {phase}: frame/i2v cases={len(frame_cases)} missing={len(missing_frames)}")
     if missing_frames and args.only in ("all", "frame"):
         graph = {
             "1": {"class_type": "CLIPLoader", "inputs": {
@@ -125,28 +140,37 @@ def cmd_encode(args):
         }
         next_id = 3
         load_nodes = {}
+
+        def get_image_node(fname):
+            nonlocal next_id
+            if fname not in load_nodes:
+                key = f"img{next_id}"
+                graph[key] = {"class_type": "LoadImage", "inputs": {"image": fname}}
+                load_nodes[fname] = (key, next_id)
+                next_id += 1
+            return load_nodes[fname][0]
+
         for c in missing_frames:
-            spec = FRAME_INPUTS.get(c["cond_name"], {})
+            spec = c.get("frame_inputs") or FRAME_INPUTS.get(c["cond_name"], {})
             if not spec:
-                log(f"FAIL frame inputs unknown for {c['cond_name']}")
+                log(f"FAIL inputs unknown for {c['cond_name']}")
                 continue
-            node = {"class_type": "H3FrameCondSave", "inputs": {
-                "clip": ["1", 0], "vae": ["2", 0], "name": c["cond_name"],
-                "prompt": prompt_text(c["prompt_file"]),
-                "width": int(c["width"]), "height": int(c["height"]), "length": int(c["frames"]),
-            }}
-            for slot, fname in spec.items():
-                if fname not in load_nodes:
-                    key = f"img{next_id}"
-                    graph[key] = {"class_type": "LoadImage", "inputs": {"image": fname}}
-                    load_nodes[fname] = (key, next_id)
-                    next_id += 1
-                node["inputs"][slot + "_image"] = [load_nodes[fname][0], 0]
+            ct = c.get("cond_type", "frame")
+            common = {"clip": ["1", 0], "vae": ["2", 0], "name": c["cond_name"],
+                      "prompt": prompt_text(c["prompt_file"]),
+                      "width": int(c["width"]), "height": int(c["height"])}
+            if ct == "frame":
+                node = {"class_type": "H3FrameCondSave", "inputs": dict(common, length=int(c["frames"]))}
+                for slot, fname in spec.items():
+                    node["inputs"][slot + "_image"] = [get_image_node(fname), 0]
+            else:
+                node = {"class_type": "H3I2VCondSave", "inputs": dict(common)}
+                node["inputs"]["image"] = [get_image_node(spec.get("image") or spec.get("first")), 0]
             graph[str(next_id)] = node
             next_id += 1
         run_graph(graph, f"{phase}_frame")
-        missing_now = [c["cond_name"] for c in missing_frames if not os.path.exists(frame_cond_path(c["cond_name"]))]
-        log(f"ENCODE frame saved={len(missing_frames) - len(missing_now)} missing_after={len(missing_now)}")
+        missing_now = [c["cond_name"] for c in missing_frames if not os.path.exists(case_cond_path(c, prompt_text(c["prompt_file"])))]
+        log(f"ENCODE frame/i2v saved={len(missing_frames) - len(missing_now)} missing_after={len(missing_now)}")
 
 
 def eval_video(video, outdir=None):
@@ -240,18 +264,31 @@ def cmd_run(args):
         cases = [c for c in cases if c["id"] in sel]
     if groups:
         cases = [c for c in cases if c.get("group") in groups]
+    done = set()
+    if getattr(args, "skip_existing", False) and os.path.exists(RESULTS):
+        for line in open(RESULTS, encoding="utf-8"):
+            if line.strip():
+                try:
+                    rr = json.loads(line)
+                    if rr.get("phase") == phase and rr.get("ok"):
+                        done.add(rr.get("id"))
+                except Exception:
+                    pass
+        cases = [c for c in cases if c["id"] not in done]
     log(f"RUN {phase}: {len(cases)} cases")
     for case in cases:
         cid = case["id"]
         prompt = prompt_text(case["prompt_file"])
         cond_type = case.get("cond_type", "t2v")
-        cp = frame_cond_path(case["cond_name"]) if cond_type == "frame" else cond_path(prompt)
+        mode = case.get("mode", "pih3")
+        cp = case_cond_path(case, prompt)
         out_name = f"expr_{cid}_{case['name']}"
         out = os.path.join(ROOT, "ComfyUI", "output", "pih3", out_name + "_00001_.mp4")
         rec = {
             "phase": phase, "id": cid, "group": case.get("group"), "name": case.get("name"),
             "prompt_file": case["prompt_file"], "prompt_sha1": sha1_text(prompt), "prompt": prompt,
             "cond_type": cond_type, "cond_name": case.get("cond_name"), "cond": cp,
+            "mode": mode, "lora": case.get("lora"), "lora_strength": case.get("lora_strength"),
             "width": int(case["width"]), "height": int(case["height"]), "frames": int(case["frames"]),
             "seed": int(case.get("seed", 42)), "steps": int(case.get("steps", 2)),
             "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "output": out,
@@ -269,8 +306,19 @@ def cmd_run(args):
         env.update({"XEPI_ROOT": ROOT, "COMFY": URL, "STEPS": str(rec["steps"]), "PYTHONUNBUFFERED": "1"})
         if args.salt:
             env["SALT"] = str(args.salt)
-        if cond_type == "frame":
+        if case.get("lora"):
+            env["LORA"] = case["lora"]
+            env["LORA_STRENGTH"] = str(case.get("lora_strength", 1.0))
+        if mode == "standard":
+            env["COND_TYPE"] = cond_type
+            env["COND_NAME"] = case.get("cond_name") or ""
+            if cond_type == "t2v":
+                env.update({"H3_PROMPT": prompt, "COND_CACHE": "1"})
+            cmd = [sys.executable, RUN_STD, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
+        elif cond_type == "frame":
             cmd = [sys.executable, RUN_FRAME, out_name, case["cond_name"], str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
+        elif cond_type == "i2v":
+            cmd = [sys.executable, RUN_I2V, out_name, case["cond_name"], str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
         else:
             env.update({"H3_PROMPT": prompt, "COND_CACHE": "1"})
             cmd = [sys.executable, RUN_T2V, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
@@ -334,6 +382,7 @@ def main():
     rp.add_argument("--cases", default="all")
     rp.add_argument("--group", default="")
     rp.add_argument("--keep-going", action="store_true")
+    rp.add_argument("--skip-existing", action="store_true")
     rp.add_argument("--salt", type=int, default=0)
     sp = sub.add_parser("status")
     sp.add_argument("--phase", default="s0")

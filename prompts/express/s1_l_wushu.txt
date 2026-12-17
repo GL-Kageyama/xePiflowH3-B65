@@ -1,0 +1,5 @@
+wushu_action, integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wushu practitioner executing a rapid combination of punches and kicks in a sunlit training hall, powerful hip rotation and weight transfer, full-body shot. The camera pushes in with small amplitude at slow speed.
+
+overall_soundscape: Sharp breaths, cloth snapping, and the scuff of shoes on a wooden floor.
+
+non_diegetic_music: A driving taiko drum rhythm.

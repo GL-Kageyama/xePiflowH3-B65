@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 2D-animated, Japanese anime style. The girl in the red coat stands in a neon-lit rainy street and looks toward the camera; her hair and coat sway gently in the wind while subtle looping motion plays, keeping the character and background consistent. The camera holds a mostly static shot with small breathing motion.
+
+overall_soundscape: Light rain and soft distant city ambience.
+
+non_diegetic_music: A gentle music-box loop.
