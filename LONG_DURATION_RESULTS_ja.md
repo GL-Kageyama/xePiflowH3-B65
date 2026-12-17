@@ -28,7 +28,34 @@
 - 362f（864×480）: `RuntimeError: level_zero backend failed with error: 20 (UR_RESULT_ERROR_DEVICE_LOST)`（19:34、sampling中）。出力なし。計算量を抑えるため **768×448** で再挑戦予定。
 
 ## Phase 2: 品質・音声同期・モチーフ横断
-（未実行）
+
+### 技術評価（ffprobe + フレーム差分）
+| 動画 | frames | 動画尺 | 音声尺 | fps | 解像度 | frame diff 平均 | diff 終盤10平均 | contact sheet |
+|---|---|---|---|---|---|---|---|---|
+| 124f @864×480 | 124 | 5.167s | 5.167s | 24 | 864×480 | 9.44 | 9.99 | `verify_long/eval/contact_long_balloon_124f_...png` |
+| 294f @864×480 | 294 | 12.250s | 12.250s | 24 | 864×480 | 7.21 | 4.82 | `verify_long/eval/contact_long_balloon_294f_...png` |
+| **362f @768×448** | **362** | **15.083s** | **15.075s** | **24** | **768×448** | **7.38** | **3.54** | `verify_long/eval/contact_long_balloon_w768_362f_...png` |
+
+- 音声は全件AAC 2ch/32kHz、動画との尺差は362fで0.008秒（良好）。
+- フレーム差分は終盤で上昇せず（362f: 平均7.38→終盤10平均3.54）、終端での破綻・フリーズ・焼けの兆候は統計上見られない。15秒はテンポが緩やかになるため平均diffは5秒より低い。
+- contact sheet: `$XEPI_ROOT/verify_long/eval/contact_*.png`（0/25/50/75/98%フレーム）。
+
+### モチーフ横断（362f @768×448、既存cond・seed各値）
+- 対象: `01_balloon_live`(seed1001) / `05_deepsea_live`(1005) / `09_neoncity_live`(1009) / `13_sakura_live`(1013)
+- 実行: `python3 verify_long.py motifs --length 362 --cases 1,5,9,13 --width 768 --height 448`
+- 結果: **4/4 success**（768×448・362f・15.08s、音声15.075s、全てAAC 2ch/32kHz）
+
+| case | seed | 結果 | wall | denoise | size | frames/duration | frame diff 平均 / 終盤10平均 |
+|---|---|---|---|---|---|---|---|
+| 01_balloon_live | 1001 | OK | 152.4s | 143.9s | 5.3MB | 362 / 15.083s | 4.23 / 2.34 |
+| 05_deepsea_live | 1005 | OK | 153.2s | 143.6s | 7.7MB | 362 / 15.083s | 8.36 / 5.18 |
+| 09_neoncity_live | 1009 | OK | 153.2s | 143.4s | 7.9MB | 362 / 15.083s | 10.24 / 6.60 |
+| 13_sakura_live | 1013 | OK | 153.2s | 142.8s | 10.0MB | 362 / 15.083s | 8.82 / 2.69 |
+
+- 出力: `long_m_01_balloon_live_362f_s1001_w768_00001_.mp4` 〜 `long_m_13_sakura_live_362f_s1013_w768_00001_.mp4`
+- コンタクトシート: `$XEPI_ROOT/verify_long/eval/contact_long_m_*.png`
+- 全モチーフで終盤のフレーム差分は平均以下（破綻・フリーズ・焼けの統計的兆候なし）。15秒は4モチーフすべてで安定して生成できた。
+
 
 ## Phase 3: 15秒超（I2V continuation）
 （未実行）

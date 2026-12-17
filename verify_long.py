@@ -141,11 +141,11 @@ def append_result(rec):
     with open(RESULTS, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-def run_single(name, frames, width, height, seed, prompt, salt=0):
+def run_single(name, frames, width, height, seed, prompt, salt=0, phase="sweep"):
     cp = cond_path(prompt)
     out = os.path.join(ROOT, "ComfyUI", "output", "pih3", name + "_00001_.mp4")
     if not os.path.exists(cp):
-        rec = {"phase": "sweep", "name": name, "frames": frames, "seed": seed, "ok": False,
+        rec = {"phase": phase, "name": name, "frames": frames, "seed": seed, "ok": False,
                "status": "cond_missing", "cond": cp, "ts": time.strftime("%Y-%m-%d %H:%M:%S")}
         append_result(rec)
         log(f"FAIL {name}: cond missing {cp}")
@@ -157,7 +157,7 @@ def run_single(name, frames, width, height, seed, prompt, salt=0):
     if salt:
         env["SALT"] = str(salt)
     t0 = time.time()
-    rec = {"phase": "sweep", "name": name, "frames": frames, "width": width, "height": height,
+    rec = {"phase": phase, "name": name, "frames": frames, "width": width, "height": height,
            "seed": seed, "cond": cp, "ts": time.strftime("%Y-%m-%d %H:%M:%S")}
     try:
         r = subprocess.run(
@@ -166,8 +166,10 @@ def run_single(name, frames, width, height, seed, prompt, salt=0):
         info = None
         for line in reversed((r.stdout or "").strip().splitlines()):
             try:
-                info = json.loads(line)
-                break
+                obj = json.loads(line)
+                if isinstance(obj, dict):
+                    info = obj
+                    break
             except Exception:
                 pass
         rec["wall"] = round(time.time() - t0, 1)
@@ -202,6 +204,19 @@ def cmd_sweep(args):
             log(f"stopping sweep after failure at {frames}f (use --keep-going to continue)")
             break
     log("SWEEP_DONE")
+
+
+def cmd_motifs(args):
+    manifest = json.load(open(os.path.join(HERE, "prompts", "verify", "manifest.json"), encoding="utf-8"))
+    ids = [int(x) for x in args.cases.split(",") if x.strip()]
+    log(f"MOTIFS start length={args.length} cases={ids} {args.width}x{args.height}")
+    for e in manifest:
+        if e["id"] not in ids:
+            continue
+        prompt = prompt_text(os.path.join(HERE, e["file"]))
+        name = f"long_m_{e['name']}_{args.length}f_s{e['seed']}_w{args.width}"
+        run_single(name, args.length, args.width, args.height, e["seed"], prompt, phase="motifs")
+    log("MOTIFS_DONE")
 
 
 def cmd_status():
@@ -289,10 +304,17 @@ def main():
     ep = sub.add_parser("eval")
     ep.add_argument("--video", required=True)
     ep.add_argument("--out-dir", default=None)
+    mp = sub.add_parser("motifs")
+    mp.add_argument("--length", type=int, default=362)
+    mp.add_argument("--cases", default="1,5,9,13")
+    mp.add_argument("--width", type=int, default=768)
+    mp.add_argument("--height", type=int, default=448)
     sub.add_parser("status")
     args = ap.parse_args()
     if args.cmd == "sweep":
         cmd_sweep(args)
+    elif args.cmd == "motifs":
+        cmd_motifs(args)
     elif args.cmd == "eval":
         cmd_eval(args)
     else:
