@@ -24,7 +24,7 @@ OUT_DIRS = [os.path.join(HERE, "workflows"),
 
 
 def sec_label(frames):
-    return f"{frames/24:.1f}s"
+    return f"{int(frames/24*10+0.5)/10:.1f}s"
 
 
 def load_successful():
@@ -83,11 +83,13 @@ def build_workflow(base, rec):
     wf = copy.deepcopy(base)
     frames = int(rec["frames"])
     label = sec_label(frames)
-    name = f"piH3_1_5_DWD_B65_cached_{frames}f_{label}.json"
+    width = int(rec.get("width", 864))
+    height = int(rec.get("height", 480))
+    suffix = "" if (width, height) == (864, 480) else f"_{width}x{height}"
+    name = f"piH3_1_5_DWD_B65_cached_{frames}f_{label}{suffix}.json"
     cond = find_node(wf, "H3CondLoad")
     wv = cond["widgets_values"]
     prompt = wv[0]
-    width, height = wv[1], wv[2]
     cond["widgets_values"] = [prompt, width, height, frames]
     save = find_node(wf, "SaveVideo")
     if save:
