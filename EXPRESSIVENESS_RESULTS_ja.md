@@ -1,0 +1,137 @@
+# MiniMax H3 表現の幅 検証結果（2026-12-18）
+
+- 計画: `~/xePiflowH3-B65/EXPRESSIVENESS_PLAN_ja.md`
+- 調査: `~/xePiflowH3-B65/EXPRESSIVENESS_RESEARCH_ja.md`
+- 環境: Arc Pro B65 (VRAM 32GB) / RAM 30GB + swap 8GB / `--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0`
+- 実行: ComfyUI 0.47.0 (port 8189) + pi-H3 1.5 DWD 2step/4step、FL2VA pruned int8、TE int8、video VAE int8、audio VAE fp32
+- 登録: `verify_expressiveness.py`（一括条件付けエンコード／生成／評価／即時ワークフロー化）、`make_expressiveness_workflows.py`、`custom_nodes/h3_frame_cond_cache.py`、`run_pih3_framed_cached.py`、`eval_s0_extra.py`
+- 生データ: `$XEPI_ROOT/verify_express/results.jsonl`、`$XEPI_ROOT/verify_express/eval/`、ログ `$XEPI_ROOT/verify_express/batch.log`
+- 出力動画: `$XEPI_ROOT/ComfyUI/output/pih3/expr_s0_*.mp4`
+- 条件付けキャッシュ: テキスト29件 `cond/`、フレーム2件 `cond_frame/`
+
+## Stage 0: プロンプト表現マトリクス（38/38 成功）
+
+### 結果サマリー
+- **38/38 ケースが成功**（status=success、映像＋音声あり、OOM/GPUリセットなし）。合計 wall 33.6分。
+- 2step 5秒（124f）のウォーム実行は **41〜45秒**（デノイズ 36.7〜39.4秒）。209f（8.7s）は 86.1秒（デノイズ77.8秒）。FL2VA/L2VA は 45〜48秒。
+- 4step は初回アダプタロード込み 211.0秒、以降 **77〜78秒**（デノイズ73.8〜74.1秒、2stepの約1.9倍）。
+- 全ケースで 124f/209f、音声 AAC 2ch/32kHz、音声尺は映像尺と一致（±0.05秒以内）。解像度も指定どおり（21:9=960×416、9:16=416×960、1:1=640×640、4:3=736×544）。
+- すべての成功ケースで **その場でワークフローJSONを生成・検証・配置**（B65 `workflows/` と `$XEPI_ROOT/ComfyUI/user/default/workflows/` の両方、計38本）。
+
+### グループ別の所見
+
+#### S0-A プロンプト形式（公式H3形式 vs 短い自然文）
+- 両方ともカフェの雨の窓辺・コーヒー・女性のカットを生成。公式形式は「短い黒髪」「白いカップ」「ゆっくり寄る」など指定細部の再現が安定。短い自然文も破綻なく成立するが、髪型・服装などはモデル裁量で変わる。
+- 2stepでも公式形式のプロンプトは十分機能する。短いプロンプトは手軽だが細部固定は弱い。
+
+#### S0-B マルチショット/カット
+- **s0_b1（5s・2カット、指定 2.500s）**: フレーム差分の最大ピークが **2.54s（diff 93.12）**。映像も 0〜25% が港のワイド、50%以降が船体アップに切替わり、カット成立。
+- **s0_b2（8.7s・3カット、指定 2.800s / 5.800s）**: 差分ピークが **2.88s（diff 41.23）** と **6.04s（diff 60.83）**。映像も 港→漁師→カモメの3ショットに切替わり、カット成立（2カット目は約0.24秒遅れ）。
+- 4step の s0_i1 も **2.58s（diff 90.90）** にカットピーク。2step/4step ともマルチショット指示は有効。
+- 注意: 船体の文字は指示していないのに擬似文字（"RAWRLIIT" 等）が生成された。画面文字を指定しない場合は予期せぬ文字が出ることがある。
+
+#### S0-C カメラワーク
+- **明確に効いた**: c1 Push In（人物へ寄る）、c3 Pan Right（右の市場へ大きく振れる）、c4 Arc Shot（背景が回り込む）、c6 Roll Clockwise（画面が大きく回転）。
+- **部分的**: c2 Pull Out（引きはやや控えめ、diff平均4.71）、c5 POV（完全な一人称ではなく後方追従/肩越し気味になった）、c7 Shake Strongly（コンタクトシートでは揺れが判然としない。diff平均1.28・max4.40・std0.99で、静止画より動画での確認が必要）。
+- カメラ語彙は概ね機能するが、POV/Shake はプロンプト記述や追加指示の工夫余地あり。
+
+#### S0-D 台詞・話者・音声
+- 映像面: d1（日本語1話者・女性）、d2（日本語2話者）、d3（英語1話者・男性）、d4（歌唱・女性）で口の動き・話者切替・歌唱ポーズが確認できた。d5（SFX＋スコア）は嵐の帆船、d6（無音指定）は雪の森とキツネ。
+- 音声レベル（mean/max dB）: d1 -23.9/-7.7、d2 -34.2/-13.9、d3 -21.9/-4.2、d4 -28.4/-14.1、d5 -18.4/-2.7、d6 -35.3/-15.8。
+  - d2（2話者日本語）は相対的に音量が小さめ。d6 は「N/A」指定でも**完全無音ではなく微弱な環境音**が生成された（mean -35.3dB、max -15.8dB）。
+  - **台詞の内容・発音・言語の正確さ、リップシンク精度は人間の聴取確認が必須**（本自動評価では未判定）。音声ファイルは上記出力mp4に含まれる。
+- 4step比較: d1(2step) -23.9dB → i2(4step) -18.4dB と 4step の方が音声が強い。台詞系は 4step の方が有利な可能性（聴取確認後に確定）。
+
+#### S0-E 画面文字
+- e1 日本語「営業中」、e2 英語「OPEN LATE」、e3 中国語「营业中」をいずれも生成。
+- コンタクトシート確認: e1/e3 はネオン看板として明瞭に読める。e2 はガラス反射と重なりつつも「OPEN LATE」と読める。**英語二重引用符＋原文逐語**の指示が機能。
+- 副作用: e2 は文字がやや大きく画面を占有し、反射で一部隠れる。文字サイズ・位置の追加指定が有効そう。
+
+#### S0-F スタイル/用途
+- 8スタイルすべて生成成功。統計（輝度/彩度/エッジ）も明確に分かれた:
+  - live-action: 67.1 / 0.480 / 0.136
+  - anime 2D: 92.7 / 0.393 / 0.157
+  - 3D CG: 69.1 / 0.458 / 0.111
+  - claymation: 52.3 / 0.645 / 0.128
+  - watercolor: 137.9 / 0.252 / 0.153
+  - vintage film: 59.5 / 0.550 / 0.120
+  - product ad: 19.2 / 0.591 / 0.045
+  - music video: 130.2 / 0.354 / 0.046
+- 目視確認: live-action（赤コート女性）と anime 2D は画風の差が明確。product ad（AURA香水瓶）は暗背景＋金色リムライト、music video（屋上シンガー）は逆光＋夕景で用途通り。
+- スタイル語彙はプロンプトのみで実用的に切り替え可能。細部の質感はLoRA追加でさらに強化できる見込み。
+
+#### S0-G FL2VA / L2VA（先頭・末尾フレーム制御）
+- **FL2VA（先頭＋末尾の2枚）**: 出力先頭フレームは入力 first と MAE 7.20 / PSNR 29.64dB（誤参照 last とは MAE 65.36 / PSNR 9.92dB）。出力末尾は入力 last と MAE 6.21 / PSNR 30.07dB（誤参照 first とは 60.76 / 10.48dB）。映像も気球→粒子→クジラ型気球へ遷移し、先頭・末尾の両方に強く一致。
+- **L2VA（末尾のみ）**: 出力末尾は入力 last と MAE 6.58 / PSNR 29.72dB（誤参照 first とは 60.65 / 10.50dB）。気球からクジラ型気球へ遷移して末尾フレームに着地。
+- 追加実装した `H3FrameCondSave/Load` により、FL2VA/L2VA も DiT のみのキャッシュ実行で 45〜48秒（TE/VAE再ロードなし）で再現可能。
+
+#### S0-H アスペクト比
+- 21:9（960×416）、9:16（416×960）、1:1（640×640）、4:3（736×544）すべて成功、フレーム数124、音声尺一致。紙の舟のシーンがいずれも生成された。解像度・アスペクトの変更はキャッシュ済みテキスト条件付けを再利用して実行可能。
+- 注: コンタクトシートは 320×180 固定で並べるため縦長映像は見かけ上圧縮される。動画自体の寸法は ffprobe で正常。
+
+#### S0-I 2step vs 4step
+| 比較 | wall 2step→4step | denoise 2step→4step | audio mean dB 2step→4step | diff平均 2step→4step |
+|---|---|---|---|---|
+| マルチショット（b1→i1） | 42.1→211.0s（初回ロード込み） | 38.65→74.13s | -34.9→-25.6 | 3.93→3.08 |
+| 日本語台詞（d1→i2） | 42.1→77.2s | 38.59→73.95s | -23.9→-18.4 | 1.10→1.99 |
+| 画面文字（e1→i3） | 45.1→78.1s | 38.66→73.81s | -14.8→-14.0 | 6.66→7.21 |
+| カメラArc（c4→i4） | 43.1→77.2s | 38.63→73.78s | -33.3→-20.2 | 15.17→14.37 |
+
+- 4step は denoise が約1.9倍。音声の平均レベルは 4step で +0.8〜+13.2dB 高く、特にマルチショット/カメラ/台詞で音声がしっかり出る。映像のカット・カメラ・画面文字も同様に成立。
+- **Stage 0 判断ゲート（暫定）**: 速度優先・下書きは **2step**、音声/台詞重要ケースは **4step を選択肢に**（聴取確認で最終決定）。既定は従来どおり 2step を維持し、4step ワークフローも検証済みとして用意。
+
+### 成果物
+- 検証済みワークフロー（38本）: `workflows/piH3_1_5_DWD_B65_express_s0_*.json`（実環境 `user/default/workflows/` にも同梱）
+- 各ケースのコンタクトシート: `$XEPI_ROOT/verify_express/eval/contact_expr_s0_*.png`
+- グループ別モンタージュ: `$XEPI_ROOT/verify_express/eval/montage_s0_{A..I}.png`
+- 追加客観評価: `$XEPI_ROOT/verify_express/eval/extra_s0.json`
+- プロンプト: `prompts/express/s0_*.txt`、マニフェスト `prompts/express/s0_manifest.json`
+
+### 未確認・申し送り
+- 音声の**聴取確認**（日本語/英語の台詞内容、発音、2話者の声の区別、歌唱、リップシンク、2step/4stepの聞こえ方）は未実施。動画を試聴して判定する必要がある。
+- POV / Pull Out / Shake の映像的な効きはコンタクトシートでは限界があるため、動画での確認が望ましい。
+- 画面文字は e1/e3 が明瞭、e2 は反射の影響あり。文字指定の追加検証余地あり。
+- 段階ゲート: Stage 0 は技術的に完了。次は Stage 1（Embedding/LoRA/Upscaler/Anti-Burn）へ進む。Stage 1 DL 前に H3 サーバーをクリーン再起動する。
+
+## Stage 0 全ケース結果表
+
+| ID | ケース | steps | 解像度 | frames | wall | denoise | size | diff avg / last10 | audio mean/max dB | ワークフロー |
+|---|---|---|---|---|---|---|---|---|---|---|
+| s0_a1 | official_format | 2 | 864x480 | 124 | 128.8s | 47.65s | 1.31MB | 2.25 / 2.47 | -22.6 / -1.2 | `piH3_1_5_DWD_B65_express_s0_a1_official_format.json` |
+| s0_a2 | short_prompt | 2 | 864x480 | 124 | 44.1s | 38.95s | 1.58MB | 2.83 / 2.69 | -21.3 / -2.3 | `piH3_1_5_DWD_B65_express_s0_a2_short_prompt.json` |
+| s0_b1 | 2cut_5s | 2 | 864x480 | 124 | 42.1s | 38.65s | 1.22MB | 3.93 / 6.01 | -34.9 / -15.3 | `piH3_1_5_DWD_B65_express_s0_b1_2cut_5s.json` |
+| s0_b2 | 3cut_8.7s | 2 | 864x480 | 209 | 86.1s | 77.79s | 2.23MB | 5.44 / 7.07 | -25.8 / -12.3 | `piH3_1_5_DWD_B65_express_s0_b2_3cut_8.7s.json` |
+| s0_c1 | push_in | 2 | 864x480 | 124 | 42.1s | 38.42s | 1.82MB | 2.58 / 2.39 | -34.0 / -13.3 | `piH3_1_5_DWD_B65_express_s0_c1_push_in.json` |
+| s0_c2 | pull_out | 2 | 864x480 | 124 | 42.1s | 38.43s | 2.22MB | 4.71 / 3.55 | -34.4 / -14.8 | `piH3_1_5_DWD_B65_express_s0_c2_pull_out.json` |
+| s0_c3 | pan_right | 2 | 864x480 | 124 | 42.1s | 38.43s | 2.78MB | 17.94 / 8.22 | -34.4 / -15.2 | `piH3_1_5_DWD_B65_express_s0_c3_pan_right.json` |
+| s0_c4 | arc | 2 | 864x480 | 124 | 43.1s | 38.63s | 2.51MB | 15.17 / 22.16 | -33.3 / -16.4 | `piH3_1_5_DWD_B65_express_s0_c4_arc.json` |
+| s0_c5 | pov | 2 | 864x480 | 124 | 42.1s | 38.58s | 1.22MB | 3.27 / 3.6 | -34.5 / -15.5 | `piH3_1_5_DWD_B65_express_s0_c5_pov.json` |
+| s0_c6 | roll_cw | 2 | 864x480 | 124 | 42.1s | 38.43s | 2.81MB | 8.35 / 7.88 | -14.3 / -0.1 | `piH3_1_5_DWD_B65_express_s0_c6_roll_cw.json` |
+| s0_c7 | shake | 2 | 864x480 | 124 | 42.1s | 38.45s | 1.13MB | 1.28 / 0.38 | -31.7 / -14.6 | `piH3_1_5_DWD_B65_express_s0_c7_shake.json` |
+| s0_d1 | ja_single | 2 | 864x480 | 124 | 42.1s | 38.59s | 0.88MB | 1.1 / 0.66 | -23.9 / -7.7 | `piH3_1_5_DWD_B65_express_s0_d1_ja_single.json` |
+| s0_d2 | ja_two | 2 | 864x480 | 124 | 42.2s | 39.39s | 0.81MB | 1.8 / 0.97 | -34.2 / -13.9 | `piH3_1_5_DWD_B65_express_s0_d2_ja_two.json` |
+| s0_d3 | en_single | 2 | 864x480 | 124 | 42.1s | 38.61s | 0.99MB | 2.46 / 1.47 | -21.9 / -4.2 | `piH3_1_5_DWD_B65_express_s0_d3_en_single.json` |
+| s0_d4 | singing | 2 | 864x480 | 124 | 42.1s | 38.51s | 1.15MB | 2.64 / 3.69 | -28.4 / -14.1 | `piH3_1_5_DWD_B65_express_s0_d4_singing.json` |
+| s0_d5 | sfx_score | 2 | 864x480 | 124 | 42.1s | 38.51s | 1.89MB | 3.94 / 3.28 | -18.4 / -2.7 | `piH3_1_5_DWD_B65_express_s0_d5_sfx_score.json` |
+| s0_d6 | silence | 2 | 864x480 | 124 | 41.1s | 38.43s | 1.05MB | 0.5 / 0.34 | -35.3 / -15.8 | `piH3_1_5_DWD_B65_express_s0_d6_silence.json` |
+| s0_e1 | ja_sign | 2 | 864x480 | 124 | 45.1s | 38.66s | 2.16MB | 6.66 / 6.95 | -14.8 / -1.4 | `piH3_1_5_DWD_B65_express_s0_e1_ja_sign.json` |
+| s0_e2 | en_sign | 2 | 864x480 | 124 | 42.1s | 38.71s | 1.56MB | 3.67 / 2.48 | -21.3 / -3.2 | `piH3_1_5_DWD_B65_express_s0_e2_en_sign.json` |
+| s0_e3 | zh_sign | 2 | 864x480 | 124 | 43.1s | 39.43s | 2.16MB | 7.27 / 8.17 | -15.8 / -0.0 | `piH3_1_5_DWD_B65_express_s0_e3_zh_sign.json` |
+| s0_f1 | live_action | 2 | 864x480 | 124 | 42.1s | 38.43s | 1.13MB | 3.54 / 3.14 | -22.8 / -5.1 | `piH3_1_5_DWD_B65_express_s0_f1_live_action.json` |
+| s0_f2 | anime2d | 2 | 864x480 | 124 | 42.1s | 38.47s | 1.30MB | 2.92 / 2.96 | -23.1 / -7.7 | `piH3_1_5_DWD_B65_express_s0_f2_anime2d.json` |
+| s0_f3 | 3dcg | 2 | 864x480 | 124 | 42.1s | 38.58s | 1.24MB | 3.16 / 3.21 | -31.5 / -16.4 | `piH3_1_5_DWD_B65_express_s0_f3_3dcg.json` |
+| s0_f4 | claymation | 2 | 864x480 | 124 | 42.1s | 38.68s | 1.33MB | 5.38 / 4.68 | -27.3 / -4.5 | `piH3_1_5_DWD_B65_express_s0_f4_claymation.json` |
+| s0_f5 | watercolor | 2 | 864x480 | 124 | 42.1s | 38.46s | 2.40MB | 5.19 / 6.37 | -27.9 / -11.5 | `piH3_1_5_DWD_B65_express_s0_f5_watercolor.json` |
+| s0_f6 | vintage | 2 | 864x480 | 124 | 42.1s | 38.48s | 1.18MB | 3.68 / 3.25 | -35.3 / -14.5 | `piH3_1_5_DWD_B65_express_s0_f6_vintage.json` |
+| s0_f7 | product_ad | 2 | 864x480 | 124 | 42.1s | 38.48s | 0.66MB | 0.8 / 0.79 | -14.1 / -0.0 | `piH3_1_5_DWD_B65_express_s0_f7_product_ad.json` |
+| s0_f8 | music_video | 2 | 864x480 | 124 | 42.1s | 38.55s | 1.16MB | 5.04 / 3.88 | -14.1 / -2.3 | `piH3_1_5_DWD_B65_express_s0_f8_music_video.json` |
+| s0_g1 | fl2va_balloon | 2 | 864x480 | 124 | 48.1s | 44.1s | 1.93MB | 5.27 / 5.66 | -17.7 / -3.4 | `piH3_1_5_DWD_B65_express_s0_g1_fl2va_balloon.json` |
+| s0_g2 | l2va_balloon | 2 | 864x480 | 124 | 45.1s | 41.38s | 2.04MB | 6.54 / 6.58 | -16.3 / -3.3 | `piH3_1_5_DWD_B65_express_s0_g2_l2va_balloon.json` |
+| s0_h1 | 21x9 | 2 | 960x416 | 124 | 42.1s | 37.97s | 1.71MB | 6.45 / 6.83 | -22.2 / -7.6 | `piH3_1_5_DWD_B65_express_s0_h1_21x9.json` |
+| s0_h2 | 9x16 | 2 | 416x960 | 124 | 40.1s | 36.72s | 1.85MB | 7.07 / 5.78 | -17.7 / -3.1 | `piH3_1_5_DWD_B65_express_s0_h2_9x16.json` |
+| s0_h3 | 1x1 | 2 | 640x640 | 124 | 41.1s | 37.89s | 1.67MB | 5.21 / 5.65 | -17.0 / -1.5 | `piH3_1_5_DWD_B65_express_s0_h3_1x1.json` |
+| s0_h4 | 4x3 | 2 | 736x544 | 124 | 40.1s | 36.8s | 1.72MB | 5.17 / 4.99 | -16.3 / -0.1 | `piH3_1_5_DWD_B65_express_s0_h4_4x3.json` |
+| s0_i1 | 4step_multishot | 4 | 864x480 | 124 | 211.0s | 74.13s | 1.09MB | 3.08 / 3.18 | -25.6 / -11.9 | `piH3_1_5_DWD_B65_express_s0_i1_4step_multishot.json` |
+| s0_i2 | 4step_ja_dialogue | 4 | 864x480 | 124 | 77.2s | 73.95s | 1.20MB | 1.99 / 0.79 | -18.4 / -2.0 | `piH3_1_5_DWD_B65_express_s0_i2_4step_ja_dialogue.json` |
+| s0_i3 | 4step_screen_text | 4 | 864x480 | 124 | 78.1s | 73.81s | 2.08MB | 7.21 / 6.86 | -14.0 / -2.1 | `piH3_1_5_DWD_B65_express_s0_i3_4step_screen_text.json` |
+| s0_i4 | 4step_camera_arc | 4 | 864x480 | 124 | 77.2s | 73.78s | 2.22MB | 14.37 / 16.34 | -20.2 / -4.5 | `piH3_1_5_DWD_B65_express_s0_i4_4step_camera_arc.json` |

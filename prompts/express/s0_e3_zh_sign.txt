@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot of a bustling Chinese street at night. A large red neon sign reading "营业中" glows above the entrance of a small noodle shop, its light reflecting on the wet pavement. The camera slowly pushes in with small amplitude at slow speed toward the sign.
+
+overall_soundscape: Street ambience, light rain, distant conversation, and the buzz of neon.
+
+non_diegetic_music: A bright, playful Chinese pop instrumental.

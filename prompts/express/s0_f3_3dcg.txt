@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 3D CG, stylized animated feature film look with soft global illumination, detailed textures, and expressive character design. A medium shot of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed, volumetric neon light reflecting in puddles.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A warm, adventurous orchestral cue.

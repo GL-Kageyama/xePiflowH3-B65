@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up of a man in his forties with short greying hair and a dark work shirt, standing in a tidy woodworking workshop. He looks at the camera with a confident, friendly expression. The camera slowly pushes in with small amplitude at slow speed. In a calm, warm, slightly raspy male voice, (S1) says, <d>[English] Welcome back. The prototype is ready, and I think you are going to like this.</d>
+
+overall_soundscape: Soft workshop ambience, the faint hum of a dust collector, and a light clink of tools on a workbench.
+
+non_diegetic_music: A gentle acoustic guitar theme.

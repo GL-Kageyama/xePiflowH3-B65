@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot of a stormy ocean at dusk seen from the deck of an old wooden sailing ship. Huge waves crash against the bow, spray flies through the air, and the ship's creaking mast tilts in the wind. Lightning flashes in the dark clouds on the horizon. The camera pushes in with small amplitude at slow speed along the deck. No one speaks.
+
+overall_soundscape: Roaring wind, heavy waves crashing against the wooden hull, the creak and groan of the mast and rigging, and a sharp crack of thunder.
+
+non_diegetic_music: A dramatic orchestral score with low strings, brass swells, and a deep percussion pulse.

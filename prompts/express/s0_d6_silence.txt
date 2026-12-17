@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide static shot of a quiet snow-covered forest at dawn. Tall pine trees are dusted with fresh snow, and soft mist drifts between the trunks. A single red fox walks slowly across the snow from right to left and disappears behind a tree. Nothing is spoken.
+
+overall_soundscape: N/A
+
+non_diegetic_music: N/A

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot of a narrow Japanese alley at night in light rain. A small wooden izakaya storefront has a bright red neon sign reading "営業中" mounted above its sliding door, glowing clearly against the wet brick wall. The camera slowly pushes in with small amplitude at slow speed until the sign is prominent in the frame.
+
+overall_soundscape: Light rain on the pavement, distant footsteps, and the faint hum of the neon sign.
+
+non_diegetic_music: A soft, mellow jazz guitar phrase.

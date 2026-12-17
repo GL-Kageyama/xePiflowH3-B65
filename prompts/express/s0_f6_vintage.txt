@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Vintage 1970s film look, 16mm grain, faded warm colors, slight gate weave, and soft focus. A medium shot of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed, neon signs blooming softly in the halation of the lens.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant traffic, and a faint tape hiss.
+
+non_diegetic_music: A warm, slightly wobbling analog synth melody.

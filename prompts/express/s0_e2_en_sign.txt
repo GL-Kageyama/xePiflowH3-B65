@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot of a cozy coffee shop window on a rainy city street at night. Large hand-painted white letters on the glass read "OPEN LATE" in a weathered serif font, clearly visible above a warm glowing counter. The camera slowly pulls out with small amplitude at slow speed to reveal the full window and wet sidewalk.
+
+overall_soundscape: Steady rain on the window and pavement, faint cafe chatter inside, and distant traffic.
+
+non_diegetic_music: A gentle lo-fi piano loop.

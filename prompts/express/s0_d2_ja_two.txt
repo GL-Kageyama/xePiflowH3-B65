@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium two-shot of two friends at a small wooden table in a sunlit cafe: (S1) a woman with short brown hair in a blue shirt on the left, and (S2) a man with glasses and a grey sweater on the right. They face each other and talk naturally. The camera holds a static shot. (S1), in a cheerful, bright female voice, says, <d>[Japanese] 今日は何を飲みますか？</d> Then (S2), in a calm, low male voice, answers, <d>[Japanese] 私はコーヒーにします。君は？</d> (S1) smiles and replies, <d>[Japanese] 私は抹茶ラテがいいな。</d>
+
+overall_soundscape: Soft cafe room tone, the quiet clink of cups, and distant street sounds through the window.
+
+non_diegetic_music: A light, warm acoustic guitar loop.

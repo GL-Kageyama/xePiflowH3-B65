@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Music video performance, cinematic, a young singer in a black jacket stands on a city rooftop at sunset holding a microphone, with a glowing skyline behind her. Backlighting creates a strong silhouette glow, and confetti drifts through the warm air. The camera circles her in a slow arc shot with large amplitude at slow speed.
+
+overall_soundscape: Wind over the rooftop, distant city hum, and a faint crowd cheer on the edge of the frame.
+
+non_diegetic_music: An emotional pop-rock anthem with driving drums, electric guitar, and a soaring synth lead.

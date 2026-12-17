@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Traditional watercolor illustration style, visible paper texture and soft bleeding pigments, gentle hand-painted animation. A medium shot of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed as colors bloom softly in the rain.
+
+overall_soundscape: Gentle rain on paper-like surfaces, soft footsteps, and distant ambient city sounds.
+
+non_diegetic_music: A delicate solo piano and cello melody.

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot of a misty harbor at dawn. A small red fishing boat idles beside a wooden pier while gulls circle overhead. The camera holds a static shot. [Shot 2] At 00:02.500, the camera cuts to a close-up of the boat's weathered name painted on the red hull, raindrops beading on the paint.
+
+overall_soundscape: Gentle lapping water against the pier, distant gull cries, and the low idle of a boat engine.
+
+non_diegetic_music: A soft, slowly rising acoustic guitar phrase.

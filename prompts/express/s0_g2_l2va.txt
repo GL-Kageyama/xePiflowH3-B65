@@ -1,0 +1,7 @@
+How the reference pictures align with the target video — <Picture 1> (from [Shot 1]) aligns with the 5.17-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial sequence above a mirror-calm alpine lake at golden hour ringed by autumn mountains. The shot begins on drifting jewel-toned hot-air balloons above the glassy water. The nearest balloon ripples like liquid mercury, bursts into luminous golden particles, and swirls upward into a colossal bioluminescent sky-whale-shaped balloon with glowing cyan veins. A vertical rift of aurora ribbons opens in the sky, ghostly afterimages trail neon light, and the camera settles as the whale-balloon turns toward the lens, gradually arriving at the exact framing of <Picture 1> at the end of the video.
+
+overall_soundscape: Calm wind, water ripples, soft balloon rope creaks, a crystalline whoosh, shimmering sparkles, and a resonant whale-like song.
+
+non_diegetic_music: Dreamy ethereal synth pads with airy choir and sparkling arpeggios.

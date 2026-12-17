@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] High-end product commercial, studio lighting, dark stone pedestal with a sleek glass perfume bottle at the center. The bottle has the word "AURA" embossed in elegant silver lettering, clearly legible. Water droplets cling to the glass, and a soft golden rim light outlines the bottle while the background falls into deep shadow. The camera performs a slow arc shot around the bottle with small amplitude at slow speed.
+
+overall_soundscape: A soft, spacious studio room tone and delicate water droplet sounds.
+
+non_diegetic_music: A refined, minimal electronic ambient pulse.

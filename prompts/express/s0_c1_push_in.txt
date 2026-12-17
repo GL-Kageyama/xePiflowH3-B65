@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night. Reflections shimmer on the wet pavement. The camera pushes in with small amplitude at slow speed toward the woman as she walks.
+
+overall_soundscape: Fine rain pattering on the pavement, footsteps splashing through shallow puddles, distant traffic, and the faint buzz of neon signs.
+
+non_diegetic_music: A low synth pulse with soft ambient pads.

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Claymation, stop-motion look, handmade clay figures and miniature sets with visible fingerprints and slightly uneven motion. A medium shot of a clay figure of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed, miniature neon signs glowing in warm light.
+
+overall_soundscape: Soft rain foley, tiny footsteps on a miniature street, and gentle city ambience.
+
+non_diegetic_music: A whimsical music box melody.

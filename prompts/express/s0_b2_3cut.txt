@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot of a misty harbor at dawn. A small red fishing boat leaves the wooden pier, its bow cutting through calm grey water while gulls circle overhead. The camera tracks the boat from the pier. [Shot 2] At 00:02.800, the camera cuts to a medium shot of an old fisherman in a yellow raincoat on the deck, pulling a wet rope hand over hand. [Shot 3] At 00:05.800, the camera cuts to a low-angle shot of a flock of white gulls taking flight across the pale orange sky as the boat engine hums.
+
+overall_soundscape: Gentle water lapping, a low boat engine, rope creaking through wet hands, and a rush of wings as the gulls take off.
+
+non_diegetic_music: A warm acoustic guitar and soft strings build gently through the final shot.

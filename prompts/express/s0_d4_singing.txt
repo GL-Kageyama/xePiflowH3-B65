@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot of a young woman with long wavy brown hair in a white dress, standing on a small wooden stage in a dim jazz cafe. Warm spotlight falls on her face, and a vintage microphone stands in front of her. The camera slowly pushes in toward her with small amplitude at slow speed. (S1) sings softly and expressively in a clear, warm female voice, <d>[Japanese] 夜の風に乗せて 君へ届け この歌を</d> Her lips and breathing follow the melody, and she sways gently with the rhythm.
+
+overall_soundscape: Quiet cafe room tone, a soft brush on a snare drum, and the warm hum of an upright bass.
+
+non_diegetic_music: A gentle jazz piano and upright bass accompaniment.

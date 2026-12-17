@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot inside a small neighborhood cafe on a rainy afternoon. A young woman with short dark hair sits by the window, holding a white ceramic cup with both hands and looking at the rain streaking down the glass. Warm tungsten light glows from pendant lamps, and the street outside is soft and blue-grey. The camera slowly pushes in toward her face with small amplitude at slow speed. She takes a quiet sip of coffee and closes her eyes briefly.
+
+overall_soundscape: Steady rain on the window, soft cafe chatter in the background, a gentle clink of the cup against the saucer, and the low hum of an espresso machine.
+
+non_diegetic_music: A quiet solo piano melody with a warm, nostalgic mood.

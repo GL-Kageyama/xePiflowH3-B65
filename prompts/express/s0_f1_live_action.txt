@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, photorealistic, 35mm film look. A medium shot of a young woman in a red coat walking through a narrow rain-soaked street lined with glowing neon signs at night, reflections shimmering on the wet pavement. The camera tracks alongside her with small amplitude at slow speed, natural skin texture and realistic rain droplets on her coat.
+
+overall_soundscape: Rain on pavement, footsteps in puddles, distant city traffic, and neon hum.
+
+non_diegetic_music: A subtle ambient synth pad.

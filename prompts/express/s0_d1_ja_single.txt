@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up of a Japanese woman in her thirties with shoulder-length black hair and a cream knit sweater, sitting at a wooden kitchen table in warm morning light. She looks directly into the camera and smiles gently. The camera holds a static shot. In a warm, calm, natural female voice, (S1) says, <d>[Japanese] おはようございます。今日もいい天気ですね。一緒に朝ごはんを食べましょう。</d> Her lips move in sync with each phrase, and she gives a small nod at the end.
+
+overall_soundscape: Quiet kitchen room tone, the soft clink of a spoon on a ceramic bowl, and gentle birdsong outside an open window.
+
+non_diegetic_music: N/A
