@@ -27,10 +27,22 @@
 | 21 | **362** | **15.08** |
 | 22 | 379 | 15.79（訓練範囲外・探索のみ） |
 
+## ワークフロー化の原則（各検証直後・必須）
+- 各検証が合格したら、**その場で検証済み設定をComfyUIワークフローJSONに落とし込み**、B65リポジトリ（`~/xePiflowH3-B65/workflows/`）と実環境（`$XEPI_ROOT/ComfyUI/user/default/workflows/`）の両方へ配置する。GUIのWorkflowsサイドバー（F5）から再現できる状態を維持する。
+- ベースは既存の `piH3_1_5_DWD_B65_cached.json`（H3CondLoad版）と `full` 版。**Prompt欄はcondキャッシュのsha1と一致**させる（長さ違いは同一プロンプト・既存condを流用）。既存の既定ワークフローは5秒基準として残し、上書きしない。
+- 命名規則:
+  - 長さバリアント: `piH3_1_5_DWD_B65_cached_<frames>f_<秒>s.json`（例 `..._209f_8.7s.json`, `..._277f_11.5s.json`, `..._362f_15.1s.json`）
+  - 15秒用再設計プロンプト: `piH3_1_5_DWD_B65_cached_362f_15.1s_<promptkey>.json`
+  - 15秒超: `piH3_1_5_DWD_B65_i2v_continuation_15s.json` ＋ 連結スクリプト `concat_long_clips.sh`
+- 各ワークフローの `MarkdownNote`（B65 Notes）に **検証日 / status / wall / デノイズ秒・s/it / VRAM・RAM / 出力ファイル名 / 既知の注意** を書き込む。
+- 生成スクリプト: `make_long_workflows.py`（`make_b65_workflows.py` のノード構成を再利用）に検証結果テーブル（frames・prompt file・seed・notes）を渡してJSONを生成。生成後は構造チェック（ノードtype・リンク整合・widget数・cond sha1一致）を通す。
+- 実環境へ即時コピーし、B65へ `git add workflows/ make_long_workflows.py LONG_DURATION_RESULTS_ja.md` → コミット→push。結果表（`LONG_DURATION_RESULTS_ja.md`）の各行に「対応ワークフローファイル名」を必ず記載する。
+
 ## Phase 0: 準備（目安10分）
 1. サーバー（port 8189）起動・DiTウォーム状態、HDDマウント、キュー0を確認。
 2. 実行/評価スクリプト `verify_long.py` を作成（後述）。結果は `$XEPI_ROOT/verify_long/` と `output/pih3/long_*.mp4` に保存。
 3. 計測項目を固定: wall / サーバー側 Prompt executed / デノイズ秒・s/it / VRAM loaded・offloaded・lowvram patches / cgroup peak memory / swap / 出力サイズ / ffprobeの動画・音声尺とフレーム数。
+4. `make_long_workflows.py` の雛形を準備（検証後すぐにワークフロー生成・構造チェックできるようにする）。
 
 ## Phase 1: フレーム数スイープ（同一プロンプト・seed、864×480、2step）
 - 条件: 既定の気球プロンプト（cond `07d50f6b…`）、seed 42、解像度 864×480。**TEは不要（COND_CACHE=1）**。
@@ -46,6 +58,7 @@
   - OOM・xeエラー・異常に遅い場合はそれ以上の長さを中断し、サーバーをクリーン再起動。
   - 362fが失敗した場合の段階的フォールバック: ①345f（14.38s）→328f（13.67s）で上限探索、②864×480→768×432→640×384 に下げて362f再挑戦、③必要なら `--fast-disk` 維持のまま `XF_MEM_MAX` を再調整（26G→24G/28G）。
 - 予想: 計算量・注意機構の系列長増でデノイズ時間は線形以上に増える可能性。5秒で38.5秒 → 15秒では2〜4分程度を想定（要実測）。
+- **成果物ワークフロー**: 合格した各長さ（少なくとも 209f/277f/362f）の cached ワークフローを生成・配置（例 `piH3_1_5_DWD_B65_cached_209f_8.7s.json`）。不合格の長さは作らず結果表に理由を記録。124fは既存 `piH3_1_5_DWD_B65_cached.json` を基準として明記。
 
 ## Phase 2: 品質・音声同期・モチーフ横断（Phase 1成功後）
 1. **ベースライン比較**（気球プロンプト、seed42）: 124f vs 362f を同一条件で比較。
@@ -56,6 +69,7 @@
 2. **モチーフ横断（既存cond再利用）**: 362fで代表4本を生成し、長尺化で破綻しやすいモチーフを確認。
    - 候補: `01_balloon_live` / `05_deepsea_live` / `09_neoncity_live` / `13_sakura_live`（各condは既存、seedは各1001/1005/1009/1013、必要なら42固定に変更可）
    - 合格目安: 4/4 success、映像・音声尺一致、目立つ破綻なし。
+   - **成果物ワークフロー**: 15秒再設計プロンプトのcondを作成した場合は `piH3_1_5_DWD_B65_cached_362f_15.1s_balloon_long.json` を作成（Prompt一致・Noteに検証値を記載）。モチーフ横断の結果は `LONG_DURATION_RESULTS_ja.md` に表で残し、代表4モチーフ用の15秒ワークフローはPrompt差し替え手順をNoteに記載（既存condのsha1一覧も添える）。
 3. （任意）**4stepアダプタ**との比較を362fで1本だけ実施（蒸留2stepで品質が落ちる場合の代替）。
 
 ## Phase 3: 15秒超の検証（I2V continuation、探索的）
@@ -66,6 +80,7 @@
   - 必要に応じ `H3-Anti-Burn-LoRA`（strength_model≈0.5）の入手/適用も検討（まずは無しで試験）。
 - 2) **3クリップ連結（45s、ストレッチゴール）**: 2本目以降にAnti-Burnを検討。焼け（顔テクスチャ劣化・彩度飽和）の発生タイミングを記録。
 - 3) **評価**: 継ぎ目のフレーム差分、シーン一貫性、音声ギャップ/クリック、処理時間と失敗率。実用判断（15秒で止めるか、連結を既定にするか）を明記。
+- **成果物ワークフロー**: 検証成功した continuation 設定を `piH3_1_5_DWD_B65_i2v_continuation_15s.json` に落とし込み（Anti-Burn LoRAを使った場合はロードノード/strength込み）、連結用 `concat_long_clips.sh`（ffmpeg concat・必要ならクロスフェード）と手順Noteを同梱。3クリップ構成は結果と注意をNote/結果表に記載。
 
 ## リスクと対策
 | リスク | 対策 |
@@ -78,16 +93,24 @@
 | 再起動での作業消失 | 出力・ログ・condはHDD側（`$XEPI_ROOT`）に保存、計画/スクリプト/結果はB65にコミット |
 
 ## 成果物・実行コマンド（予定）
-- スクリプト: `~/xePiflowH3-B65/verify_long.py`
+- スクリプト:
+  - `~/xePiflowH3-B65/verify_long.py`（sweep / motifs / eval）
+  - `~/xePiflowH3-B65/make_long_workflows.py`（検証結果→ワークフローJSON生成＋構造検証＋実環境コピー）
+  - `~/xePiflowH3-B65/concat_long_clips.sh`（Phase 3用：ffmpeg連結）
+- 実行例:
   - `python3 verify_long.py sweep --prompt-file prompts/default_prompt.txt --lengths 124,209,277,362 --seed 42`
   - `python3 verify_long.py motifs --length 362 --cases 1,5,9,13`
   - `python3 verify_long.py eval --video ...`（ffprobe/コンタクトシート/差分統計）
-- 結果: `~/xePiflowH3-B65/LONG_DURATION_RESULTS_ja.md`、`$XEPI_ROOT/verify_long/{results.jsonl,*.log,contact_*.png}`
-- 出力動画: `$XEPI_ROOT/ComfyUI/output/pih3/long_*.mp4`
+  - `python3 make_long_workflows.py`（結果テーブルから `workflows/piH3_1_5_DWD_B65_cached_<frames>f_<sec>s.json` を生成し、構造チェック後に実環境へコピー）
+- 結果・記録:
+  - `~/xePiflowH3-B65/LONG_DURATION_RESULTS_ja.md`（成否・計測値・**対応ワークフローファイル**・cond sha1）
+  - `$XEPI_ROOT/verify_long/{results.jsonl,*.log,contact_*.png}`
+  - 出力動画: `$XEPI_ROOT/ComfyUI/output/pih3/long_*.mp4`
+  - 検証済みワークフロー: `~/xePiflowH3-B65/workflows/` と `$XEPI_ROOT/ComfyUI/user/default/workflows/`
 - 手動単発実行: `~/xePiflowH3-B65/gen_h3.sh long15 864 480 362 42`
 
-## 実行順序とチェックポイント
-1. Phase 1 の 124/209 を実行し、所要時間・メモリ・成功を確認 → 問題なければ 277→362 へ。
-2. 362 の結果を確認後、Phase 2（品質・横断・15秒プロンプト）へ。
-3. Phase 1-2 の結果を見て、Phase 3（15秒超）を実施するか判断。
-4. 各フェーズ完了ごとに結果を `LONG_DURATION_RESULTS_ja.md` と RUNBOOK に追記し、B65へコミット・push。
+## 実行順序とチェックポイント（各フェーズでワークフロー化→コミット）
+1. Phase 1 の 124/209 を実行。成功ごとに検証済みワークフローを生成・実環境へ配置（例 `..._209f_8.7s.json`）→ 構造チェック → B65へコミット/push。問題なければ 277→362 へ進み、同様にワークフロー化。
+2. 362 の結果を確認後、Phase 2（品質・横断・15秒プロンプト）へ。結果と再設計プロンプトを対応ワークフローNoteと `LONG_DURATION_RESULTS_ja.md` に反映し、ワークフロー追加→コミット/push。
+3. Phase 1-2 の結果を見て、Phase 3（15秒超）を実施するか判断。成功時は continuation ワークフロー＋`concat_long_clips.sh` を追加し、コミット/push。
+4. 各フェーズ完了ごとに RUNBOOK と Clineグローバル記憶も更新する。
