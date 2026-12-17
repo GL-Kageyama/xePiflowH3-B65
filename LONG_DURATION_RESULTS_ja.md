@@ -58,7 +58,26 @@
 
 
 ## Phase 3: 15秒超（I2V continuation）
-（未実行）
+
+### 0) 訓練範囲外グリッド 379f @768×448
+- **OK**（wall 164.2s、デノイズ153.3s、15.79s、音声15.79s、5.8MB、GPUエラーなし）。ただし訓練範囲外の探索であり実用候補にはしない。
+
+### 1) I2V continuation の実装・検証
+- フルI2V（CLIPLoader+動画VAE+MiniMaxH3ImageToVideo）: TE+VAE搭載後のDiT切替時に **XPU Engine reset（bcs, 20:51:44）** → 失敗。
+- 対策として **I2V条件付けキャッシュ** を実装（`custom_nodes/h3_i2v_cond_cache.py`: H3I2VCondSave/H3I2VCondLoad、`cond_i2v/<name>.pt`）。サンプリング時はDiTのみ（TE/VAE不要）。
+  - `balloon15_cont_b.pt` 保存成功（15MB、265.2s）。
+  - 継続クリップB 124f（5.17s）@768×448: **成功**（wall 247.1s＝DiTロード込み、2.5MB、`long_cont_b_124_00001_.mp4`）。
+  - **20秒連結成功**: A（15.08s T2V）+ B124（5.17s I2V継続）→ `long_concat_A_B124_20s.mp4`（486 frames、video 20.25s / audio 20.299s、8.0MB）。**1クリップ上限15秒を超える20秒動画をI2V継続で達成**。
+  - 継続クリップB 362f（15s）: 1回目はB124後のGPUリセット影響でハング→中断。クリーン再起動後の再挑戦でも **カーネルクラッシュ（21:20、`/var/crash/202612172122`、1.1GBダンプ）**。bcsエンジンのFault（21:17:36）も記録。**高フレームI2Vは不安定なため採用しない**。
+
+### 2) 再開方針（安全なセグメント連結）
+- 高フレーム（311f以上）の単発実行はリスクが高いため、Phase 3は **15秒A + 5秒I2V継続クリップ（124f）を順次連結** する方式で延長する。
+- 目標: A(15s) + B(5s) + C(5s) = 約25.4s（成功後、余力があれば D追加で30.5s）。
+- **継続C 124f（5.17s）**: I2V cond `balloon15_cont_c.pt` 保存（15MB、267.1s）→ 生成成功（wall 230.0s、DiTロード込み、2.5MB、`long_cont_c_124_00001_.mp4`）。
+- **25.4秒連結成功（2026-12-17）**: A（15.08s T2V）+ B124（5.17s I2V継続）+ C124（5.17s I2V継続）→ `long_concat_A_B_C_25s.mp4`（610 frames、video 25.417s / audio 25.466s、10MB）。
+  - 技術評価: frame diff 平均11.02 / 最大43.34（クリップ継ぎ目）/ 終盤10平均4.81、contact sheet `verify_long/eval/contact_long_concat_A_B_C_25s.png`。
+- 30秒（D追加）は、高フレーム/連続長尺でGPUリセット・カーネルクラッシュが再発しているため安全上の理由で中断。必要なら5秒I2Vセグメントを追加して段階的に延長可能（各セグメント: cond保存にTE+VAEロード約4.5分＋再起動＋DiT生成約4分）。
+
 
 ## メモ・決定事項
 - 2026-12-17 19:40 頃、345f実行中にUbuntuが再起動（`/var/crash/linux-image-7.0.0-48-generic-202612171941.crash` = KernelCrash、2.5GBダンプ、boot -1は19:41:20〜19:42:30の短命ブート、現ブートは19:42:45開始）。直前の362fでは `UR_RESULT_ERROR_DEVICE_LOST` と `xe Timedout job / Engine reset` も発生。
