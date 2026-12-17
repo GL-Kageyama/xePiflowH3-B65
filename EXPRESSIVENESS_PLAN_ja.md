@@ -51,6 +51,8 @@
 
 ## ワークフロー化・記録の原則（各検証直後・必須）
 
+- **検証済み（合格）のものは、フェーズ完了を待たず、その検証の直後（結果確認・合格判定のタイミング）に随時ワークフローJSON化する。** 1ケース実行 → 評価 → 合格判定 → その場でJSON生成・実環境配置・Note記入 → 次ケースへ、を基本サイクルとする（フェーズ末尾にまとめて作らない）。
+- 不合格・失敗ケースはワークフロー化せず、`EXPRESSIVENESS_RESULTS_ja.md` に理由と再現条件だけを記録する。途中で設定を改良して合格した場合は、合格時点の最新設定でワークフロー化する。
 - 成功した検証には**対応ワークフローJSONを作成**し、`~/xePiflowH3-B65/workflows/` と `$XEPI_ROOT/ComfyUI/user/default/workflows/` の両方へ配置（GUI F5で再現可能）。
 - 命名:
   - pi-H3 ベース: `piH3_1_5_DWD_B65_express_<phase>_<key>.json`（例 `..._express_s0_dialogue_ja.json`）
@@ -108,6 +110,7 @@
   - **画面文字**: 日本語/中国語の字形崩れ、終盤の文字化け（INT8 attention の影響）を確認。
   - **FL2VA**: 先頭と末尾が正しく一致するか、末尾画像の中央クロップ/アスペクト差の影響を確認。
 - 成果物: `EXPRESSIVENESS_RESULTS_ja.md` に Stage 0 表、代表ワークフロー（少なくとも各カテゴリ A〜I の成功例）を `workflows/piH3_1_5_DWD_B65_express_s0_*.json` として追加。結果・スクリプト・ワークフローをコミット/push。
+- **ワークフロー化タイミング**: S0-A〜S0-I の各ケースは、評価・合格判定が出た時点で**その場で** `workflows/piH3_1_5_DWD_B65_express_s0_<key>.json` を生成し、実環境へ配置・Note記入する。結果表も逐次追記する。
 - 判断ゲート: Stage 0 の結果で「2step/4stepどちらを音声・文字・台詞の既定にするか」を決める。Stage 1 DLへ進む前にサーバーをクリーン再起動。
 
 ## Phase 2: Stage 1 軽量な表現追加（DL 約3.8GB・目安1.5〜2時間）
@@ -130,7 +133,7 @@
    - 標準経路（LightX2V 4stepまたは20step）で5秒・864×480（latent）を生成→`MiniMaxH3LatentUpscaleWithModel` で 1728×960（2倍）→低denoise（0.1/0.25/0.35）で仕上げ→VAEデコード。
    - 音声がそのまま維持されること、ディテール向上、ゴースト/破綻、VRAM/RAM、所要時間を記録。必要なら `latent_upscale_models` のローダーノード接続を確認。
    - 成果物: `h3_express_s1_latent_upscale.json`、`workflows/piH3_1_5_DWD_B65_express_s1_*.json`。
-6. Stage 1 の結果を `EXPRESSIVENESS_RESULTS_ja.md` に追記し、ワークフロー・スクリプト・結果をコミット/push。サーバーをクリーン再起動して Stage 2 へ。
+6. **ワークフロー化タイミング**: 2A〜2D の各検証は、合格したその時点で対応ワークフロー（`piH3_1_5_DWD_B65_express_s1_*.json` / `h3_express_s1_*.json`）を生成・実環境へ配置し、Noteに実測値を記入する。Stage 1 の結果は逐次 `EXPRESSIVENESS_RESULTS_ja.md` に追記し、フェーズ完了時にコミット/push。サーバーをクリーン再起動して Stage 2 へ。
 
 ## Phase 3: Stage 2 R2V・AddGuide・ControlNet（DL 約29.5GB・目安3〜5時間＋DL約60分）
 
@@ -171,6 +174,7 @@
 - Pika-H3-Flex / Turbo 8step との比較は必要に応じて追加DL。
 
 ### 3-E. 記録・コミット
+- **ワークフロー化タイミング**: 3-A〜3-D の各ケースも、評価・合格判定が出た直後に**その場で**対応ワークフロー（`h3_express_s2_*.json`）を生成し、B65と実環境へ配置・Note記入する（サブフェーズ末尾にまとめない）。結果表も逐次追記する。
 - 各サブフェーズ（R2V / AddGuide / ControlNet / 応用）ごとに結果表・対応ワークフロー・プロンプト・入力素材一覧を追加し、コミット/push。`EXPRESSIVENESS_RESULTS_ja.md` に「何ができ、何が弱いか」「推奨設定」「限界」を明記。
 
 ## Phase 4（任意）: LoRA学習の実現性調査
