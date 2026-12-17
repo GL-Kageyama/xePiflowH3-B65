@@ -217,10 +217,28 @@
 - 制限: 今回はすべて **Ref2V Turbo 4step** で実施。カード推奨の20〜25stepとの品質比較は未実施。Style TransferはRef2VAで動作したが、R2V LoRA 5本（Character Swap / CrossView Warp / ref2va motion enhancer / Anime2Realism / Wushu R2V）と **Fun ControlNet Union 2.0（Pose/Depth/Canny/Inpaint）** は未検証。
 - 成果物: 出力 `$XEPI_ROOT/ComfyUI/output/pih3/expr_s2_*.mp4`、評価コンタクトシート `$XEPI_ROOT/verify_express/eval/contact_expr_s2_*.png`、検証済みワークフロー6本（`workflows/h3_express_s2_*.json`、実環境にも配置）。
 
-### 2C. 次のステップ
-1. Fun ControlNet Union 2.0＋SDPose の Pose/Depth/Canny とマスクインペイント検証。
-2. R2V LoRA 5本の検証、Character Swap 用のタイムライン簡易WF、Style TransferのA/B目視評価。
-3. R2V 20step vs Turbo 4step の品質比較（同一cond）。
+### 2C. Fun ControlNet Union 2.0＋Inpaint（4/4成功）
+公式サンプル制御動画（alibaba-pai v2 assets）を864×480/24fps/124fに正規化して検証。Ref2VA + Ref2V Turbo 4step + Union 2.0 int8 patch（strength 1.0、guidance CFG1）。
+
+| ID | 制御 | wall | denoise | diff avg | audio mean/max dB | ワークフロー |
+|---|---|---|---|---|---|---|
+| s2_cn_canny | Canny制御動画 | 445.5s（初回ロード込み） | 144.73s | 10.29 | -61.6/-39.3 | `h3_express_s2_cn_canny_controlnet_canny.json` |
+| s2_cn_depth | Depth制御動画 | 168.2s | 123.86s | 13.40 | -47.3/-30.1 | `h3_express_s2_cn_depth_controlnet_depth.json` |
+| s2_cn_pose | Pose制御動画（骨格） | 164.2s | 121.51s | 2.28 | -26.4/-8.7 | `h3_express_s2_cn_pose_controlnet_pose.json` |
+| s2_cn_inpaint | source＋mask（ImageToMask red） | 195.2s | 151.40s | 1.50 | -34.1/-18.9 | `h3_express_s2_cn_inpaint_controlnet_inpaint.json` |
+
+- **制御追従の客観評価**（出力と制御動画のエッジマップ相関、自分の制御 vs 他制御）:
+  - Canny: own **0.2341** vs other 0.0204
+  - Depth: own **0.2466** vs other 0.0120
+  - Pose: own **0.0336** vs other -0.0003（Poseはエッジ相関が小さく、骨格追従の評価は目視確認が望ましい）
+- **Inpaint**: マスク領域64%（白領域）で、マスク外MAE **17.87** vs マスク内MAE **64.72**。マスク内が大きく再生成され、マスク外が相対的に保持されていることを確認（4step turboのため完全固定ではなく残差あり）。
+- 実装: `run_h3_controlnet.py`（`MiniMaxH3FunControlNetApply`＋`ModelPatchLoader`、制御/マスク/ソース動画対応）、`make_expressiveness_workflows.py` にControlNet用GUIワークフロー生成（`h3_express_s2_cn_*.json` 4本）を追加。`MiniMaxH3ReferenceToVideo`のダイナミック入力はAPIでは `ref_images.ref_image_0` 等のドット記法で渡せることを確認。
+- 注意: ControlNet実行は1本150〜450秒（初回ロード込み）。Poseは事前抽出済み制御動画で検証し、SDPoseサブグラフ自体は未使用（SDPoseモデルはDL済み）。InpaintはImageToMask(red)でMASK化。Canny/Depthの音声は非常に小さい（-61.6/-47.3dB）。
+
+### 2D. 次のステップ
+1. R2V LoRA 5本の検証（Character Swap、CrossView Warp、ref2va 8step motion enhancer、Anime2Realism、Wushu R2V v7）、Style TransferのA/B目視評価。
+2. R2V 20step vs Turbo 4step の品質比較（同一cond）。
+3. SDPose前処理サブグラフを使ったPose抽出からControlNetまでの一気通貫検証（今回は事前抽出pose動画で検証）。
 4. Latent Upscaler 3D、Anti-Burn長尺、360 Orbit正方形入力。
-5. Stage2結果を踏まえたワークフロー・`LORA_MATRIX_ja.md`更新。
+5. Stage2結果を踏まえた`LORA_MATRIX_ja.md`更新（Style TransferはR2V Style LoRAで動作確認済み）。
 

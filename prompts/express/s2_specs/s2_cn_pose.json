@@ -1,0 +1,7 @@
+{
+ "name": "s2_cn_pose",
+ "prompt_file": "prompts/express/s2_cn_pose.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124
+}

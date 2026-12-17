@@ -229,9 +229,180 @@ def build_standard_workflow(case, prompt, rec):
     return name, wf
 
 
+def _cn_video_pair(nodes, nid, file, y):
+    nodes.append({
+        "id": nid, "type": "LoadVideo", "pos": [30, y], "size": [300, 82], "flags": {}, "order": nid, "mode": 0,
+        "inputs": [{"localized_name": "file", "name": "file", "type": "COMBO", "widget": {"name": "file"}, "link": None}],
+        "outputs": [{"localized_name": "VIDEO", "name": "VIDEO", "type": "VIDEO", "links": []}],
+        "properties": {"Node name for S&R": "LoadVideo"}, "widgets_values": [file, "image"],
+    })
+    nodes.append({
+        "id": nid + 1, "type": "GetVideoComponents", "pos": [360, y], "size": [210, 126], "flags": {}, "order": nid + 1, "mode": 0,
+        "inputs": [{"localized_name": "video", "name": "video", "type": "VIDEO", "link": None}],
+        "outputs": [
+            {"localized_name": "images", "name": "images", "type": "IMAGE", "links": []},
+            {"localized_name": "audio", "name": "audio", "type": "AUDIO", "links": []},
+            {"localized_name": "fps", "name": "fps", "type": "FLOAT", "links": []},
+            {"localized_name": "bit_depth", "name": "bit_depth", "type": "COMBO", "links": []},
+            {"localized_name": "color_space", "name": "color_space", "type": "COMBO", "links": []},
+        ],
+        "properties": {"Node name for S&R": "GetVideoComponents"}, "widgets_values": None,
+    })
+    return nid, nid + 1
+
+
+def build_controlnet_workflow(case, prompt, rec):
+    base = json.load(open(BASE_WF, encoding="utf-8"))
+    full = json.load(open(os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_full.json"), encoding="utf-8"))
+    wf = copy.deepcopy(base)
+
+    def clone(src_nodes, ntype, new_id, widgets=None):
+        src = next(n for n in src_nodes if n.get("type") == ntype)
+        n = copy.deepcopy(src)
+        n["id"] = new_id
+        n["mode"] = 0
+        if widgets is not None:
+            n["widgets_values"] = widgets
+        return n
+
+    frames = int(case.get("frames", 124))
+    width = int(case.get("width", 864))
+    height = int(case.get("height", 480))
+    seed = int(case.get("seed", 42))
+    steps = int(case.get("steps", 4))
+    nodes = [clone(base["nodes"], "UNETLoader", 1, ["minimax_h3_ref2va_pruned_int8_convrot.safetensors", "default"])]
+    n2 = clone(base["nodes"], "H3CondLoad", 2)
+    n2["type"] = "H3R2VCondLoad"
+    n2["properties"] = {"Node name for S&R": "H3R2VCondLoad"}
+    n2["title"] = f"R2V/ControlNet conditioning cache: {case['cond_name']} + W/H/frames"
+    for inp, nm in zip(n2.get("inputs", []), ["name", "width", "height", "length"]):
+        inp["name"] = inp["localized_name"] = nm
+        inp["widget"] = {"name": nm}
+    n2["widgets_values"] = [case["cond_name"], width, height, frames]
+    nodes.append(n2)
+    lora_id = None
+    if case.get("lora"):
+        lora_id = 3
+        nodes.append(clone(full["nodes"], "LoraLoaderModelOnly", 3, [case["lora"], float(case.get("lora_strength", 1.0))]))
+    nodes.append(clone(base["nodes"], "KSamplerSelect", 4, ["res_multistep"]))
+    nodes.append({
+        "id": 5, "type": "BasicScheduler", "pos": [420, 120], "size": [270, 106], "flags": {}, "order": 5, "mode": 0,
+        "inputs": [
+            {"localized_name": "model", "name": "model", "type": "MODEL", "link": None},
+            {"localized_name": "steps", "name": "steps", "type": "INT", "widget": {"name": "steps"}, "link": None},
+        ],
+        "outputs": [{"localized_name": "SIGMAS", "name": "SIGMAS", "type": "SIGMAS", "links": []}],
+        "properties": {"Node name for S&R": "BasicScheduler"}, "widgets_values": ["simple", steps, 1],
+    })
+    nodes.append(clone(base["nodes"], "BasicGuider", 6))
+    nodes.append(clone(base["nodes"], "RandomNoise", 7, [seed, "fixed"]))
+    nodes.append({
+        "id": 8, "type": "MiniMaxH3FunControlNetApply", "pos": [700, 120], "size": [320, 180], "flags": {}, "order": 8, "mode": 0,
+        "inputs": [
+            {"localized_name": "model", "name": "model", "type": "MODEL", "link": None},
+            {"localized_name": "model_patch", "name": "model_patch", "type": "MODEL_PATCH", "link": None},
+            {"localized_name": "vae", "name": "vae", "type": "VAE", "link": None},
+            {"localized_name": "strength", "name": "strength", "type": "FLOAT", "widget": {"name": "strength"}, "link": None},
+            {"localized_name": "start_percent", "name": "start_percent", "type": "FLOAT", "widget": {"name": "start_percent"}, "link": None},
+            {"localized_name": "end_percent", "name": "end_percent", "type": "FLOAT", "widget": {"name": "end_percent"}, "link": None},
+            {"localized_name": "control_video", "name": "control_video", "type": "IMAGE", "link": None},
+            {"localized_name": "mask", "name": "mask", "type": "MASK", "link": None},
+            {"localized_name": "source_video", "name": "source_video", "type": "IMAGE", "link": None},
+        ],
+        "outputs": [{"localized_name": "MODEL", "name": "MODEL", "type": "MODEL", "links": []}],
+        "properties": {"Node name for S&R": "MiniMaxH3FunControlNetApply"},
+        "widgets_values": [float(case.get("strength", 1.0)), 0.0, 1.0],
+    })
+    nodes.append(clone(base["nodes"], "VAELoader", 9, ["minimax_h3_video_vae_int8_convrot.safetensors"]))
+    nodes.append(clone(base["nodes"], "VAELoader", 10, ["minimax_h3_audio_vae_fp32.safetensors"]))
+    nodes.append(clone(base["nodes"], "SamplerCustomAdvanced", 11))
+    nodes.append({
+        "id": 12, "type": "VAEDecode", "pos": [900, 240], "size": [210, 46], "flags": {}, "order": 12, "mode": 0,
+        "inputs": [
+            {"localized_name": "samples", "name": "samples", "type": "LATENT", "link": None},
+            {"localized_name": "vae", "name": "vae", "type": "VAE", "link": None},
+        ],
+        "outputs": [{"localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": []}],
+        "properties": {"Node name for S&R": "VAEDecode"}, "widgets_values": None,
+    })
+    nodes.append(clone(base["nodes"], "VAEDecodeAudio", 13))
+    nodes.append(clone(base["nodes"], "CreateVideo", 14))
+    nodes.append(clone(base["nodes"], "SaveVideo", 15, [f"pih3/gui_expr_{case['id']}", "auto", "auto", "auto"]))
+    nodes.append({
+        "id": 16, "type": "ModelPatchLoader", "pos": [420, 20], "size": [360, 58], "flags": {}, "order": 16, "mode": 0,
+        "inputs": [{"localized_name": "name", "name": "name", "type": "COMBO", "widget": {"name": "name"}, "link": None}],
+        "outputs": [{"localized_name": "MODEL_PATCH", "name": "MODEL_PATCH", "type": "MODEL_PATCH", "links": []}],
+        "properties": {"Node name for S&R": "ModelPatchLoader"},
+        "widgets_values": ["minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors"],
+    })
+    cv_ld, cv_gv = _cn_video_pair(nodes, 17, case["control_file"], 320)
+    conns = []
+    if lora_id:
+        conns += [(1, 0, lora_id, 0, "MODEL"), (lora_id, 0, 8, 0, "MODEL")]
+    else:
+        conns += [(1, 0, 8, 0, "MODEL")]
+    conns += [
+        (16, 0, 8, 1, "MODEL_PATCH"), (9, 0, 8, 2, "VAE"), (cv_gv, 0, 8, 6, "IMAGE"), (cv_ld, 0, cv_gv, 0, "VIDEO"),
+        (8, 0, 5, 0, "MODEL"), (8, 0, 6, 0, "MODEL"),
+        (2, 0, 6, 1, "CONDITIONING"), (2, 1, 11, 4, "LATENT"),
+        (7, 0, 11, 0, "NOISE"), (6, 0, 11, 1, "GUIDER"), (4, 0, 11, 2, "SAMPLER"), (5, 0, 11, 3, "SIGMAS"),
+        (11, 0, 12, 0, "LATENT"), (11, 0, 13, 0, "LATENT"),
+        (9, 0, 12, 1, "VAE"), (10, 0, 13, 1, "VAE"),
+        (12, 0, 14, 0, "IMAGE"), (13, 0, 14, 1, "AUDIO"), (14, 0, 15, 0, "VIDEO"),
+    ]
+    next_id = 19
+    if case.get("mask_file"):
+        m_ld, m_gv = _cn_video_pair(nodes, next_id, case["mask_file"], 450)
+        next_id = m_gv + 1
+        nodes.append({
+            "id": next_id, "type": "ImageToMask", "pos": [600, 450], "size": [210, 58], "flags": {}, "order": next_id, "mode": 0,
+            "inputs": [
+                {"localized_name": "image", "name": "image", "type": "IMAGE", "link": None},
+                {"localized_name": "channel", "name": "channel", "type": "COMBO", "widget": {"name": "channel"}, "link": None},
+            ],
+            "outputs": [{"localized_name": "MASK", "name": "MASK", "type": "MASK", "links": []}],
+            "properties": {"Node name for S&R": "ImageToMask"}, "widgets_values": ["red"],
+        })
+        imask = next_id
+        next_id += 1
+        conns += [(m_ld, 0, m_gv, 0, "VIDEO"), (m_gv, 0, imask, 0, "IMAGE"), (imask, 0, 8, 7, "MASK")]
+    if case.get("source_file"):
+        s_ld, s_gv = _cn_video_pair(nodes, next_id, case["source_file"], 580)
+        next_id = s_gv + 1
+        conns += [(s_ld, 0, s_gv, 0, "VIDEO"), (s_gv, 0, 8, 8, "IMAGE")]
+    note = clone(base["nodes"], "MarkdownNote", next_id)
+    orig = note["widgets_values"][0].splitlines() if note.get("widgets_values") else []
+    extra = [
+        "", "=== 表現検証 Stage 2 Fun ControlNet Union 2.0（検証済み） ===",
+        f"- case: {case['id']} / {case.get('name', '')} / steps={steps} / seed={seed}",
+        f"- control: {case['control_file']} / mask={case.get('mask_file')} / source={case.get('source_file')}",
+        f"- LoRA: {case.get('lora') or 'none'} / strength={case.get('lora_strength')}",
+        f"- cond: cond_r2v/{case['cond_name']}.pt / {width}x{height} / {frames}f",
+        f"- result: {rec.get('status')} / wall={rec.get('wall')}s / denoise={rec.get('denoise_s')}s / output={os.path.basename(rec.get('output', ''))}",
+        "- 注意: control/mask/source 動画は ComfyUI/input 配下に配置が必要。Fun ControlNet Union 2.0 patch 使用。",
+        "", "--- prompt ---", prompt,
+    ]
+    note["widgets_values"] = ["\n".join(orig + extra)]
+    nodes.append(note)
+    wf["nodes"] = nodes
+    wf["links"] = _rewire_nodes(nodes, conns)
+    wf["definitions"] = {"subgraphs": []}
+    wf["groups"] = []
+    wf["last_node_id"] = max(n["id"] for n in nodes)
+    wf["last_link_id"] = len(wf["links"])
+    wf["id"] = f"h3-express-controlnet-{case['id']}"
+    name = f"h3_express_{case['id']}_{case.get('name', 'case')}.json"
+    errs = validate_workflow(wf, case, rec)
+    if errs:
+        raise RuntimeError(f"invalid workflow {name}: {errs}")
+    return name, wf
+
+
 def build_case_workflow(case, prompt, rec):
     if case.get("mode") == "standard":
         return build_standard_workflow(case, prompt, rec)
+    if case.get("mode") == "controlnet":
+        return build_controlnet_workflow(case, prompt, rec)
     base = json.load(open(BASE_WF, encoding="utf-8"))
     wf = copy.deepcopy(base)
     frames = int(case.get("frames", 124))

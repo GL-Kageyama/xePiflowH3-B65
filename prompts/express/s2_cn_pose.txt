@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a dancer in a flowing dark outfit performs an expressive full-body dance in a sunlit studio, with natural body movement, weight shifts and extended limbs matching the pose control video. The camera holds a wide static shot.
+
+overall_soundscape: Soft room tone, light footsteps on a wooden floor, and gentle cloth movement.
+
+non_diegetic_music: A spacious ambient percussion loop.

@@ -39,7 +39,7 @@
 
 ## Stage 2 LoRA（DL済み・R2Vコア検証済み／LoRA個別検証は未実施）
 
-- Stage2モデル・LoRAはすべてDL済み。R2V条件付けキャッシュ（`cond_r2v/`）とRef2VA Turbo 4step経路で、画像identity・スタイル（LoRAなし/ Style Transfer DS 1.0）・動画モーション・音声声質・AddGuide2点の6ケースが成功。下記5本の個別検証は次回実施。
+- Stage2モデル・LoRAはすべてDL済み。R2V条件付けキャッシュ（`cond_r2v/`）とRef2VA Turbo 4step経路で、画像identity・スタイル（LoRAなし/ Style Transfer DS 1.0）・動画モーション・音声声質・AddGuide2点の6ケース、およびFun ControlNet Union 2.0（Canny/Depth/Pose/Inpaint）4ケースが成功。Style Transfer DSはRef2VA+R2Vで動作確認済み（統計変化あり、目視評価は要）。下記5本の個別検証は次回実施。
 
 | LoRA | 提供元 | ファイル | 対応 | トリガー/備考 |
 |---|---|---|---|---|

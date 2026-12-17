@@ -31,6 +31,7 @@ RUN_T2V = os.path.join(HERE, "run_pih3.py")
 RUN_FRAME = os.path.join(HERE, "run_pih3_framed_cached.py")
 RUN_I2V = os.path.join(HERE, "run_pih3_i2v_cached.py")
 RUN_STD = os.path.join(HERE, "run_h3_standard.py")
+RUN_CN = os.path.join(HERE, "run_h3_controlnet.py")
 FRAME_INPUTS = {
     "s0_g1_fl2va": {"first": "express/fl2_first.png", "last": "express/fl2_last.png"},
     "s0_g2_l2va": {"last": "express/fl2_last.png"},
@@ -323,6 +324,16 @@ def cmd_run(args):
             if cond_type == "t2v":
                 env.update({"H3_PROMPT": prompt, "COND_CACHE": "1"})
             cmd = [sys.executable, RUN_STD, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
+        elif mode == "controlnet":
+            env["COND_NAME"] = case.get("cond_name") or ""
+            env.setdefault("UNET", "minimax_h3_ref2va_pruned_int8_convrot.safetensors")
+            env["CONTROL_FILE"] = case["control_file"]
+            if case.get("mask_file"):
+                env["MASK_FILE"] = case["mask_file"]
+            if case.get("source_file"):
+                env["SOURCE_FILE"] = case["source_file"]
+            env["STRENGTH"] = str(case.get("strength", 1.0))
+            cmd = [sys.executable, RUN_CN, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
         elif cond_type == "frame":
             cmd = [sys.executable, RUN_FRAME, out_name, case["cond_name"], str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
         elif cond_type == "i2v":

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a richly detailed scene with natural human movement, realistic lighting and textures, following the structure and motion of the control video. The camera moves smoothly with small amplitude at slow speed, maintaining clear silhouettes and depth.
+
+overall_soundscape: Natural ambient sound matching the scene, with soft movement and atmospheric detail.
+
+non_diegetic_music: A subtle cinematic underscore.

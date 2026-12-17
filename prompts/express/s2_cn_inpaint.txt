@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a calm outdoor scene where the masked region is repainted with a colorful street mural of blooming flowers and warm lanterns, while every unmasked area remains unchanged. The camera holds a static shot.
+
+overall_soundscape: Gentle street ambience and light breeze.
+
+non_diegetic_music: A soft acoustic guitar phrase.
