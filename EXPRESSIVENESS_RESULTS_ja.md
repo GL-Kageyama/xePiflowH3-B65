@@ -185,7 +185,7 @@
 - 標準経路のワークフローはGUIで再現可能な構成（UNETLoader→LoRA→BasicScheduler/Guider→SamplerCustomAdvanced→VAEDecode/VAEDecodeAudio→CreateVideo→SaveVideo）で生成済み。
 
 ### 1D. Stage 1 の未完了・申し送り
-- **Latent Upscaler 3D**（0.69GB）はDL済みだが、実際のアップスケール＋低denoise仕上げの検証は未実施（次回、標準経路のlatentを `MiniMaxH3LatentUpscaleWithModel` に通すテストを行う）。
+- **Latent Upscaler 3D**（0.69GB）はDL済み。追加検証（1E）で `run_h3_latent_upscale.py` による864×480/73f→1296×720/refine2stepの検証に成功（1728×960/124fはrefineが極端に遅く中断）。
 - **Anti-Burnの長尺効果**（30.5秒 D追加、10連結）と **360° Orbitの正方形入力での終端一致** は追加検証が必要。
 - **Style Transfer** はStage2（Ref2VA）で本検証。
 - Stage 2（Ref2VA / AddGuide / Fun ControlNet Union 2.0 / R2V LoRA 5本）はDL・検証とも未着手（`bash dl_express.sh stage2` 準備済み、約32.8GB）。
@@ -193,7 +193,10 @@
 
 ### 1E. Stage 1残項目の追加検証（Orbit正方形入力・30.5秒チェーン）
 - **360° Orbit正方形入力（2026-12-18）**: `portrait_first.png` を中心クロップして768×768正方形化（`express/portrait_square.png`）し、first=last=同画像で `cond_frame/s1_360_orbit_sq.pt` を新規保存（73f/768×768）。baseは diff avg 0.26（ほぼ静止）、LoRAは **diff avg 17.08 / max 21.57 / last10 16.87** でオービット運動が活性化。終端一致は base first-last PSNR41.55 / LoRA35.8、入力正方形とのPSNRは base 33.15/33.87、LoRA 29.57/28.55（幾何不一致の旧検証から改善）。出力 `expr_s1_l_360_orbit_sq_base_00001_.mp4` / `expr_s1_l_360_orbit_sq_lora_00001_.mp4`（各3.042s、wall 42.1s / 155.2s）。旧非正方形の知見は「1B LoRA検証」参照。
-- **30.5秒チェーン（2026-12-18）**: `last_cont_c.png`＋`cond_i2v/balloon15_cont_d.pt` を保存（TE/VAEロード込み255.4s）→クリーン再起動→D継続124f/768×448を生成（wall248.2s、`long_cont_d_124_00001_.mp4`）。A(362f)+B(124f)+C(124f)+D(124f)を連結し **`long_concat_A_B_C_D_30s.mp4`（734 frames、video 30.583s / audio 30.633s）**。diff avg 10.05 / max 43.34 / last10 4.31。継ぎ目MAE/PSNR: A-B 2.26/32.79、B-C 5.87/25.04、C-D 4.26/27.47、D先頭 vs C末尾 11.84/20.95。Anti-Burn LoRA有無での長尺比較は未実施。
+- **30.5秒チェーン（2026-12-18）**: `last_cont_c.png`＋`cond_i2v/balloon15_cont_d.pt` を保存（TE/VAEロード込み255.4s）→クリーン再起動→D継続124f/768×448を生成（wall248.2s、`long_cont_d_124_00001_.mp4`）。A(362f)+B(124f)+C(124f)+D(124f)を連結し **`long_concat_A_B_C_D_30s.mp4`（734 frames、video 30.583s / audio 30.633s）**。diff avg 10.05 / max 43.34 / last10 4.31。継ぎ目MAE/PSNR: A-B 2.26/32.79、B-C 5.87/25.04、C-D 4.26/27.47、D先頭 vs C末尾 11.84/20.95。
+- **Anti-Burn長尺比較（2026-12-18）**: 同じD継続条件（25〜30.5秒位置）でAnti-Burn 0.5/0.6を生成（wall127.6s/66.1s、`long_cont_d_ab0.5_00001_.mp4` / `long_cont_d_ab0.6_00001_.mp4`）。Dクリップ指標（last10）: base 輝度67.3/彩度0.404/高周波lap331.3、ab0.5 67.7/0.408/333.4、ab0.6 68.2/0.411/429.1（avg lap: base202.3 / ab0.5 196.6 / ab0.6 203.8）。base比で明確な焼け低減は見られず、0.6は高周波・彩度がやや増加。目視・顔領域評価は要確認。
+- **Latent Upscaler 3D（2026-12-18）**: `run_h3_latent_upscale.py` を実装。標準fl2va+LightX2V 4step（4step）で864×480/73fを生成→`MiniMaxH3LatentUpscaleWithModel`で **1296×720** へアップスケール→低denoise refine（2step, denoise=0.25）→VAEデコード。**成功** wall265.1s、`up_test_1296_00001_.mp4`（1296×720/24fps/73f/3.042s、音声AACあり、diff avg14.27/max26.15、lap_var898.8）。色・音声・尺は正常。**1728×960（2倍）** はrefine 1stepが数分以上かかり実用外（中断）、124f/1296×720もrefineが極端に遅く中断（73fで検証）。
+- **SDPose前処理→ControlNet Pose（2026-12-18・ブロック）**: `SDPoseKeypointExtractor` のVAEエンコード時にXPUで `xe ... FaultLevel 4 / Engine reset: engine_class=ccs` が発生しComfyUIがクラッシュ（動画batch8・単画像batch1の両方で再現）。SDPoseはこのXPU環境では不安定/非対応のため、ControlNet Pose一気通貫はCPU等の別環境で要検証。スクリプト `run_sdpose_extract.py` / `run_sdpose_image_test.py` は実装済み。
 
 ## Stage 2: R2V / 条件付けキャッシュ（コア検証）
 
@@ -260,8 +263,8 @@
 - **20step比較**: 20step（wall449.5s、denoise380.75s）はTurbo4step（identity wall341.9s、denoise79.7s）の約 **4.8倍のdenoise時間**。20step出力は別途保存済み（`expr_s2_r2v_identity_20step_*`）。品質差の目視評価は要確認。
 
 ### 2E. 次のステップ
-1. SDPose前処理サブグラフを使ったPose抽出→ControlNetの一気通貫検証（今回は事前抽出pose動画で検証）。
-2. Latent Upscaler 3Dのアップスケール＋低denoise仕上げ検証。
-3. Anti-Burn LoRA有無での30.5秒チェーン比較、およびR2V/Center系の目視評価（Character Swap同一性、CrossView視点、Anime2Realism、20step vs 4step品質、Style Transfer A/B）。
+1. SDPose前処理→ControlNet PoseはXPUクラッシュのためCPU等の別環境で再検証（既存の事前抽出pose動画でのCN Poseは4/4成功済み）。
+2. R2V/Center系の目視評価（Character Swap同一性、CrossView視点、Anime2Realism、20step vs 4step品質、Style Transfer A/B、Anti-Burn長尺の顔領域評価）。
+3. Latent Upscaler 3Dを5秒/124fで使う場合の軽量化（refine1step、解像度調整、または別経路）を検討。
 4. 必要ならR2V LoRAの強度・ステップ調整とワークフローNote更新。
 

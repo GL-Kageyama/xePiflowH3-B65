@@ -77,7 +77,7 @@
 - **25.4秒連結成功（2026-12-17）**: A（15.08s T2V）+ B124（5.17s I2V継続）+ C124（5.17s I2V継続）→ `long_concat_A_B_C_25s.mp4`（610 frames、video 25.417s / audio 25.466s、10MB）。
   - 技術評価: frame diff 平均11.02 / 最大43.34（クリップ継ぎ目）/ 終盤10平均4.81、contact sheet `verify_long/eval/contact_long_concat_A_B_C_25s.png`。
 - **30.5秒連結成功（2026-12-18）**: `last_cont_c.png` から `cond_i2v/balloon15_cont_d.pt` を保存（TE/VAEロード込み255.4s）→クリーン再起動→D継続124f/768×448を生成（wall248.2s、`long_cont_d_124_00001_.mp4`）→ A(362f)+B(124f)+C(124f)+D(124f) を連結し **`long_concat_A_B_C_D_30s.mp4`（734 frames、video 30.583s / audio 30.633s）**。diff avg 10.05 / max 43.34 / last10 4.31、継ぎ目MAE/PSNR: A-B 2.26/32.79、B-C 5.87/25.04、C-D 4.26/27.47、D先頭 vs C末尾 11.84/20.95。高フレーム単発は引き続き非推奨（5秒I2V継続の連結方式で段階延長）。
-- Anti-Burn LoRA有無での30秒チェーン比較は未実施。
+- **Anti-Burn長尺比較（2026-12-18）**: 同じD継続条件（25〜30.5秒位置）で `h3_antiburn_universal_v1.safetensors` 0.5/0.6 を生成（wall127.6s/66.1s）。last10の高周波lap: base331.3 / ab0.5 333.4 / ab0.6 429.1、彩度: base0.404 / ab0.5 0.408 / ab0.6 0.411。base比で明確な焼け低減は見られず、0.6は高周波・彩度がやや増加。顔領域・目視評価は要確認。
 
 
 ## メモ・決定事項

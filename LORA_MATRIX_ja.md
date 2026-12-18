@@ -67,7 +67,7 @@
 
 - 360 Orbit LoRA: 正方形768×768入力（center crop、first=last同画像）で再検証し、diff平均 **0.26→17.08**、first-last PSNR base41.55 / LoRA35.8、入力とのPSNR base33.15/33.87、LoRA29.57/28.55 を確認（`expr_s1_l_360_orbit_sq_{base,lora}_00001_.mp4`）。旧非正方形の比較でも diff 3.26→19.30。
 
-- Anti-Burn / Motion Repair: 5秒単区間ではdiff・音声に大きな差は出ず（base 18.71 vs 18.58〜19.06）。焼け低減の本評価は10連結など長尺で要検証。
+- Anti-Burn / Motion Repair: 5秒単区間ではdiff・音声に大きな差は出ず（base 18.71 vs 18.58〜19.06）。30.5秒チェーンのD（25〜30.5秒位置）比較でも、base vs Anti-Burn 0.5/0.6 はlast10 lap 331.3/333.4/429.1、彩度0.404/0.408/0.411で明確な焼け低減は未確認（0.6は高周波・彩度やや増）。
 
 - 標準経路（res_multistep/simple＋VAEデコード）: LightX2V 4step wall160.8s/denoise70.5s、8step 242.8s/140.8s、larry 6step 167.3s/105.4s、rzgar 4step 136.6s/70.3s。pi-H3 2step（42〜46秒）より遅いが、外部LoRA互換のフォールバックとして機能。8stepは音声mean -19.2dBと4step(-35.8dB)より強い。
 
