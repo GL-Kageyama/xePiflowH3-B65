@@ -1,0 +1,35 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 2> is the character reference for <Subject 2>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 3> is the character reference for <Subject 3>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 4> is the character reference for <Subject 4>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 5> is the character reference for <Subject 5>: a character design sheet with the same appearance, outfit, color palette and species.
+<Subject 1> is a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon.
+<Subject 2> is a cheerful 10-to-12-year-old boy with short black hair, a blue t-shirt, beige shorts and sneakers.
+<Subject 3> is a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers.
+<Subject 4> is a young adult man in his twenties with short black hair, a blue jacket, a white shirt and dark trousers.
+<Subject 5> is a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt.
+
+summary:
+[character references + new content] Render all subjects in a rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents, using the character reference pictures for each subject's identity and outfit.
+
+retention_analysis:
+<Picture 1>: reference - identity, outfit and color palette of <Subject 1>.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 2>.
+<Picture 3>: reference - identity, outfit and color palette of <Subject 3>.
+<Picture 4>: reference - identity, outfit and color palette of <Subject 4>.
+<Picture 5>: reference - identity, outfit and color palette of <Subject 5>.
+<Subject 1>: new - appears in the scene with the referenced identity.
+<Subject 2>: new - appears in the scene with the referenced identity.
+<Subject 3>: new - appears in the scene with the referenced identity.
+<Subject 4>: new - appears in the scene with the referenced identity.
+<Subject 5>: new - appears in the scene with the referenced identity.
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> standing together in a simple room. They stand in a row facing the camera, smiling and giving small friendly waves and nods. The camera holds a steady wide shot with no cuts.
+
+overall_soundscape: A soft room tone with overlapping friendly voices and light movement.
+
+non_diegetic_music: A gentle sketchy background melody.

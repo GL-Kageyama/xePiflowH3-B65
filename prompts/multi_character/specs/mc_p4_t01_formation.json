@@ -1,0 +1,16 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p4_t01_formation.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c01_girl_neutral.png",
+  "anime/characters/c02_boy_neutral.png",
+  "anime/characters/c03_woman_neutral.png",
+  "anime/characters/c04_man_neutral.png",
+  "anime/characters/c05_oldwoman_neutral.png"
+ ],
+ "name": "mc_p4_t01_formation",
+ "guides": []
+}

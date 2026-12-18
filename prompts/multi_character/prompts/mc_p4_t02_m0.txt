@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Wide group shot of a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane, a small orange cat with bright green eyes and soft fur, a medium-sized shiba inu with a red collar and a fluffy curled tail, a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints and a young fantasy dragon with teal scales, small wings, short horns and bright eyes in a simple room. The old man stands at the center, the orange cat sits beside him, the shiba inu stands on the left, the small robot stands on the right, and the young dragon spreads its wings behind them. They face the camera with gentle movements; the camera holds a steady wide shot with no cuts.
+
+overall_soundscape: A soft room tone with quiet breathing, soft beeps, a gentle woof and a wing flutter.
+
+non_diegetic_music: A gentle sketchy background melody.

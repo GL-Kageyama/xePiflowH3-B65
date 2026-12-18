@@ -408,6 +408,70 @@ def build_p3(all_chars):
     return cases
 
 
+P4_T01 = ["c01_girl", "c02_boy", "c03_woman", "c04_man", "c05_oldwoman"]
+P4_T02 = ["c06_oldman", "c07_cat", "c08_dog", "c09_robot", "c10_dragon"]
+
+
+def build_p4(all_chars):
+    chars = {c["id"]: c for c in all_chars}
+    cases = []
+    # T01: five humans
+    d01 = [char_desc(chars, x) for x in P4_T01]
+    t01_pi = ("Wide group shot of " + ", ".join(d01[:-1]) + " and " + d01[-1] + " standing together in a simple room. "
+              "They stand in a row facing the camera, smiling and giving small friendly waves and nods. "
+              "The camera holds a steady wide shot with no cuts.")
+    t01_r2v = ("Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> standing together in a simple room. "
+               "They stand in a row facing the camera, smiling and giving small friendly waves and nods. "
+               "The camera holds a steady wide shot with no cuts.")
+    sound01 = "A soft room tone with overlapping friendly voices and light movement."
+    cases.append(write_case("mc_p4_t01_m0", "p4", "P4A", "t01_m0", P4_T01, build_pi_prompt(chars, P4_T01, t01_pi, sound01)))
+    cases.append(write_case("mc_p4_t01_m1", "p4", "P4A", "t01_m1", P4_T01,
+                            build_multi_r2v_prompt(chars, P4_T01, t01_r2v, sound01, use_style_ref=False), {
+        "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": "mc_p4_t01_m1",
+        "spec_file": "prompts/multi_character/specs/mc_p4_t01_m1.json",
+        "images": [char_ref(x) for x in P4_T01],
+        "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+    }))
+    # T02: mixed
+    d02 = [char_desc(chars, x) for x in P4_T02]
+    t02_pi = ("Wide group shot of " + ", ".join(d02[:-1]) + " and " + d02[-1] + " in a simple room. "
+              "The old man stands at the center, the orange cat sits beside him, the shiba inu stands on the left, "
+              "the small robot stands on the right, and the young dragon spreads its wings behind them. "
+              "They face the camera with gentle movements; the camera holds a steady wide shot with no cuts.")
+    t02_r2v = ("Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> in a simple room. "
+               "<Subject 1> the old man stands at the center, <Subject 2> the orange cat sits beside him, "
+               "<Subject 3> the shiba inu stands on the left, <Subject 4> the small robot stands on the right, "
+               "and <Subject 5> the young dragon spreads its wings behind them. "
+               "They face the camera with gentle movements; the camera holds a steady wide shot with no cuts.")
+    sound02 = "A soft room tone with quiet breathing, soft beeps, a gentle woof and a wing flutter."
+    cases.append(write_case("mc_p4_t02_m0", "p4", "P4A", "t02_m0", P4_T02, build_pi_prompt(chars, P4_T02, t02_pi, sound02)))
+    cases.append(write_case("mc_p4_t02_m1", "p4", "P4A", "t02_m1", P4_T02,
+                            build_multi_r2v_prompt(chars, P4_T02, t02_r2v, sound02, use_style_ref=False), {
+        "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": "mc_p4_t02_m1",
+        "spec_file": "prompts/multi_character/specs/mc_p4_t02_m1.json",
+        "images": [char_ref(x) for x in P4_T02],
+        "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+    }))
+    # Formation + camera
+    form01_r2v = ("Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> standing in a loose semicircle in a simple room. "
+                  "They face the camera and give small friendly waves; the camera slowly pans from left to right across the whole group.")
+    form02_r2v = ("Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> standing in a row in a simple room. "
+                  "<Subject 1> the old man stands at the center with <Subject 2> the orange cat beside him, <Subject 3> the shiba inu on the left, "
+                  "<Subject 4> the small robot on the right, and <Subject 5> the young dragon behind them; the camera slowly pulls back to reveal the whole group.")
+    for cid, cids, prompt_text, sound in (
+        ("mc_p4_t01_formation", P4_T01, form01_r2v, sound01),
+        ("mc_p4_t02_formation", P4_T02, form02_r2v, sound02),
+    ):
+        cases.append(write_case(cid, "p4", "P4B", cid.replace("mc_p4_", ""), cids,
+                                build_multi_r2v_prompt(chars, cids, prompt_text, sound, use_style_ref=False), {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [char_ref(x) for x in cids],
+            "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+        }))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p0")
@@ -422,6 +486,8 @@ def main():
         cases += build_p2(all_chars)
     if args.phase in ("p3", "all"):
         cases += build_p3(all_chars)
+    if args.phase in ("p4", "all"):
+        cases += build_p4(all_chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

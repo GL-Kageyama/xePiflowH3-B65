@@ -10,7 +10,7 @@
 | 1 | 2人会話・関係性（12ペアM0＋8ペアM1b＋カメラ4） | 24 | **24/24成功** | 24本生成・ミラー済み |
 | 2 | 2人アクション・相互作用（M0 8＋M1b 4＋カメラ2） | 14 | **14/14成功** | 14本生成・ミラー済み |
 | 3 | 3人拡張（6グループ×M0/M1b） | 12 | **12/12成功** | 12本生成・ミラー済み |
-| 4 | 5人最大 | 6 | 未実施 | — |
+| 4 | 5人最大（2グループ×M0/M1b＋隊形2） | 6 | **6/6成功** | 6本生成・ミラー済み |
 | 5 | 拡張ノード・カメラ | 10 | 未実施 | — |
 
 ## Phase 0: 準備・方式互換性テスト（12/12成功）
@@ -193,3 +193,29 @@
 | mc_p3_m1_g06 | P3B | c03_woman,c05_oldwoman,c10_dragon | 129.2s | 87.43s | 3.92 | -31.6 | 1299533 | `h3_multichar_mc_p3_m1_g06.json` |
 - P3A: n=6, wall_avg=78.7s, diff_avg=2.27
 - P3B: n=6, wall_avg=168.7s, diff_avg=4.37
+
+## Phase 4: 5人最大（6/6成功）
+
+- 内訳: T01（人間5人: girl,boy,woman,man,oldwoman）×M0/M1b、T02（混合5人: oldman,cat,dog,robot,dragon）×M0/M1b、隊形2（T01半円＋パン、T02一列＋引き）。
+- 全6本 `status=success`、864×480 / 124f / 音声あり。R2Vはクリーン再起動後に4本すべて成功（初回370.8s、以降141〜142s）。
+- 検品用シート: `verify_multi_character/eval/inspect_p4.jpg`（6本、`_small.jpg` も生成）。
+- 所見（数値・シート確認）:
+  - T01 M0 diff2.64 / T01 M1b diff7.05、T02 M0 diff2.79 / T02 M1b diff9.85。5人参照のR2Vでも処理可能（size2.16〜2.50MB、denoise99〜101s）。
+  - 隊形: T01 formation diff19.99（パン）、T02 formation diff8.42（引き）。カメラ移動を含む5人シーンとして成立。
+  - 明らかな人数欠落・融合が大多数を占めるケースは確認されず、追加再実行なし（詳細な主観評価は継続課題）。
+- ワークフロー化: 6本すべて `workflows/06_multi_character/five_person/` に生成・実環境ミラー済み
+  - `piH3_1_5_DWD_B65_multichar_mc_p4_t0*_m0.json`
+  - `h3_multichar_mc_p4_t0*.json`
+- 全ワークフロー **269 JSON**（既存263＋Phase4 6）。
+
+### Phase 4 全6本の実測テーブル
+| ID | group | chars | wall | denoise | diff | audio mean | size | workflow |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| mc_p4_t01_formation | P4B | c01_girl,c02_boy,c03_woman,c04_man,c05_oldwoman | 370.8s | 104.59s | 19.99 | -42.1 | 2950499 | `h3_multichar_mc_p4_t01_formation.json` |
+| mc_p4_t01_m0 | P4A | c01_girl,c02_boy,c03_woman,c04_man,c05_oldwoman | 250.6s | 46.0s | 2.64 | -27.4 | 1437131 | `piH3_1_5_DWD_B65_multichar_mc_p4_t01_m0.json` |
+| mc_p4_t01_m1 | P4A | c01_girl,c02_boy,c03_woman,c04_man,c05_oldwoman | 141.3s | 99.74s | 7.05 | -42.5 | 2500337 | `h3_multichar_mc_p4_t01_m1.json` |
+| mc_p4_t02_formation | P4B | c06_oldman,c07_cat,c08_dog,c09_robot,c10_dragon | 141.2s | 99.64s | 8.42 | -38.9 | 1989549 | `h3_multichar_mc_p4_t02_formation.json` |
+| mc_p4_t02_m0 | P4A | c06_oldman,c07_cat,c08_dog,c09_robot,c10_dragon | 46.0s | 39.07s | 2.79 | -29.1 | 1437256 | `piH3_1_5_DWD_B65_multichar_mc_p4_t02_m0.json` |
+| mc_p4_t02_m1 | P4A | c06_oldman,c07_cat,c08_dog,c09_robot,c10_dragon | 142.3s | 101.19s | 9.85 | -39.7 | 2161489 | `h3_multichar_mc_p4_t02_m1.json` |
+- P4A: n=4, wall_avg=145.1s, diff_avg=5.58
+- P4B: n=2, wall_avg=256.0s, diff_avg=14.20

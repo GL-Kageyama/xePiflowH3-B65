@@ -1,0 +1,35 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 2> is the character reference for <Subject 2>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 3> is the character reference for <Subject 3>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 4> is the character reference for <Subject 4>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 5> is the character reference for <Subject 5>: a character design sheet with the same appearance, outfit, color palette and species.
+<Subject 1> is a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane.
+<Subject 2> is a small orange cat with bright green eyes and soft fur.
+<Subject 3> is a medium-sized shiba inu with a red collar and a fluffy curled tail.
+<Subject 4> is a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints.
+<Subject 5> is a young fantasy dragon with teal scales, small wings, short horns and bright eyes.
+
+summary:
+[character references + new content] Render all subjects in a rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents, using the character reference pictures for each subject's identity and outfit.
+
+retention_analysis:
+<Picture 1>: reference - identity, outfit and color palette of <Subject 1>.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 2>.
+<Picture 3>: reference - identity, outfit and color palette of <Subject 3>.
+<Picture 4>: reference - identity, outfit and color palette of <Subject 4>.
+<Picture 5>: reference - identity, outfit and color palette of <Subject 5>.
+<Subject 1>: new - appears in the scene with the referenced identity.
+<Subject 2>: new - appears in the scene with the referenced identity.
+<Subject 3>: new - appears in the scene with the referenced identity.
+<Subject 4>: new - appears in the scene with the referenced identity.
+<Subject 5>: new - appears in the scene with the referenced identity.
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] Wide group shot of <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> standing in a row in a simple room. <Subject 1> the old man stands at the center with <Subject 2> the orange cat beside him, <Subject 3> the shiba inu on the left, <Subject 4> the small robot on the right, and <Subject 5> the young dragon behind them; the camera slowly pulls back to reveal the whole group.
+
+overall_soundscape: A soft room tone with quiet breathing, soft beeps, a gentle woof and a wing flutter.
+
+non_diegetic_music: A gentle sketchy background melody.
