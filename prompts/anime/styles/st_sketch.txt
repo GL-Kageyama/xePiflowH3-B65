@@ -1,0 +1,1 @@
+Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.)

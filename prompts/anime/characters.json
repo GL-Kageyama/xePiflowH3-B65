@@ -1,0 +1,74 @@
+{
+  "characters": [
+    {
+      "id": "c01_girl", "class": "少女", "label": "10〜12歳の少女",
+      "h3": "a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon",
+      "nonverbal": "bright laughter and light footsteps",
+      "sdxl_pos": "1girl, child, young girl, short brown hair, hair ribbon, yellow dress, white socks, brown shoes, smiling, standing, front view, full body, looking at viewer",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c02_boy", "class": "少年", "label": "10〜12歳の少年",
+      "h3": "a cheerful 10-to-12-year-old boy with short black hair, a blue t-shirt, beige shorts and sneakers",
+      "nonverbal": "energetic shouts and quick footsteps",
+      "sdxl_pos": "1boy, child, young boy, short black hair, blue t-shirt, beige shorts, sneakers, energetic smile, standing, front view, full body",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c03_woman", "class": "青年女性", "label": "20代女性",
+      "h3": "a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers",
+      "nonverbal": "calm breaths and soft footsteps",
+      "sdxl_pos": "1woman, adult, young adult, short black hair, bob cut, red coat, black turtleneck, dark trousers, gentle smile, standing, front view, full body, looking at viewer",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c04_man", "class": "青年男性", "label": "20代男性",
+      "h3": "a young adult man in his twenties with short black hair, a blue jacket, a white shirt and dark trousers",
+      "nonverbal": "steady breaths and firm footsteps",
+      "sdxl_pos": "1man, adult, young adult, short black hair, blue jacket, white shirt, dark trousers, calm expression, standing, front view, full body",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c05_oldwoman", "class": "老女", "label": "70代女性",
+      "h3": "a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt",
+      "nonverbal": "soft chuckle and slow footsteps",
+      "sdxl_pos": "1woman, elderly, old woman, white hair, hair bun, grey cardigan, long skirt, gentle smile, wrinkles, standing, front view, full body",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c06_oldman", "class": "老男", "label": "70代男性",
+      "h3": "a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane",
+      "nonverbal": "low chuckle and tapping cane",
+      "sdxl_pos": "1man, elderly, old man, white hair, white beard, traditional japanese clothes, kimono, holding wooden cane, calm expression, standing, front view, full body",
+      "sdxl_neg_extra": ""
+    },
+    {
+      "id": "c07_cat", "class": "動物", "label": "オレンジ色の猫",
+      "h3": "a small orange cat with bright green eyes and soft fur",
+      "nonverbal": "soft meows and gentle purring",
+      "sdxl_pos": "solo, orange cat, green eyes, short fur, sitting, front view, full body, tail curled, no humans",
+      "sdxl_neg_extra": "human, person, girl, boy"
+    },
+    {
+      "id": "c08_dog", "class": "動物", "label": "柴犬",
+      "h3": "a medium-sized shiba inu with a red collar and a fluffy curled tail",
+      "nonverbal": "bright bark and tapping paws",
+      "sdxl_pos": "solo, shiba inu, red collar, standing, front view, full body, alert expression, fluffy tail, no humans",
+      "sdxl_neg_extra": "human, person, girl, boy"
+    },
+    {
+      "id": "c09_robot", "class": "人外", "label": "小型ヒューマノイドロボット",
+      "h3": "a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints",
+      "nonverbal": "soft electronic beeps and servo hums",
+      "sdxl_pos": "solo, robot, small humanoid robot, white armor, glowing blue eyes, rounded head, mechanical joints, standing, front view, full body, no humans",
+      "sdxl_neg_extra": "human, person, girl, boy, skin"
+    },
+    {
+      "id": "c10_dragon", "class": "人外", "label": "若いファンタジードラゴン",
+      "h3": "a young fantasy dragon with teal scales, small wings, short horns and bright eyes",
+      "nonverbal": "playful chirps and wing flaps",
+      "sdxl_pos": "solo, dragon, small dragon, teal scales, small wings, horns, cute fantasy creature, standing, front view, full body, no humans",
+      "sdxl_neg_extra": "human, person, girl, boy"
+    }
+  ]
+}

@@ -93,6 +93,21 @@
 4. **評価基盤**: `verify_anime.py`（manifestを読み、pi-H3/standard/controlnet/frame/i2vを既存runnerで実行）と `eval_anime.py`（客観指標＋コンタクトシート）を準備。
 5. **出力規約**: `$XEPI_ROOT/ComfyUI/output/pih3/anime_<phase>_<key>_00001_.mp4`。結果は `$XEPI_ROOT/verify_anime/results.jsonl`。
 
+### Phase 0 追加: 参照画像の事前生成（2026-12-18 実施済み）
+H3以外の単純な画像生成として、通常ComfyUI（port 8188、`animagine-xl-4.0-opt.safetensors`）でキャラクター参照シートを事前生成した。H3サーバー（8189）とは同時起動しない。
+
+- スクリプト: `make_anime_assets.py`（`prompts/anime/characters.json` を読み、1024×1024 / 28step / cfg6.5 / euler normal で生成）
+- **キャラクター参照シート10枚**: `$XEPI_ROOT/ComfyUI/input/anime/characters/<id>_neutral.png`
+  - 各キャラの正面・側面/背面・表情/カラーパレット入りの三面図シート（c01_girl 〜 c10_dragon）。
+  - 確認用コンタクトシート: `$XEPI_ROOT/verify_anime/asset_contact_sheet.png`
+- **スタイル参照4枚**: `$XEPI_ROOT/ComfyUI/input/anime/styles/style_ref_{cel,water,sketch,r2v}.png`
+  - `cel` / `water` / `sketch` は各アンカー動画の2.0秒フレームから抽出、`r2v` は既存 `express/style_ref_anime.png` をコピー。
+- **使い方**:
+  - `st_r2v` では `<Picture 1>` をスタイル参照、生成済みキャラシートを **`<Picture 2>` のキャラクター参照** として追加し、キャラクター同一性を固定する（retention_analysisに「identity/outfit reference」と明記）。
+  - pi-H3系（cel/water/sketch）はT2V/FL2VAのため、`characters.json` の固定ディスクリプタをプロンプトに使用。必要ならキャラシートをI2V/FL2VAの端点・参照画像としても利用する。
+  - 生成済みスタイル参照は、R2V経路で watercolor/sketch のスタイル転送を拡張検証する場合の参照にも使える。
+- 参照画像はHDD側（`$XEPI_ROOT/.../input/anime/`）に置き、リポジトリには入れない（定義・生成スクリプトのみコミット）。
+
 ## Phase 1: キャラクター×スタイル基盤（40本）
 
 **目的**: 4つの優良スタイルが、老若男女・動物・人外の10キャラ全てで破綻なく成立するかを確認する。
