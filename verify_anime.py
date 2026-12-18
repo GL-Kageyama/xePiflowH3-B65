@@ -217,6 +217,7 @@ def cmd_run(args):
             "lora2": case.get("lora2"), "lora2_strength": case.get("lora2_strength"),
             "width": int(case["width"]), "height": int(case["height"]), "frames": int(case["frames"]),
             "seed": int(case.get("seed", 42)), "steps": int(case.get("steps", 2)),
+            "control_file": case.get("control_file"),
             "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "output": out,
         }
         if not os.path.exists(cp):
@@ -226,6 +227,13 @@ def cmd_run(args):
             if not args.keep_going:
                 break
             continue
+        if os.path.exists(out) and not getattr(args, "skip_existing", False):
+            archived = out.replace("_00001_.mp4", f"_prev_{int(time.time())}.mp4")
+            try:
+                os.rename(out, archived)
+                log(f"ARCHIVED old output {cid} -> {os.path.basename(archived)}")
+            except Exception as e:
+                log(f"WARN archive failed {cid}: {e}")
         offset = os.path.getsize(COMFY_LOG) if os.path.exists(COMFY_LOG) else 0
         vl.cgroup_mem(reset_peak=True)
         env = os.environ.copy()

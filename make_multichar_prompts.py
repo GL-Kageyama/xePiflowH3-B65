@@ -168,7 +168,7 @@ def build_p0(all_chars):
         "images": [STYLE_REF, char_ref("c01_girl"), char_ref("c02_boy")],
         "lora": None, "lora_strength": None, "lora2": None, "lora2_strength": None, "strength": 1.0,
     }
-    for suffix, ctl in (("pose", "multichar/cn_pose_2p_864.mp4"), ("canny", "multichar/cn_canny_2p_864.mp4"), ("depth", "multichar/cn_depth_2p_864.mp4")):
+    for suffix, ctl in (("pose", "multichar/cn_pose_2p_864.mp4"), ("canny", "multichar/cn_canny_2p_v2_864.mp4"), ("depth", "multichar/cn_depth_2p_v2_864.mp4")):
         cases.append(write_case(f"mc_p0_m3_{suffix}_2p", "p0", "methods", f"m3_{suffix}_2p", cids2, p_cn,
                                 dict(cn_common, control_file=ctl)))
     # M4 FL2VA first/last (frame cond + pi-H3 sketch LoRA)

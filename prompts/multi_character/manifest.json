@@ -304,7 +304,8 @@
    "anime/characters/c02_boy_neutral.png"
   ],
   "strength": 1.0,
-  "control_file": "multichar/cn_canny_2p_864.mp4"
+  "control_file": "multichar/cn_canny_2p_v2_864.mp4",
+  "note": "redo v2: control from fl2_2p_last.png"
  },
  {
   "id": "mc_p0_m3_depth_2p",
@@ -336,7 +337,8 @@
    "anime/characters/c02_boy_neutral.png"
   ],
   "strength": 1.0,
-  "control_file": "multichar/cn_depth_2p_864.mp4"
+  "control_file": "multichar/cn_depth_2p_v2_864.mp4",
+  "note": "redo v2: DepthAnything from fl2_2p_last.png"
  },
  {
   "id": "mc_p0_m4_fl2va_2p",
