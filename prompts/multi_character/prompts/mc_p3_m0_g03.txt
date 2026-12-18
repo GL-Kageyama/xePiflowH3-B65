@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium group shot of a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt, a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane and a medium-sized shiba inu with a red collar and a fluffy curled tail in a simple room. The elderly couple sit side by side on a wooden bench; the shiba inu sits at their feet, wagging its tail. The camera holds a steady medium group shot with no cuts.
+
+overall_soundscape: A soft room tone with quiet breathing, a gentle tail wag and a low woof.
+
+non_diegetic_music: A gentle sketchy background melody.

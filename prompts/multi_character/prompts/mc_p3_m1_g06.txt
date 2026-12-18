@@ -1,0 +1,27 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 2> is the character reference for <Subject 2>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 3> is the character reference for <Subject 3>: a character design sheet with the same appearance, outfit, color palette and species.
+<Subject 1> is a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers.
+<Subject 2> is a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt.
+<Subject 3> is a young fantasy dragon with teal scales, small wings, short horns and bright eyes.
+
+summary:
+[character references + new content] Render all subjects in a rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents, using the character reference pictures for each subject's identity and outfit.
+
+retention_analysis:
+<Picture 1>: reference - identity, outfit and color palette of <Subject 1>.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 2>.
+<Picture 3>: reference - identity, outfit and color palette of <Subject 3>.
+<Subject 1>: new - appears in the scene with the referenced identity.
+<Subject 2>: new - appears in the scene with the referenced identity.
+<Subject 3>: new - appears in the scene with the referenced identity.
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] Medium group shot of <Subject 1>, <Subject 2> and <Subject 3> in a simple room. <Subject 1> and <Subject 2> talk facing each other; <Subject 3> the young dragon watches from behind them with folded wings. The camera holds a steady medium group shot with no cuts.
+
+overall_soundscape: A soft room tone with quiet voices and a low creature breath.
+
+non_diegetic_music: A gentle sketchy background melody.

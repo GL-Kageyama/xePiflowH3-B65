@@ -354,6 +354,60 @@ def build_p2(all_chars):
     return cases
 
 
+P3_GROUPS = [
+    ("g01", ["c01_girl", "c02_boy", "c07_cat"],
+     "The two children kneel and smile at the orange cat, which walks between them and sways its tail.",
+     "<Subject 1> and <Subject 2> kneel and smile at <Subject 3> the orange cat, which walks between them and sways its tail.",
+     "A soft room tone with children's gentle voices and a soft cat meow.",
+     "The camera holds a steady medium group shot with no cuts."),
+    ("g02", ["c03_woman", "c04_man", "c09_robot"],
+     "The two adults stand facing each other and talk in a simple room; the small robot stands beside them and offers a small device.",
+     "<Subject 1> and <Subject 2> stand facing each other and talk; <Subject 3> the small robot stands beside them and offers a small device.",
+     "A quiet room tone with soft voices and soft electronic beeps.",
+     "The camera holds a steady medium group shot with no cuts."),
+    ("g03", ["c05_oldwoman", "c06_oldman", "c08_dog"],
+     "The elderly couple sit side by side on a wooden bench; the shiba inu sits at their feet, wagging its tail.",
+     "<Subject 1> and <Subject 2> sit side by side on a wooden bench; <Subject 3> the shiba inu sits at their feet, wagging its tail.",
+     "A soft room tone with quiet breathing, a gentle tail wag and a low woof.",
+     "The camera holds a steady medium group shot with no cuts."),
+    ("g04", ["c01_girl", "c09_robot", "c10_dragon"],
+     "The girl points forward; the small robot steps ahead; the young dragon spreads its wings and follows behind them.",
+     "<Subject 1> points forward; <Subject 2> the small robot steps ahead; <Subject 3> the young dragon spreads its wings and follows behind them.",
+     "A soft room tone with light footsteps, servo hums and a wing flutter.",
+     "The camera holds a steady wide group shot with no cuts."),
+    ("g05", ["c02_boy", "c07_cat", "c08_dog"],
+     "The boy crouches in the center; the orange cat approaches from the left and the shiba inu approaches from the right.",
+     "<Subject 1> crouches in the center; <Subject 2> the orange cat approaches from the left and <Subject 3> the shiba inu approaches from the right.",
+     "A soft room tone with a soft meow, a playful bark and light paw taps.",
+     "The camera holds a steady medium group shot with no cuts."),
+    ("g06", ["c03_woman", "c05_oldwoman", "c10_dragon"],
+     "The young woman and the old woman talk facing each other; the young dragon watches from behind them with folded wings.",
+     "<Subject 1> and <Subject 2> talk facing each other; <Subject 3> the young dragon watches from behind them with folded wings.",
+     "A soft room tone with quiet voices and a low creature breath.",
+     "The camera holds a steady medium group shot with no cuts."),
+]
+
+
+def build_p3(all_chars):
+    chars = {c["id"]: c for c in all_chars}
+    cases = []
+    for key, cids, pi_body, r2v_body, sound, camera in P3_GROUPS:
+        d = [char_desc(chars, x) for x in cids]
+        action_pi = f"Medium group shot of {d[0]}, {d[1]} and {d[2]} in a simple room. {pi_body} {camera}"
+        prompt_pi = build_pi_prompt(chars, cids, action_pi, sound)
+        cases.append(write_case(f"mc_p3_m0_{key}", "p3", "P3A", f"m0_group_{key}", cids, prompt_pi))
+        action_r2v = f"Medium group shot of <Subject 1>, <Subject 2> and <Subject 3> in a simple room. {r2v_body} {camera}"
+        prompt_r2v = build_multi_r2v_prompt(chars, cids, action_r2v, sound, use_style_ref=False)
+        cid = f"mc_p3_m1_{key}"
+        cases.append(write_case(cid, "p3", "P3B", f"m1_group_{key}", cids, prompt_r2v, {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [char_ref(x) for x in cids],
+            "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+        }))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p0")
@@ -366,6 +420,8 @@ def main():
         cases += build_p1(all_chars)
     if args.phase in ("p2", "all"):
         cases += build_p2(all_chars)
+    if args.phase in ("p3", "all"):
+        cases += build_p3(all_chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

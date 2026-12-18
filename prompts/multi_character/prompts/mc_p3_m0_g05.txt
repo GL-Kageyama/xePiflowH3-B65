@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium group shot of a cheerful 10-to-12-year-old boy with short black hair, a blue t-shirt, beige shorts and sneakers, a small orange cat with bright green eyes and soft fur and a medium-sized shiba inu with a red collar and a fluffy curled tail in a simple room. The boy crouches in the center; the orange cat approaches from the left and the shiba inu approaches from the right. The camera holds a steady medium group shot with no cuts.
+
+overall_soundscape: A soft room tone with a soft meow, a playful bark and light paw taps.
+
+non_diegetic_music: A gentle sketchy background melody.

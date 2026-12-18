@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium group shot of a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon, a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints and a young fantasy dragon with teal scales, small wings, short horns and bright eyes in a simple room. The girl points forward; the small robot steps ahead; the young dragon spreads its wings and follows behind them. The camera holds a steady wide group shot with no cuts.
+
+overall_soundscape: A soft room tone with light footsteps, servo hums and a wing flutter.
+
+non_diegetic_music: A gentle sketchy background melody.

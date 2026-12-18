@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium group shot of a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers, a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt and a young fantasy dragon with teal scales, small wings, short horns and bright eyes in a simple room. The young woman and the old woman talk facing each other; the young dragon watches from behind them with folded wings. The camera holds a steady medium group shot with no cuts.
+
+overall_soundscape: A soft room tone with quiet voices and a low creature breath.
+
+non_diegetic_music: A gentle sketchy background melody.
