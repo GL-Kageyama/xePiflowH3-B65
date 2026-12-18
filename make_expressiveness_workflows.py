@@ -3,7 +3,8 @@
 
 Each successful verification case is converted immediately into a workflow cloned from
 piH3_1_5_DWD_B65_cached.json (pi-H3 1.5 DWD, H3CondLoad). Frame-conditioned cases use
-H3FrameCondLoad instead. Installed to repo workflows/ and ComfyUI user default workflows/.
+H3FrameCondLoad instead. Installed to categorized folders under repo workflows/
+and the mirrored ComfyUI user default workflows/ tree (see workflows/README.md).
 """
 import copy
 import hashlib
@@ -14,10 +15,33 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
 ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
-BASE_WF = os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_cached.json")
-OUT_DIRS = [os.path.join(HERE, "workflows"),
-            os.path.join(ROOT, "ComfyUI", "user", "default", "workflows")]
+BASE_DIR = os.path.join(HERE, "workflows", "00_base")
+BASE_WF = os.path.join(BASE_DIR, "piH3_1_5_DWD_B65_cached.json")
+FULL_WF = os.path.join(BASE_DIR, "piH3_1_5_DWD_B65_full.json")
+OUT_ROOTS = [os.path.join(HERE, "workflows"),
+             os.path.join(ROOT, "ComfyUI", "user", "default", "workflows")]
 RESULTS = os.path.join(ROOT, "verify_express", "results.jsonl")
+
+
+def workflow_subdir(case):
+    """Map an expressiveness case to its categorized workflow folder."""
+    cid = case.get("id", "")
+    if cid.startswith("s0_"):
+        return "02_express_s0_prompt_matrix"
+    if cid.startswith("s1_"):
+        if cid.startswith("s1_e"):
+            return "03_express_s1/embeddings"
+        if cid.startswith("s1_std_"):
+            return "03_express_s1/standard"
+        return "03_express_s1/loras"
+    if cid.startswith("s2_"):
+        group = case.get("group")
+        if group == "CN":
+            return "04_express_s2/controlnet"
+        if group == "RL":
+            return "04_express_s2/r2v_loras"
+        return "04_express_s2/r2v_core"
+    raise ValueError(f"unknown expressiveness case id/group: {cid!r}/{case.get('group')!r}")
 
 
 def find_node(wf, ntype):
@@ -124,7 +148,7 @@ def _rewire_nodes(nodes, connections):
 
 def build_standard_workflow(case, prompt, rec):
     base = json.load(open(BASE_WF, encoding="utf-8"))
-    full = json.load(open(os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_full.json"), encoding="utf-8"))
+    full = json.load(open(FULL_WF, encoding="utf-8"))
     wf = copy.deepcopy(base)
 
     def clone(src_nodes, ntype, new_id, widgets=None):
@@ -259,7 +283,7 @@ def _cn_video_pair(nodes, nid, file, y):
 
 def build_controlnet_workflow(case, prompt, rec):
     base = json.load(open(BASE_WF, encoding="utf-8"))
-    full = json.load(open(os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_full.json"), encoding="utf-8"))
+    full = json.load(open(FULL_WF, encoding="utf-8"))
     wf = copy.deepcopy(base)
 
     def clone(src_nodes, ntype, new_id, widgets=None):
@@ -503,7 +527,9 @@ def build_case_workflow(case, prompt, rec):
 
 def build_and_install(case, prompt, rec):
     name, wf = build_case_workflow(case, prompt, rec)
-    for d in OUT_DIRS:
+    subdir = workflow_subdir(case)
+    for root in OUT_ROOTS:
+        d = os.path.join(root, subdir)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, name), "w", encoding="utf-8") as f:
             json.dump(wf, f, ensure_ascii=False, indent=1)

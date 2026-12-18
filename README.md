@@ -61,17 +61,21 @@ pkill -f 'main.py --listen 127.0.0.1 --port 8189' # stop
   `uv pip install --python $XEPI_ROOT/.venv/bin/python --index-url https://download.pytorch.org/whl/xpu 'torch==2.15.0+xpu'`
 - Do not run together with the normal ComfyUI (`~/ComfyUI`, port 8188).
 
-### GUI workflows (`workflows/` and `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
-| File | Purpose |
+### GUI workflows (`workflows/` and mirrored `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
+`workflows/` is categorized by phase/category; see [`workflows/README.md`](workflows/README.md) for the layout and management policy. The repo copy is the source of truth and the same relative paths are mirrored into ComfyUI's user workflow directory.
+
+| Path | Purpose |
 |---|---|
-| `piH3_1_5_DWD_B65_cached.json` | 5 s cached T2V (no text encoder; default balloon+VFX prompt) |
-| `piH3_1_5_DWD_B65_full.json` | Any prompt (loads TE; slow on 30 GB RAM) |
-| `piH3_encode_cond_B65.json` | Precompute conditioning for a new prompt (CLIPLoader + H3CondSave) |
-| `piH3_1_5_DWD_B65_cached_209f_8.7s.json` | 8.71 s cached workflow |
-| `piH3_1_5_DWD_B65_cached_277f_11.5s.json` | 11.54 s cached workflow |
-| `piH3_1_5_DWD_B65_cached_294f_12.3s.json` | 12.25 s cached workflow (practical max candidate at 864×480) |
-| `piH3_1_5_DWD_B65_cached_362f_15.1s_768x448.json` | **15.08 s** cached workflow (768×448) |
-| `piH3_1_5_DWD_B65_i2v_continuation_cached.json` | I2V continuation clip using I2V conditioning cache (`H3I2VCondLoad`) |
+| `00_base/piH3_1_5_DWD_B65_cached.json` | 5 s cached T2V (no text encoder; default balloon+VFX prompt) |
+| `00_base/piH3_1_5_DWD_B65_full.json` | Any prompt (loads TE; slow on 30 GB RAM) |
+| `00_base/piH3_encode_cond_B65.json` | Precompute conditioning for a new prompt (CLIPLoader + H3CondSave) |
+| `01_long_duration/piH3_1_5_DWD_B65_cached_209f_8.7s.json` | 8.71 s cached workflow |
+| `01_long_duration/piH3_1_5_DWD_B65_cached_277f_11.5s.json` | 11.54 s cached workflow |
+| `01_long_duration/piH3_1_5_DWD_B65_cached_294f_12.3s.json` | 12.25 s cached workflow (practical max candidate at 864×480) |
+| `01_long_duration/piH3_1_5_DWD_B65_cached_362f_15.1s_768x448.json` | **15.08 s** cached workflow (768×448) |
+| `01_long_duration/piH3_1_5_DWD_B65_i2v_continuation_cached.json` | I2V continuation clip using I2V conditioning cache (`H3I2VCondLoad`) |
+
+Expression verification workflows live under `02_express_s0_prompt_matrix/`, `03_express_s1/{embeddings,loras,standard}/`, and `04_express_s2/{r2v_core,r2v_loras,controlnet}/`.
 
 ### Measured results on B65 (summary)
 - 5 s @864×480 warm: **~42 s** (denoise ~38 s); 8.7 s: 92 s; 11.5 s: 133 s; 12.25 s @864×480: 361 s cold (denoise 149.6 s).

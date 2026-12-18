@@ -81,7 +81,7 @@
 - **Stage 0 判断ゲート（暫定）**: 速度優先・下書きは **2step**、音声/台詞重要ケースは **4step を選択肢に**（聴取確認で最終決定）。既定は従来どおり 2step を維持し、4step ワークフローも検証済みとして用意。
 
 ### 成果物
-- 検証済みワークフロー（38本）: `workflows/piH3_1_5_DWD_B65_express_s0_*.json`（実環境 `user/default/workflows/` にも同梱）
+- 検証済みワークフロー（38本）: `workflows/02_express_s0_prompt_matrix/piH3_1_5_DWD_B65_express_s0_*.json`（実環境 `user/default/workflows/` にも同梱、階層は `workflows/README.md` 参照）
 - 各ケースのコンタクトシート: `$XEPI_ROOT/verify_express/eval/contact_expr_s0_*.png`
 - グループ別モンタージュ: `$XEPI_ROOT/verify_express/eval/montage_s0_{A..I}.png`
 - 追加客観評価: `$XEPI_ROOT/verify_express/eval/extra_s0.json`
@@ -222,7 +222,7 @@
 - **動画参照**: diff平均26.02（大きいカメラ/被写体運動）で、動画参照が動きに影響。denoise149秒と長い（参照動画トークン増で4stepでも時間増）。
 - **音声参照**: 新規日本語台詞を生成、音声mean -24.1dB。声質類似・発話内容の精度は聴取確認が必要。
 - 制限: 今回はすべて **Ref2V Turbo 4step** で実施。カード推奨の20〜25stepとの品質比較は未実施。Style TransferはRef2VAで動作したが、R2V LoRA 5本（Character Swap / CrossView Warp / ref2va motion enhancer / Anime2Realism / Wushu R2V）と **Fun ControlNet Union 2.0（Pose/Depth/Canny/Inpaint）** は未検証。
-- 成果物: 出力 `$XEPI_ROOT/ComfyUI/output/pih3/expr_s2_*.mp4`、評価コンタクトシート `$XEPI_ROOT/verify_express/eval/contact_expr_s2_*.png`、検証済みワークフロー6本（`workflows/h3_express_s2_*.json`、実環境にも配置）。
+- 成果物: 出力 `$XEPI_ROOT/ComfyUI/output/pih3/expr_s2_*.mp4`、評価コンタクトシート `$XEPI_ROOT/verify_express/eval/contact_expr_s2_*.png`、検証済みワークフロー6本（`workflows/04_express_s2/r2v_core/h3_express_s2_*.json`、実環境にも配置）。
 
 ### 2C. Fun ControlNet Union 2.0＋Inpaint（4/4成功）
 公式サンプル制御動画（alibaba-pai v2 assets）を864×480/24fps/124fに正規化して検証。Ref2VA + Ref2V Turbo 4step + Union 2.0 int8 patch（strength 1.0、guidance CFG1）。
@@ -254,7 +254,7 @@
 | s2_r2v_motion8 | Ref2VA 8Step Motion Enhancer 1.0（8step単体） | 213.9s | 152.09s | 6.41 | -35.1/-13.9 | `h3_express_s2_r2v_motion8_motion_enhancer_8step.json` |
 | s2_r2v_identity_20step | 20step（LoRAなし、identity cond） | 449.5s | 380.75s | 11.34 | -41.1/-15.5 | `h3_express_s2_r2v_identity_20step_r2v_identity_20step.json` |
 
-- 全6件 success（124f/5.167s、864×480、音声AAC 2ch/32kHz、尺一致、OOM/GPUエラーなし）。Stage 2合計 **16/16成功**、検証済みワークフロー **16本**（`workflows/h3_express_s2_*.json`）。
+- 全6件 success（124f/5.167s、864×480、音声AAC 2ch/32kHz、尺一致、OOM/GPUエラーなし）。Stage 2合計 **16/16成功**、検証済みワークフロー **16本**（`workflows/04_express_s2/{r2v_core,r2v_loras,controlnet}/h3_express_s2_*.json`）。
 - **Character Swap V1.5**: 2段LoRA（Character Swap→Turbo 4step）で動作。source `<Video 1>`（ref_pan.mp4）＋`<Picture 1>`（portrait_first.png）。diff平均22.00と大きい。
 - **CrossView Warp**: trigger `crossview`＋画像参照で生成成功。本来のマゼンタ未観測領域マスクは未使用のため、視点変更の本来性能はマスク入力で再検証余地あり。
 - **Anime2Realism**: animeフレーム参照から実写風出力を生成（diff16.18）。

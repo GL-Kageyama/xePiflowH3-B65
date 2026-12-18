@@ -1,0 +1,89 @@
+# workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
+
+最終更新: 2026-12-18 / 総数: 103 JSON（README除く）
+
+このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
+実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
+
+## ディレクトリ構成
+
+```text
+workflows/
+├── README.md
+├── 00_base/                              # 3本: 基礎テンプレート
+├── 01_long_duration/                     # 5本: 尺の検証（〜15秒、I2V継続）
+├── 02_express_s0_prompt_matrix/          # 38本: Stage 0 プロンプト表現マトリクス
+├── 03_express_s1/
+│   ├── embeddings/                       # 10本: Embeddings
+│   ├── loras/                            # 27本: LoRA 24本 + カテゴリbase 3本
+│   └── standard/                         # 4本: 標準経路 Turbo（LightX2V/larry/rzgar）
+└── 04_express_s2/
+    ├── r2v_core/                         # 6本: R2Vコア（identity/style/video/audio/AddGuide）
+    ├── r2v_loras/                        # 6本: R2V LoRA 5本 + 20step比較
+    └── controlnet/                       # 4本: ControlNet Union 2.0 / Inpaint
+```
+
+| フォルダ | 本数 | 内容・代表例 |
+|---|---:|---|
+| `00_base/` | 3 | `piH3_1_5_DWD_B65_cached.json` / `_full.json` / `piH3_encode_cond_B65.json`。全pi-H3系ワークフローの複製元・builderの参照元 |
+| `01_long_duration/` | 5 | `piH3_1_5_DWD_B65_cached_209f_8.7s.json` 〜 `_362f_15.1s_768x448.json`、`piH3_1_5_DWD_B65_i2v_continuation_cached.json` |
+| `02_express_s0_prompt_matrix/` | 38 | Stage 0（S0-A〜S0-I: プロンプト形式、カット、カメラ、台詞・音声、画面文字、スタイル、FL2VA/L2VA、アスペクト、2/4step） |
+| `03_express_s1/embeddings/` | 10 | Stage 1 Embeddings `e01`〜`e10` |
+| `03_express_s1/loras/` | 27 | Stage 1 LoRA 24本（`s1_l_*`）＋カテゴリbase（`s1_base_*` 3本） |
+| `03_express_s1/standard/` | 4 | 標準経路 Turbo 4本（`h3_express_s1_std_*`） |
+| `04_express_s2/r2v_core/` | 6 | R2Vコア6ケース（identity / style_base / style_lora / video / audio / addguide） |
+| `04_express_s2/r2v_loras/` | 6 | R2V LoRA 5本（charswap / crossview / anime2real / wushu / motion8）＋ `identity_20step` |
+| `04_express_s2/controlnet/` | 4 | ControlNet Union 2.0（Canny / Depth / Pose / Inpaint） |
+
+## 配置・命名ポリシー
+
+1. **ルート直下にJSONを置かない**  
+   `workflows/` 直下は `README.md` と番号付きフォルダのみ。新しいワークフローは必ず該当フェーズ／カテゴリのフォルダへ入れる。
+2. **分類は検証フェーズとケース種別で決める**  
+   - 基礎・共通テンプレート → `00_base/`
+   - 尺・継続の検証 → `01_long_duration/`
+   - 表現検証 Stage 0/1/2 → `02_` / `03_` / `04_` 配下。Stage 2 は `r2v_core` / `r2v_loras` / `controlnet` に分ける。
+   - 迷った場合は近いカテゴリへ仮置きせず、このREADMEの分類表を更新してからフォルダを追加する。
+3. **ファイル名は既存の接頭辞・ケースIDを維持する**  
+   - pi-H3 1.5 DWD（FL2VA）系: `piH3_1_5_DWD_B65_*.json`、表現系は `piH3_1_5_DWD_B65_express_<phase>_<key>.json`
+   - 標準経路 / R2V / ControlNet 系: `h3_express_<phase>_<key>.json`
+   - 既存ファイルの見た目だけのリネームは禁止（結果ドキュメント・コミット履歴・GUIの参照が切れるため）。仕様変更時は新しいケース名を付けるか、`_v2` を付けて旧版を `99_archive/` に退避する。
+4. **正本はリポジトリ、実行環境はミラー**  
+   - 正本: `~/xePiflowH3-B65/workflows/`
+   - ミラー: `$XEPI_ROOT/ComfyUI/user/default/workflows/`（同一相対パス）
+   - 生成スクリプトは両方へ同時に書き込む。**実環境側を直接編集しない**。手作業で追加・修正した場合は、必ず同じ相対パスへ両方コピーする。
+5. **検証済み（合格）のみ配置する**  
+   - `status=success`、映像・音声・尺などを確認し、合格判定したものだけを配置する。
+   - 不合格・実験中・一時ファイルはリポジトリに置かない（`$XEPI_ROOT/verify_express/` や `/tmp` を使用）。
+   - 各JSONの `MarkdownNote`（B65 Notes）に、検証日 / status / wall / denoise秒 / 出力 / 入力素材 / cond名またはsha1 / LoRA名・強度 / steps / 既知の注意を記載する。
+6. **追加時の更新セット**  
+   ワークフロー追加・変更時は次を同じコミットに含める:
+   - ワークフローJSON（リポジトリ＋実環境ミラー）
+   - 対応する結果ドキュメント（`EXPRESSIVENESS_RESULTS_ja.md`、`LORA_MATRIX_ja.md`、`LONG_DURATION_RESULTS_ja.md` など）
+   - このREADMEの本数・インベントリ（増減があった場合）
+   - 必要なら生成スクリプト・プロンプト・マニフェスト
+7. **アーカイブ**  
+   廃止・置換したワークフローは削除せず、必要になった時点で `99_archive/` を作成して理由・日付が分かる名前で退避する。検証済み履歴は消さない。
+8. **GUIでの見え方**  
+   ComfyUI 左サイドバーの Workflows はこの階層をそのまま表示する（F5で再読込）。サブフォルダを開いて利用する。
+
+## 生成スクリプトとの対応
+
+| スクリプト | 出力先 |
+|---|---|
+| `python3 make_b65_workflows.py` | `00_base/` |
+| `python3 make_long_workflows.py` | `01_long_duration/` |
+| `python3 make_expressiveness_workflows.py --phase s0` | `02_express_s0_prompt_matrix/` |
+| `python3 make_expressiveness_workflows.py --phase s1` | `03_express_s1/{embeddings,loras,standard}/`（ケースIDで自動振り分け） |
+| `python3 make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
+
+- すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
+- 基礎テンプレートの参照元は `00_base/piH3_1_5_DWD_B65_cached.json` / `_full.json`。移動・改名すると builder が壊れるため特に注意。
+
+## 未作成・今後の配置予定
+
+- `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
+- `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
+- `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
+
+関連ドキュメント: `../EXPRESSIVENESS_PLAN_ja.md`、`../EXPRESSIVENESS_RESULTS_ja.md`、`../LORA_MATRIX_ja.md`、`../LONG_DURATION_RESULTS_ja.md`、`../RUNBOOK.md`

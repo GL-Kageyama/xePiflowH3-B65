@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate B65-specific ComfyUI GUI workflows for MiniMax H3 / pi-H3 1.5 DWD.
 
-Outputs to <repo>/workflows/ and installs them into
-<XEPI_ROOT>/ComfyUI/user/default/workflows/.
+Outputs to <repo>/workflows/00_base/ and installs them into
+<XEPI_ROOT>/ComfyUI/user/default/workflows/00_base/.
 
 Workflows:
   1. piH3_1_5_DWD_B65_cached.json  - fast path using precomputed conditioning (H3CondLoad, no TE)
@@ -17,8 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
 ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
 SRC_WF = os.path.join(ROOT, "ComfyUI", "custom_nodes", "ComfyUI-piFlow", "workflows", "pi-H3-1_5-DWD.json")
-OUT_DIRS = [os.path.join(HERE, "workflows"),
-            os.path.join(ROOT, "ComfyUI", "user", "default", "workflows")]
+OUT_SUBDIR = "00_base"
+OUT_DIRS = [os.path.join(HERE, "workflows", OUT_SUBDIR),
+            os.path.join(ROOT, "ComfyUI", "user", "default", "workflows", OUT_SUBDIR)]
 
 PROMPT = open(os.path.join(HERE, "prompts", "default_prompt.txt"), encoding="utf-8").read().strip("\n")
 TE_FILE = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"

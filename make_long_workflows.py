@@ -4,8 +4,8 @@
 Reads $XEPI_ROOT/verify_long/results.jsonl (phase=sweep, ok=true), clones the
 cached workflow template, sets H3CondLoad length (frames), SaveVideo prefix and
 MarkdownNote with measured timings, validates structure, and installs to:
-  ~/xePiflowH3-B65/workflows/
-  $XEPI_ROOT/ComfyUI/user/default/workflows/
+  ~/xePiflowH3-B65/workflows/01_long_duration/
+  $XEPI_ROOT/ComfyUI/user/default/workflows/01_long_duration/
 """
 import copy
 import hashlib
@@ -18,9 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
 ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
 RESULTS = os.path.join(ROOT, "verify_long", "results.jsonl")
-BASE_WF = os.path.join(HERE, "workflows", "piH3_1_5_DWD_B65_cached.json")
-OUT_DIRS = [os.path.join(HERE, "workflows"),
-            os.path.join(ROOT, "ComfyUI", "user", "default", "workflows")]
+BASE_WF = os.path.join(HERE, "workflows", "00_base", "piH3_1_5_DWD_B65_cached.json")
+OUT_DIRS = [os.path.join(HERE, "workflows", "01_long_duration"),
+            os.path.join(ROOT, "ComfyUI", "user", "default", "workflows", "01_long_duration")]
 
 
 def sec_label(frames):
@@ -125,6 +125,9 @@ def main():
     for rec in recs:
         frames = int(rec["frames"])
         if frames == 124 and not include_124:
+            continue
+        if frames > 362:
+            # 379f is an out-of-training-grid exploration, not a practical workflow.
             continue
         name, wf = build_workflow(base, rec)
         errs = validate_workflow(wf, frames)
