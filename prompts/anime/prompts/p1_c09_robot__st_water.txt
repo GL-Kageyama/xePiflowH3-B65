@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Traditional watercolor illustration style, visible paper texture and soft bleeding pigments, gentle hand-painted animation, delicate brush strokes and blooming colors. Medium shot of a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints. The subject stands upright, its glowing blue eyes blinking softly while its head tilts slightly. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with soft electronic beeps and servo hums and gentle air movement.
+
+non_diegetic_music: A delicate solo piano and cello melody.

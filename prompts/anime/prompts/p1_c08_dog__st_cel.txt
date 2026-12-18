@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 2D-animated, Japanese anime style, hand-drawn cel animation with clean line art, flat cel shading and vibrant colors, expressive character animation. Medium shot of a medium-sized shiba inu with a red collar and a fluffy curled tail. The subject stands alert, breathing softly, wagging its curled tail slightly and looking at the camera. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with bright bark and tapping paws and gentle air movement.
+
+non_diegetic_music: A bright, light J-pop style piano melody.

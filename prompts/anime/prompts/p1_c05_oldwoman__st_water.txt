@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Traditional watercolor illustration style, visible paper texture and soft bleeding pigments, gentle hand-painted animation, delicate brush strokes and blooming colors. Medium shot of a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt. The subject stands gently with a soft smile, breathing slowly, her cardigan and skirt moving slightly in a breeze. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with soft chuckle and slow footsteps and gentle air movement.
+
+non_diegetic_music: A delicate solo piano and cello melody.

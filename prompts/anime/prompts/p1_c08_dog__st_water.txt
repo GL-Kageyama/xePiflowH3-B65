@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Traditional watercolor illustration style, visible paper texture and soft bleeding pigments, gentle hand-painted animation, delicate brush strokes and blooming colors. Medium shot of a medium-sized shiba inu with a red collar and a fluffy curled tail. The subject stands alert, breathing softly, wagging its curled tail slightly and looking at the camera. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with bright bark and tapping paws and gentle air movement.
+
+non_diegetic_music: A delicate solo piano and cello melody.

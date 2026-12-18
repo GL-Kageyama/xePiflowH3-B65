@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium shot of a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt. The subject stands gently with a soft smile, breathing slowly, her cardigan and skirt moving slightly in a breeze. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with soft chuckle and slow footsteps and gentle air movement.
+
+non_diegetic_music: A gentle music-box loop.

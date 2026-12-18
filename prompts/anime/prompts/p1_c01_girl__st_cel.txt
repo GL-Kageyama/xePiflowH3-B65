@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 2D-animated, Japanese anime style, hand-drawn cel animation with clean line art, flat cel shading and vibrant colors, expressive character animation. Medium shot of a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon. The subject stands cheerfully with hands clasped, swaying gently and looking at the camera with a soft smile. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with bright laughter and light footsteps and gentle air movement.
+
+non_diegetic_music: A bright, light J-pop style piano melody.

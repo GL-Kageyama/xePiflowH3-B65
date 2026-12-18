@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 2D-animated, Japanese anime style, hand-drawn cel animation with clean line art, flat cel shading and vibrant colors, expressive character animation. Medium shot of a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt. The subject stands gently with a soft smile, breathing slowly, her cardigan and skirt moving slightly in a breeze. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with soft chuckle and slow footsteps and gentle air movement.
+
+non_diegetic_music: A bright, light J-pop style piano melody.

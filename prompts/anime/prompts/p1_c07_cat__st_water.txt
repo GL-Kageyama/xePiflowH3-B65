@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Traditional watercolor illustration style, visible paper texture and soft bleeding pigments, gentle hand-painted animation, delicate brush strokes and blooming colors. Medium shot of a small orange cat with bright green eyes and soft fur. The subject sits calmly on the floor, blinking slowly and swaying its tail gently behind it. The camera stays steady with a very slow, subtle push-in.
+
+overall_soundscape: Soft ambient room tone with soft meows and gentle purring and gentle air movement.
+
+non_diegetic_music: A delicate solo piano and cello melody.
