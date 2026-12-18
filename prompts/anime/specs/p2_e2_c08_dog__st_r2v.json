@@ -1,0 +1,12 @@
+{
+ "prompt_file": "prompts/anime/prompts/p2_e2_c08_dog__st_r2v.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_r2v.png",
+  "anime/characters/c08_dog_neutral.png"
+ ],
+ "name": "anime_p2_e2_c08_dog__st_r2v"
+}

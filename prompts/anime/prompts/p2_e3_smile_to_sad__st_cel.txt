@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] 2D-animated, Japanese anime style, hand-drawn cel animation with clean line art, flat cel shading and vibrant colors, expressive character animation. Close-up bust shot of a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers. Initially there is a gentle smile. At 00:02.500 the smile fades, the eyes grow downcast and the expression turns sad with welling tears. The camera holds a steady front view with no cuts.
+
+overall_soundscape: Soft ambient room tone with quiet breathing and gentle air movement.
+
+non_diegetic_music: A bright, light J-pop style piano melody.

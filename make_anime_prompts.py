@@ -41,6 +41,47 @@ IDLE = {
 }
 
 
+STYLE_ORDER = ["st_cel", "st_water", "st_sketch", "st_r2v"]
+
+EMOTIONS = [
+    ("joy", "joy", "a bright open smile, sparkling eyes, raised cheeks and happily lifted eyebrows"),
+    ("sadness", "sadness", "downcast eyes, furrowed brows, trembling lips and tears welling up"),
+    ("anger", "anger", "a sharp glare, knitted brows, tightened jaw and a deep frown"),
+    ("surprise", "surprise", "wide eyes, raised eyebrows, a small open mouth and a slight backward head motion"),
+    ("fear", "fear", "widened eyes, raised and drawn-together brows, trembling lips and a slight recoil"),
+    ("embarrassment", "shy embarrassment", "cheeks flushed bright red, eyes averted, a small shy smile and raised shoulders"),
+    ("determination", "firm determination", "focused serious eyes, brows slightly lowered, a firm closed mouth and confident gaze"),
+    ("confusion", "confusion", "a tilted head, one eyebrow raised, puzzled eyes and a slightly open mouth"),
+]
+
+E2_SPEC = {
+    "c01_girl": ("joy", "a bright joyful smile, sparkling eyes, raised cheeks and a light happy bounce"),
+    "c02_boy": ("surprise", "wide eyes, raised eyebrows, an open mouth and a slightly pulled-back head"),
+    "c03_woman": ("sadness", "downcast eyes, furrowed brows, trembling lips and tears welling up"),
+    "c04_man": ("anger", "a sharp glare, knitted brows, a tight jaw and a frown"),
+    "c05_oldwoman": ("joy", "a warm gentle smile, crinkled eyes and relaxed brows"),
+    "c06_oldman": ("confusion", "one eyebrow raised, a tilted head, puzzled eyes and a slightly open mouth"),
+    "c07_cat": ("surprise", "ears perked up, eyes wide, fur slightly bristled and tail puffed"),
+    "c08_dog": ("joy", "a happy open mouth, bright eyes, wagging tail and relaxed ears"),
+    "c09_robot": ("anger", "glowing eyes narrowed, head lowered forward, steam venting and sharp posture"),
+    "c10_dragon": ("surprise", "wide eyes, head jerking back, wings flaring and tail stiffening"),
+}
+
+E3_TRANSITIONS = [
+    ("calm_to_joy", "Initially the face is calm and neutral. At 00:02.000 the expression breaks into a bright joyful smile, eyes lighting up and cheeks raising."),
+    ("calm_to_anger", "Initially the face is calm and neutral. At 00:02.000 the brows knit sharply, the glare hardens and the jaw tightens in anger."),
+    ("neutral_to_surprise", "Initially the face is neutral. At 00:01.500 the eyes widen, eyebrows shoot up and the mouth opens in surprise."),
+    ("smile_to_sad", "Initially there is a gentle smile. At 00:02.500 the smile fades, the eyes grow downcast and the expression turns sad with welling tears."),
+]
+
+E4_MICRO = [
+    ("gaze_shift", "The subject glances to the side and back, blinks slowly and makes a subtle head movement."),
+    ("suppressed_anger", "The subject clenches their jaw, brows twitch downward and lips tighten in a controlled breath."),
+    ("tearful_smile", "The subject offers a small trembling smile while the eyes glisten and a single tear wells up."),
+    ("shy_glance", "The subject averts their eyes downward, then peeks back with lightly blushing cheeks and a shy small smile."),
+]
+
+
 def load_style_prefix(style_id):
     path = os.path.join(BASE, "styles", style_id + ".txt")
     return open(path, encoding="utf-8").read().strip("\n")
@@ -107,6 +148,52 @@ def build_p1(chars):
     return cases
 
 
+def expression_action(style_id, char, framing, body):
+    if style_id == "st_r2v":
+        return f"{framing} of <Subject 1>. {body} The camera holds a steady front view with no cuts."
+    return f"{framing} of {char['h3']}. {body} The camera holds a steady front view with no cuts."
+
+
+def build_p2(chars):
+    cases = []
+    by_id = {c["id"]: c for c in chars}
+    woman = by_id["c03_woman"]
+    sound = "Soft ambient room tone with quiet breathing and gentle air movement."
+    # E1: 8 emotions x 4 styles on fixed c03_woman
+    for key, label, desc in EMOTIONS:
+        for style_id in STYLE_ORDER:
+            cid = f"p2_e1_{key}__{style_id}"
+            body = f"The subject's face clearly shows {label}: {desc}."
+            action = expression_action(style_id, woman, "Close-up bust shot", body)
+            prompt = build_prompt(woman, style_id, action, sound)
+            cases.append(make_case(cid, "p2", "E1", f"e1_{key}__{style_id}", woman, style_id, prompt))
+    # E2: 10 characters x 1 emotion, style assigned by Latin square
+    for i, char in enumerate(chars):
+        key, desc = E2_SPEC[char["id"]]
+        style_id = STYLE_ORDER[i % 4]
+        cid = f"p2_e2_{char['id']}__{style_id}"
+        body = f"The subject clearly shows {key}: {desc}."
+        action = expression_action(style_id, char, "Close-up bust shot", body)
+        prompt = build_prompt(char, style_id, action, sound)
+        cases.append(make_case(cid, "p2", "E2", f"e2_{char['id']}__{style_id}", char, style_id, prompt))
+    # E3: 4 transitions x 2 styles (cel, r2v)
+    for key, body in E3_TRANSITIONS:
+        for style_id in ("st_cel", "st_r2v"):
+            cid = f"p2_e3_{key}__{style_id}"
+            action = expression_action(style_id, woman, "Close-up bust shot", body)
+            prompt = build_prompt(woman, style_id, action, sound)
+            cases.append(make_case(cid, "p2", "E3", f"e3_{key}__{style_id}", woman, style_id, prompt))
+    # E4: 4 micro expressions x 2 styles (cel 4step, r2v Turbo4step)
+    for key, body in E4_MICRO:
+        for style_id in ("st_cel", "st_r2v"):
+            cid = f"p2_e4_{key}__{style_id}"
+            action = expression_action(style_id, woman, "Tight close-up face shot", body)
+            prompt = build_prompt(woman, style_id, action, sound)
+            cases.append(make_case(cid, "p2", "E4", f"e4_{key}__{style_id}", woman, style_id, prompt,
+                                   extra={"steps": 4}))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p1")
@@ -115,6 +202,8 @@ def main():
     cases = []
     if args.phase in ("p1", "all"):
         cases += build_p1(chars)
+    if args.phase in ("p2", "all"):
+        cases += build_p2(chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

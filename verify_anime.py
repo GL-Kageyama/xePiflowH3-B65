@@ -82,12 +82,15 @@ def load_manifest():
     return json.load(open(MANIFEST, encoding="utf-8"))
 
 
-def select_cases(cases, phase=None, group=None, ids=None):
+def select_cases(cases, phase=None, group=None, ids=None, style=None):
     if phase and phase != "all":
         cases = [c for c in cases if c.get("phase") == phase]
     if group:
         groups = {x.strip() for x in group.split(",") if x.strip()}
         cases = [c for c in cases if c.get("group") in groups]
+    if style:
+        styles = {x.strip() for x in style.split(",") if x.strip()}
+        cases = [c for c in cases if c.get("style") in styles]
     if ids and ids != "all":
         sel = {x.strip() for x in ids.split(",") if x.strip()}
         cases = [c for c in cases if c["id"] in sel]
@@ -158,7 +161,7 @@ def cmd_encode(args):
 
 
 def cmd_run(args):
-    cases = select_cases(load_manifest(), phase=args.phase, group=args.group, ids=args.cases)
+    cases = select_cases(load_manifest(), phase=args.phase, group=args.group, ids=args.cases, style=getattr(args, "style", None))
     done = set()
     if args.skip_existing and os.path.exists(RESULTS):
         for line in open(RESULTS, encoding="utf-8"):
@@ -276,6 +279,7 @@ def main():
     rp = sub.add_parser("run")
     rp.add_argument("--phase", default="p1")
     rp.add_argument("--group", default="")
+    rp.add_argument("--style", default="")
     rp.add_argument("--cases", default="all")
     rp.add_argument("--keep-going", action="store_true")
     rp.add_argument("--skip-existing", action="store_true")

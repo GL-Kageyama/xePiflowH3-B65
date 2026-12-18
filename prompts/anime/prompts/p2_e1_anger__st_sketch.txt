@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Close-up bust shot of a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers. The subject's face clearly shows anger: a sharp glare, knitted brows, tightened jaw and a deep frown. The camera holds a steady front view with no cuts.
+
+overall_soundscape: Soft ambient room tone with quiet breathing and gentle air movement.
+
+non_diegetic_music: A gentle music-box loop.

@@ -1,0 +1,21 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the style reference only: a 2D-animated Japanese anime illustration with clean line art, cel shading and vibrant colors. Do not copy its character or scene.
+<Picture 2> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit and color palette.
+<Subject 1> is a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers.
+
+summary:
+[style reference + character reference + new content] Render <Subject 1> in the exact visual style of <Picture 1>, using <Picture 1> only for style and <Picture 2> only for character identity and outfit.
+
+retention_analysis:
+<Picture 1>: reference - style only (line art, cel-shaded colors, background rendering); its subject is not copied.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 1>.
+<Subject 1>: new - a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers.
+
+detailed_description:
+The target video is in 2D anime illustration style.
+[Shot 1] Close-up bust shot of <Subject 1>. The subject's face clearly shows confusion: a tilted head, one eyebrow raised, puzzled eyes and a slightly open mouth. The camera holds a steady front view with no cuts.
+
+overall_soundscape: Soft ambient room tone with quiet breathing and gentle air movement.
+
+non_diegetic_music: A soft, light anime background melody.

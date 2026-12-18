@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-18 / 総数: 143 JSON（README除く）
+最終更新: 2026-12-18 / 総数: 201 JSON（README除く）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -22,8 +22,9 @@ workflows/
 │   ├── r2v_loras/                        # 6本: R2V LoRA 5本 + 20step比較
 │   └── controlnet/                       # 4本: ControlNet Union 2.0 / Inpaint
 └── 05_anime_acting/
-    └── character_style/                  # 40本: アニメ検証 Phase 1（10キャラ×4スタイル）
-    # 予定: expression/ (Phase 2), acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
+    ├── character_style/                  # 40本: アニメ検証 Phase 1（10キャラ×4スタイル）
+    ├── expression/                       # 58本: アニメ検証 Phase 2（表現・感情・遷移・微表情）
+    # 予定: acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -38,7 +39,8 @@ workflows/
 | `04_express_s2/r2v_loras/` | 6 | R2V LoRA 5本（charswap / crossview / anime2real / wushu / motion8）＋ `identity_20step` |
 | `04_express_s2/controlnet/` | 4 | ControlNet Union 2.0（Canny / Depth / Pose / Inpaint） |
 | `05_anime_acting/character_style/` | 40 | アニメ演技検証 Phase 1: 10キャラ（老若男女・動物・人外）×4スタイル（cel/water/sketch/R2V） |
-| `05_anime_acting/{expression,acting,movement,integration}/` | 予定 | Phase 2〜5の成功ケースを検証直後に配置（`ANIME_ACTING_PLAN_ja.md` 参照） |
+| `05_anime_acting/expression/` | 58 | アニメ演技検証 Phase 2: 8感情×4スタイル(32)＋キャラ別表現(10)＋感情遷移(8)＋微表情(8) |
+| `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`ANIME_ACTING_PLAN_ja.md` 参照） |
 
 ## 配置・命名ポリシー
 
@@ -88,7 +90,7 @@ workflows/
 
 ## 未作成・今後の配置予定
 
-- `05_anime_acting/expression/`（Phase 2 表現）、`acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `make_anime_workflows.py --phase pX` で生成・ミラー
+- `05_anime_acting/acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `make_anime_workflows.py --phase pX` で生成・ミラー
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
