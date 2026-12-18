@@ -191,6 +191,10 @@
 - Stage 2（Ref2VA / AddGuide / Fun ControlNet Union 2.0 / R2V LoRA 5本）はDL・検証とも未着手（`bash dl_express.sh stage2` 準備済み、約32.8GB）。
 - 変更スクリプト: `run_pih3.py` / `run_pih3_i2v_cached.py` / `run_pih3_framed_cached.py` にLORA環境変数、`run_h3_standard.py` 新規追加、`make_expressiveness_workflows.py` にLoRA注入・I2V cond・標準経路ワークフロー生成を追加。
 
+### 1E. Stage 1残項目の追加検証（Orbit正方形入力・30.5秒チェーン）
+- **360° Orbit正方形入力（2026-12-18）**: `portrait_first.png` を中心クロップして768×768正方形化（`express/portrait_square.png`）し、first=last=同画像で `cond_frame/s1_360_orbit_sq.pt` を新規保存（73f/768×768）。baseは diff avg 0.26（ほぼ静止）、LoRAは **diff avg 17.08 / max 21.57 / last10 16.87** でオービット運動が活性化。終端一致は base first-last PSNR41.55 / LoRA35.8、入力正方形とのPSNRは base 33.15/33.87、LoRA 29.57/28.55（幾何不一致の旧検証から改善）。出力 `expr_s1_l_360_orbit_sq_base_00001_.mp4` / `expr_s1_l_360_orbit_sq_lora_00001_.mp4`（各3.042s、wall 42.1s / 155.2s）。旧非正方形の知見は「1B LoRA検証」参照。
+- **30.5秒チェーン（2026-12-18）**: `last_cont_c.png`＋`cond_i2v/balloon15_cont_d.pt` を保存（TE/VAEロード込み255.4s）→クリーン再起動→D継続124f/768×448を生成（wall248.2s、`long_cont_d_124_00001_.mp4`）。A(362f)+B(124f)+C(124f)+D(124f)を連結し **`long_concat_A_B_C_D_30s.mp4`（734 frames、video 30.583s / audio 30.633s）**。diff avg 10.05 / max 43.34 / last10 4.31。継ぎ目MAE/PSNR: A-B 2.26/32.79、B-C 5.87/25.04、C-D 4.26/27.47、D先頭 vs C末尾 11.84/20.95。Anti-Burn LoRA有無での長尺比較は未実施。
+
 ## Stage 2: R2V / 条件付けキャッシュ（コア検証）
 
 ### 2A. Stage 2 DL（完了）
@@ -258,7 +262,6 @@
 ### 2E. 次のステップ
 1. SDPose前処理サブグラフを使ったPose抽出→ControlNetの一気通貫検証（今回は事前抽出pose動画で検証）。
 2. Latent Upscaler 3Dのアップスケール＋低denoise仕上げ検証。
-3. Anti-Burn長尺（30.5秒 D追加、10連結）と360° Orbit正方形入力での終端一致再試験。
-4. R2V/Center系の目視評価（Character Swap同一性、CrossView視点、Anime2Realism、20step vs 4step品質、Style Transfer A/B）。
-5. 必要ならR2V LoRAの強度・ステップ調整とワークフローNote更新。
+3. Anti-Burn LoRA有無での30.5秒チェーン比較、およびR2V/Center系の目視評価（Character Swap同一性、CrossView視点、Anime2Realism、20step vs 4step品質、Style Transfer A/B）。
+4. 必要ならR2V LoRAの強度・ステップ調整とワークフローNote更新。
 

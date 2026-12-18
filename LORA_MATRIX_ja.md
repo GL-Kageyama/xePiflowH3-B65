@@ -65,7 +65,7 @@
 
 - スタイル系は画像統計でも分離: anime2d/ sketch は高輝度・高エッジ、horror80s は低輝度、horror20s は彩度0.036（白黒）、monet は中輝度・高エッジ、claymation は高彩度。
 
-- 360 Orbit LoRA: 同一比画像をfirst/lastに与えた比較で diff平均が 3.26→19.30 と大幅増（カメラ運動が活性化）。ただし入力が非正方形だったため first（stretch）と last（center crop）の幾何が不一致で、終端一致の検証は正方形入力で再試験が必要。
+- 360 Orbit LoRA: 正方形768×768入力（center crop、first=last同画像）で再検証し、diff平均 **0.26→17.08**、first-last PSNR base41.55 / LoRA35.8、入力とのPSNR base33.15/33.87、LoRA29.57/28.55 を確認（`expr_s1_l_360_orbit_sq_{base,lora}_00001_.mp4`）。旧非正方形の比較でも diff 3.26→19.30。
 
 - Anti-Burn / Motion Repair: 5秒単区間ではdiff・音声に大きな差は出ず（base 18.71 vs 18.58〜19.06）。焼け低減の本評価は10連結など長尺で要検証。
 
