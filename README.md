@@ -13,7 +13,7 @@ It generates a **5 s, 24 fps video with synchronized audio in 2 denoising steps*
 Cold start (first run after launching the server: load the 27 GB text encoder + 21 GB DiT) is about 200-250 s.
 For reference, the earlier 8-step Turbo-LoRA setup on the same card took ~16 s/step at 864x480 (404 s cold).
 
-![comparison](pih3_gpu_comparison.png)
+![comparison](docs/assets/pih3_gpu_comparison.png)
 
 > **Honest comparison with NVIDIA.** The NVIDIA bars are *published* numbers from the pi-H3 announcement pages
 > (RTX 3090: 14.6 s at 864x480 and 34.6 s at 1344x768; H100 about 6.2 s and B200 3.8 s at ~768p). They were **not measured here**
@@ -32,7 +32,7 @@ Same seed (102), same prompt, 864x480, 5 s with audio (`samples/`):
 
 The two videos are not bit-identical (PSNR 24.5 dB between them; a stock-vs-stock rerun of the same seed gives 23-30 dB, because
 ops are not deterministic and int8 activation quantization adds noise), but content and quality are the same.
-Prompt (MiniMax H3 prompting format) is in `run_pih3.py`.
+Prompt (MiniMax H3 prompting format) is in `scripts/run_pih3.py`.
 Generated with MiniMax H3 / pi-H3 weights: see the licenses below.
 
 ## B65 local setup (this fork — 2026-12-17)
@@ -41,22 +41,29 @@ This working copy is the **B65 fork** `GL-Kageyama/xePiflowH3-B65` (upstream `sh
 It runs on **Intel Arc Pro B65 (32 GB VRAM) / 30 GB RAM / Ubuntu 26.04 / PyTorch 2.15.0+xpu** with an independent ComfyUI 0.47.0 in
 `/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow` (`XEPI_ROOT`, HDD). Detailed records (Japanese):
 
-- `PLAN_ja.md` — install plan / environment / measurements / GUI instructions
-- `VERIFY_MATRIX_ja.md` — 4 motifs × 4 styles = 16-case CLI verification (16/16 success)
-- `DURATION_RESEARCH_ja.md` — 15-second limit research (official + GIGAZINE sources) and local 17k+5 frame grid
-- `LONG_DURATION_PLAN_ja.md` / `LONG_DURATION_RESULTS_ja.md` — long-duration (up to 15 s and >15 s via I2V continuation) verification
+- `docs/verification/PLAN_ja.md` — install plan / environment / measurements / GUI instructions
+- `docs/verification/VERIFY_MATRIX_ja.md` — 4 motifs × 4 styles = 16-case CLI verification (16/16 success)
+- `docs/verification/DURATION_RESEARCH_ja.md` — 15-second limit research (official + GIGAZINE sources) and local 17k+5 frame grid
+- `docs/verification/LONG_DURATION_PLAN_ja.md` / `docs/verification/LONG_DURATION_RESULTS_ja.md` — long-duration (up to 15 s and >15 s via I2V continuation) verification
 - Full machine runbook: `/home/kage/ComfyUI/RUNBOOK.md` (section "MiniMax H3 動画生成")
+
+### Repository layout
+- `scripts/` — all Python/shell scripts (see [`scripts/README.md`](scripts/README.md))
+- `docs/verification/` — verification plans, results and matrices (see [`docs/README.md`](docs/README.md))
+- `docs/` — optimization/research notes; `docs/assets/` — documentation images
+- `workflows/` — ComfyUI workflow JSON (source of truth at repo; mirrored into `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
+- `prompts/`, `bench/`, `custom_nodes/`, `tools/`, `xfa/`, `samples/` — existing project assets
 
 ### Quick start
 ```bash
 # HDD must be mounted: udisksctl mount -b /dev/sdb
-~/xePiflowH3-B65/open_h3_comfyui.sh      # start ComfyUI on :8189 + open browser (desktop: ~/デスクトップ/ComfyUI-H3.desktop)
-~/xePiflowH3-B65/start_h3.sh             # server only (port 8189, ready ~25-35 s)
-~/xePiflowH3-B65/gen_h3.sh NAME 864 480 124 42   # CLI generation using cached conditioning (5 s)
-~/xePiflowH3-B65/gen_h3.sh long15 768 448 362 42 # 15 s clip (768x448 recommended)
+~/xePiflowH3-B65/scripts/open_h3_comfyui.sh      # start ComfyUI on :8189 + open browser (desktop: ~/デスクトップ/ComfyUI-H3.desktop)
+~/xePiflowH3-B65/scripts/start_h3.sh             # server only (port 8189, ready ~25-35 s)
+~/xePiflowH3-B65/scripts/gen_h3.sh NAME 864 480 124 42   # CLI generation using cached conditioning (5 s)
+~/xePiflowH3-B65/scripts/gen_h3.sh long15 768 448 362 42 # 15 s clip (768x448 recommended)
 pkill -f 'main.py --listen 127.0.0.1 --port 8189' # stop
 ```
-- Validated launch env (`start_h3.sh`): `--fast-disk`, `XF_MEM_MAX=26G`, `XF_SWAP_MAX=8G`, `ONEAPI_DEVICE_SELECTOR=level_zero:0`, `XPU_INT8=1`, `XPU_INT8_FUSED=0`, `RMSROPE=0` (no C compiler, so Triton fused kernels are disabled).
+- Validated launch env (`scripts/start_h3.sh`): `--fast-disk`, `XF_MEM_MAX=26G`, `XF_SWAP_MAX=8G`, `ONEAPI_DEVICE_SELECTOR=level_zero:0`, `XPU_INT8=1`, `XPU_INT8_FUSED=0`, `RMSROPE=0` (no C compiler, so Triton fused kernels are disabled).
 - Keep **torch 2.15.0+xpu** (2.16 breaks ComfyUI-piFlow with `torch.jit.script` errors):
   `uv pip install --python $XEPI_ROOT/.venv/bin/python --index-url https://download.pytorch.org/whl/xpu 'torch==2.15.0+xpu'`
 - Do not run together with the normal ComfyUI (`~/ComfyUI`, port 8188).
@@ -80,15 +87,13 @@ Expression verification workflows live under `02_express_s0_prompt_matrix/`, `03
 ### Measured results on B65 (summary)
 - 5 s @864×480 warm: **~42 s** (denoise ~38 s); 8.7 s: 92 s; 11.5 s: 133 s; 12.25 s @864×480: 361 s cold (denoise 149.6 s).
 - **15.08 s @768×448 (362f)**: **156.3 s warm** (denoise 142.6 s), audio 15.075 s, 4-motif cross-check 4/4 success.
-- **16-case matrix**: 4 motifs (balloon / deep sea / neon city / sakura shrine) × 4 styles (live-action / anime / illustration / 3D) = 16/16 success, warm avg **44.4 s/clip** (`verify_batch.py`).
-- **>15 s**: I2V continuation via cached conditioning (`custom_nodes/h3_i2v_cond_cache.py`, `encode_i2v_cond.py`, `run_pih3_i2v_cached.py`) + `concat_long_clips.sh` → **A(15.08s)+B(5.17s)+C(5.17s) = 25.42 s** (`long_concat_A_B_C_25s.mp4`).
-- **Stability warning**: 864×480 above ~294f (311f/345f/362f) and high-frame I2V (362f) caused XPU engine resets / device lost / OS kernel crashes (`/var/crash`). Avoid >294f at 864×480 and avoid consecutive high-frame runs; always restart the server cleanly (`start_h3.sh`) and prefer 5 s (124f) I2V continuation segments for >15 s.
+- **16-case matrix**: 4 motifs (balloon / deep sea / neon city / sakura shrine) × 4 styles (live-action / anime / illustration / 3D) = 16/16 success, warm avg **44.4 s/clip** (`scripts/verify_batch.py`).
+- **>15 s**: I2V continuation via cached conditioning (`custom_nodes/h3_i2v_cond_cache.py`, `scripts/encode_i2v_cond.py`, `scripts/run_pih3_i2v_cached.py`) + `scripts/concat_long_clips.sh` → **A(15.08s)+B(5.17s)+C(5.17s) = 25.42 s** (`long_concat_A_B_C_25s.mp4`).
+- **Stability warning**: 864×480 above ~294f (311f/345f/362f) and high-frame I2V (362f) caused XPU engine resets / device lost / OS kernel crashes (`/var/crash`). Avoid >294f at 864×480 and avoid consecutive high-frame runs; always restart the server cleanly (`scripts/start_h3.sh`) and prefer 5 s (124f) I2V continuation segments for >15 s.
 - Note: `--fast-disk` + 8 GB swap + `XF_MEM_MAX=26G` are required on 30 GB RAM; `cond/` and `cond_i2v/` must not be deleted.
 
 ### B65 helper scripts
-`start_h3.sh`, `restart_local.sh`, `open_h3_comfyui.sh`, `gen_h3.sh`, `encode_cond.py`, `make_b65_workflows.py`,
-`verify_batch.py`, `make_verify_prompts.py`, `verify_long.py`, `make_long_workflows.py`,
-`encode_i2v_cond.py`, `run_pih3_i2v.py`, `run_pih3_i2v_cached.py`, `concat_long_clips.sh`, `bench/safe_stop_local.sh`.
+All scripts live in `scripts/` (see [`scripts/README.md`](scripts/README.md)): `start_h3.sh`, `restart_local.sh`, `open_h3_comfyui.sh`, `gen_h3.sh`, `encode_cond.py`, `make_b65_workflows.py`, `verify_batch.py`, `make_verify_prompts.py`, `verify_long.py`, `make_long_workflows.py`, `encode_i2v_cond.py`, `run_pih3_i2v.py`, `run_pih3_i2v_cached.py`, `concat_long_clips.sh`; `bench/safe_stop_local.sh` remains under `bench/`.
 
 ## Current status (2026-12-15) — read this first
 
@@ -107,7 +112,7 @@ The 38.0 s figures above are from the earlier stack. The current production stac
 1. **Port.** ComfyUI 0.47 + ComfyUI-piFlow run on XPU unmodified. Pipeline: `pi_h3_1_5_2step_dwd_adapter_int8_convrot` on the
    `minimax_h3_fl2va_pruned_int8_convrot` DiT, Qwen3-VL-32B int8_convrot text encoder, `pi-Flow Scheduler` (`max_raw_t=1.0`,
    `final_step_size_scale=0.5`), `euler`, DWD decode (no video-VAE decoder), `MiniMaxH3SigmaShift` 12/3.
-   `run_pih3.py` builds the API graph (equivalent to `pi-H3-1_5-DWD.json`, minus the CUDA-only sparse-attention node).
+   `scripts/run_pih3.py` builds the API graph (equivalent to `pi-H3-1_5-DWD.json`, minus the CUDA-only sparse-attention node).
 2. **Native int8 on XPU** (`custom_nodes/xpu_int8.py`). ComfyUI hard-disables int8 compute on Intel XPU, so the int8_convrot weights were
    dequantized to bf16 and run through bf16 GEMM. `torch._int_mm` on the B60 reaches ~150-177 TOPS vs ~96 TFLOPS for bf16 matmul
    (measured, 15488x5120x5120), so enabling it matters. But comfy-kitchen's eager int8 path is *slower* than bf16 end to end
@@ -159,16 +164,16 @@ Measured peaks on this card: int8 `_int_mm` ~150-177 TOPS, bf16 matmul ~96 TFLOP
 
 ```bash
 # hardware: Intel Arc Pro B60 (or other Battlemage), Level Zero driver, Linux; ~70 GB disk; git, uv, hf CLI
-XEPI_ROOT=/data/xepiflow ./setup.sh            # ComfyUI 237920dcc, ComfyUI-piFlow f259c78, torch 2.15.0+xpu, triton 3.9.0, weights
-XPU_INT8=1 ./restart.sh                         # optimized (omit XPU_INT8 for the stock path); GPU index via ONEAPI_DEVICE_SELECTOR (default level_zero:1)
-$XEPI_ROOT/.venv/bin/python run_pih3.py demo 864 480 124 1     # NAME W H FRAMES SEED; FRAMES = 17k+5 (124 = 5 s at 24 fps)
+XEPI_ROOT=/data/xepiflow ./scripts/setup.sh            # ComfyUI 237920dcc, ComfyUI-piFlow f259c78, torch 2.15.0+xpu, triton 3.9.0, weights
+XPU_INT8=1 ./scripts/restart.sh                         # optimized (omit XPU_INT8 for the stock path); GPU index via ONEAPI_DEVICE_SELECTOR (default level_zero:1)
+$XEPI_ROOT/.venv/bin/python scripts/run_pih3.py demo 864 480 124 1     # NAME W H FRAMES SEED; FRAMES = 17k+5 (124 = 5 s at 24 fps)
 ```
 
 * Use a new seed per run when timing (ComfyUI returns an identical graph from cache in ~2 s). `SALT=<n>` perturbs the graph without changing results materially.
-* `SPARSE_ATTN=1 XPU_INT8=1 ./restart.sh` plus a `sparse.cfg` JSON in `$XEPI_ROOT` enables the experimental sparse path (see `custom_nodes/sparse_xpu.py`).
+* `SPARSE_ATTN=1 XPU_INT8=1 ./scripts/restart.sh` plus a `sparse.cfg` JSON in `$XEPI_ROOT` enables the experimental sparse path (see `custom_nodes/sparse_xpu.py`).
 * `PROF=1` (`prof_patch.py`) dumps a torch.profiler table of the second sampling run to `$XEPI_ROOT/prof.txt`.
 * Micro-benchmarks and checks: `bench/` (`bench_lin.py` per-layer linear, `chk.py` accuracy, `bench_sdpa.py`, `bench_sparse.py`, `test_sparse.py`, ...).
-* `qual.py REF.mp4 TEST.mp4` prints PSNR of two same-seed videos; `plot_compare.py` draws the chart.
+* `scripts/qual.py REF.mp4 TEST.mp4` prints PSNR of two same-seed videos; `scripts/plot_compare.py` draws the chart.
 
 ## Environment of the measurements
 

@@ -47,7 +47,7 @@ workflows/
 | `04_express_s2/controlnet/` | 4 | ControlNet Union 2.0（Canny / Depth / Pose / Inpaint） |
 | `05_anime_acting/character_style/` | 40 | アニメ演技検証 Phase 1: 10キャラ（老若男女・動物・人外）×4スタイル（cel/water/sketch/R2V） |
 | `05_anime_acting/expression/` | 58 | アニメ演技検証 Phase 2: 8感情×4スタイル(32)＋キャラ別表現(10)＋感情遷移(8)＋微表情(8) |
-| `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`ANIME_ACTING_PLAN_ja.md` 参照） |
+| `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`../docs/verification/ANIME_ACTING_PLAN_ja.md` 参照） |
 | `06_multi_character/methods/` | 12 | 複数人検証 Phase 0: M0 prompt-only / M1a-c multi-ref R2V / 3人・5人 / AddGuide / ControlNet / FL2VA |
 | `06_multi_character/conversation/` | 24 | 複数人検証 Phase 1: 12ペア会話・関係性(M0)＋代表8ペア(M1b)＋カメラ4 |
 | `06_multi_character/action/` | 14 | 複数人検証 Phase 2: 2人アクション(M0 8＋M1b 4)＋カメラ2 |
@@ -79,7 +79,7 @@ workflows/
 6. **追加時の更新セット**  
    ワークフロー追加・変更時は次を同じコミットに含める:
    - ワークフローJSON（リポジトリ＋実環境ミラー）
-   - 対応する結果ドキュメント（`EXPRESSIVENESS_RESULTS_ja.md`、`LORA_MATRIX_ja.md`、`LONG_DURATION_RESULTS_ja.md` など）
+   - 対応する結果ドキュメント（`../docs/verification/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/LORA_MATRIX_ja.md`、`../docs/verification/LONG_DURATION_RESULTS_ja.md` など）
    - このREADMEの本数・インベントリ（増減があった場合）
    - 必要なら生成スクリプト・プロンプト・マニフェスト
 7. **アーカイブ**  
@@ -91,23 +91,23 @@ workflows/
 
 | スクリプト | 出力先 |
 |---|---|
-| `python3 make_b65_workflows.py` | `00_base/` |
-| `python3 make_long_workflows.py` | `01_long_duration/` |
-| `python3 make_expressiveness_workflows.py --phase s0` | `02_express_s0_prompt_matrix/` |
-| `python3 make_expressiveness_workflows.py --phase s1` | `03_express_s1/{embeddings,loras,standard}/`（ケースIDで自動振り分け） |
-| `python3 make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
-| `python3 make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
-| `python3 make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
+| `python3 scripts/make_b65_workflows.py` | `00_base/` |
+| `python3 scripts/make_long_workflows.py` | `01_long_duration/` |
+| `python3 scripts/make_expressiveness_workflows.py --phase s0` | `02_express_s0_prompt_matrix/` |
+| `python3 scripts/make_expressiveness_workflows.py --phase s1` | `03_express_s1/{embeddings,loras,standard}/`（ケースIDで自動振り分け） |
+| `python3 scripts/make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
+| `python3 scripts/make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
+| `python3 scripts/make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
 - 基礎テンプレートの参照元は `00_base/piH3_1_5_DWD_B65_cached.json` / `_full.json`。移動・改名すると builder が壊れるため特に注意。
 
 ## 未作成・今後の配置予定
 
-- `05_anime_acting/acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `make_anime_workflows.py --phase pX` で生成・ミラー
+- `05_anime_acting/acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `scripts/make_anime_workflows.py --phase pX` で生成・ミラー
 - 複数人検証 `06_multi_character/` は Phase 0〜5 完了（methods 12 / conversation 24 / action 14 / three_person 12 / five_person 6 / control_camera 10＝計78本）
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
 
-関連ドキュメント: `../EXPRESSIVENESS_PLAN_ja.md`、`../EXPRESSIVENESS_RESULTS_ja.md`、`../LORA_MATRIX_ja.md`、`../LONG_DURATION_RESULTS_ja.md`、`../RUNBOOK.md`
+関連ドキュメント: `../docs/verification/EXPRESSIVENESS_PLAN_ja.md`、`../docs/verification/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/LORA_MATRIX_ja.md`、`../docs/verification/LONG_DURATION_RESULTS_ja.md`、`/home/kage/ComfyUI/RUNBOOK.md`
