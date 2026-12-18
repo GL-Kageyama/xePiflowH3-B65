@@ -1,6 +1,8 @@
 # MiniMax H3（xePiflowH3 / pi-H3 2-step）導入計画 — Intel Arc Pro B65 (XPU)
 
-最終更新: 2026-12-17
+最終更新: 2026-12-18
+
+> 本文書は B65 フォークでの導入計画・実測・運用手順です。上流 B60 の最適化記録は [`../UPSTREAM_B60.md`](../UPSTREAM_B60.md) を参照してください。
 
 ## 目的
 - Intel Arc Pro B65 (Battlemage, VRAM 32GB, RAM 30GB, Ubuntu, PyTorch XPU) 上で、
@@ -30,10 +32,12 @@
 |---|---|---|
 | `XEPI_ROOT` | `<HDD>/xepiflow` | モデルはHDD方針 |
 | `ONEAPI_DEVICE_SELECTOR` | `level_zero:0` | 単一GPU（スクリプト既定は `:1`） |
-| `XF_MEM_MAX` | `24G` | RAM 30GBのため（既定52Gは超過） |
-| `XF_SWAP_MAX` | `0` | スワップスラッシング回避 |
+| `XF_MEM_MAX` | `26G`（最終確定） | RAM 30GBのため（既定52Gは超過。初期24G→26Gへ変更） |
+| `XF_SWAP_MAX` | `8G`（最終確定） | DiTロード時のCPUメモリ急増・OOM回避のため `/swap.img` を許可（初期0→8Gへ変更） |
 | `XPU_INT8` | `1` | XPUでint8_convrotを有効化（`custom_nodes/xpu_int8.py`） |
-| `XPU_INT8_FUSED` | `1`（既定） | Triton融合int8 GEMM。問題時は `0` |
+| `XPU_INT8_FUSED` | `0`（最終確定） | Cコンパイラ未導入のため Triton 融合int8 GEMM は無効（コンパイラ導入後に `1` を検討） |
+| `RMSROPE` | `0`（最終確定） | 同上（Triton融合カーネルにCコンパイラが必要） |
+| `COMFY_ARGS` | `--fast-disk` | HDDモデルのロードとRAM使用量対策 |
 | `COND_CACHE` | `1`（Phase 4以降） | TEをロードせず条件付けを再利用（RAM/時間節約） |
 | `INT8_CHUNK_MB` | `256`（既定） | 作業領域制御 |
 
@@ -61,7 +65,7 @@
 - [x] HDDマウント（`udisksctl mount -b /dev/sdb`）
 - [x] `uv` 導入（`~/.local/bin/uv`）
 - [x] `xePiflowH3-B65` クローン（`~/xePiflowH3-B65`）
-- [x] `scripts/restart_local.sh` / `bench/safe_stop_local.sh` / `scripts/encode_cond.py` 作成（curl不使用・`level_zero:0`・MemoryMax 24G）
+- [x] `scripts/restart_local.sh` / `bench/safe_stop_local.sh` / `scripts/encode_cond.py` 作成（curl不使用・`level_zero:0`・MemoryMax はのちに26Gへ変更）
 
 ### Phase 1: 環境構築（完了 2026-12-17）
 - [x] `bash ~/xePiflowH3-B65/scripts/setup.sh`（`XEPI_ROOT=<HDD>/xepiflow`, `HF_HOME=<HDD>/hf_cache`, `UV_CACHE_DIR=<HDD>/uv_cache`, PATHに gitroot と `~/ComfyUI/.venv/bin`）
@@ -115,7 +119,7 @@
 ## リスクと対策
 | リスク | 対策 |
 |---|---|
-| RAM 30GB不足（作者60GB） | `XF_MEM_MAX=24G`、`COND_CACHE=1`、通常ComfyUI停止、OOM時は条件付け生成を分離 |
+| RAM 30GB不足（作者60GB） | `XF_MEM_MAX=26G`（当初24G）、`XF_SWAP_MAX=8G`、`COND_CACHE=1`、通常ComfyUI停止、OOM時は条件付け生成を分離 |
 | `xfa/libfat.so` がB65/ドライバで非互換 | `XFAT_OFF=1` → stock直接起動 |
 | `curl` 不在 | `scripts/restart_local.sh` / `safe_stop_local.sh` でwget/python代替 |
 | 単一GPUで既定 `level_zero:1` | `level_zero:0` を明示 |
@@ -147,7 +151,7 @@
   - 例: `~/xePiflowH3-B65/scripts/gen_h3.sh test_hd 1344 768 124 42`
 - 新しいプロンプトを条件付けキャッシュする（サーバー起動中に1回、TEをロード）:
   `H3_PROMPT="$(cat myprompt.txt)" XEPI_ROOT=<HDD>/xepiflow python3 ~/xePiflowH3-B65/scripts/encode_cond.py`
-  - 之後はそのプロンプトをファイル指定して `scripts/gen_h3.sh NAME W H FRAMES SEED myprompt.txt`
+  - 以降はそのプロンプトをファイル指定して `scripts/gen_h3.sh NAME W H FRAMES SEED myprompt.txt`
 - 停止: `XEPI_ROOT=<HDD>/xepiflow bash ~/xePiflowH3-B65/bench/safe_stop_local.sh` または `pkill -f 'main.py --listen 127.0.0.1 --port 8189'`
 - 出力: `<XEPI_ROOT>/ComfyUI/output/pih3/NAME_00001_.mp4`（音声付き）
 - 注意: 既存ComfyUI（8188）とは同時起動しない。HDD未マウントだと起動不可。

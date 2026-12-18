@@ -1,188 +1,136 @@
-# xePiflowH3 — pi-H3 (MiniMax H3, 2-step) on Intel Arc Pro B60
+# xePiflowH3-B65 — MiniMax H3 / pi-H3 on Intel Arc Pro B65
 
-A port and speed-up of **pi-H3 1.5** (2-step pi-Flow distillation of MiniMax H3, with the DWD decoder-free head) to an
-**Intel Arc Pro B60 (Battlemage, 24 GB)** running PyTorch XPU on Linux, via ComfyUI + [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow).
+このリポジトリは **`shi3z/xePiflowH3` の B65 作業フォーク**（`GL-Kageyama/xePiflowH3-B65`）です。
 
-It generates a **5 s, 24 fps video with synchronized audio in 2 denoising steps**. On the B60 (single card):
+上流 `shi3z/xePiflowH3` は **Intel Arc Pro B60 (24GB)** 向けの pi-H3 1.5 移植・高速化プロジェクトです。本フォークは上流の後継版ではなく、**Intel Arc Pro B65 (32GB VRAM)** 上で MiniMax H3 / pi-H3 を動かし、そのための実行環境・条件付けキャッシュ・GUIワークフロー・検証スクリプト・実測結果を蓄積することを目的としています。
 
-| 5 s clip, warm, models loaded | stock ComfyUI on XPU | this repo | 
+- 上流 `shi3z/xePiflowH3` は読み取り専用として扱い、直接編集・コミットしない。
+- B65 向けの変更・成果・ドキュメントは、このフォーク `GL-Kageyama/xePiflowH3-B65` 側に置く。
+- B65 の主な成果: 独立 ComfyUI 0.47 環境、条件付けキャッシュ（テキスト/frame/I2V/R2V）、**279本のGUIワークフロー**、検証ドキュメント13本、長尺・表現の幅・アニメ演技・複数人シーンの検証結果。
+
+## リポジトリの役割（上流 B60 と B65 フォーク）
+
+| | 上流 `shi3z/xePiflowH3` | このフォーク `GL-Kageyama/xePiflowH3-B65` |
 |---|---|---|
-| 864x480  | 50.7 s (4 runs: 50.1-51.1) | **38.0 s** (5 runs: 37.1-40.1) — 1.33x |
-| 1344x768 | 169.3 s (1 run) | **152.2 s** (2 runs: 151.2, 153.2) — 1.11x, VRAM-bound (see below) |
+| 対象 GPU | Intel Arc Pro B60 (24GB) | Intel Arc Pro B65 (32GB、VRAM 32,656MB) |
+| 実行ホスト | B60 環境（i7-8700 / RAM 60GB クラス） | 1 GPU / RAM 30GB + swap 8GB / Ubuntu 26.04 |
+| 主な役割 | B60 への移植・高速化（native int8、融合カーネル、sparse attention 実験） | B65 での安定動作、独立 ComfyUI 環境、条件付けキャッシュ、GUIワークフロー、検証結果 |
+| ランタイム | ComfyUI 0.47 + ComfyUI-piFlow | 独立 ComfyUI 0.47.0（`237920dcc`）を `$XEPI_ROOT/ComfyUI` に配置。pi-H3 1.5 DWD、PyTorch 2.15.0+xpu、triton 3.9.1、port 8189、モデルは HDD。`--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0`（Cコンパイラ無し） |
+| 実測値 | B60 の数値は `docs/UPSTREAM_B60.md` に保存 | B65 の数値はこの README と `docs/verification/` に記載 |
+| 主な成果物 | B60 最適化記録、サンプル、`bench/`・`xfa/`・カスタムノード | 279本のワークフロー、13本の検証ドキュメント、条件付けキャッシュ、検証スクリプト、B65 用起動ラッパー |
 
-Cold start (first run after launching the server: load the 27 GB text encoder + 21 GB DiT) is about 200-250 s.
-For reference, the earlier 8-step Turbo-LoRA setup on the same card took ~16 s/step at 864x480 (404 s cold).
+> **数値を混同しないこと:** 上流 B60 の数値（初期 38.0 s、後期 20.60 s @864×480 card0 など）は **B60 で測定されたもの**です。B65 は別環境であり、実測値も異なります（例: B65 の 5秒 @864×480 ウォームは約 42.1 s）。上流 B60 の詳細は [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) を参照してください。
 
-![comparison](docs/assets/pih3_gpu_comparison.png)
+## B65 実測結果（2026-12-17〜18）
 
-> **Honest comparison with NVIDIA.** The NVIDIA bars are *published* numbers from the pi-H3 announcement pages
-> (RTX 3090: 14.6 s at 864x480 and 34.6 s at 1344x768; H100 about 6.2 s and B200 3.8 s at ~768p). They were **not measured here**
-> and use the Spark sparse-attention kernel, while the B60 runs use dense attention. **The B60 does not beat an RTX 3090 on this model**
-> (about 2.6x slower at 864x480, 4.4x at 1344x768). See "Why not faster" below.
+環境: Arc Pro B65（VRAM 32GB）/ RAM 30GB + swap 8GB / `--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0` / ComfyUI 0.47.0（port 8189）/ pi-H3 1.5 DWD 2step・4step。
 
-## Samples
+| 検証 | 結果 | 詳細 |
+|---|---|---|
+| 基本生成（pi-H3 2step、条件付けキャッシュ） | 5秒 @864×480: ウォーム **42.1 s**（denoise 38.5 s） / 1344×768: **149.2 s**（denoise 143.9 s） | [`docs/verification/PLAN_ja.md`](docs/verification/PLAN_ja.md) |
+| 16ケース検証マトリクス | 4モチーフ×4スタイル = **16/16 success**、ウォーム平均 **44.4 s/本** | [`docs/verification/VERIFY_MATRIX_ja.md`](docs/verification/VERIFY_MATRIX_ja.md) |
+| 長尺（17k+5 フレームグリッド） | **15.08 s @768×448 成功**（ウォーム 156.3 s、4モチーフ 4/4）。864×480 は 294f（12.25 s）が実用上限候補 | [`docs/verification/LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) |
+| 15秒超（I2V 継続 + 条件付けキャッシュ） | **25.42 s**（A 15.08 + B 5.17 + C 5.17）および **30.5 s**（A+B+C+D）を連結生成。高フレーム単発は不安定 | [`docs/verification/LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) |
+| 表現の幅 Stage 0–2 | Stage 0 **38/38**、Stage 1 **41/41**、Stage 2 **16/16**、合計 **95/95 success**（Embeddings / LoRA / R2V / ControlNet / Inpaint 等） | [`docs/verification/EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/EXPRESSIVENESS_RESULTS_ja.md)、[`LORA_MATRIX_ja.md`](docs/verification/LORA_MATRIX_ja.md) |
+| アニメ演技 | Phase 0–2 **98/98 success**（Phase 1 40本 + Phase 2 58本、WF 98本）。Phase 3–5 は保留 | [`docs/verification/ANIME_ACTING_RESULTS_ja.md`](docs/verification/ANIME_ACTING_RESULTS_ja.md) |
+| 複数人シーン（st_sketch） | Phase 0–5 **78/78 success**。M0 prompt-only と M1b multi-ref R2V（最大5人参照）、ControlNet / AddGuide / FL2VA / Camera LoRA 等 | [`docs/verification/MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/MULTI_CHARACTER_RESULTS_ja.md) |
+| 検証済みワークフロー | **279 JSON**（リポジトリ正本 + `$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー） | [`workflows/README.md`](workflows/README.md) |
 
-Same seed (102), same prompt, 864x480, 5 s with audio (`samples/`):
+### B65 向けに追加・蓄積したもの
 
-| stock ComfyUI XPU path | this repo (native int8 + fused kernels) |
-|---|---|
-| [`baseline_864x480_5s_seed102.mp4`](samples/baseline_864x480_5s_seed102.mp4) | [`optimized_864x480_5s_seed102.mp4`](samples/optimized_864x480_5s_seed102.mp4) |
+- 独立 ComfyUI 0.47.0 環境（HDD 上の `$XEPI_ROOT`、port 8189）と起動・停止・マウント用ラッパー（`scripts/open_h3_comfyui.sh`、`start_h3.sh`、`restart_local.sh` など）。
+- 条件付けキャッシュ: テキスト `cond/`、フレーム `cond_frame/`、I2V `cond_i2v/`、R2V `cond_r2v/`（`custom_nodes/h3_*_cond_cache.py`、`scripts/encode_*.py`）。**条件付け保存後は TE が VRAM に残るため、サーバーをクリーン再起動してから生成する。**
+- 279本の GUI ワークフロー（基礎、長尺、表現 Stage 0–2、アニメ演技、複数人）と再生成ビルダー（`scripts/make_*_workflows.py`）。
+- 検証ランナーと評価データ: `scripts/verify_batch.py`、`scripts/verify_long.py`、`scripts/verify_expressiveness.py`、`scripts/verify_anime.py`、`scripts/verify_multichar.py`、`scripts/eval_s0_extra.py`。
+- 実測・検証ドキュメント13本（`docs/verification/`）。
 
-![frame 60](samples/frame60_stock_vs_optimized_seed102.png)
+### B65 での注意点
 
-The two videos are not bit-identical (PSNR 24.5 dB between them; a stock-vs-stock rerun of the same seed gives 23-30 dB, because
-ops are not deterministic and int8 activation quantization adds noise), but content and quality are the same.
-Prompt (MiniMax H3 prompting format) is in `scripts/run_pih3.py`.
-Generated with MiniMax H3 / pi-H3 weights: see the licenses below.
+- RAM 30GB のため、`--fast-disk` + swap 8GB + `XF_MEM_MAX=26G` が必須。H3 の DiT/TE ロード時に CPU メモリが急増するため。
+- C コンパイラ未導入のため、Triton 融合カーネルは無効（`RMSROPE=0`、`XPU_INT8_FUSED=0`）。導入後に `RMSROPE=1` / `XPU_INT8_FUSED=1` を検討可能。
+- 864×480 で 311f 以上（12.96 s〜）や高フレーム I2V は XPU Engine reset / Device lost / OS カーネルクラッシュを起こすため、**294f 以下**または 15秒は 768×448 を使い、311f 以上の連続実行を避ける。実行間はクリーン再起動する。
+- SDPose 前処理は XPU の VAE エンコードで Engine reset を起こすため、この環境では実行不可（ControlNet Pose 自体は事前抽出済み制御動画で検証済み）。
+- 既存の通常 ComfyUI（`~/ComfyUI`、port 8188）とは同時起動しない。
 
-## B65 local setup (this fork — 2026-12-17)
+## リポジトリ構成
 
-This working copy is the **B65 fork** `GL-Kageyama/xePiflowH3-B65` (upstream `shi3z/xePiflowH3` is read-only; do not edit/commit upstream).
-It runs on **Intel Arc Pro B65 (32 GB VRAM) / 30 GB RAM / Ubuntu 26.04 / PyTorch 2.15.0+xpu** with an independent ComfyUI 0.47.0 in
-`/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow` (`XEPI_ROOT`, HDD). Detailed records (Japanese):
+- [`scripts/`](scripts/) — 全 Python / shell スクリプト（一覧: [`scripts/README.md`](scripts/README.md)）
+- [`docs/verification/`](docs/verification/) — B65 の検証計画・結果・マトリクス（一覧: [`docs/README.md`](docs/README.md)）
+- [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) — 上流 B60 のベースライン・最適化記録（来歴保存用）
+- `docs/` — 上流 B60 由来の最適化・調査メモ（`PARETO_1214.md`、`DEPTH_1214.md`、`GPU_RESETS.md` 等）、`docs/assets/` に画像
+- [`workflows/`](workflows/) — GUI ワークフロー JSON の正本（279本）。`$XEPI_ROOT/ComfyUI/user/default/workflows/` へ同階層でミラー
+- `prompts/` — プロンプト・マニフェスト・スペック（verify / express / anime / multi_character 等）
+- `custom_nodes/` — 条件付けキャッシュ等のカスタムノードと上流由来の最適化コード
+- `bench/`、`tools/`、`xfa/`、`samples/` — 上流 B60 由来のベンチ・調査資産、サンプル動画
+- マシン全体の運用手順: `/home/kage/ComfyUI/RUNBOOK.md`
 
-- `docs/verification/PLAN_ja.md` — install plan / environment / measurements / GUI instructions
-- `docs/verification/VERIFY_MATRIX_ja.md` — 4 motifs × 4 styles = 16-case CLI verification (16/16 success)
-- `docs/verification/DURATION_RESEARCH_ja.md` — 15-second limit research (official + GIGAZINE sources) and local 17k+5 frame grid
-- `docs/verification/LONG_DURATION_PLAN_ja.md` / `docs/verification/LONG_DURATION_RESULTS_ja.md` — long-duration (up to 15 s and >15 s via I2V continuation) verification
-- Full machine runbook: `/home/kage/ComfyUI/RUNBOOK.md` (section "MiniMax H3 動画生成")
+## クイックスタート（B65）
 
-### Repository layout
-- `scripts/` — all Python/shell scripts (see [`scripts/README.md`](scripts/README.md))
-- `docs/verification/` — verification plans, results and matrices (see [`docs/README.md`](docs/README.md))
-- `docs/` — optimization/research notes; `docs/assets/` — documentation images
-- `workflows/` — ComfyUI workflow JSON (source of truth at repo; mirrored into `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
-- `prompts/`, `bench/`, `custom_nodes/`, `tools/`, `xfa/`, `samples/` — existing project assets
-
-### Quick start
 ```bash
-# HDD must be mounted: udisksctl mount -b /dev/sdb
-~/xePiflowH3-B65/scripts/open_h3_comfyui.sh      # start ComfyUI on :8189 + open browser (desktop: ~/デスクトップ/ComfyUI-H3.desktop)
-~/xePiflowH3-B65/scripts/start_h3.sh             # server only (port 8189, ready ~25-35 s)
-~/xePiflowH3-B65/scripts/gen_h3.sh NAME 864 480 124 42   # CLI generation using cached conditioning (5 s)
-~/xePiflowH3-B65/scripts/gen_h3.sh long15 768 448 362 42 # 15 s clip (768x448 recommended)
-pkill -f 'main.py --listen 127.0.0.1 --port 8189' # stop
+# HDD をマウント（未マウントの場合）
+udisksctl mount -b /dev/sdb
+
+# 起動 + ブラウザ（デスクトップ: ~/デスクトップ/ComfyUI-H3.desktop）
+~/xePiflowH3-B65/scripts/open_h3_comfyui.sh
+
+# サーバー単体（port 8189、ready まで約25〜35秒）
+~/xePiflowH3-B65/scripts/start_h3.sh
+
+# CLI 生成（条件付けキャッシュ済みプロンプト、5秒）
+~/xePiflowH3-B65/scripts/gen_h3.sh NAME 864 480 124 42
+
+# 15秒クリップ（768×448 推奨）
+~/xePiflowH3-B65/scripts/gen_h3.sh long15 768 448 362 42
+
+# 停止
+pkill -f 'main.py --listen 127.0.0.1 --port 8189'
 ```
-- Validated launch env (`scripts/start_h3.sh`): `--fast-disk`, `XF_MEM_MAX=26G`, `XF_SWAP_MAX=8G`, `ONEAPI_DEVICE_SELECTOR=level_zero:0`, `XPU_INT8=1`, `XPU_INT8_FUSED=0`, `RMSROPE=0` (no C compiler, so Triton fused kernels are disabled).
-- Keep **torch 2.15.0+xpu** (2.16 breaks ComfyUI-piFlow with `torch.jit.script` errors):
+
+- 検証済み起動設定（`scripts/start_h3.sh`）: `--fast-disk`、`XF_MEM_MAX=26G`、`XF_SWAP_MAX=8G`、`ONEAPI_DEVICE_SELECTOR=level_zero:0`、`XPU_INT8=1`、`XPU_INT8_FUSED=0`、`RMSROPE=0`。
+- **torch 2.15.0+xpu を維持**（2.16 では ComfyUI-piFlow が `torch.jit.script` エラーで失敗）:
   `uv pip install --python $XEPI_ROOT/.venv/bin/python --index-url https://download.pytorch.org/whl/xpu 'torch==2.15.0+xpu'`
-- Do not run together with the normal ComfyUI (`~/ComfyUI`, port 8188).
+- 新しいプロンプト: GUI は `piH3_encode_cond_B65.json` → Queue → サーバー再起動 → `piH3_1_5_DWD_B65_cached.json` に同じ文面で Queue。CLI は `scripts/encode_cond.py` → サーバー再起動 → `scripts/gen_h3.sh`。
+- 既存の通常 ComfyUI（`~/ComfyUI`、port 8188）とは同時起動しない。
 
-### GUI workflows (`workflows/` and mirrored `$XEPI_ROOT/ComfyUI/user/default/workflows/`)
-`workflows/` is categorized by phase/category; see [`workflows/README.md`](workflows/README.md) for the layout and management policy. The repo copy is the source of truth and the same relative paths are mirrored into ComfyUI's user workflow directory.
+## GUI ワークフロー（279本）
 
-| Path | Purpose |
-|---|---|
-| `00_base/piH3_1_5_DWD_B65_cached.json` | 5 s cached T2V (no text encoder; default balloon+VFX prompt) |
-| `00_base/piH3_1_5_DWD_B65_full.json` | Any prompt (loads TE; slow on 30 GB RAM) |
-| `00_base/piH3_encode_cond_B65.json` | Precompute conditioning for a new prompt (CLIPLoader + H3CondSave) |
-| `01_long_duration/piH3_1_5_DWD_B65_cached_209f_8.7s.json` | 8.71 s cached workflow |
-| `01_long_duration/piH3_1_5_DWD_B65_cached_277f_11.5s.json` | 11.54 s cached workflow |
-| `01_long_duration/piH3_1_5_DWD_B65_cached_294f_12.3s.json` | 12.25 s cached workflow (practical max candidate at 864×480) |
-| `01_long_duration/piH3_1_5_DWD_B65_cached_362f_15.1s_768x448.json` | **15.08 s** cached workflow (768×448) |
-| `01_long_duration/piH3_1_5_DWD_B65_i2v_continuation_cached.json` | I2V continuation clip using I2V conditioning cache (`H3I2VCondLoad`) |
+`workflows/` が正本で、`$XEPI_ROOT/ComfyUI/user/default/workflows/` へ同じ相対パスでミラーしています。分類・命名・追加手順は [`workflows/README.md`](workflows/README.md) を参照してください。
 
-Expression verification workflows live under `02_express_s0_prompt_matrix/`, `03_express_s1/{embeddings,loras,standard}/`, and `04_express_s2/{r2v_core,r2v_loras,controlnet}/`.
+| フォルダ | 本数 | 内容 |
+|---|---:|---|
+| `00_base/` | 3 | `piH3_1_5_DWD_B65_cached.json` / `_full.json` / `piH3_encode_cond_B65.json` |
+| `01_long_duration/` | 5 | 209f / 277f / 294f / 362f（768×448）と I2V 継続 |
+| `02_express_s0_prompt_matrix/` | 38 | 表現検証 Stage 0（プロンプト・カット・カメラ・音声・画面文字・アスペクト等） |
+| `03_express_s1/` | 41 | Embeddings 10 / LoRA 27（24＋base 3）/ 標準経路 4 |
+| `04_express_s2/` | 16 | R2V コア 6 / R2V LoRA 6 / ControlNet 4 |
+| `05_anime_acting/` | 98 | アニメ演技 Phase 1（40）+ Phase 2（58） |
+| `06_multi_character/` | 78 | 複数人検証 Phase 0–5（methods / conversation / action / three_person / five_person / control_camera） |
 
-### Measured results on B65 (summary)
-- 5 s @864×480 warm: **~42 s** (denoise ~38 s); 8.7 s: 92 s; 11.5 s: 133 s; 12.25 s @864×480: 361 s cold (denoise 149.6 s).
-- **15.08 s @768×448 (362f)**: **156.3 s warm** (denoise 142.6 s), audio 15.075 s, 4-motif cross-check 4/4 success.
-- **16-case matrix**: 4 motifs (balloon / deep sea / neon city / sakura shrine) × 4 styles (live-action / anime / illustration / 3D) = 16/16 success, warm avg **44.4 s/clip** (`scripts/verify_batch.py`).
-- **>15 s**: I2V continuation via cached conditioning (`custom_nodes/h3_i2v_cond_cache.py`, `scripts/encode_i2v_cond.py`, `scripts/run_pih3_i2v_cached.py`) + `scripts/concat_long_clips.sh` → **A(15.08s)+B(5.17s)+C(5.17s) = 25.42 s** (`long_concat_A_B_C_25s.mp4`).
-- **Stability warning**: 864×480 above ~294f (311f/345f/362f) and high-frame I2V (362f) caused XPU engine resets / device lost / OS kernel crashes (`/var/crash`). Avoid >294f at 864×480 and avoid consecutive high-frame runs; always restart the server cleanly (`scripts/start_h3.sh`) and prefer 5 s (124f) I2V continuation segments for >15 s.
-- Note: `--fast-disk` + 8 GB swap + `XF_MEM_MAX=26G` are required on 30 GB RAM; `cond/` and `cond_i2v/` must not be deleted.
+## ドキュメント案内
 
-### B65 helper scripts
-All scripts live in `scripts/` (see [`scripts/README.md`](scripts/README.md)): `start_h3.sh`, `restart_local.sh`, `open_h3_comfyui.sh`, `gen_h3.sh`, `encode_cond.py`, `make_b65_workflows.py`, `verify_batch.py`, `make_verify_prompts.py`, `verify_long.py`, `make_long_workflows.py`, `encode_i2v_cond.py`, `run_pih3_i2v.py`, `run_pih3_i2v_cached.py`, `concat_long_clips.sh`; `bench/safe_stop_local.sh` remains under `bench/`.
+B65 の検証結果（日本語）:
 
-## Current status (2026-12-15) — read this first
+- [`docs/verification/PLAN_ja.md`](docs/verification/PLAN_ja.md) — セットアップ計画・環境・実測・GUI 手順
+- [`docs/verification/VERIFY_MATRIX_ja.md`](docs/verification/VERIFY_MATRIX_ja.md) — 16ケース検証マトリクス
+- [`docs/verification/DURATION_RESEARCH_ja.md`](docs/verification/DURATION_RESEARCH_ja.md) — 15秒上限の調査・フレームグリッド
+- [`docs/verification/LONG_DURATION_PLAN_ja.md`](docs/verification/LONG_DURATION_PLAN_ja.md) / [`LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) — 長尺・I2V 継続
+- [`docs/verification/EXPRESSIVENESS_PLAN_ja.md`](docs/verification/EXPRESSIVENESS_PLAN_ja.md) / [`EXPRESSIVENESS_RESEARCH_ja.md`](docs/verification/EXPRESSIVENESS_RESEARCH_ja.md) / [`EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/EXPRESSIVENESS_RESULTS_ja.md) — 表現の幅 Stage 0–2
+- [`docs/verification/LORA_MATRIX_ja.md`](docs/verification/LORA_MATRIX_ja.md) — LoRA 別検証マトリクス
+- [`docs/verification/ANIME_ACTING_PLAN_ja.md`](docs/verification/ANIME_ACTING_PLAN_ja.md) / [`ANIME_ACTING_RESULTS_ja.md`](docs/verification/ANIME_ACTING_RESULTS_ja.md) — アニメ演技（Phase 0–2 完了、Phase 3–5 保留）
+- [`docs/verification/MULTI_CHARACTER_PLAN_ja.md`](docs/verification/MULTI_CHARACTER_PLAN_ja.md) / [`MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/MULTI_CHARACTER_RESULTS_ja.md) — 複数人シーン（Phase 0–5 完了）
 
-The 38.0 s figures above are from the earlier stack. The current production stack (FAT attention + fused INT8 ESIMD GEMMs + fused F1/HQ2 prologues/epilogues) runs the **same model** at **20.60 s** (card0, 200 W) and **~24.5 s** (card1, 120 W power-limited); the goal (single B60 faster than an RTX 3090's 14.6 s, quality gate v2 unchanged) is **not reached**. Details: `docs/PARETO_1214.md`, `docs/DEPTH_1214.md`, `docs/GPU_RESETS.md`.
+その他: [`docs/README.md`](docs/README.md)、[`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md)、[`scripts/README.md`](scripts/README.md)、[`workflows/README.md`](workflows/README.md)、`/home/kage/ComfyUI/RUNBOOK.md`。
 
-**Quality samples** (seed 6, 864x480, 5 s, with audio; `samples/quality_seed6/`): dense reference, the numerical floor (dense with the custom GEMM off: only rounding-level differences, yet LPIPS 0.154 / 23.3 dB mean over 8 seeds because the 2-step sampler amplifies them) and the current best lossless stack (EL2, gate v2 PASS: LPIPS-floor +0.0138, SE 0.012, n=8).
+## 上流 B60 について（来歴保存）
 
-| dense reference | numerical floor | EL2 (current best stack) |
-|---|---|---|
-| [`dense_reference_seed6.mp4`](samples/quality_seed6/dense_reference_seed6.mp4) | [`dense_xgoff_numerical_floor_seed6.mp4`](samples/quality_seed6/dense_xgoff_numerical_floor_seed6.mp4) | [`EL2_current_best_stack_seed6.mp4`](samples/quality_seed6/EL2_current_best_stack_seed6.mp4) |
+このフォークには、上流 `shi3z/xePiflowH3`（Arc Pro B60 向け）のコード・最適化研究・サンプルが引き継がれています。**B60 の性能値・最適化の詳細は B65 の成果ではない**ため、README から分離して [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) にまとめています。B60 の実測（初期 38.0 s、後期 20.60 s など）、プロファイル、うまくいかなかった実験、B60 再現手順は同文書を参照してください。
 
-**Depth-direction research (step 1 only; latent screening, gate v2 not yet run for these):** the single-stream DiT packs `[text 92 | audio 414 | video 14985]` rows through shared weights. Skipping whole blocks in step 1 is cheap for the video latent up to ~10 blocks, but skipping the *audio rows* too collapses audio (block 17: 0.12 -> 0.60 relL2). Skipping only the video rows (text/audio rows and video K/V still computed) keeps both modalities near the floor for 10-15 blocks (video 0.18-0.24, audio 0.12-0.15 vs floor 0.22 / 0.064). Estimated saving ~0.17-0.18 s per block (200 W basis, not measured; the skip is currently an exact emulation, no time is saved yet). See `docs/DEPTH_1214.md`.
+- `samples/` の比較動画・品質サンプルは上流 B60 のものです。
+- `bench/`、`xfa/`、`custom_nodes/` の最適化コード、`docs/` 直下の `PARETO_1214.md` 等は上流 B60 由来の調査資産です。
+- 上流リポジトリ `shi3z/xePiflowH3` は読み取り専用（直接編集・コミットしない）。
 
-## What was done
-
-1. **Port.** ComfyUI 0.47 + ComfyUI-piFlow run on XPU unmodified. Pipeline: `pi_h3_1_5_2step_dwd_adapter_int8_convrot` on the
-   `minimax_h3_fl2va_pruned_int8_convrot` DiT, Qwen3-VL-32B int8_convrot text encoder, `pi-Flow Scheduler` (`max_raw_t=1.0`,
-   `final_step_size_scale=0.5`), `euler`, DWD decode (no video-VAE decoder), `MiniMaxH3SigmaShift` 12/3.
-   `scripts/run_pih3.py` builds the API graph (equivalent to `pi-H3-1_5-DWD.json`, minus the CUDA-only sparse-attention node).
-2. **Native int8 on XPU** (`custom_nodes/xpu_int8.py`). ComfyUI hard-disables int8 compute on Intel XPU, so the int8_convrot weights were
-   dequantized to bf16 and run through bf16 GEMM. `torch._int_mm` on the B60 reaches ~150-177 TOPS vs ~96 TFLOPS for bf16 matmul
-   (measured, 15488x5120x5120), so enabling it matters. But comfy-kitchen's eager int8 path is *slower* than bf16 end to end
-   (54 s vs 50 s) because per-row activation quantization and output scaling are many elementwise passes.
-3. **Fused int8 linear** (`custom_nodes/int8fast.py`, hooked in by `xpu_int8.py`). ConvRot Hadamard rotation (batched matmul) →
-   one Triton kernel for per-row abs-max + quantize → `torch._int_mm` on the *transposed view* of the weight (no copy) →
-   one Triton epilogue (int32 × row-scale × channel-scale + bias → bf16), chunked along M so the int32 accumulator is capped (768 MB).
-   Per layer, at the real model shapes (M=15488, `bench/bench_lin.py`): 1.3-1.9x faster than bf16 matmul and ~2x faster than the eager int8 path.
-   Accuracy vs an fp32 reference: 0.93% relative error (stock eager int8: 0.98%).
-
-End to end this takes sampling from ~23.5 s/step to ~17.2 s/step at 864x480.
-
-## Profile (864x480, device time, 2 steps)
-
-| | stock (bf16 emulated int8) | this repo |
-|---|---|---|
-| GEMM | 19.5 s (39%) | `_int_mm` 10.5 s (30%) + quant/epilogue ~2.3 s |
-| attention (oneDNN `micro_sdpa`) | 15.9 s | 14.8 s (42%) |
-| casts / cat / elementwise / norms | ~9 s | ~7 s |
-| total device time | 49.7 s | 35.2 s |
-
-Measured peaks on this card: int8 `_int_mm` ~150-177 TOPS, bf16 matmul ~96 TFLOPS, oneDNN SDPA ~53 TFLOPS (bf16, head_dim 128).
-
-## Why not faster (and why the RTX 3090 is out of reach here)
-
-* int8 GEMM alone is ~10.5 s of the ~35 s of device time, already close to what this card delivers (measured 150-177 TOPS; vendor peak is roughly
-  197 TOPS for the B60 vs ~284 TOPS int8 for an RTX 3090 — approximate spec-sheet figures, not measured here).
-  The GEMM alone is ~70% of the 3090's *total* published time (14.6 s), which would leave ~4 s for attention (14.8 s dense today) and everything else.
-* Attention is dense: ComfyUI's Sol-Attn / Spark-Attn need CUDA kernels and fall back to dense on XPU.
-* 1344x768: the 20 GB DiT plus activations do not fit in 24 GB, about 5 GB of weights are offloaded over PCIe Gen3 x8 every step.
-
-## Experiments that did not pay off
-
-* `--enable-triton-backend` of comfy-kitchen alone: no gain (54 s).
-* Eager native int8 alone: slower (54 s).
-* Caching transposed int8 weights: doubled weight memory, offload thrash, 2x slower. (Fixed by `_int_mm(q, w.t())`, which accepts the view.)
-* Hand-written Triton flash-attention with plain pointers: ≤18 TFLOPS vs 53 for oneDNN. (`bench/fa_triton.py`, not used.)
-* **Experimental sparse attention** (`custom_nodes/sparse_attn.py`, `sparse_xpu.py`, **off by default**): Sol-Attn-style adaptive block-sparse
-  attention (per head/query block top-k key blocks by pooled q·k, one batched oneDNN SDPA after a contiguous `index_select` gather;
-  the optional summary term for unselected blocks rides in a 128→192 extra head-dim channel, verified against an explicit reference: cos 1.0000).
-  - Kernel-level: attention 130 ms → ~34 ms per call at kk=3 (20% of keys) in isolation.
-  - End to end, sparse in **both** steps: ~14.1 s/step (32 s wall at 864x480) but video quality collapses (PSNR 16-17 dB vs dense; composition changes,
-    on-screen text breaks). The summary term did not fix it (16.6 dB) and was slower.
-  - Sparse in the **second step only** keeps quality (PSNR 23.6 dB for kk=3 and 24.3 dB for kk=6 with dense first/last blocks, vs 23-26 dB for
-    dense-vs-dense reruns), but its wall-clock gain was **not cleanly measured** (the server's allocator degraded after many shape changes and a
-    clean re-run was lost to a crash). Expected gain is a few seconds. Treat as unvalidated, n=1 per config.
-
-## Reproduce
-
-```bash
-# hardware: Intel Arc Pro B60 (or other Battlemage), Level Zero driver, Linux; ~70 GB disk; git, uv, hf CLI
-XEPI_ROOT=/data/xepiflow ./scripts/setup.sh            # ComfyUI 237920dcc, ComfyUI-piFlow f259c78, torch 2.15.0+xpu, triton 3.9.0, weights
-XPU_INT8=1 ./scripts/restart.sh                         # optimized (omit XPU_INT8 for the stock path); GPU index via ONEAPI_DEVICE_SELECTOR (default level_zero:1)
-$XEPI_ROOT/.venv/bin/python scripts/run_pih3.py demo 864 480 124 1     # NAME W H FRAMES SEED; FRAMES = 17k+5 (124 = 5 s at 24 fps)
-```
-
-* Use a new seed per run when timing (ComfyUI returns an identical graph from cache in ~2 s). `SALT=<n>` perturbs the graph without changing results materially.
-* `SPARSE_ATTN=1 XPU_INT8=1 ./scripts/restart.sh` plus a `sparse.cfg` JSON in `$XEPI_ROOT` enables the experimental sparse path (see `custom_nodes/sparse_xpu.py`).
-* `PROF=1` (`prof_patch.py`) dumps a torch.profiler table of the second sampling run to `$XEPI_ROOT/prof.txt`.
-* Micro-benchmarks and checks: `bench/` (`bench_lin.py` per-layer linear, `chk.py` accuracy, `bench_sdpa.py`, `bench_sparse.py`, `test_sparse.py`, ...).
-* `scripts/qual.py REF.mp4 TEST.mp4` prints PSNR of two same-seed videos; `scripts/plot_compare.py` draws the chart.
-
-## Environment of the measurements
-
-Intel Arc Pro B60 24 GB (one of two in the box, used alone), PCIe 3.0 x8 link, i7-8700, 60 GB RAM, Ubuntu (kernel 7.0), Level Zero 1.34,
-PyTorch 2.15.0+xpu, Triton 3.9.0, Python 3.12. Wall time = request to finished mp4 via the ComfyUI API, models resident, prompt encoding cached.
-Sample sizes are small (n=1 to 5); no confidence intervals.
-
-## Licenses
+## ライセンス
 
 Weights are **not** included. MiniMax H3 is under the MiniMax H3 Community License; the pi-H3 adapters are derivatives of it
-(see [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3)). The sample videos were generated with those weights and are subject to the same terms.
+(see [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3)). Sample videos were generated with those weights and are subject to the same terms.
 ComfyUI (GPL-3.0) and ComfyUI-piFlow keep their own licenses. No license has been chosen yet for the code in this repository.
