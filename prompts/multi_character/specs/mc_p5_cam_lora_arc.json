@@ -1,0 +1,14 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p5_cam_lora_arc.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_sketch.png",
+  "anime/characters/c03_woman_neutral.png",
+  "anime/characters/c04_man_neutral.png"
+ ],
+ "name": "mc_p5_cam_lora_arc",
+ "guides": []
+}

@@ -1898,5 +1898,327 @@
    "anime/characters/c09_robot_neutral.png",
    "anime/characters/c10_dragon_neutral.png"
   ]
+ },
+ {
+  "id": "mc_p5_guide_p01",
+  "phase": "p5",
+  "group": "P5A",
+  "name": "guide_p01",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_guide_p01.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_guide_p01",
+  "mode": "standard",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_guide_p01.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c01_girl_neutral.png",
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "guides": [
+   {
+    "image": "anime/characters/c01_girl_neutral.png",
+    "frame_idx": 0
+   },
+   {
+    "image": "anime/characters/c02_boy_neutral.png",
+    "frame_idx": 60
+   }
+  ]
+ },
+ {
+  "id": "mc_p5_guide_p02",
+  "phase": "p5",
+  "group": "P5A",
+  "name": "guide_p02",
+  "chars": [
+   "c03_woman",
+   "c04_man"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_guide_p02.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_guide_p02",
+  "mode": "standard",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_guide_p02.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c03_woman_neutral.png",
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "guides": [
+   {
+    "image": "anime/characters/c03_woman_neutral.png",
+    "frame_idx": 0
+   },
+   {
+    "image": "anime/characters/c04_man_neutral.png",
+    "frame_idx": 60
+   }
+  ]
+ },
+ {
+  "id": "mc_p5_cn_pose",
+  "phase": "p5",
+  "group": "P5B",
+  "name": "cn_pose",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_pair.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cn_pair",
+  "mode": "controlnet",
+  "lora": null,
+  "lora_strength": null,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cn_pair.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c01_girl_neutral.png",
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "strength": 1.0,
+  "control_file": "multichar/cn_pose_2p_864.mp4"
+ },
+ {
+  "id": "mc_p5_cn_canny",
+  "phase": "p5",
+  "group": "P5B",
+  "name": "cn_canny",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_pair.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cn_pair",
+  "mode": "controlnet",
+  "lora": null,
+  "lora_strength": null,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cn_pair.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c01_girl_neutral.png",
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "strength": 1.0,
+  "control_file": "multichar/cn_canny_2p_v2_864.mp4"
+ },
+ {
+  "id": "mc_p5_cn_depth",
+  "phase": "p5",
+  "group": "P5B",
+  "name": "cn_depth",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_pair.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cn_pair",
+  "mode": "controlnet",
+  "lora": null,
+  "lora_strength": null,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cn_pair.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c01_girl_neutral.png",
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "strength": 1.0,
+  "control_file": "multichar/cn_depth_2p_v2_864.mp4"
+ },
+ {
+  "id": "mc_p5_cn_inpaint",
+  "phase": "p5",
+  "group": "P5B",
+  "name": "cn_inpaint",
+  "chars": [
+   "c01_girl",
+   "c09_robot"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_inpaint.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cn_inpaint",
+  "mode": "controlnet",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cn_inpaint.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png"
+  ],
+  "strength": 1.0,
+  "control_file": "multichar/inpaint_mask_2p_864.mp4",
+  "mask_file": "multichar/inpaint_mask_2p_864.mp4",
+  "source_file": "multichar/inpaint_source_2p_864.mp4"
+ },
+ {
+  "id": "mc_p5_fl2va_close",
+  "phase": "p5",
+  "group": "P5C",
+  "name": "fl2va_close",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_fl2va_close.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 2,
+  "cond_type": "frame",
+  "cond_name": "mc_p5_fl2va_close",
+  "mode": "pih3",
+  "lora": "minimax_h3_looping_sketch_anime_v1.safetensors",
+  "lora_strength": 1.0,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": {
+   "first": "multichar/fl2_2p_first.png",
+   "last": "multichar/fl2_2p_last.png"
+  }
+ },
+ {
+  "id": "mc_p5_fl2va_part",
+  "phase": "p5",
+  "group": "P5C",
+  "name": "fl2va_part",
+  "chars": [
+   "c01_girl",
+   "c02_boy"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_fl2va_part.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 2,
+  "cond_type": "frame",
+  "cond_name": "mc_p5_fl2va_part",
+  "mode": "pih3",
+  "lora": "minimax_h3_looping_sketch_anime_v1.safetensors",
+  "lora_strength": 1.0,
+  "lora2": null,
+  "lora2_strength": null,
+  "frame_inputs": {
+   "first": "multichar/fl2_2p_last.png",
+   "last": "multichar/fl2_2p_first.png"
+  }
+ },
+ {
+  "id": "mc_p5_cam_lora_arc",
+  "phase": "p5",
+  "group": "P5D",
+  "name": "cam_lora_arc",
+  "chars": [
+   "c03_woman",
+   "c04_man"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cam_lora_arc.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cam_lora_arc",
+  "mode": "standard",
+  "lora": "camera_motion_h3_lora_v1_3000_pruned.safetensors",
+  "lora_strength": 0.8,
+  "lora2": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora2_strength": 1.0,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cam_lora_arc.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c03_woman_neutral.png",
+   "anime/characters/c04_man_neutral.png"
+  ]
+ },
+ {
+  "id": "mc_p5_cam_lora_pan",
+  "phase": "p5",
+  "group": "P5D",
+  "name": "cam_lora_pan",
+  "chars": [
+   "c05_oldwoman",
+   "c06_oldman"
+  ],
+  "prompt_file": "prompts/multi_character/prompts/mc_p5_cam_lora_pan.txt",
+  "width": 864,
+  "height": 480,
+  "frames": 124,
+  "seed": 42,
+  "steps": 4,
+  "cond_type": "r2v",
+  "cond_name": "mc_p5_cam_lora_pan",
+  "mode": "standard",
+  "lora": "camera_motion_h3_lora_v1_3000_pruned.safetensors",
+  "lora_strength": 0.8,
+  "lora2": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora2_strength": 1.0,
+  "frame_inputs": null,
+  "spec_file": "prompts/multi_character/specs/mc_p5_cam_lora_pan.json",
+  "images": [
+   "anime/styles/style_ref_sketch.png",
+   "anime/characters/c05_oldwoman_neutral.png",
+   "anime/characters/c06_oldman_neutral.png"
+  ]
  }
 ]

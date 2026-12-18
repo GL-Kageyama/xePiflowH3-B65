@@ -1,0 +1,23 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p5_guide_p02.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_sketch.png",
+  "anime/characters/c03_woman_neutral.png",
+  "anime/characters/c04_man_neutral.png"
+ ],
+ "name": "mc_p5_guide_p02",
+ "guides": [
+  {
+   "image": "anime/characters/c03_woman_neutral.png",
+   "frame_idx": 0
+  },
+  {
+   "image": "anime/characters/c04_man_neutral.png",
+   "frame_idx": 60
+  }
+ ]
+}

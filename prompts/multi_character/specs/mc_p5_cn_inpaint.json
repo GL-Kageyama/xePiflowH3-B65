@@ -1,0 +1,14 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_inpaint.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_sketch.png",
+  "anime/characters/c01_girl_neutral.png",
+  "anime/characters/c09_robot_neutral.png"
+ ],
+ "name": "mc_p5_cn_inpaint",
+ "guides": []
+}

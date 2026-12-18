@@ -472,6 +472,102 @@ def build_p4(all_chars):
     return cases
 
 
+def build_p5(all_chars):
+    chars = {c["id"]: c for c in all_chars}
+    cases = []
+    # P5A: AddGuide (2 cases)
+    guides = [
+        ("mc_p5_guide_p01", ["c01_girl", "c02_boy"],
+         "<Subject 2> raises his hand high and <Subject 1> smiles brightly, raising her hand to meet his in a high-five.",
+         "A soft room tone with a light hand clap and children's cheerful voices."),
+        ("mc_p5_guide_p02", ["c03_woman", "c04_man"],
+         "<Subject 1> speaks calmly while <Subject 2> listens and leans in slightly with a nod.",
+         "A quiet room tone with soft voices and light footsteps."),
+    ]
+    for cid, cids, body, sound in guides:
+        action = f"Medium two-shot of <Subject 1> and <Subject 2> in a simple room. {body} The camera holds a steady medium two-shot with no cuts."
+        prompt = build_multi_r2v_prompt(chars, cids, action, sound, use_style_ref=True)
+        cases.append(write_case(cid, "p5", "P5A", cid.replace("mc_p5_", ""), cids, prompt, {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [STYLE_REF, char_ref(cids[0]), char_ref(cids[1])],
+            "guides": [{"image": char_ref(cids[0]), "frame_idx": 0}, {"image": char_ref(cids[1]), "frame_idx": 60}],
+            "lora": TURBO, "lora_strength": 1.0, "lora2": None, "lora2_strength": None,
+        }))
+    # P5B: ControlNet pair (shared cond) + inpaint
+    cids2 = ["c01_girl", "c02_boy"]
+    sound2 = "A soft room tone with a light hand clap and children's cheerful voices."
+    cn_act = ("Medium two-shot of <Subject 1> and <Subject 2> in a simple room. "
+              "<Subject 2> raises his hand high and <Subject 1> smiles brightly, raising her hand to meet his in a high-five. "
+              "The camera holds a steady medium two-shot with no cuts.")
+    cn_prompt = build_multi_r2v_prompt(chars, cids2, cn_act, sound2, use_style_ref=True)
+    cn_common = {
+        "mode": "controlnet", "cond_type": "r2v", "steps": 4, "cond_name": "mc_p5_cn_pair",
+        "prompt_file": "prompts/multi_character/prompts/mc_p5_cn_pair.txt",
+        "spec_file": "prompts/multi_character/specs/mc_p5_cn_pair.json",
+        "images": [STYLE_REF, char_ref("c01_girl"), char_ref("c02_boy")],
+        "lora": None, "lora_strength": None, "lora2": None, "lora2_strength": None, "strength": 1.0,
+    }
+    for suffix, ctl in (("pose", "multichar/cn_pose_2p_864.mp4"), ("canny", "multichar/cn_canny_2p_v2_864.mp4"), ("depth", "multichar/cn_depth_2p_v2_864.mp4")):
+        cases.append(write_case(f"mc_p5_cn_{suffix}", "p5", "P5B", f"cn_{suffix}", cids2, cn_prompt,
+                                dict(cn_common, control_file=ctl)))
+    cids_inp = ["c01_girl", "c09_robot"]
+    sound_inp = "A soft room tone with a light hand clap and soft electronic beeps."
+    tpl = open(os.path.join(BASE, "styles", "st_sketch_multi_r2v.txt"), encoding="utf-8").read()
+    inp_action = ("Two-shot in a simple room. On the left <Subject 1> the girl in a yellow dress smiles and raises her hand; "
+                  "on the right <Subject 2> the small white robot raises its hand to meet hers in a high-five. "
+                  "Keep the left side, the girl and the background unchanged; replace the right side with the robot. "
+                  "The camera holds a steady medium two-shot with no cuts.")
+    inp_prompt = (tpl
+                  .replace("{subject_defs}",
+                           "<Picture 1> is the style reference only: a rough hand-drawn 2D anime sketch illustration with loose textured outlines, flat minimal colors and white outline accents. Do not copy its subject or scene.\n"
+                           f"<Subject 1> is {char_desc(chars, 'c01_girl')}.\n<Subject 2> is {char_desc(chars, 'c09_robot')}.")
+                  .replace("{summary}", "[style reference + new content] Render <Subject 1> and <Subject 2> in the exact visual style of <Picture 1>, using <Picture 1> only for style and not its subject.")
+                  .replace("{retention}", "<Picture 1>: reference - style only (rough lines, white outline, flat minimal colors); its subject is not copied.\n<Subject 1>: new - appears in the scene with the described appearance.\n<Subject 2>: new - appears in the scene with the described appearance.")
+                  .replace("{action}", inp_action).replace("{soundscape}", sound_inp).replace("{music}", "A gentle sketchy background melody."))
+    cases.append(write_case("mc_p5_cn_inpaint", "p5", "P5B", "cn_inpaint", cids_inp, inp_prompt, {
+        "mode": "controlnet", "cond_type": "r2v", "steps": 4, "cond_name": "mc_p5_cn_inpaint",
+        "spec_file": "prompts/multi_character/specs/mc_p5_cn_inpaint.json",
+        "images": [STYLE_REF],
+        "lora": TURBO, "lora_strength": 1.0, "lora2": None, "lora2_strength": None, "strength": 1.0,
+        "control_file": "multichar/inpaint_mask_2p_864.mp4",
+        "mask_file": "multichar/inpaint_mask_2p_864.mp4",
+        "source_file": "multichar/inpaint_source_2p_864.mp4",
+    }))
+    # P5C: FL2VA first/last (2 cases)
+    fl_cases = [
+        ("mc_p5_fl2va_close", ["c01_girl", "c02_boy"], "multichar/fl2_2p_first.png", "multichar/fl2_2p_last.png",
+         "Wide two-shot of a cheerful girl in a yellow dress and a boy in a blue t-shirt in a simple room. They start standing apart facing each other, then smile, step closer and share a high-five."),
+        ("mc_p5_fl2va_part", ["c01_girl", "c02_boy"], "multichar/fl2_2p_last.png", "multichar/fl2_2p_first.png",
+         "Wide two-shot of a cheerful girl in a yellow dress and a boy in a blue t-shirt in a simple room. They start high-fiving, then lower their hands, smile and step apart facing each other."),
+    ]
+    for cid, cids, first, last, body in fl_cases:
+        prompt = build_pi_prompt(chars, cids, body, sound2)
+        cases.append(write_case(cid, "p5", "P5C", cid.replace("mc_p5_", ""), cids, prompt, {
+            "cond_type": "frame", "cond_name": cid,
+            "frame_inputs": {"first": first, "last": last},
+        }))
+    # P5D: Camera Motion LoRA 2 cases (R2V style ref + camera LoRA + Turbo4step)
+    cam_lora = "camera_motion_h3_lora_v1_3000_pruned.safetensors"
+    cams = [
+        ("mc_p5_cam_lora_arc", ["c03_woman", "c04_man"],
+         "Medium two-shot of <Subject 1> and <Subject 2> in a simple room. They stand facing each other and talk. The camera slowly arcs around the pair.",
+         "A quiet room tone with soft voices."),
+        ("mc_p5_cam_lora_pan", ["c05_oldwoman", "c06_oldman"],
+         "Medium two-shot of <Subject 1> and <Subject 2> in a simple room. <Subject 2> speaks first on the left, then the camera slowly pans from him to <Subject 1> on the right as she replies with a smile.",
+         "A soft room tone with quiet voices."),
+    ]
+    for cid, cids, action, sound in cams:
+        prompt = build_multi_r2v_prompt(chars, cids, action, sound, use_style_ref=True)
+        cases.append(write_case(cid, "p5", "P5D", cid.replace("mc_p5_", ""), cids, prompt, {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [STYLE_REF, char_ref(cids[0]), char_ref(cids[1])],
+            "lora": cam_lora, "lora_strength": 0.8, "lora2": TURBO, "lora2_strength": 1.0,
+        }))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p0")
@@ -488,6 +584,8 @@ def main():
         cases += build_p3(all_chars)
     if args.phase in ("p4", "all"):
         cases += build_p4(all_chars)
+    if args.phase in ("p5", "all"):
+        cases += build_p5(all_chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

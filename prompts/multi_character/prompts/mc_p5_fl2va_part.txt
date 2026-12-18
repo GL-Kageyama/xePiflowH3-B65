@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Wide two-shot of a cheerful girl in a yellow dress and a boy in a blue t-shirt in a simple room. They start high-fiving, then lower their hands, smile and step apart facing each other.
+
+overall_soundscape: A soft room tone with a light hand clap and children's cheerful voices.
+
+non_diegetic_music: A gentle sketchy background melody.

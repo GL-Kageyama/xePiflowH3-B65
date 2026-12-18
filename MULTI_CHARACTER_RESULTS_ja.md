@@ -11,7 +11,7 @@
 | 2 | 2人アクション・相互作用（M0 8＋M1b 4＋カメラ2） | 14 | **14/14成功** | 14本生成・ミラー済み |
 | 3 | 3人拡張（6グループ×M0/M1b） | 12 | **12/12成功** | 12本生成・ミラー済み |
 | 4 | 5人最大（2グループ×M0/M1b＋隊形2） | 6 | **6/6成功** | 6本生成・ミラー済み |
-| 5 | 拡張ノード・カメラ | 10 | 未実施 | — |
+| 5 | 拡張ノード・カメラ（AddGuide2/CN4/FL2VA2/Camera2） | 10 | **10/10成功** | 10本生成・ミラー済み |
 
 ## Phase 0: 準備・方式互換性テスト（12/12成功）
 
@@ -219,3 +219,37 @@
 | mc_p4_t02_m1 | P4A | c06_oldman,c07_cat,c08_dog,c09_robot,c10_dragon | 142.3s | 101.19s | 9.85 | -39.7 | 2161489 | `h3_multichar_mc_p4_t02_m1.json` |
 - P4A: n=4, wall_avg=145.1s, diff_avg=5.58
 - P4B: n=2, wall_avg=256.0s, diff_avg=14.20
+
+## Phase 5: 拡張ノード・カメラ（10/10成功）
+
+- 内訳: P5A AddGuide 2（P01/P02でframe0/60ガイド）、P5B ControlNet 4（Pose/Canny v2/Depth v2/Inpaint）、P5C FL2VA first/last 2（近づいてハイタッチ/離れる逆方向）、P5D Camera Motion LoRA 2（arc/pan、camera_motion 0.8＋Turbo4step＋style参照）。
+- 全10本 `status=success`、864×480 / 124f / 音声あり。
+- 検品用シート: `verify_multi_character/eval/inspect_p5.jpg`（10本、`_small.jpg` も生成）。
+- 所見（数値・シート確認）:
+  - AddGuide: p01 diff15.48、p02 diff15.53。フレーム指定ガイドで動き・配置制御が成立。
+  - ControlNet: Pose wall443.7s/diff1.25、Canny wall338.2s/diff0.60、Depth wall189.3s/diff2.56。静的制御のため動きは小さいが2人制御として成立。
+  - **Inpaint**: 初回・2回目は参照画像3枚＋source/mask/control動画＋Turbo LoRAの同時使用で `DEVICE_LOST` が再現したため、**Inpaint用condをスタイル参照1枚のみに軽量化**して再実行し成功（wall498.1s、denoise197.59s、diff4.19、1.52MB）。失敗時はMP4未生成のため削除対象なし。
+  - FL2VA: close wall273.6s/diff4.35、part wall47.3s/diff3.70。端点の向き・逆行補間とも成功。
+  - Camera LoRA: arc wall367.8s/diff12.77、pan wall129.3s/diff12.03。プロンプトのみのカメラよりLoRA併用でも意図した移動を確認。
+- ワークフロー化: 10本すべて `workflows/06_multi_character/control_camera/` に生成・実環境ミラー済み
+  - pi-H3系（FL2VA）: `piH3_1_5_DWD_B65_multichar_mc_p5_fl2va_*.json`
+  - R2V/ControlNet系: `h3_multichar_mc_p5_*.json`
+- 全ワークフロー **279 JSON**（既存269＋Phase5 10）。複数人検証WFは合計 **78本**（Phase0 12＋1 24＋2 14＋3 12＋4 6＋5 10）。
+
+### Phase 5 全10本の実測テーブル
+| ID | group | chars | wall | denoise | diff | audio mean | size | workflow |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| mc_p5_cam_lora_arc | P5D | c03_woman,c04_man | 367.8s | 92.31s | 12.77 | -20.3 | 2045193 | `h3_multichar_mc_p5_cam_lora_arc.json` |
+| mc_p5_cam_lora_pan | P5D | c05_oldwoman,c06_oldman | 129.3s | 87.44s | 12.03 | -20.8 | 1858830 | `h3_multichar_mc_p5_cam_lora_pan.json` |
+| mc_p5_cn_canny | P5B | c01_girl,c02_boy | 338.2s | 165.29s | 0.6 | -30.8 | 886666 | `h3_multichar_mc_p5_cn_canny.json` |
+| mc_p5_cn_depth | P5B | c01_girl,c02_boy | 189.3s | 146.04s | 2.56 | -34.2 | 1627979 | `h3_multichar_mc_p5_cn_depth.json` |
+| mc_p5_cn_inpaint | P5B | c01_girl,c09_robot | 498.1s | 197.59s | 4.19 | -36.6 | 1522185 | `h3_multichar_mc_p5_cn_inpaint.json` |
+| mc_p5_cn_pose | P5B | c01_girl,c02_boy | 443.7s | 169.35s | 1.25 | -31.4 | 1392383 | `h3_multichar_mc_p5_cn_pose.json` |
+| mc_p5_fl2va_close | P5C | c01_girl,c02_boy | 273.6s | 50.82s | 4.35 | -24.6 | 1202001 | `piH3_1_5_DWD_B65_multichar_mc_p5_fl2va_close.json` |
+| mc_p5_fl2va_part | P5C | c01_girl,c02_boy | 47.3s | 43.56s | 3.7 | -27.4 | 1244668 | `piH3_1_5_DWD_B65_multichar_mc_p5_fl2va_part.json` |
+| mc_p5_guide_p01 | P5A | c01_girl,c02_boy | 227.7s | 92.88s | 15.48 | -37.7 | 2496455 | `h3_multichar_mc_p5_guide_p01.json` |
+| mc_p5_guide_p02 | P5A | c03_woman,c04_man | 135.3s | 92.77s | 15.53 | -27.4 | 2578815 | `h3_multichar_mc_p5_guide_p02.json` |
+- P5A: n=2, wall_avg=181.5s, diff_avg=15.50
+- P5B: n=4, wall_avg=367.3s, diff_avg=2.15
+- P5C: n=2, wall_avg=160.5s, diff_avg=4.03
+- P5D: n=2, wall_avg=248.6s, diff_avg=12.40

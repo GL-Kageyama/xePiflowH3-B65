@@ -1,0 +1,25 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the style reference only: a rough hand-drawn 2D anime sketch illustration with loose textured outlines, flat minimal colors and white outline accents. Do not copy its subject or scene.
+<Picture 2> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 3> is the character reference for <Subject 2>: a character design sheet with the same appearance, outfit, color palette and species.
+<Subject 1> is a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt.
+<Subject 2> is a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane.
+
+summary:
+[style reference + character references + new content] Render all subjects in the exact visual style of <Picture 1>, using <Picture 1> only for style and the character reference pictures only for the identity and outfit of each subject.
+
+retention_analysis:
+<Picture 1>: reference - style only (rough lines, white outline, flat minimal colors); its subject is not copied.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 1>.
+<Picture 3>: reference - identity, outfit and color palette of <Subject 2>.
+<Subject 1>: new - appears in the scene with the referenced identity.
+<Subject 2>: new - appears in the scene with the referenced identity.
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] Medium two-shot of <Subject 1> and <Subject 2> in a simple room. <Subject 2> speaks first on the left, then the camera slowly pans from him to <Subject 1> on the right as she replies with a smile.
+
+overall_soundscape: A soft room tone with quiet voices.
+
+non_diegetic_music: A gentle sketchy background melody.
