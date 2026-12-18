@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt and a calm elderly man in his seventies with white hair, a white beard, traditional Japanese clothes and a wooden cane in a simple room. The old man supports the old woman with one hand as they take slow steps together in a simple room, both smiling gently. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with slow footsteps and quiet breaths.
+
+non_diegetic_music: A gentle sketchy background melody.

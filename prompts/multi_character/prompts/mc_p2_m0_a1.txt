@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon and a cheerful 10-to-12-year-old boy with short black hair, a blue t-shirt, beige shorts and sneakers in a simple room. They stand facing each other in a simple room. The boy raises his hand high and the girl smiles brightly, raising her hand to meet his in a high-five. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with a light hand clap and children's cheerful voices.
+
+non_diegetic_music: A gentle sketchy background melody.

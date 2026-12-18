@@ -1,0 +1,13 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p2_m1_a8.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c07_cat_neutral.png",
+  "anime/characters/c08_dog_neutral.png"
+ ],
+ "name": "mc_p2_m1_a8",
+ "guides": []
+}

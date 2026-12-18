@@ -8,7 +8,7 @@
 |---|---|---:|---|---|
 | 0 | 方式互換性・基盤テスト（M0〜M4、2/3/5人、AddGuide/CN/FL2VA） | 12 | **12/12成功** | 12本生成・ミラー済み |
 | 1 | 2人会話・関係性（12ペアM0＋8ペアM1b＋カメラ4） | 24 | **24/24成功** | 24本生成・ミラー済み |
-| 2 | 2人アクション・相互作用 | 14 | 未実施 | — |
+| 2 | 2人アクション・相互作用（M0 8＋M1b 4＋カメラ2） | 14 | **14/14成功** | 14本生成・ミラー済み |
 | 3 | 3人拡張 | 12 | 未実施 | — |
 | 4 | 5人最大 | 6 | 未実施 | — |
 | 5 | 拡張ノード・カメラ | 10 | 未実施 | — |
@@ -125,3 +125,38 @@
 - P1A: n=12, wall_avg=59.4s, diff_avg=2.11
 - P1B: n=8, wall_avg=123.0s, diff_avg=5.56
 - P1C: n=4, wall_avg=180.8s, diff_avg=8.98
+
+## Phase 2: 2人アクション・相互作用（14/14成功）
+
+- 内訳: P2A 8アクション×M0 prompt-only（a1ハイタッチ、a2並んで歩く、a3支え合い歩行、a4手をつなぐ/荷物、a5ボール投げと犬、a6空手パンチ/ブロック、a7ドラゴンの翼で庇う、a8猫と犬の追いかけ）；P2B 代表4アクション×M1b（a1,a5,a6,a8）；P2C カメラ2種×M1b（chase追従パン、arc回り込み）。
+- 全14本 `status=success`、864×480 / 124f / 音声あり。R2Vはクリーン再起動後に6本すべて成功（初回346.6s、以降122〜125s）。
+- 検品用シート: `verify_multi_character/eval/inspect_p2_A.jpg`（M0 8本）、`inspect_p2_B.jpg`（M1b 4＋カメラ2）。
+- 所見（数値・シート確認）:
+  - 8アクションすべて生成。a2並んで歩く(diff6.68)、a8猫犬の追いかけ(diff8.09)、a6パンチ/ブロック(diff4.03)、a7庇う動作(diff4.40)など動作量に応じた差。a5ボール投げはdiff2.12と控えめ。
+  - M1b 4アクションはすべて2人（または人＋動物）を維持。a6 diff11.98、a8 diff12.60、a5 diff2.88。
+  - カメラ: chase追従パン diff17.65、arc回り込み diff9.99でカメラ移動の効果を確認。明らかな人数欠落・融合・ゴーストは数値・シート上では確認されず、追加再実行は不要と判断（詳細な主観評価は継続課題）。
+- ワークフロー化: 14本すべて `workflows/06_multi_character/action/` に生成・実環境ミラー済み
+  - pi-H3系（P2A）: `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a*.json`
+  - R2V系（P2B/P2C）: `h3_multichar_mc_p2_m1_a*.json` / `h3_multichar_mc_p2_cam_*.json`
+- 全ワークフロー **251 JSON**（既存237＋Phase2 14）。
+
+### Phase 2 全14本の実測テーブル
+| ID | group | chars | wall | denoise | diff | audio mean | size | workflow |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| mc_p2_cam_arc | P2C | c02_boy,c09_robot | 346.6s | 86.14s | 9.99 | -37.0 | 2239610 | `h3_multichar_mc_p2_cam_arc.json` |
+| mc_p2_cam_chase | P2C | c01_girl,c02_boy | 124.3s | 81.49s | 17.65 | -31.0 | 2731918 | `h3_multichar_mc_p2_cam_chase.json` |
+| mc_p2_m0_a1 | P2A | c01_girl,c02_boy | 260.0s | 45.63s | 1.82 | -26.8 | 920682 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a1.json` |
+| mc_p2_m0_a2 | P2A | c03_woman,c04_man | 43.1s | 38.66s | 6.68 | -25.5 | 1599305 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a2.json` |
+| mc_p2_m0_a3 | P2A | c05_oldwoman,c06_oldman | 42.1s | 38.71s | 5.05 | -34.2 | 1579488 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a3.json` |
+| mc_p2_m0_a4 | P2A | c01_girl,c05_oldwoman | 43.1s | 39.13s | 3.73 | -31.6 | 1497539 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a4.json` |
+| mc_p2_m0_a5 | P2A | c04_man,c08_dog | 42.1s | 38.63s | 2.12 | -28.0 | 841442 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a5.json` |
+| mc_p2_m0_a6 | P2A | c02_boy,c09_robot | 42.1s | 38.73s | 4.03 | -26.1 | 1218664 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a6.json` |
+| mc_p2_m0_a7 | P2A | c01_girl,c10_dragon | 42.1s | 38.58s | 4.4 | -25.5 | 1488781 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a7.json` |
+| mc_p2_m0_a8 | P2A | c07_cat,c08_dog | 43.1s | 38.58s | 8.09 | -26.3 | 1740625 | `piH3_1_5_DWD_B65_multichar_mc_p2_m0_a8.json` |
+| mc_p2_m1_a1 | P2B | c01_girl,c02_boy | 123.2s | 82.09s | 6.1 | -31.0 | 1566229 | `h3_multichar_mc_p2_m1_a1.json` |
+| mc_p2_m1_a5 | P2B | c04_man,c08_dog | 122.3s | 81.47s | 2.88 | -38.1 | 1169766 | `h3_multichar_mc_p2_m1_a5.json` |
+| mc_p2_m1_a6 | P2B | c02_boy,c09_robot | 123.2s | 81.99s | 11.98 | -40.0 | 2390993 | `h3_multichar_mc_p2_m1_a6.json` |
+| mc_p2_m1_a8 | P2B | c07_cat,c08_dog | 122.3s | 81.21s | 12.6 | -33.5 | 1880921 | `h3_multichar_mc_p2_m1_a8.json` |
+- P2A: n=8, wall_avg=69.7s, diff_avg=4.49
+- P2B: n=4, wall_avg=122.8s, diff_avg=8.39
+- P2C: n=2, wall_avg=235.5s, diff_avg=13.82

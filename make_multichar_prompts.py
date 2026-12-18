@@ -272,6 +272,88 @@ def build_p1(all_chars):
     return cases
 
 
+P2_ACTIONS = [
+    ("a1", ["c01_girl", "c02_boy"],
+     "They stand facing each other in a simple room. The boy raises his hand high and the girl smiles brightly, raising her hand to meet his in a high-five.",
+     "<Subject 2> raises his hand high and <Subject 1> smiles brightly, raising her hand to meet his in a high-five.",
+     "A soft room tone with a light hand clap and children's cheerful voices.",
+     "The camera holds a steady medium two-shot with no cuts.", True),
+    ("a2", ["c03_woman", "c04_man"],
+     "They walk side by side across a simple room, matching their steps. They turn their heads toward each other and talk as they walk.",
+     "<Subject 1> and <Subject 2> walk side by side across a simple room, matching their steps; they turn their heads toward each other and talk as they walk.",
+     "A soft room tone with matching footsteps and calm voices.",
+     "The camera tracks alongside them with small amplitude at slow speed.", False),
+    ("a3", ["c05_oldwoman", "c06_oldman"],
+     "The old man supports the old woman with one hand as they take slow steps together in a simple room, both smiling gently.",
+     "<Subject 2> supports <Subject 1> with one hand as they take slow steps together in a simple room, both smiling gently.",
+     "A soft room tone with slow footsteps and quiet breaths.",
+     "The camera holds a steady medium two-shot with no cuts.", False),
+    ("a4", ["c01_girl", "c05_oldwoman"],
+     "The old woman carries a small paper bag in one hand and holds the girl's hand with the other as they walk slowly together in a simple room.",
+     "<Subject 2> carries a small paper bag in one hand and holds <Subject 1>'s hand with the other as they walk slowly together.",
+     "A soft room tone with slow footsteps and a light paper rustle.",
+     "The camera holds a steady medium two-shot with no cuts.", False),
+    ("a5", ["c04_man", "c08_dog"],
+     "The man throws a small red ball across the room; the shiba inu runs after it, picks it up in its mouth and trots back toward him.",
+     "<Subject 1> throws a small red ball across the room; <Subject 2> the shiba inu runs after it, picks it up in its mouth and trots back toward him.",
+     "A soft room tone with a bouncing ball, quick paw taps and a happy bark.",
+     "The camera holds a steady wide shot with no cuts.", True),
+    ("a6", ["c02_boy", "c09_robot"],
+     "The boy throws a slow karate punch toward the small robot; the robot raises its forearm to block it, and they repeat the motion.",
+     "<Subject 1> throws a slow karate punch toward <Subject 2> the small robot; <Subject 2> raises its forearm to block it, and they repeat the motion.",
+     "A soft room tone with a light whoosh, a mechanical clack and a child's breath.",
+     "The camera holds a steady medium two-shot with no cuts.", True),
+    ("a7", ["c01_girl", "c10_dragon"],
+     "The girl stumbles backward; the young dragon lowers its head and spreads one wing to shield her as she reaches out to touch its snout.",
+     "<Subject 1> stumbles backward; <Subject 2> the young dragon lowers its head and spreads one wing to shield her as she reaches out to touch its snout.",
+     "A soft room tone with a quick gasp, a wing rustle and a gentle creature chirp.",
+     "The camera holds a steady medium two-shot with no cuts.", False),
+    ("a8", ["c07_cat", "c08_dog"],
+     "The orange cat darts across the room; the shiba inu chases it, and they stop facing each other in a playful standoff with wagging tail and arched back.",
+     "<Subject 1> the orange cat darts across the room; <Subject 2> the shiba inu chases it, and they stop facing each other in a playful standoff.",
+     "A soft room tone with quick paw taps, a playful bark and a soft meow.",
+     "The camera follows the movement with a slow pan.", True),
+]
+P2_CAMERAS = [
+    ("chase", ["c01_girl", "c02_boy"],
+     "Starting with the boy chasing the girl across a simple room, the camera pans alongside them as they run and laugh.",
+     "A soft room tone with quick footsteps and children's laughter."),
+    ("arc", ["c02_boy", "c09_robot"],
+     "The boy throws slow karate punches while the small robot blocks them; the camera slowly arcs around the pair.",
+     "A soft room tone with a light whoosh and a mechanical clack."),
+]
+
+
+def build_p2(all_chars):
+    chars = {c["id"]: c for c in all_chars}
+    cases = []
+    for key, cids, pi_body, r2v_body, sound, camera, use_m1 in P2_ACTIONS:
+        action_pi = (f"Medium two-shot of {char_desc(chars, cids[0])} and {char_desc(chars, cids[1])} in a simple room. "
+                     f"{pi_body} {camera}")
+        prompt_pi = build_pi_prompt(chars, cids, action_pi, sound)
+        cases.append(write_case(f"mc_p2_m0_{key}", "p2", "P2A", f"m0_action_{key}", cids, prompt_pi))
+        if use_m1:
+            action_r2v = f"Medium two-shot of <Subject 1> and <Subject 2> in a simple room. {r2v_body} {camera}"
+            prompt_r2v = build_multi_r2v_prompt(chars, cids, action_r2v, sound, use_style_ref=False)
+            cid = f"mc_p2_m1_{key}"
+            cases.append(write_case(cid, "p2", "P2B", f"m1_action_{key}", cids, prompt_r2v, {
+                "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+                "spec_file": f"prompts/multi_character/specs/{cid}.json",
+                "images": [char_ref(x) for x in cids],
+                "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+            }))
+    for key, cids, action, sound in P2_CAMERAS:
+        cid = f"mc_p2_cam_{key}"
+        prompt = build_multi_r2v_prompt(chars, cids, action, sound, use_style_ref=False)
+        cases.append(write_case(cid, "p2", "P2C", f"cam_{key}", cids, prompt, {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [char_ref(x) for x in cids],
+            "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+        }))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p0")
@@ -282,6 +364,8 @@ def main():
         cases += build_p0(all_chars)
     if args.phase in ("p1", "all"):
         cases += build_p1(all_chars)
+    if args.phase in ("p2", "all"):
+        cases += build_p2(all_chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

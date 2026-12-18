@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a small orange cat with bright green eyes and soft fur and a medium-sized shiba inu with a red collar and a fluffy curled tail in a simple room. The orange cat darts across the room; the shiba inu chases it, and they stop facing each other in a playful standoff with wagging tail and arched back. The camera follows the movement with a slow pan.
+
+overall_soundscape: A soft room tone with quick paw taps, a playful bark and a soft meow.
+
+non_diegetic_music: A gentle sketchy background melody.

@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a cheerful 10-to-12-year-old girl with short brown hair, a yellow dress, white socks and a hair ribbon and a gentle elderly woman in her seventies with white hair in a bun, a grey cardigan and a long skirt in a simple room. The old woman carries a small paper bag in one hand and holds the girl's hand with the other as they walk slowly together in a simple room. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with slow footsteps and a light paper rustle.
+
+non_diegetic_music: A gentle sketchy background melody.

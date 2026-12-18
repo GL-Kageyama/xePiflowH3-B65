@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a cheerful 10-to-12-year-old boy with short black hair, a blue t-shirt, beige shorts and sneakers and a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints in a simple room. The boy throws a slow karate punch toward the small robot; the robot raises its forearm to block it, and they repeat the motion. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with a light whoosh, a mechanical clack and a child's breath.
+
+non_diegetic_music: A gentle sketchy background melody.
