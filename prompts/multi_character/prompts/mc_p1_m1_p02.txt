@@ -1,0 +1,23 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is the character reference for <Subject 1>: a character design sheet with the same appearance, outfit, color palette and species.
+<Picture 2> is the character reference for <Subject 2>: a character design sheet with the same appearance, outfit, color palette and species.
+<Subject 1> is a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers.
+<Subject 2> is a young adult man in his twenties with short black hair, a blue jacket, a white shirt and dark trousers.
+
+summary:
+[character references + new content] Render all subjects in a rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents, using the character reference pictures for each subject's identity and outfit.
+
+retention_analysis:
+<Picture 1>: reference - identity, outfit and color palette of <Subject 1>.
+<Picture 2>: reference - identity, outfit and color palette of <Subject 2>.
+<Subject 1>: new - appears in the scene with the referenced identity.
+<Subject 2>: new - appears in the scene with the referenced identity.
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] Medium two-shot of <Subject 1> and <Subject 2>. <Subject 1> speaks calmly while <Subject 2> listens and leans in slightly with a nod. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A quiet room tone with soft voices and light footsteps.
+
+non_diegetic_music: A gentle sketchy background melody.

@@ -1,0 +1,13 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p1_m1_p11.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c09_robot_neutral.png",
+  "anime/characters/c10_dragon_neutral.png"
+ ],
+ "name": "mc_p1_m1_p11",
+ "guides": []
+}

@@ -183,6 +183,95 @@ def build_p0(all_chars):
     return cases
 
 
+P1_SCENES = [
+    ("01", ["c01_girl", "c02_boy"],
+     "They stand facing each other in a simple room. The boy gestures with both hands as he tells a story, and the girl laughs and nods.",
+     "<Subject 2> gestures with both hands as he tells a story, and <Subject 1> laughs and nods.",
+     "A soft room tone with children's cheerful voices and light movement."),
+    ("02", ["c03_woman", "c04_man"],
+     "They stand facing each other in a simple room. The woman speaks calmly while the man listens and leans in slightly with a nod.",
+     "<Subject 1> speaks calmly while <Subject 2> listens and leans in slightly with a nod.",
+     "A quiet room tone with soft voices and light footsteps."),
+    ("03", ["c05_oldwoman", "c06_oldman"],
+     "They stand side by side in a simple room. The old man offers his hand to support the old woman, who smiles and leans gently toward him.",
+     "<Subject 2> offers his hand to support <Subject 1>, who smiles and leans gently toward him.",
+     "A soft room tone with quiet breathing and gentle footsteps."),
+    ("04", ["c01_girl", "c05_oldwoman"],
+     "In a simple room, the old woman takes the girl's hand and looks down with a warm smile while the girl looks up happily.",
+     "<Subject 2> takes <Subject 1>'s hand and looks down with a warm smile while <Subject 1> looks up happily.",
+     "A soft room tone with a gentle chuckle and light footsteps."),
+    ("05", ["c02_boy", "c06_oldman"],
+     "In a simple room, the old man points with his wooden cane while the boy leans forward curiously and listens.",
+     "<Subject 2> points with his wooden cane while <Subject 1> leans forward curiously and listens.",
+     "A soft room tone with a low voice, a cane tap and light movement."),
+    ("06", ["c03_woman", "c07_cat"],
+     "In a simple room, the woman crouches and beckons gently; the orange cat walks closer and rubs against her hand.",
+     "<Subject 1> crouches and beckons gently; <Subject 2> the orange cat walks closer and rubs against her hand.",
+     "A soft room tone with a gentle voice and a soft cat meow."),
+    ("07", ["c04_man", "c08_dog"],
+     "In a simple room, the man crouches and offers his hand; the shiba inu wags its tail and places a paw on his hand.",
+     "<Subject 1> crouches and offers his hand; <Subject 2> the shiba inu wags its tail and places a paw on his hand.",
+     "A soft room tone with a friendly voice, a bark and a wagging tail."),
+    ("08", ["c02_boy", "c09_robot"],
+     "In a simple room, the boy waves at the small robot, which tilts its head and raises a hand in reply.",
+     "<Subject 1> waves at <Subject 2> the small robot, which tilts its head and raises a hand in reply.",
+     "A soft room tone with a cheerful voice and soft electronic beeps."),
+    ("09", ["c01_girl", "c10_dragon"],
+     "In a simple room, the girl cautiously reaches out a hand while the young dragon lowers its head toward her and blinks.",
+     "<Subject 1> cautiously reaches out a hand while <Subject 2> the young dragon lowers its head toward her and blinks.",
+     "A soft room tone with a quiet breath and a gentle creature chirp."),
+    ("10", ["c07_cat", "c08_dog"],
+     "In a simple room, the orange cat arches its back while the shiba inu lowers its front in a playful bow; they face each other.",
+     "<Subject 1> the orange cat arches its back while <Subject 2> the shiba inu lowers its front in a playful bow; they face each other.",
+     "A soft room tone with a soft meow, a playful bark and light paw taps."),
+    ("11", ["c09_robot", "c10_dragon"],
+     "In a simple room, the small robot extends a hand toward the young dragon, which brings its snout close and spreads its wings slightly.",
+     "<Subject 1> the small robot extends a hand toward <Subject 2> the young dragon, which brings its snout close and spreads its wings slightly.",
+     "A soft room tone with electronic beeps, servo hums and a wing flutter."),
+    ("12", ["c06_oldman", "c08_dog"],
+     "In a simple room, the old man sits on a wooden bench while the shiba inu rests its head on his knee and wags its tail slowly.",
+     "<Subject 1> sits on a wooden bench while <Subject 2> the shiba inu rests its head on his knee and wags its tail slowly.",
+     "A soft room tone with a quiet sigh, a low woof and a gentle tail wag."),
+]
+P1_M1_PAIRS = ["01", "02", "03", "04", "06", "07", "08", "11"]
+P1_CAMERAS = [
+    ("pushin", ["c01_girl", "c02_boy"], "Starting with both children facing each other in a medium two-shot, the camera slowly pushes in toward the girl as she smiles.", "A soft room tone with children's cheerful voices."),
+    ("pan", ["c05_oldwoman", "c06_oldman"], "The old man speaks first on the left, then the camera slowly pans from him to the old woman on the right as she replies with a smile.", "A soft room tone with quiet voices."),
+    ("arc", ["c03_woman", "c04_man"], "The camera slowly arcs around the two adults as they stand facing each other and talk in a simple room.", "A quiet room tone with soft voices."),
+    ("ots", ["c03_woman", "c04_man"], "An over-the-shoulder shot from behind the woman's shoulder as she faces the man; they talk in a simple room.", "A quiet room tone with soft voices."),
+]
+
+
+def build_p1(all_chars):
+    chars = {c["id"]: c for c in all_chars}
+    cases = []
+    for num, cids, pi_body, r2v_body, sound in P1_SCENES:
+        action_pi = (f"Medium two-shot of {char_desc(chars, cids[0])} and {char_desc(chars, cids[1])}. "
+                     f"{pi_body} The camera holds a steady medium two-shot with no cuts.")
+        prompt_pi = build_pi_prompt(chars, cids, action_pi, sound)
+        cases.append(write_case(f"mc_p1_m0_p{num}", "p1", "P1A", f"m0_pair_{num}", cids, prompt_pi))
+        if num in P1_M1_PAIRS:
+            action_r2v = (f"Medium two-shot of <Subject 1> and <Subject 2>. {r2v_body} "
+                          f"The camera holds a steady medium two-shot with no cuts.")
+            prompt_r2v = build_multi_r2v_prompt(chars, cids, action_r2v, sound, use_style_ref=False)
+            cases.append(write_case(f"mc_p1_m1_p{num}", "p1", "P1B", f"m1_pair_{num}", cids, prompt_r2v, {
+                "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": f"mc_p1_m1_p{num}",
+                "spec_file": f"prompts/multi_character/specs/mc_p1_m1_p{num}.json",
+                "images": [char_ref(x) for x in cids],
+                "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+            }))
+    for key, cids, action, sound in P1_CAMERAS:
+        cid = f"mc_p1_cam_{key}"
+        prompt = build_multi_r2v_prompt(chars, cids, action, sound, use_style_ref=False)
+        cases.append(write_case(cid, "p1", "P1C", f"cam_{key}", cids, prompt, {
+            "mode": "standard", "cond_type": "r2v", "steps": 4, "cond_name": cid,
+            "spec_file": f"prompts/multi_character/specs/{cid}.json",
+            "images": [char_ref(x) for x in cids],
+            "lora": SKETCH_LORA, "lora_strength": 1.0, "lora2": TURBO, "lora2_strength": 1.0,
+        }))
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="p0")
@@ -191,6 +280,8 @@ def main():
     cases = []
     if args.phase in ("p0", "all"):
         cases += build_p0(all_chars)
+    if args.phase in ("p1", "all"):
+        cases += build_p1(all_chars)
     existing = []
     if os.path.exists(MANIFEST):
         try:

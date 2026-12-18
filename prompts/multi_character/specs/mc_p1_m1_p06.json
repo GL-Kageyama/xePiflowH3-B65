@@ -1,0 +1,13 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p1_m1_p06.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c03_woman_neutral.png",
+  "anime/characters/c07_cat_neutral.png"
+ ],
+ "name": "mc_p1_m1_p06",
+ "guides": []
+}

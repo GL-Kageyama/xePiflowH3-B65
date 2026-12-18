@@ -85,7 +85,7 @@
 
 ## フェーズとケース数（合計 78本）
 
-> **進捗（2026-12-18）**: Phase 0 完了（12/12成功、WF 12本生成・ミラー済み）。検品でCanny/Depthをv2再実行し、最新結果でWF更新済み。Phase 1〜5は未実施。M1b（sketch LoRA＋キャラ参照）を主軸候補として継続する。
+> **進捗（2026-12-18）**: Phase 0 完了（12/12成功、検品でCanny/Depthをv2再実行、WF更新済み）。**Phase 1 完了（24/24成功、WF 24本生成・ミラー済み）**。Phase 2〜5は未実施。M1b（sketch LoRA＋キャラ参照）を主軸として継続する。
 
 | Phase | 内容 | 本数 | 目安 | ワークフロー化（必須） |
 |---|---|---:|---|---|
@@ -268,6 +268,7 @@
   - 原因に応じてプロンプト・参照画像・制御動画・strength等を修正し、対象ケースのみ再実行する（`--cases <id>` で実行、`--skip-existing` は使わない）。
   - 再実行結果は `results.jsonl` に追記し、ワークフローは最新の成功結果から `make_multichar_workflows.py` で上書き再生成する。
   - 旧出力・失敗理由は結果ドキュメントに履歴として残す（黙って消さない）。
+  - **NGになったMP4は削除する**: 失敗・破綻・制御無効・再実行で置き換えたNG出力ファイルは `output/pih3/` から削除し、混同を防ぐ。結果履歴（`results.jsonl` / 結果ドキュメント）には記録を残し、削除した旨を明記する。現行採用の最新成功MP4のみを残す。
   - 検品用シート: `verify_multi_character/eval/inspect_*.jpg`、`case_*.jpg`、`contact_*.png`。
   - 結果ドキュメントにケースごとの「検品結果 / 再実行有無 / 理由」を記録する。
 - 例（Phase 0）: M3 ControlNetのCanny/Depthは初期の左右合成制御動画で破綻・重複が疑われたため、2人参照画像（`fl2_2p_last.png`）からCanny（ffmpeg edgedetect）とDepth（Depth-Anything）の制御動画を再生成し、v2として再実行する。

@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-18 / 総数: 213 JSON（README除く）
+最終更新: 2026-12-18 / 総数: 237 JSON（README除く）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -26,8 +26,9 @@ workflows/
 │   ├── expression/                       # 58本: アニメ検証 Phase 2（表現・感情・遷移・微表情）
 │   # 予定: acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
 └── 06_multi_character/
-    └── methods/                          # 12本: 複数人検証 Phase 0（M0〜M4方式互換性テスト）
-    # 予定: conversation/ (Phase 1), action/ (Phase 2), three_person/ (Phase 3), five_person/ (Phase 4), control_camera/ (Phase 5)
+    ├── methods/                          # 12本: 複数人検証 Phase 0（M0〜M4方式互換性テスト）
+    ├── conversation/                     # 24本: 複数人検証 Phase 1（2人会話・関係性・カメラ）
+    # 予定: action/ (Phase 2), three_person/ (Phase 3), five_person/ (Phase 4), control_camera/ (Phase 5)
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -45,7 +46,8 @@ workflows/
 | `05_anime_acting/expression/` | 58 | アニメ演技検証 Phase 2: 8感情×4スタイル(32)＋キャラ別表現(10)＋感情遷移(8)＋微表情(8) |
 | `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`ANIME_ACTING_PLAN_ja.md` 参照） |
 | `06_multi_character/methods/` | 12 | 複数人検証 Phase 0: M0 prompt-only / M1a-c multi-ref R2V / 3人・5人 / AddGuide / ControlNet / FL2VA |
-| `06_multi_character/{conversation,action,three_person,five_person,control_camera}/` | 予定 | 複数人検証 Phase 1〜5の成功ケースを検証直後に配置（`MULTI_CHARACTER_PLAN_ja.md` 参照） |
+| `06_multi_character/conversation/` | 24 | 複数人検証 Phase 1: 12ペア会話・関係性(M0)＋代表8ペア(M1b)＋カメラ4 |
+| `06_multi_character/{action,three_person,five_person,control_camera}/` | 予定 | 複数人検証 Phase 2〜5の成功ケースを検証直後に配置（`MULTI_CHARACTER_PLAN_ja.md` 参照） |
 
 ## 配置・命名ポリシー
 
@@ -97,7 +99,7 @@ workflows/
 ## 未作成・今後の配置予定
 
 - `05_anime_acting/acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `make_anime_workflows.py --phase pX` で生成・ミラー
-- `06_multi_character/{conversation,action,three_person,five_person,control_camera}/`（Phase 1〜5）— 各ケース成功直後に `make_multichar_workflows.py --phase pX` で生成・ミラー
+- `06_multi_character/{action,three_person,five_person,control_camera}/`（Phase 2〜5）— 各ケース成功直後に `make_multichar_workflows.py --phase pX` で生成・ミラー
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF

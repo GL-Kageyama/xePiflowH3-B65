@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a small rounded white humanoid robot with glowing blue eyes and simple mechanical joints and a young fantasy dragon with teal scales, small wings, short horns and bright eyes. In a simple room, the small robot extends a hand toward the young dragon, which brings its snout close and spreads its wings slightly. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with electronic beeps, servo hums and a wing flutter.
+
+non_diegetic_music: A gentle sketchy background melody.

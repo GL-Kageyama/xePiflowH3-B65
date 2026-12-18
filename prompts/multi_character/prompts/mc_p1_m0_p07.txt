@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a young adult man in his twenties with short black hair, a blue jacket, a white shirt and dark trousers and a medium-sized shiba inu with a red collar and a fluffy curled tail. In a simple room, the man crouches and offers his hand; the shiba inu wags its tail and places a paw on his hand. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with a friendly voice, a bark and a wagging tail.
+
+non_diegetic_music: A gentle sketchy background melody.

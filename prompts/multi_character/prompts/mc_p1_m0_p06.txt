@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) Medium two-shot of a young adult woman in her twenties with short black hair, a red coat, a black turtleneck and dark trousers and a small orange cat with bright green eyes and soft fur. In a simple room, the woman crouches and beckons gently; the orange cat walks closer and rubs against her hand. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with a gentle voice and a soft cat meow.
+
+non_diegetic_music: A gentle sketchy background melody.
