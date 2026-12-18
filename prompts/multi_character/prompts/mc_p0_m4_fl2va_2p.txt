@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Hand-drawn 2D anime art style characterized by rough textured outlines, minimalist flat colors and white outline, lively sketchy character animation. (Use with minimax_h3_looping_sketch_anime_v1.safetensors strength 1.0.) The two children start standing apart facing each other in a simple room. Near the end, the boy raises his hand for a high-five and the girl leans in, smiling, as their hands meet. The camera holds a steady medium two-shot with no cuts.
+
+overall_soundscape: A soft room tone with light footsteps and cheerful children's voices.
+
+non_diegetic_music: A gentle sketchy background melody.

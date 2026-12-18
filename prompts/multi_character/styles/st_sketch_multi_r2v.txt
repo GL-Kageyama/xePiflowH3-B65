@@ -1,0 +1,17 @@
+Styl3_transf3r.
+subject_definitions:
+{subject_defs}
+
+summary:
+{summary}
+
+retention_analysis:
+{retention}
+
+detailed_description:
+The target video is in rough hand-drawn 2D anime sketch style with loose textured outlines, flat minimal colors and white outline accents.
+[Shot 1] {action}
+
+overall_soundscape: {soundscape}
+
+non_diegetic_music: {music}

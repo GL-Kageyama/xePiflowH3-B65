@@ -23,6 +23,7 @@ import verify_expressiveness as ve  # noqa: E402
 HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
 ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
 URL = os.environ.get("COMFY", "http://127.0.0.1:8189")
+OUT_PREFIX = "anime_"
 ANIME_DIR = os.path.join(ROOT, "verify_anime")
 RESULTS = os.path.join(ANIME_DIR, "results.jsonl")
 EVAL_DIR = os.path.join(ANIME_DIR, "eval")
@@ -131,10 +132,11 @@ def cmd_encode(args):
             p = prompt_text(c["prompt_file"])
             t2v[sha1_text(p)] = p
         elif ct == "r2v":
-            if not os.path.exists(case_cond_path(c, "")):
+            if not os.path.exists(case_cond_path(c, "")) and all(x.get("cond_name") != c.get("cond_name") for x in r2v):
                 r2v.append(c)
+    frame_cases = [c for c in cases if c.get("cond_type") == "frame" and not os.path.exists(case_cond_path(c, ""))]
     missing_text = [(sha, p) for sha, p in t2v.items() if not os.path.exists(cond_path(p))]
-    log(f"ENCODE {args.phase}: unique_text={len(t2v)} missing_text={len(missing_text)} missing_r2v={len(r2v)}")
+    log(f"ENCODE {args.phase}: unique_text={len(t2v)} missing_text={len(missing_text)} missing_r2v={len(r2v)} missing_frame={len(frame_cases)}")
     if missing_text and args.only in ("all", "text"):
         graph = {"1": {"class_type": "CLIPLoader", "inputs": {
             "clip_name": os.environ.get("CLIP", "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"),
@@ -157,6 +159,27 @@ def cmd_encode(args):
                 print((r.stdout or "")[-1500:])
                 print((r.stderr or "")[-1500:])
                 raise SystemExit(1)
+    if frame_cases and args.only in ("all", "frame"):
+        graph = {
+            "1": {"class_type": "CLIPLoader", "inputs": {"clip_name": os.environ.get("CLIP", "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"), "type": "minimax", "device": "default"}},
+            "2": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"}},
+        }
+        nid = 3
+        for c in frame_cases:
+            spec = c.get("frame_inputs") or {}
+            common = {"clip": ["1", 0], "vae": ["2", 0], "name": c["cond_name"], "prompt": prompt_text(c["prompt_file"]),
+                      "width": int(c["width"]), "height": int(c["height"]), "length": int(c["frames"])}
+            for slot in ("first", "last"):
+                fname = spec.get(slot)
+                if fname:
+                    graph[str(nid)] = {"class_type": "LoadImage", "inputs": {"image": fname}}
+                    common[slot + "_image"] = [str(nid), 0]
+                    nid += 1
+            graph[str(nid)] = {"class_type": "H3FrameCondSave", "inputs": common}
+            nid += 1
+        run_graph(graph, f"{args.phase}_frame")
+        left = [c["cond_name"] for c in frame_cases if not os.path.exists(case_cond_path(c, ""))]
+        log(f"ENCODE frame saved={len(frame_cases) - len(left)} missing_after={len(left)}")
     log("ENCODE_DONE")
 
 
@@ -183,11 +206,11 @@ def cmd_run(args):
         ct = case.get("cond_type", "t2v")
         mode = case.get("mode", "pih3")
         cp = case_cond_path(case, prompt)
-        out_name = f"anime_{cid}"
+        out_name = f"{OUT_PREFIX}{cid}"
         out = os.path.join(ROOT, "ComfyUI", "output", "pih3", out_name + "_00001_.mp4")
         rec = {
             "phase": args.phase, "id": cid, "group": case.get("group"), "name": case.get("name"),
-            "char": case.get("char"), "style": case.get("style"),
+            "char": case.get("char"), "style": case.get("style"), "chars": case.get("chars"),
             "prompt_file": case["prompt_file"], "prompt_sha1": sha1_text(prompt), "prompt": prompt,
             "cond_type": ct, "cond_name": case.get("cond_name"), "cond": cp,
             "mode": mode, "lora": case.get("lora"), "lora_strength": case.get("lora_strength"),
@@ -221,6 +244,16 @@ def cmd_run(args):
             if ct == "t2v":
                 env.update({"H3_PROMPT": prompt, "COND_CACHE": "1"})
             cmd = [sys.executable, RUN_STD, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
+        elif mode == "controlnet":
+            env["COND_NAME"] = case.get("cond_name") or ""
+            env.setdefault("UNET", "minimax_h3_ref2va_pruned_int8_convrot.safetensors")
+            env["CONTROL_FILE"] = case["control_file"]
+            env["STRENGTH"] = str(case.get("strength", 1.0))
+            if case.get("mask_file"):
+                env["MASK_FILE"] = case["mask_file"]
+            if case.get("source_file"):
+                env["SOURCE_FILE"] = case["source_file"]
+            cmd = [sys.executable, RUN_CN, out_name, str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
         elif ct == "frame":
             cmd = [sys.executable, RUN_FRAME, out_name, case["cond_name"], str(rec["width"]), str(rec["height"]), str(rec["frames"]), str(rec["seed"])]
         elif ct == "i2v":
@@ -274,7 +307,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     ep = sub.add_parser("encode")
     ep.add_argument("--phase", default="p1")
-    ep.add_argument("--only", choices=["all", "text", "r2v"], default="all")
+    ep.add_argument("--only", choices=["all", "text", "r2v", "frame"], default="all")
     ep.add_argument("--cases", default="all")
     rp = sub.add_parser("run")
     rp.add_argument("--phase", default="p1")

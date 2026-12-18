@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-18 / 総数: 201 JSON（README除く）
+最終更新: 2026-12-18 / 総数: 213 JSON（README除く）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -21,10 +21,13 @@ workflows/
 │   ├── r2v_core/                         # 6本: R2Vコア（identity/style/video/audio/AddGuide）
 │   ├── r2v_loras/                        # 6本: R2V LoRA 5本 + 20step比較
 │   └── controlnet/                       # 4本: ControlNet Union 2.0 / Inpaint
-└── 05_anime_acting/
-    ├── character_style/                  # 40本: アニメ検証 Phase 1（10キャラ×4スタイル）
-    ├── expression/                       # 58本: アニメ検証 Phase 2（表現・感情・遷移・微表情）
-    # 予定: acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
+├── 05_anime_acting/
+│   ├── character_style/                  # 40本: アニメ検証 Phase 1（10キャラ×4スタイル）
+│   ├── expression/                       # 58本: アニメ検証 Phase 2（表現・感情・遷移・微表情）
+│   # 予定: acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
+└── 06_multi_character/
+    └── methods/                          # 12本: 複数人検証 Phase 0（M0〜M4方式互換性テスト）
+    # 予定: conversation/ (Phase 1), action/ (Phase 2), three_person/ (Phase 3), five_person/ (Phase 4), control_camera/ (Phase 5)
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -41,6 +44,8 @@ workflows/
 | `05_anime_acting/character_style/` | 40 | アニメ演技検証 Phase 1: 10キャラ（老若男女・動物・人外）×4スタイル（cel/water/sketch/R2V） |
 | `05_anime_acting/expression/` | 58 | アニメ演技検証 Phase 2: 8感情×4スタイル(32)＋キャラ別表現(10)＋感情遷移(8)＋微表情(8) |
 | `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`ANIME_ACTING_PLAN_ja.md` 参照） |
+| `06_multi_character/methods/` | 12 | 複数人検証 Phase 0: M0 prompt-only / M1a-c multi-ref R2V / 3人・5人 / AddGuide / ControlNet / FL2VA |
+| `06_multi_character/{conversation,action,three_person,five_person,control_camera}/` | 予定 | 複数人検証 Phase 1〜5の成功ケースを検証直後に配置（`MULTI_CHARACTER_PLAN_ja.md` 参照） |
 
 ## 配置・命名ポリシー
 
@@ -84,6 +89,7 @@ workflows/
 | `python3 make_expressiveness_workflows.py --phase s1` | `03_express_s1/{embeddings,loras,standard}/`（ケースIDで自動振り分け） |
 | `python3 make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
 | `python3 make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
+| `python3 make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
 - 基礎テンプレートの参照元は `00_base/piH3_1_5_DWD_B65_cached.json` / `_full.json`。移動・改名すると builder が壊れるため特に注意。
@@ -91,6 +97,7 @@ workflows/
 ## 未作成・今後の配置予定
 
 - `05_anime_acting/acting/`（Phase 3 演技）、`movement/`（Phase 4 動き）、`integration/`（Phase 5 統合）— 各ケース成功直後に `make_anime_workflows.py --phase pX` で生成・ミラー
+- `06_multi_character/{conversation,action,three_person,five_person,control_camera}/`（Phase 1〜5）— 各ケース成功直後に `make_multichar_workflows.py --phase pX` で生成・ミラー
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF

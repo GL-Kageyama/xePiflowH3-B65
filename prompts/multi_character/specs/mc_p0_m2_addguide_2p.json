@@ -1,0 +1,23 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p0_m2_addguide_2p.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_sketch.png",
+  "anime/characters/c01_girl_neutral.png",
+  "anime/characters/c02_boy_neutral.png"
+ ],
+ "name": "mc_p0_m2_addguide_2p",
+ "guides": [
+  {
+   "image": "anime/characters/c01_girl_neutral.png",
+   "frame_idx": 0
+  },
+  {
+   "image": "anime/characters/c02_boy_neutral.png",
+   "frame_idx": 60
+  }
+ ]
+}

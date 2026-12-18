@@ -1,0 +1,14 @@
+{
+ "prompt_file": "prompts/multi_character/prompts/mc_p0_m1a_2p.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/styles/style_ref_sketch.png",
+  "anime/characters/c01_girl_neutral.png",
+  "anime/characters/c02_boy_neutral.png"
+ ],
+ "name": "mc_p0_m1a_2p",
+ "guides": []
+}
