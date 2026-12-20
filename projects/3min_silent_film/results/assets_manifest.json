@@ -1,0 +1,86 @@
+{
+  "generated": [
+    {
+      "id": "whale_sheet",
+      "kind": "character",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2001,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/characters/whale_sheet.png",
+      "bytes": 799504
+    },
+    {
+      "id": "whale_sky_ref",
+      "kind": "scene_ref",
+      "width": 1344,
+      "height": 768,
+      "seed": 2032,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/characters/whale_sky_ref.png",
+      "bytes": 1423580
+    },
+    {
+      "id": "bg1_waterside_puddle",
+      "kind": "background",
+      "width": 1344,
+      "height": 768,
+      "seed": 2013,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg1_waterside_puddle.png",
+      "bytes": 1490906
+    },
+    {
+      "id": "bg2_hilltop",
+      "kind": "background",
+      "width": 1344,
+      "height": 768,
+      "seed": 2004,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg2_hilltop.png",
+      "bytes": 1724603
+    },
+    {
+      "id": "bg3_sky_cumulonimbus",
+      "kind": "background",
+      "width": 1344,
+      "height": 768,
+      "seed": 2005,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg3_sky_cumulonimbus.png",
+      "bytes": 1579394
+    },
+    {
+      "id": "prop1_rainbow_drop",
+      "kind": "prop",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2014,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/props/prop1_rainbow_drop.png",
+      "bytes": 790744
+    }
+  ],
+  "existing": {
+    "style_ref": "anime/styles/style_ref_water.png",
+    "characters": {
+      "c01_girl": "anime/characters/c01_girl_neutral.png",
+      "c02_boy": "anime/characters/c02_boy_neutral.png",
+      "c10_dragon": "anime/characters/c10_dragon_neutral.png"
+    }
+  },
+  "style": "st_water",
+  "model": "animagine-xl-4.0-opt.safetensors"
+}

@@ -1,0 +1,87 @@
+{
+  "style": "st_water",
+  "model": "animagine-xl-4.0-opt.safetensors",
+  "output_root": "ComfyUI/input/film",
+  "existing": {
+    "style_ref": "anime/styles/style_ref_water.png",
+    "characters": {
+      "c01_girl": "anime/characters/c01_girl_neutral.png",
+      "c02_boy": "anime/characters/c02_boy_neutral.png",
+      "c10_dragon": "anime/characters/c10_dragon_neutral.png"
+    }
+  },
+  "assets": [
+    {
+      "id": "whale_sheet",
+      "kind": "character",
+      "filename": "characters/whale_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2001,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, a giant gentle whale, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, rounded streamlined body, long elegant tail fin, small calm eyes, gentle expression, floating, plain white background, simple background, centered",
+      "negative": "lowres, bad anatomy, extra fins, extra tails, deformed, text, watermark, signature, human, people, complex background, scenery, photorealistic, 3d, dark colors, sharp scary teeth, multiple heads"
+    },
+    {
+      "id": "whale_sky_ref",
+      "kind": "scene_ref",
+      "filename": "characters/whale_sky_ref.png",
+      "width": 1344,
+      "height": 768,
+      "seed": 2032,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, full body of a huge gentle whale with pale rainbow colored translucent body, complete whale visible from head to tail, swimming slowly across an open bright blue sky above white cumulonimbus clouds, visible eye, fins, long tail, soft paper texture, gentle bleeding pigments, wide shot, no humans, no text, no seal, no logo",
+      "negative": "lowres, bad anatomy, extra fins, cropped, partial body, hidden in clouds, clouds covering whale, clouds only, abstract, no whale, text, watermark, signature, red seal, seal, stamp, calligraphy, logo, humans, people, buildings, photorealistic, 3d, dark, night, scary"
+    },
+    {
+      "id": "bg1_waterside_puddle",
+      "kind": "background",
+      "filename": "backgrounds/bg1_waterside_puddle.png",
+      "width": 1344,
+      "height": 768,
+      "seed": 2013,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, quiet Japanese waterside town path, a large shallow puddle in the foreground road, mirror-like puddle reflecting blue sky and white cumulonimbus clouds, strong summer sunlight, green trees, simple wooden fence, small townhouses, empty street, no people, no characters, soft bleeding pigments, visible paper texture, wide landscape, bright gentle colors",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, cars, complex city, too many buildings, dry road, no water"
+    },
+    {
+      "id": "bg2_hilltop",
+      "kind": "background",
+      "filename": "backgrounds/bg2_hilltop.png",
+      "width": 1344,
+      "height": 768,
+      "seed": 2004,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, grassy hilltop path overlooking a small waterside town and distant water, tall grass swaying in the wind, blue sky with towering cumulonimbus clouds, no people, no characters, soft bleeding pigments, visible paper texture, wide landscape, bright gentle colors",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, buildings too close, complex city"
+    },
+    {
+      "id": "bg3_sky_cumulonimbus",
+      "kind": "background",
+      "filename": "backgrounds/bg3_sky_cumulonimbus.png",
+      "width": 1344,
+      "height": 768,
+      "seed": 2005,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer daytime sky filled with towering cumulonimbus clouds, deep blue sky, a hint of distant green hill at the bottom edge, soft paper texture, gentle bleeding pigments, wide landscape, no people, no characters, no text",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, sunset, buildings"
+    },
+    {
+      "id": "prop1_rainbow_drop",
+      "kind": "prop",
+      "filename": "props/prop1_rainbow_drop.png",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2014,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single clear water droplet, perfect round water drop, pale rainbow colored refraction, translucent glossy sphere, soft glow, gentle reflection, floating in the center, plain white background, simple background, delicate brush strokes, no brushes",
+      "negative": "paintbrush, brushes, art supplies, pencil, multiple droplets, three objects, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
+    }
+  ]
+}
