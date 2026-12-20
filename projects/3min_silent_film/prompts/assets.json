@@ -12,11 +12,11 @@
       "filename": "characters/whale_sheet.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2501,
+      "seed": 2701,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, a giant gentle whale, full-bodied rounded whale, large calm presence, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, smooth rounded back, short rounded flippers, thick tail fin, small calm eyes, serene and majestic expression, floating, warm cream watercolor paper background, subtle paper texture, simple background, centered, elegant proportions",
-      "negative": "chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, long thin body, eel, snake, shark, extra fins, extra tails, deformed, text, watermark, signature, human, people, complex background, scenery, photorealistic, 3d, dark colors, sharp scary teeth, multiple heads, pure white background, grey background, blue background, frame, border"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, full body, single whale, anatomically correct whale, clean side view, rounded streamlined body, one whale, single tail fluke, two side flippers, small calm eye, short mouth line, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, soft paper texture, warm cream watercolor paper background, simple background, centered, serene and majestic, not cute, elegant, large",
+      "negative": "deformed, broken anatomy, extra fins, extra tails, multiple tails, two heads, multiple whales, distorted body, twisted tail, chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, eel, snake, shark, text, watermark, signature, human, complex background, scenery, photorealistic, 3d, dark colors, sharp teeth, frame, border"
     },
     {
       "id": "whale_sky_ref",
@@ -24,11 +24,11 @@
       "filename": "characters/whale_sky_ref.png",
       "width": 1344,
       "height": 768,
-      "seed": 2102,
+      "seed": 2702,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, full body of a huge gentle whale, plump rounded body, thick torso, soft chubby silhouette, pale rainbow colored translucent body, complete whale visible from head to tail, short rounded flippers, thick tail fin, visible eye, swimming slowly across an open bright blue sky above white cumulonimbus clouds, soft paper texture, gentle bleeding pigments, wide shot, no humans, no text, no seal, no logo, cute and majestic",
-      "negative": "lowres, bad anatomy, thin, slender, long thin body, eel, snake, shark, extra fins, cropped, partial body, hidden in clouds, clouds covering whale, clouds only, abstract, no whale, text, watermark, signature, red seal, seal, stamp, calligraphy, logo, humans, people, buildings, photorealistic, 3d, dark, night, scary"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, a giant gentle whale, anatomically correct whale, rounded streamlined body, single tail fluke, two flippers, small calm eye, pale rainbow colored translucent body, serene and majestic, not cute, swimming slowly across an open blue sky with towering cumulonimbus clouds, wide shot, soft paper texture, gentle bleeding pigments, no humans, no text, no seal, no logo, elegant proportions",
+      "negative": "cute, kawaii, chibi, big eyes, cartoon, toy, plush, baby, deformed, broken anatomy, extra fins, extra tails, multiple tails, multiple whales, distorted body, thin, slender, eel, snake, shark, clouds only, abstract, no whale, cropped, partial body, hidden in clouds, text, watermark, signature, red seal, seal, stamp, calligraphy, logo, humans, people, buildings, photorealistic, 3d, dark, night, scary"
     },
     {
       "id": "bg1_waterside_puddle",

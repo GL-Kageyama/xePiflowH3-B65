@@ -34,6 +34,7 @@
   - `contact_sheet.png` — 参照素材のコンタクトシート
 - 統一ルール: 背景3点はフルブリード（枠なし）、キャラクター・小道具は水彩紙背景。`style/style_ref_water.png` は H3 の検証済み水彩スタイルアンカーであり、作品の世界観参照とは別枠。
 - 生成定義・スクリプト: `prompts/assets.json`、`scripts/make_assets.py`
+- 画像生成時の運用: 通常 ComfyUI（8188）は素材の追加・再生成が続く間は起動したままにする（毎回停止しない）。H3 ComfyUI（8189）とは同時起動しない。
 - 実行結果: `results/assets_manifest.json`
 
 ## 基本仕様（既定）
