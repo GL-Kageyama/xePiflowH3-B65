@@ -8,8 +8,7 @@
       "seed": 2101,
       "steps": 28,
       "cfg": 6.5,
-      "wall": 15.0,
-      "status": "success",
+      "status": "skipped",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sheet.png",
       "bytes": 1490959
     },
@@ -21,8 +20,7 @@
       "seed": 2102,
       "steps": 28,
       "cfg": 6.5,
-      "wall": 11.0,
-      "status": "success",
+      "status": "skipped",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sky_ref.png",
       "bytes": 1446286
     },
@@ -73,15 +71,46 @@
       "status": "skipped",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
       "bytes": 790744
+    },
+    {
+      "id": "c01_girl_watercolor",
+      "kind": "character",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2201,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/c01_girl_watercolor.png",
+      "bytes": 1870796
+    },
+    {
+      "id": "c02_boy_watercolor",
+      "kind": "character",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2202,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/c02_boy_watercolor.png",
+      "bytes": 1923132
+    },
+    {
+      "id": "c10_dragon_watercolor",
+      "kind": "character",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2203,
+      "steps": 28,
+      "cfg": 6.5,
+      "status": "skipped",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/c10_dragon_watercolor.png",
+      "bytes": 1721615
     }
   ],
   "existing": {
-    "style_ref": "style/style_ref_water.png",
-    "characters": {
-      "c01_girl": "characters/c01_girl_neutral.png",
-      "c02_boy": "characters/c02_boy_neutral.png",
-      "c10_dragon": "characters/c10_dragon_neutral.png"
-    }
+    "style_ref": "style/style_ref_water.png"
   },
   "style": "st_water",
   "model": "animagine-xl-4.0-opt.safetensors"

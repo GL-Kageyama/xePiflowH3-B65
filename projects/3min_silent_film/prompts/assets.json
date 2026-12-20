@@ -3,12 +3,7 @@
   "model": "animagine-xl-4.0-opt.safetensors",
   "output_root": "assets",
   "existing": {
-    "style_ref": "style/style_ref_water.png",
-    "characters": {
-      "c01_girl": "characters/c01_girl_neutral.png",
-      "c02_boy": "characters/c02_boy_neutral.png",
-      "c10_dragon": "characters/c10_dragon_neutral.png"
-    }
+    "style_ref": "style/style_ref_water.png"
   },
   "assets": [
     {
@@ -82,6 +77,42 @@
       "cfg": 6.5,
       "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single clear water droplet, perfect round water drop, pale rainbow colored refraction, translucent glossy sphere, soft glow, gentle reflection, floating in the center, plain white background, simple background, delicate brush strokes, no brushes",
       "negative": "paintbrush, brushes, art supplies, pencil, multiple droplets, three objects, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
+    },
+    {
+      "id": "c01_girl_watercolor",
+      "kind": "character",
+      "filename": "characters/c01_girl_watercolor.png",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2201,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, 1girl, child, young girl, short brown hair, hair ribbon, yellow dress, white socks, brown shoes, gentle smile, standing, front view, full body, looking at viewer, watercolor wash",
+      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
+    },
+    {
+      "id": "c02_boy_watercolor",
+      "kind": "character",
+      "filename": "characters/c02_boy_watercolor.png",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2202,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, 1boy, child, young boy, short black hair, blue t-shirt, beige shorts, sneakers, energetic smile, standing, front view, full body, watercolor wash",
+      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
+    },
+    {
+      "id": "c10_dragon_watercolor",
+      "kind": "character",
+      "filename": "characters/c10_dragon_watercolor.png",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2203,
+      "steps": 28,
+      "cfg": 6.5,
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, solo, dragon, small dragon, teal scales, small wings, short horns, cute fantasy creature, standing, front view, full body, no humans, watercolor wash",
+      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
     }
   ]
 }

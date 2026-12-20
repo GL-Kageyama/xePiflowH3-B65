@@ -13,22 +13,25 @@
 - **設計**: 完了（`screenplay/design.md`）
 - **草稿**: 完了（`screenplay/draft.md`）
 - **全体見直し**: 完了（`screenplay/series-bible.md` / `qa/REVIEW.md`、5巡）
-- **参照素材**: 既存4点（style_ref_water / c01 / c02 / c10）を流用し、追加6点（whale_sheet / whale_sky_ref / BG1〜BG3 / PROP1）を生成済み。正本は `projects/3min_silent_film/assets/`
+- **参照素材**: 水彩スタイルの参照素材9点（クジラ2点・水彩キャラクターシート3点・背景3点・小道具1点）＋既存 `style_ref_water` を `projects/3min_silent_film/assets/` に格納済み
 - **次の工程**: `prompts/` の28カット分プロンプト・manifest、28カットの動画生成・編集
 
 ## 参照素材（生成済み）
 
 - 置き場所（正本）: `projects/3min_silent_film/assets/`
   - ComfyUI からは `$XEPI_ROOT/ComfyUI/input/film` のシンボリックリンクで参照可能
-- 既存流用（`assets/style/`、`assets/characters/` にコピー）: `style/style_ref_water.png`、`characters/c01_girl_neutral.png`、`characters/c02_boy_neutral.png`、`characters/c10_dragon_neutral.png`
-- 追加生成:
+- 既存流用: `style/style_ref_water.png`
+- 水彩スタイルで生成:
+  - `characters/c01_girl_watercolor.png` — 少女の水彩キャラクターシート
+  - `characters/c02_boy_watercolor.png` — 少年の水彩キャラクターシート
+  - `characters/c10_dragon_watercolor.png` — ドラゴンの水彩キャラクターシート
   - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・丸みのある大きな姿）
   - `characters/whale_sky_ref.png` — 夏の空を泳ぐクジラの参照
   - `backgrounds/bg1_waterside_puddle.png` — BG1: 水辺の道と水たまり
   - `backgrounds/bg2_hilltop.png` — BG2: 丘の上
   - `backgrounds/bg3_sky_cumulonimbus.png` — BG3: 空と入道雲
   - `props/prop1_rainbow_drop.png` — PROP1: 虹色の水のしずく
-  - `contact_sheet.png` — 追加6点のコンタクトシート
+  - `contact_sheet.png` — 参照素材のコンタクトシート
 - 生成定義・スクリプト: `prompts/assets.json`、`scripts/make_assets.py`
 - 実行結果: `results/assets_manifest.json`
 
