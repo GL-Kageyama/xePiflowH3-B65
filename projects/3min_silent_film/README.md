@@ -39,6 +39,7 @@ projects/3min_silent_film/
 ```
 
 - テーマ・あらすじ候補10案: [`screenplay/PROPOSALS_10_ja.md`](screenplay/PROPOSALS_10_ja.md)
+- 脚本作成の参照技術（HOME 下にクローン済み）: `~/soul-voice-teller`（小説執筆スキル 21種）、`~/voice-vault`（声の台帳）
 - 共通化できるスクリプトは、確定後にリポジトリ直下の `scripts/` へ移す。
 - 検証結果は既存の `docs/verification/` の書式に合わせ、最終的に `docs/verification/` へ統合する。
 - キャラクター参照シート、スタイル参照、条件付けキャッシュ（`cond/`, `cond_frame/`, `cond_r2v/`, `cond_i2v/`）は既存の HDD 側資産を利用する。
