@@ -9,7 +9,7 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/characters/whale_sheet.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sheet.png",
       "bytes": 799504
     },
     {
@@ -21,7 +21,7 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/characters/whale_sky_ref.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sky_ref.png",
       "bytes": 1423580
     },
     {
@@ -33,7 +33,7 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg1_waterside_puddle.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg1_waterside_puddle.png",
       "bytes": 1490906
     },
     {
@@ -45,7 +45,7 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg2_hilltop.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg2_hilltop.png",
       "bytes": 1724603
     },
     {
@@ -57,7 +57,7 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/backgrounds/bg3_sky_cumulonimbus.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg3_sky_cumulonimbus.png",
       "bytes": 1579394
     },
     {
@@ -69,16 +69,16 @@
       "steps": 28,
       "cfg": 6.5,
       "status": "skipped",
-      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/input/film/props/prop1_rainbow_drop.png",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
       "bytes": 790744
     }
   ],
   "existing": {
-    "style_ref": "anime/styles/style_ref_water.png",
+    "style_ref": "style/style_ref_water.png",
     "characters": {
-      "c01_girl": "anime/characters/c01_girl_neutral.png",
-      "c02_boy": "anime/characters/c02_boy_neutral.png",
-      "c10_dragon": "anime/characters/c10_dragon_neutral.png"
+      "c01_girl": "characters/c01_girl_neutral.png",
+      "c02_boy": "characters/c02_boy_neutral.png",
+      "c10_dragon": "characters/c10_dragon_neutral.png"
     }
   },
   "style": "st_water",

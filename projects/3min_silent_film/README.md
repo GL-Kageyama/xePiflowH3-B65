@@ -13,20 +13,22 @@
 - **設計**: 完了（`screenplay/design.md`）
 - **草稿**: 完了（`screenplay/draft.md`）
 - **全体見直し**: 完了（`screenplay/series-bible.md` / `qa/REVIEW.md`、5巡）
-- **参照素材**: 既存4点（style_ref_water / c01 / c02 / c10）を流用し、追加6点（whale_sheet / whale_sky_ref / BG1〜BG3 / PROP1）を生成済み（`$XEPI_ROOT/ComfyUI/input/film/`）
+- **参照素材**: 既存4点（style_ref_water / c01 / c02 / c10）を流用し、追加6点（whale_sheet / whale_sky_ref / BG1〜BG3 / PROP1）を生成済み。正本は `projects/3min_silent_film/assets/`
 - **次の工程**: `prompts/` の28カット分プロンプト・manifest、28カットの動画生成・編集
 
 ## 参照素材（生成済み）
 
-- 既存流用: `$XEPI_ROOT/ComfyUI/input/anime/styles/style_ref_water.png`、`characters/c01_girl_neutral.png`、`c02_boy_neutral.png`、`c10_dragon_neutral.png`
-- 追加生成（`$XEPI_ROOT/ComfyUI/input/film/`）:
+- 置き場所（正本）: `projects/3min_silent_film/assets/`
+  - ComfyUI からは `$XEPI_ROOT/ComfyUI/input/film` のシンボリックリンクで参照可能
+- 既存流用（`assets/style/`、`assets/characters/` にコピー）: `style/style_ref_water.png`、`characters/c01_girl_neutral.png`、`characters/c02_boy_neutral.png`、`characters/c10_dragon_neutral.png`
+- 追加生成:
   - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・大きな姿）
   - `characters/whale_sky_ref.png` — 夏の空を泳ぐクジラの参照
   - `backgrounds/bg1_waterside_puddle.png` — BG1: 水辺の道と水たまり
   - `backgrounds/bg2_hilltop.png` — BG2: 丘の上
   - `backgrounds/bg3_sky_cumulonimbus.png` — BG3: 空と入道雲
   - `props/prop1_rainbow_drop.png` — PROP1: 虹色の水のしずく
-  - `assets_contact_sheet.png` — 6点のコンタクトシート
+  - `contact_sheet.png` — 追加6点のコンタクトシート
 - 生成定義・スクリプト: `prompts/assets.json`、`scripts/make_assets.py`
 - 実行結果: `results/assets_manifest.json`
 
@@ -55,6 +57,7 @@
 projects/3min_silent_film/
 ├── README.md
 ├── REQUIREMENTS.md  # 脚本・映像・制作要件の正本（確定 / 仮 / TBD）
+├── assets/          # 参照素材の正本（style / characters / backgrounds / props / contact_sheet.png）
 ├── screenplay/      # 脚本（シーン、ト書き、無声前提の演技・間）
 ├── scene_design/    # 場面設計（キャラ配置・動き・感情・カメラ・トランジション）
 ├── storyboard/      # ショットリスト／絵コンテ（ID、尺、使用技術、参照素材）
@@ -75,7 +78,7 @@ projects/3min_silent_film/
 - 脚本作成の参照技術（HOME 下にクローン済み）: `~/AI_Creative/soul-voice-teller`（小説執筆スキル 21種）、`~/AI_Creative/voice-vault`（声の台帳）
 - 共通化できるスクリプトは、確定後にリポジトリ直下の `scripts/` へ移す。
 - 検証結果は既存の `docs/verification/` の書式に合わせ、最終的に `docs/verification/` へ統合する。
-- キャラクター参照シート、スタイル参照、条件付けキャッシュ（`cond/`, `cond_frame/`, `cond_r2v/`, `cond_i2v/`）は既存の HDD 側資産を利用する。
+- 本作の参照素材は `assets/` を正本とする（ComfyUI からは `$XEPI_ROOT/ComfyUI/input/film` のシンボリックリンクで参照）。既存検証の条件付けキャッシュ（`cond/`, `cond_frame/`, `cond_r2v/`, `cond_i2v/`）は HDD 側資産を利用する。
 
 ## 制作フロー
 

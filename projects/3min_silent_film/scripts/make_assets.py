@@ -18,11 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 ASSETS_JSON = os.path.join(PROJECT, "prompts", "assets.json")
 MANIFEST = os.path.join(PROJECT, "results", "assets_manifest.json")
-HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
-ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
 IMG_URL = os.environ.get("COMFY_IMG", "http://127.0.0.1:8188")
-INPUT_ROOT = os.path.join(ROOT, "ComfyUI", "input")
-OUT_ROOT = os.path.join(INPUT_ROOT, "film")
+OUT_ROOT = os.path.join(PROJECT, "assets")
 
 
 def post(path, data=None):

@@ -1,13 +1,13 @@
 {
   "style": "st_water",
   "model": "animagine-xl-4.0-opt.safetensors",
-  "output_root": "ComfyUI/input/film",
+  "output_root": "assets",
   "existing": {
-    "style_ref": "anime/styles/style_ref_water.png",
+    "style_ref": "style/style_ref_water.png",
     "characters": {
-      "c01_girl": "anime/characters/c01_girl_neutral.png",
-      "c02_boy": "anime/characters/c02_boy_neutral.png",
-      "c10_dragon": "anime/characters/c10_dragon_neutral.png"
+      "c01_girl": "characters/c01_girl_neutral.png",
+      "c02_boy": "characters/c02_boy_neutral.png",
+      "c10_dragon": "characters/c10_dragon_neutral.png"
     }
   },
   "assets": [
