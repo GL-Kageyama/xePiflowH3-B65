@@ -7,21 +7,9 @@
   },
   "assets": [
     {
-      "id": "whale_sheet",
-      "kind": "character",
-      "filename": "characters/whale_sheet.png",
-      "width": 1024,
-      "height": 1024,
-      "seed": 2806,
-      "steps": 28,
-      "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, single whale, one whale only, full body, clean side view, anatomically correct whale, rounded streamlined body, single tail fluke, two side flippers, small calm eye, short mouth line, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, soft paper texture, warm cream watercolor paper background, simple background, centered, serene and majestic, not cute, elegant, large",
-      "negative": "multiple whales, two whales, multiple views, character sheet, turnarounds, duplicates, clone, deformed, broken anatomy, extra fins, extra tails, multiple tails, two heads, distorted body, twisted tail, chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, eel, snake, shark, text, watermark, signature, human, complex background, scenery, photorealistic, 3d, dark colors, sharp teeth, frame, border"
-    },
-    {
-      "id": "whale_sky_ref",
-      "kind": "scene_ref",
-      "filename": "characters/whale_sky_ref.png",
+      "id": "whale_main",
+      "kind": "character_main",
+      "filename": "characters/whale_main.png",
       "width": 1344,
       "height": 768,
       "seed": 2807,
@@ -72,11 +60,12 @@
       "filename": "props/prop1_rainbow_drop.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2802,
+      "seed": 2301,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single clear water droplet, raindrop, dew drop, transparent liquid water, classic teardrop shape, pointed top, rounded bottom, glossy wet surface, bright white specular highlight, internal pale rainbow refraction, soft reflected light, subtle watercolor wash, floating in the center, warm cream watercolor paper background, simple background, isolated, no extra objects",
-      "negative": "glass sphere, crystal ball, solid glass, plastic, opaque, metal, paintbrush, brushes, dripping, falling drops, multiple droplets, second droplet, extra droplets, splash, puddle, stem, string, stream, text, watermark, people, complex background, dark, photorealistic, 3d, frame, border"
+      "source_output": "prop1_rainbow_drop_00003_.png",
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, a single clear water drop, teardrop shape, pointed top, rounded bottom, transparent water, pale rainbow colored refraction inside, soft glow, gentle reflection, floating in the center, plain white background, simple background, watercolor paper texture, delicate brush strokes, no brushes",
+      "negative": "sphere, glass ball, crystal ball, round ball, dripping water, melting, splash, multiple droplets, puddle, paintbrush, brushes, art supplies, palette, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
     },
     {
       "id": "c01_girl_watercolor",
@@ -102,11 +91,11 @@
       "filename": "characters/c10_dragon_watercolor.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2801,
+      "seed": 3101,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character design, full body, stylized anime dragon, cute but not chibi, balanced proportions, slightly large head, compact rounded body, short legs, small wings, short tail, teal scales, short horns, bright eyes, friendly expression, simple clean shapes, warm cream watercolor paper background, subtle paper texture, simple background, centered",
-      "negative": "chibi, super deformed, overly big head, baby, infant, toy, plush, mascot, tiny, small, cartoon, simple mascot, realistic detailed anatomy, fierce, scary, sharp teeth, complex spikes, text, watermark, human, complex background, photorealistic, 3d, cel shading, flat color, dark background, frame, border"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character design, full body, cute young watercolor dragon flying, wings spread, hovering in the air, mostly teal green scales, teal scales with a subtle pale rainbow sheen, faint iridescent pink yellow blue glow on the scales, translucent watercolor texture, soft watercolor washes, round gentle body, compact body, short legs, small wings, short tail trailing behind, short horns, bright eyes, friendly expression, serene and gentle, warm cream watercolor paper background, subtle paper texture, simple background, centered",
+      "negative": "standing, sitting, folded wings, fully rainbow colored body, pink body, yellow body, blue body, purple body, flat color, cel shading, hard edges, chibi, super deformed, overly big head, baby, infant, toy, plush, mascot, tiny, small, realistic detailed anatomy, fierce, scary, sharp teeth, complex spikes, text, watermark, human, complex background, photorealistic, 3d, dark background, frame, border"
     }
   ]
 }

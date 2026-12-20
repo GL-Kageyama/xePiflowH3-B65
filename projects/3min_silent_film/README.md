@@ -24,13 +24,12 @@
 - 水彩スタイルで生成:
   - `characters/c01_girl_watercolor.png` — 少女（検証水彩出力 `anime_p1_c01_girl__st_water` の2.5sフレーム）
   - `characters/c02_boy_watercolor.png` — 少年（検証水彩出力 `anime_p1_c02_boy__st_water` の2.5sフレーム）
-  - `characters/c10_dragon_watercolor.png` — ドラゴン（ちびすぎないディフォルメ寄り水彩キャラクターシート）
-  - `characters/whale_sheet.png` — クジラのキャラクターシート（1匹・横向き・淡い虹色・丸みのある大きな姿・静かで雄大）
-  - `characters/whale_sky_ref.png` — 夏の空を泳ぐ虹色のクジラの参照
+  - `characters/c10_dragon_watercolor.png` — ドラゴン（元の青緑の水彩ドラゴン＋うっすら虹色・飛翔ポーズ）
+  - `characters/whale_main.png` — クジラのメイン参照（夏の空を泳ぐ虹色のクジラ・雄大）
   - `backgrounds/bg1_waterside_puddle.png` — BG1: 現代ファンタジーの水辺の道と水たまり
   - `backgrounds/bg2_hilltop.png` — BG2: 現代ファンタジーの丘の上
   - `backgrounds/bg3_sky_cumulonimbus.png` — BG3: 現代ファンタジーの空と入道雲
-  - `props/prop1_rainbow_drop.png` — PROP1: 透明感のある単体の虹色の水のしずく（滴りなし）
+  - `props/prop1_rainbow_drop.png` — PROP1: 虹色の単体しずく（`prop1_rainbow_drop_00003_.png` から柄を切り落として採用）
   - `contact_sheet.png` — 参照素材のコンタクトシート
 - 統一ルール: 背景3点はフルブリード（枠なし）、キャラクター・小道具は水彩紙背景。`style/style_ref_water.png` は H3 の検証済み水彩スタイルアンカーであり、作品の世界観参照とは別枠。
 - 生成定義・スクリプト: `prompts/assets.json`、`scripts/make_assets.py`

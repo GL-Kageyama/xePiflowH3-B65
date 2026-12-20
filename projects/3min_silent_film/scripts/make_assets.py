@@ -4,7 +4,7 @@
 Uses the normal ComfyUI (port 8188, Animagine XL 4.0), matching
 scripts/make_anime_assets.py. Stop the H3 ComfyUI (port 8189) before running.
 
-usage: python3 make_assets.py [--skip-existing] [--only whale_sheet,bg1_waterside_puddle]
+usage: python3 make_assets.py [--skip-existing] [--only whale_main,bg1_waterside_puddle]
 env: COMFY_IMG=http://127.0.0.1:8188, XEPI_ROOT=...
 """
 import argparse
