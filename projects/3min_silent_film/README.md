@@ -24,6 +24,7 @@
 ```text
 projects/3min_silent_film/
 ├── README.md
+├── REQUIREMENTS.md  # 脚本・映像・制作要件の正本（確定 / 仮 / TBD）
 ├── screenplay/      # 脚本（シーン、ト書き、無声前提の演技・間）
 ├── scene_design/    # 場面設計（キャラ配置・動き・感情・カメラ・トランジション）
 ├── storyboard/      # ショットリスト／絵コンテ（ID、尺、使用技術、参照素材）
