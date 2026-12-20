@@ -12,11 +12,11 @@
       "filename": "characters/whale_sheet.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2101,
+      "seed": 2401,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, a giant gentle whale, plump rounded body, thick torso, soft chubby silhouette, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, short rounded flippers, thick tail fin, small calm eyes, gentle expression, floating, plain white background, simple background, centered, cute and majestic",
-      "negative": "lowres, bad anatomy, thin, slender, long thin body, eel, snake, shark, extra fins, extra tails, deformed, text, watermark, signature, human, people, complex background, scenery, photorealistic, 3d, dark colors, sharp scary teeth, multiple heads"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, a giant gentle whale, full-bodied rounded whale, large calm presence, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, smooth rounded back, short rounded flippers, thick tail fin, small calm eyes, serene and majestic expression, floating, plain white background, simple background, centered, elegant proportions",
+      "negative": "chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, long thin body, eel, snake, shark, extra fins, extra tails, deformed, text, watermark, signature, human, people, complex background, scenery, photorealistic, 3d, dark colors, sharp scary teeth, multiple heads"
     },
     {
       "id": "whale_sky_ref",

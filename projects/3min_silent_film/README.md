@@ -25,7 +25,7 @@
   - `characters/c01_girl_watercolor.png` — 少女の水彩キャラクターシート
   - `characters/c02_boy_watercolor.png` — 少年の水彩キャラクターシート
   - `characters/c10_dragon_watercolor.png` — ドラゴンの水彩キャラクターシート
-  - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・丸みのある大きな姿）
+  - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・丸みのある大きな姿・静かで雄大）
   - `characters/whale_sky_ref.png` — 夏の空を泳ぐクジラの参照
   - `backgrounds/bg1_waterside_puddle.png` — BG1: 水辺の道と水たまり
   - `backgrounds/bg2_hilltop.png` — BG2: 丘の上

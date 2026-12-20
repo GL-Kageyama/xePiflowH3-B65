@@ -5,12 +5,13 @@
       "kind": "character",
       "width": 1024,
       "height": 1024,
-      "seed": 2101,
+      "seed": 2401,
       "steps": 28,
       "cfg": 6.5,
-      "status": "skipped",
+      "wall": 15.0,
+      "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sheet.png",
-      "bytes": 1490959
+      "bytes": 1480692
     },
     {
       "id": "whale_sky_ref",
@@ -68,8 +69,7 @@
       "seed": 2301,
       "steps": 28,
       "cfg": 6.5,
-      "wall": 14.3,
-      "status": "success",
+      "status": "skipped",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
       "bytes": 1729492
     },
