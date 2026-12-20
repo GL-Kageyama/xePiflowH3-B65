@@ -12,11 +12,11 @@
       "filename": "characters/whale_sheet.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2701,
+      "seed": 2806,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, full body, single whale, anatomically correct whale, clean side view, rounded streamlined body, one whale, single tail fluke, two side flippers, small calm eye, short mouth line, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, soft paper texture, warm cream watercolor paper background, simple background, centered, serene and majestic, not cute, elegant, large",
-      "negative": "deformed, broken anatomy, extra fins, extra tails, multiple tails, two heads, multiple whales, distorted body, twisted tail, chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, eel, snake, shark, text, watermark, signature, human, complex background, scenery, photorealistic, 3d, dark colors, sharp teeth, frame, border"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, single whale, one whale only, full body, clean side view, anatomically correct whale, rounded streamlined body, single tail fluke, two side flippers, small calm eye, short mouth line, pale rainbow colored body, soft pastel rainbow gradient, translucent watercolor texture, soft paper texture, warm cream watercolor paper background, simple background, centered, serene and majestic, not cute, elegant, large",
+      "negative": "multiple whales, two whales, multiple views, character sheet, turnarounds, duplicates, clone, deformed, broken anatomy, extra fins, extra tails, multiple tails, two heads, distorted body, twisted tail, chibi, kawaii, overly cute, big eyes, cartoon, toy, plush, baby, small, thin, slender, eel, snake, shark, text, watermark, signature, human, complex background, scenery, photorealistic, 3d, dark colors, sharp teeth, frame, border"
     },
     {
       "id": "whale_sky_ref",
@@ -24,11 +24,11 @@
       "filename": "characters/whale_sky_ref.png",
       "width": 1344,
       "height": 768,
-      "seed": 2702,
+      "seed": 2807,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, a giant gentle whale, anatomically correct whale, rounded streamlined body, single tail fluke, two flippers, small calm eye, pale rainbow colored translucent body, serene and majestic, not cute, swimming slowly across an open blue sky with towering cumulonimbus clouds, wide shot, soft paper texture, gentle bleeding pigments, no humans, no text, no seal, no logo, elegant proportions",
-      "negative": "cute, kawaii, chibi, big eyes, cartoon, toy, plush, baby, deformed, broken anatomy, extra fins, extra tails, multiple tails, multiple whales, distorted body, thin, slender, eel, snake, shark, clouds only, abstract, no whale, cropped, partial body, hidden in clouds, text, watermark, signature, red seal, seal, stamp, calligraphy, logo, humans, people, buildings, photorealistic, 3d, dark, night, scary"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, a giant gentle whale, anatomically correct whale, rounded streamlined body, single tail fluke, two flippers, small calm eye, clearly rainbow colored body, iridescent pale rainbow gradient, pink orange yellow green blue violet bands, colorful translucent watercolor texture, serene and majestic, not cute, swimming slowly across an open bright blue sky with towering cumulonimbus clouds, wide shot, soft paper texture, gentle bleeding pigments, no humans, no text, no seal, no logo, elegant proportions",
+      "negative": "cute, kawaii, chibi, big eyes, cartoon, toy, plush, baby, monochrome, blue only, white only, grey, colorless, dull colors, deformed, broken anatomy, extra fins, extra tails, multiple tails, multiple whales, distorted body, thin, slender, eel, snake, shark, clouds only, abstract, no whale, cropped, partial body, hidden in clouds, text, watermark, signature, red seal, seal, stamp, calligraphy, logo, humans, people, buildings, photorealistic, 3d, dark, night, scary"
     },
     {
       "id": "bg1_waterside_puddle",
@@ -36,11 +36,11 @@
       "filename": "backgrounds/bg1_waterside_puddle.png",
       "width": 1344,
       "height": 768,
-      "seed": 2502,
+      "seed": 2803,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, quiet Japanese waterside town path, a large shallow puddle in the foreground road, mirror-like puddle reflecting blue sky and white cumulonimbus clouds, strong summer sunlight, green trees, simple wooden fence, small townhouses, empty street, no people, no characters, soft bleeding pigments, visible paper texture, full bleed watercolor illustration, edge-to-edge, no border, no frame, wide landscape, bright gentle colors",
-      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, cars, complex city, too many buildings, dry road, no water, border, frame, white border, white margin, paper border, vignette, mounted print"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, modern fantasy, summer vacation daytime, quiet modern Japanese waterside town path, contemporary low-rise houses, a tall slender clock tower in the distance, a large shallow puddle in the foreground road reflecting blue sky and white cumulonimbus clouds, subtle floating light motes and a faint magical atmosphere, strong summer sunlight, green trees, simple wooden fence, empty street, no people, no characters, soft bleeding pigments, visible paper texture, full bleed, edge-to-edge, no border, no frame, wide landscape, bright gentle colors",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, cars, complex city, cyberpunk, neon, too many buildings, dry road, no water, border, frame, white border, white margin, vignette"
     },
     {
       "id": "bg2_hilltop",
@@ -48,11 +48,11 @@
       "filename": "backgrounds/bg2_hilltop.png",
       "width": 1344,
       "height": 768,
-      "seed": 2004,
+      "seed": 2804,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer vacation daytime, grassy hilltop path overlooking a small waterside town and distant water, tall grass swaying in the wind, blue sky with towering cumulonimbus clouds, no people, no characters, soft bleeding pigments, visible paper texture, wide landscape, bright gentle colors",
-      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, buildings too close, complex city"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, modern fantasy, summer vacation daytime, grassy hilltop path overlooking a modern waterside town and distant water, contemporary low-rise buildings, a small fantasy clock tower, subtle floating light motes, tall grass swaying in the wind, blue sky with towering cumulonimbus clouds, no people, no characters, soft bleeding pigments, visible paper texture, full bleed, edge-to-edge, no border, no frame, wide landscape, bright gentle colors",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, buildings too close, complex city, cyberpunk, neon, border, frame, white border, vignette"
     },
     {
       "id": "bg3_sky_cumulonimbus",
@@ -60,11 +60,11 @@
       "filename": "backgrounds/bg3_sky_cumulonimbus.png",
       "width": 1344,
       "height": 768,
-      "seed": 2005,
+      "seed": 2805,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, summer daytime sky filled with towering cumulonimbus clouds, deep blue sky, a hint of distant green hill at the bottom edge, soft paper texture, gentle bleeding pigments, wide landscape, no people, no characters, no text",
-      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, sunset, buildings"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, modern fantasy, summer daytime sky filled with towering cumulonimbus clouds, deep blue sky, a few tiny distant floating islands far away, faint glowing magical rings among the clouds, a hint of a modern waterside town and green hill at the bottom edge, soft paper texture, gentle bleeding pigments, full bleed, edge-to-edge, no border, no frame, wide landscape, no people, no characters, no text",
+      "negative": "people, person, girl, boy, animal, whale, text, watermark, signature, photorealistic, 3d, night, dark, sunset, buildings, border, frame, white border, vignette"
     },
     {
       "id": "prop1_rainbow_drop",
@@ -72,11 +72,11 @@
       "filename": "props/prop1_rainbow_drop.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2302,
+      "seed": 2802,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single simple water droplet, clean teardrop shape, clear water, pale rainbow refraction, soft glow, no dripping, centered, plain warm cream watercolor paper background, simple background, isolated, no extra objects",
-      "negative": "dripping, dripping water, drop falling, multiple droplets, second droplet, extra droplets, splash, puddle, stem, string, stream, glass sphere, ball, paintbrush, brushes, text, watermark, people, complex background, dark, photorealistic, 3d, frame, border"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single clear water droplet, raindrop, dew drop, transparent liquid water, classic teardrop shape, pointed top, rounded bottom, glossy wet surface, bright white specular highlight, internal pale rainbow refraction, soft reflected light, subtle watercolor wash, floating in the center, warm cream watercolor paper background, simple background, isolated, no extra objects",
+      "negative": "glass sphere, crystal ball, solid glass, plastic, opaque, metal, paintbrush, brushes, dripping, falling drops, multiple droplets, second droplet, extra droplets, splash, puddle, stem, string, stream, text, watermark, people, complex background, dark, photorealistic, 3d, frame, border"
     },
     {
       "id": "c01_girl_watercolor",
@@ -102,11 +102,11 @@
       "filename": "characters/c10_dragon_watercolor.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2601,
+      "seed": 2801,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, chibi, deformed proportions, cute dragon, big head, small round body, short legs, small wings, short tail, teal scales, short horns, big bright eyes, simple cute shapes, warm cream watercolor paper background, subtle paper texture, simple background, centered",
-      "negative": "realistic, detailed anatomy, long body, slender, tall, adult dragon, fierce, scary, sharp teeth, complex spikes, text, watermark, human, complex background, photorealistic, 3d, cel shading, flat color, dark background, frame, border"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character design, full body, stylized anime dragon, cute but not chibi, balanced proportions, slightly large head, compact rounded body, short legs, small wings, short tail, teal scales, short horns, bright eyes, friendly expression, simple clean shapes, warm cream watercolor paper background, subtle paper texture, simple background, centered",
+      "negative": "chibi, super deformed, overly big head, baby, infant, toy, plush, mascot, tiny, small, cartoon, simple mascot, realistic detailed anatomy, fierce, scary, sharp teeth, complex spikes, text, watermark, human, complex background, photorealistic, 3d, cel shading, flat color, dark background, frame, border"
     }
   ]
 }

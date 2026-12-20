@@ -5,74 +5,78 @@
       "kind": "character",
       "width": 1024,
       "height": 1024,
-      "seed": 2701,
+      "seed": 2806,
       "steps": 28,
       "cfg": 6.5,
-      "wall": 15.0,
+      "wall": 8.0,
       "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sheet.png",
-      "bytes": 1648286
+      "bytes": 1657423
     },
     {
       "id": "whale_sky_ref",
       "kind": "scene_ref",
       "width": 1344,
       "height": 768,
-      "seed": 2702,
+      "seed": 2807,
       "steps": 28,
       "cfg": 6.5,
-      "wall": 10.2,
+      "wall": 8.0,
       "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sky_ref.png",
-      "bytes": 1380599
+      "bytes": 1487645
     },
     {
       "id": "bg1_waterside_puddle",
       "kind": "background",
       "width": 1344,
       "height": 768,
-      "status": "skipped",
-      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg1_waterside_puddle.png",
-      "bytes": 1560732,
-      "seed": 2502,
+      "seed": 2803,
       "steps": 28,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "wall": 8.0,
+      "status": "success",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg1_waterside_puddle.png",
+      "bytes": 1690209
     },
     {
       "id": "bg2_hilltop",
       "kind": "background",
       "width": 1344,
       "height": 768,
-      "status": "skipped",
-      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg2_hilltop.png",
-      "bytes": 1724603,
-      "seed": 2004,
+      "seed": 2804,
       "steps": 28,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "wall": 8.0,
+      "status": "success",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg2_hilltop.png",
+      "bytes": 1508231
     },
     {
       "id": "bg3_sky_cumulonimbus",
       "kind": "background",
       "width": 1344,
       "height": 768,
-      "status": "skipped",
-      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg3_sky_cumulonimbus.png",
-      "bytes": 1579394,
-      "seed": 2005,
+      "seed": 2805,
       "steps": 28,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "wall": 8.0,
+      "status": "success",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/backgrounds/bg3_sky_cumulonimbus.png",
+      "bytes": 1500485
     },
     {
       "id": "prop1_rainbow_drop",
       "kind": "prop",
       "width": 1024,
       "height": 1024,
-      "status": "skipped",
-      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
-      "bytes": 1589820,
-      "seed": 2302,
+      "seed": 2802,
       "steps": 28,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "wall": 9.1,
+      "status": "success",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
+      "bytes": 1570650
     },
     {
       "id": "c01_girl_watercolor",
@@ -101,12 +105,13 @@
       "kind": "character",
       "width": 1024,
       "height": 1024,
-      "status": "skipped",
-      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/c10_dragon_watercolor.png",
-      "bytes": 1514471,
-      "seed": 2601,
+      "seed": 2801,
       "steps": 28,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "wall": 9.0,
+      "status": "success",
+      "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/c10_dragon_watercolor.png",
+      "bytes": 1675202
     }
   ],
   "existing": {
