@@ -191,6 +191,7 @@
 | 2026-12-21 | 場面設計 SCENE_DESIGN.md とショットリスト SHOT_LIST.md を作成。 |
 | 2026-12-21 | soul-voice-teller レビュー（whole-work-review / revise-for-reader / entertainment）を実施し、draft・design・scene_design・storyboard を改稿。 |
 | 2026-12-21 | 2巡目レビュー（追加ブラッシュアップ）：少女と少年の小さな関係動作、S10-C1の望遠カメラ、冒頭と結末の水面の反響を追加。 |
+| 2026-12-21 | 3巡目レビュー：S7-C1/C2のアクション密度を整理、S2-C1にクジラの反応を追加、S6-C1の内面表現を削除。 |
 
 ## 10. 要件受領ログ（五月雨投稿）
 
