@@ -72,11 +72,11 @@
       "filename": "props/prop1_rainbow_drop.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2014,
+      "seed": 2301,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single clear water droplet, perfect round water drop, pale rainbow colored refraction, translucent glossy sphere, soft glow, gentle reflection, floating in the center, plain white background, simple background, delicate brush strokes, no brushes",
-      "negative": "paintbrush, brushes, art supplies, pencil, multiple droplets, three objects, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, a single clear water drop, teardrop shape, pointed top, rounded bottom, transparent water, pale rainbow colored refraction inside, soft glow, gentle reflection, floating in the center, plain white background, simple background, watercolor paper texture, delicate brush strokes, no brushes",
+      "negative": "sphere, glass ball, crystal ball, round ball, dripping water, melting, splash, multiple droplets, puddle, paintbrush, brushes, art supplies, palette, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
     },
     {
       "id": "c01_girl_watercolor",

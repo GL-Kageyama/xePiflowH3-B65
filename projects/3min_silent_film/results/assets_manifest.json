@@ -65,12 +65,13 @@
       "kind": "prop",
       "width": 1024,
       "height": 1024,
-      "seed": 2014,
+      "seed": 2301,
       "steps": 28,
       "cfg": 6.5,
-      "status": "skipped",
+      "wall": 14.3,
+      "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/props/prop1_rainbow_drop.png",
-      "bytes": 790744
+      "bytes": 1729492
     },
     {
       "id": "c01_girl_watercolor",
