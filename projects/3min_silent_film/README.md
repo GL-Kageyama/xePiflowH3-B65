@@ -47,6 +47,8 @@ projects/3min_silent_film/
 - 草稿: [`screenplay/draft.md`](screenplay/draft.md)（28カット・無声脚本、動き・カメラ・間）
 - 場面設計: [`scene_design/SCENE_DESIGN.md`](scene_design/SCENE_DESIGN.md)（配置・動き・視線・カメラ・連続性）
 - ショットリスト: [`storyboard/SHOT_LIST.md`](storyboard/SHOT_LIST.md)（28カットの尺・内容・方式・素材）
+- 作品聖典: [`screenplay/series-bible.md`](screenplay/series-bible.md)（不変条件・キャラ・世界・モチーフ・伏線）
+- レビュー記録: [`qa/REVIEW.md`](qa/REVIEW.md)（whole-work-review / revise-for-reader / entertainment）
 - 脚本作成の参照技術（HOME 下にクローン済み）: `~/AI_Creative/soul-voice-teller`（小説執筆スキル 21種）、`~/AI_Creative/voice-vault`（声の台帳）
 - 共通化できるスクリプトは、確定後にリポジトリ直下の `scripts/` へ移す。
 - 検証結果は既存の `docs/verification/` の書式に合わせ、最終的に `docs/verification/` へ統合する。

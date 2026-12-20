@@ -189,6 +189,7 @@
 | 2026-12-21 | design.md を作成。28カット想定のシーン表、人物・世界・伏線、冒頭フックと緩急の配置を設計。 |
 | 2026-12-21 | 草稿 draft.md を作成。12シーン・28カット、台詞なし、動き・カメラ・間を記述。 |
 | 2026-12-21 | 場面設計 SCENE_DESIGN.md とショットリスト SHOT_LIST.md を作成。 |
+| 2026-12-21 | soul-voice-teller レビュー（whole-work-review / revise-for-reader / entertainment）を実施し、draft・design・scene_design・storyboard を改稿。 |
 
 ## 10. 要件受領ログ（五月雨投稿）
 
@@ -211,3 +212,4 @@
 | 2026-12-21 | design.md 作成（plot-design：シーン表・人物・世界・緩急） | セクション8、README、design.md | 反映済み |
 | 2026-12-21 | 草稿 draft.md 作成（fast-draft の無声アニメ版） | セクション8、README、draft.md | 反映済み |
 | 2026-12-21 | 場面設計・ショットリスト作成（28カットの動き・カメラ・方式・素材） | セクション8、README、scene_design/、storyboard/ | 反映済み |
+| 2026-12-21 | レビュー＆ブラッシュアップ（series-bible・REVIEW・draft改稿、S6/S9尺再配分） | README、screenplay/、qa/、scene_design/、storyboard/ | 反映済み |
