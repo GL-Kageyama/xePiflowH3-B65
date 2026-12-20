@@ -5,24 +5,26 @@
       "kind": "character",
       "width": 1024,
       "height": 1024,
-      "seed": 2001,
+      "seed": 2101,
       "steps": 28,
       "cfg": 6.5,
-      "status": "skipped",
+      "wall": 15.0,
+      "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sheet.png",
-      "bytes": 799504
+      "bytes": 1490959
     },
     {
       "id": "whale_sky_ref",
       "kind": "scene_ref",
       "width": 1344,
       "height": 768,
-      "seed": 2032,
+      "seed": 2102,
       "steps": 28,
       "cfg": 6.5,
-      "status": "skipped",
+      "wall": 11.0,
+      "status": "success",
       "path": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/assets/characters/whale_sky_ref.png",
-      "bytes": 1423580
+      "bytes": 1446286
     },
     {
       "id": "bg1_waterside_puddle",

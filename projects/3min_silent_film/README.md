@@ -22,7 +22,7 @@
   - ComfyUI からは `$XEPI_ROOT/ComfyUI/input/film` のシンボリックリンクで参照可能
 - 既存流用（`assets/style/`、`assets/characters/` にコピー）: `style/style_ref_water.png`、`characters/c01_girl_neutral.png`、`characters/c02_boy_neutral.png`、`characters/c10_dragon_neutral.png`
 - 追加生成:
-  - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・大きな姿）
+  - `characters/whale_sheet.png` — クジラのキャラクターシート（淡い虹色・丸みのある大きな姿）
   - `characters/whale_sky_ref.png` — 夏の空を泳ぐクジラの参照
   - `backgrounds/bg1_waterside_puddle.png` — BG1: 水辺の道と水たまり
   - `backgrounds/bg2_hilltop.png` — BG2: 丘の上
@@ -37,7 +37,7 @@
 | 項目 | 内容 |
 |---|---|
 | 目標尺 | 約180秒を目安（3分は Must ではなく、脚本内容に応じて前後可） |
-| 作品の方向性 | 提案4「空を泳ぐクジラ」をベース。仮題「空飛ぶクジラ（仮）」、クジラは新規オリジナルキャラクター（淡い虹色・ゆったり・アニメ映えする大きさ） |
+| 作品の方向性 | 提案4「空を泳ぐクジラ」をベース。仮題「空飛ぶクジラ（仮）」、クジラは新規オリジナルキャラクター（淡い虹色・ゆったり・丸みのあるアニメ映えする大きさ） |
 | 演出方針 | 動きと演出で魅せる。冒頭から目を惹く演出で入り、合間に「間」を置いて緩急をつける |
 | 季節・空気 | 夏休みの昼間（夏休みを想起させる設定。夏休みは設定だけに使ってもよい） |
 | 結末 | 見送ったあと、少女の手のひらに虹色の水のしずくがひとつ残る |
