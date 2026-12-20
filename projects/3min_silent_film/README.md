@@ -44,6 +44,7 @@ projects/3min_silent_film/
 - テーマ・あらすじ候補10案: [`screenplay/PROPOSALS_10_ja.md`](screenplay/PROPOSALS_10_ja.md)
 - 脚本の入口: [`screenplay/premise.md`](screenplay/premise.md)（soul-voice-teller の premise 形式）
 - 設計書: [`screenplay/design.md`](screenplay/design.md)（plot-design 形式、シーン表・人物・世界・緩急）
+- 草稿: [`screenplay/draft.md`](screenplay/draft.md)（28カット・無声脚本、動き・カメラ・間）
 - 脚本作成の参照技術（HOME 下にクローン済み）: `~/AI_Creative/soul-voice-teller`（小説執筆スキル 21種）、`~/AI_Creative/voice-vault`（声の台帳）
 - 共通化できるスクリプトは、確定後にリポジトリ直下の `scripts/` へ移す。
 - 検証結果は既存の `docs/verification/` の書式に合わせ、最終的に `docs/verification/` へ統合する。
