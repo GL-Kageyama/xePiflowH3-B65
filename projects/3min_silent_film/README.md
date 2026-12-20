@@ -1,0 +1,60 @@
+# 3分無声動画 制作検証プロジェクト
+
+## 目的
+
+- これまで B65 環境で検証済みの MiniMax H3 / pi-H3 技術を組み合わせ、**3分程度（約180秒）の1本の無声作品**を完成させられるかを確認する。
+- これは個別技術の再検証ではなく、**脚本・場面設計・カット割り・生成・編集を一気通貫でまとめる制作検証**。
+- 声は後処理で消去し、BGM・SE は別タスクで付与する前提。生成音声は無声化前の素材として保持する。
+
+## 基本仕様（既定）
+
+| 項目 | 内容 |
+|---|---|
+| 目標尺 | 約180秒（3分程度） |
+| 解像度 / fps | 864×480 / 24fps |
+| 尺の構成 | 数秒〜10数秒の検証済みクリップを連結 |
+| スタイル | `st_sketch`（ラフ手描きアニメ）を基本 |
+| キャラクター | `prompts/anime/characters.json` の既存10キャラを優先利用 |
+| 音声 | 生成音声付き版＋`-an` 無声版を出力 |
+| 出力先 | `$XEPI_ROOT/verify_film/` および `$XEPI_ROOT/ComfyUI/output/pih3/`（動画本体はリポジトリに入れない） |
+
+## ディレクトリ構成
+
+```text
+projects/3min_silent_film/
+├── README.md
+├── screenplay/      # 脚本（シーン、ト書き、無声前提の演技・間）
+├── scene_design/    # 場面設計（キャラ配置・動き・感情・カメラ・トランジション）
+├── storyboard/      # ショットリスト／絵コンテ（ID、尺、使用技術、参照素材）
+├── prompts/         # H3用プロンプト、manifest
+├── scripts/         # プロジェクト固有の生成・評価・編集スクリプト
+├── qa/              # コンタクトシート、目視チェック、再生成記録
+└── results/         # 最終動画のメタデータ、ログ、結果サマリー
+```
+
+- 共通化できるスクリプトは、確定後にリポジトリ直下の `scripts/` へ移す。
+- 検証結果は既存の `docs/verification/` の書式に合わせ、最終的に `docs/verification/` へ統合する。
+- キャラクター参照シート、スタイル参照、条件付けキャッシュ（`cond/`, `cond_frame/`, `cond_r2v/`, `cond_i2v/`）は既存の HDD 側資産を利用する。
+
+## 制作フロー
+
+1. **脚本**（`screenplay/`）: 3幕構成・無声でも伝わる物語。
+2. **場面設計**（`scene_design/`）: シーンごとのキャラの動き、視線、感情、カメラ、ライティング、カット間のつながり。
+3. **ショットリスト**（`storyboard/`）: 1カット＝1生成クリップ。尺（124f / 209f / 294f 等）、方式、参照素材、備考を確定。
+4. **プロンプト化**（`prompts/`）: H3 用プロンプトと manifest を作成。
+5. **生成・検品**（`scripts/`, `qa/`）: 生成、コンタクトシート確認、必要カット再生成。
+6. **編集・出力**（`results/`）: ffmpeg で連結、音声付き版と無声版を出力、ffprobe で尺・フレーム数を確認。
+7. **結果記録**: 制作検証の結果を `docs/verification/` にまとめ、ワークフロー・リポジトリへ反映。
+
+## 関連ドキュメント
+
+- [`docs/verification/ANIME_ACTING_PLAN_ja.md`](../../docs/verification/ANIME_ACTING_PLAN_ja.md) / [`ANIME_ACTING_RESULTS_ja.md`](../../docs/verification/ANIME_ACTING_RESULTS_ja.md)
+- [`docs/verification/MULTI_CHARACTER_PLAN_ja.md`](../../docs/verification/MULTI_CHARACTER_PLAN_ja.md) / [`MULTI_CHARACTER_RESULTS_ja.md`](../../docs/verification/MULTI_CHARACTER_RESULTS_ja.md)
+- [`docs/verification/LONG_DURATION_PLAN_ja.md`](../../docs/verification/LONG_DURATION_PLAN_ja.md) / [`LONG_DURATION_RESULTS_ja.md`](../../docs/verification/LONG_DURATION_RESULTS_ja.md)
+- [`docs/verification/EXPRESSIVENESS_RESULTS_ja.md`](../../docs/verification/EXPRESSIVENESS_RESULTS_ja.md)
+- [`workflows/README.md`](../../workflows/README.md)
+- [`/home/kage/ComfyUI/RUNBOOK.md`](/home/kage/ComfyUI/RUNBOOK.md)
+
+## 状態
+
+- 2026-12-21: プロジェクトディレクトリ作成。脚本・場面設計から開始。

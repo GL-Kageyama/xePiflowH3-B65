@@ -59,6 +59,7 @@
 - [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) — 上流 B60 のベースライン・最適化記録（来歴保存用）
 - `docs/` — 上流 B60 由来の最適化・調査メモ（`PARETO_1214.md`、`DEPTH_1214.md`、`GPU_RESETS.md` 等）、`docs/assets/` に画像
 - [`workflows/`](workflows/) — GUI ワークフロー JSON の正本（279本）。`$XEPI_ROOT/ComfyUI/user/default/workflows/` へ同階層でミラー
+- [`projects/3min_silent_film/`](projects/3min_silent_film/) — 3分無声作品の制作検証（脚本・場面設計・ショットリスト・プロンプト・QA）
 - `prompts/` — プロンプト・マニフェスト・スペック（verify / express / anime / multi_character 等）
 - `custom_nodes/` — 条件付けキャッシュ等のカスタムノードと上流由来の最適化コード
 - `bench/`、`tools/`、`xfa/`、`samples/` — 上流 B60 由来のベンチ・調査資産、サンプル動画
