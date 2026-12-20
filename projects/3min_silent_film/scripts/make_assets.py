@@ -10,6 +10,7 @@ env: COMFY_IMG=http://127.0.0.1:8188, XEPI_ROOT=...
 import argparse
 import json
 import os
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -19,6 +20,8 @@ PROJECT = os.path.dirname(HERE)
 ASSETS_JSON = os.path.join(PROJECT, "prompts", "assets.json")
 MANIFEST = os.path.join(PROJECT, "results", "assets_manifest.json")
 IMG_URL = os.environ.get("COMFY_IMG", "http://127.0.0.1:8188")
+HDD = "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2"
+ROOT = os.environ.get("XEPI_ROOT", os.path.join(HDD, "xepiflow"))
 OUT_ROOT = os.path.join(PROJECT, "assets")
 
 
@@ -54,10 +57,29 @@ def generate(asset, ckpt, skip_existing):
     os.makedirs(os.path.dirname(target), exist_ok=True)
     if os.path.exists(target) and skip_existing:
         print(f"SKIP {asset['id']} -> {target}", flush=True)
-        return {"id": asset["id"], "kind": asset["kind"], "width": asset["width"],
-                "height": asset["height"], "seed": asset["seed"],
-                "steps": asset.get("steps", 28), "cfg": asset.get("cfg", 6.5),
-                "status": "skipped", "path": target, "bytes": os.path.getsize(target)}
+        rec = {"id": asset["id"], "kind": asset["kind"], "width": asset["width"],
+               "height": asset["height"], "status": "skipped", "path": target,
+               "bytes": os.path.getsize(target)}
+        if asset.get("source_video"):
+            rec["source_video"] = asset["source_video"]
+            rec["time"] = asset.get("time", 2.5)
+        else:
+            rec.update({"seed": asset.get("seed"), "steps": asset.get("steps", 28), "cfg": asset.get("cfg", 6.5)})
+        return rec
+    if asset.get("source_video"):
+        src = os.path.join(ROOT, "ComfyUI", "output", "pih3", asset["source_video"])
+        t = float(asset.get("time", 2.5))
+        t0 = time.time()
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", src,
+                        "-frames:v", "1", target], check=True, timeout=120)
+        data = open(target, "rb").read()
+        wall = round(time.time() - t0, 1)
+        rec = {"id": asset["id"], "kind": asset["kind"], "width": asset["width"],
+               "height": asset["height"], "source_video": asset["source_video"],
+               "time": t, "wall": wall, "status": "success", "path": target,
+               "bytes": len(data)}
+        print(f"OK {asset['id']} frame {t}s from {asset['source_video']} wall={wall}s -> {target} ({len(data)} bytes)", flush=True)
+        return rec
     t0 = time.time()
     graph = make_graph(asset, ckpt)
     pid = post("/prompt", {"prompt": graph})["prompt_id"]

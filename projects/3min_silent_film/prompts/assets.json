@@ -72,35 +72,29 @@
       "filename": "props/prop1_rainbow_drop.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2301,
+      "seed": 2302,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, a single clear water drop, teardrop shape, pointed top, rounded bottom, transparent water, pale rainbow colored refraction inside, soft glow, gentle reflection, floating in the center, plain white background, simple background, watercolor paper texture, delicate brush strokes, no brushes",
-      "negative": "sphere, glass ball, crystal ball, round ball, dripping water, melting, splash, multiple droplets, puddle, paintbrush, brushes, art supplies, palette, text, watermark, people, background scenery, complex background, dark, photorealistic, 3d"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, one single simple water droplet, clean teardrop shape, clear water, pale rainbow refraction, soft glow, no dripping, centered, plain warm cream watercolor paper background, simple background, isolated, no extra objects",
+      "negative": "dripping, dripping water, drop falling, multiple droplets, second droplet, extra droplets, splash, puddle, stem, string, stream, glass sphere, ball, paintbrush, brushes, text, watermark, people, complex background, dark, photorealistic, 3d, frame, border"
     },
     {
       "id": "c01_girl_watercolor",
-      "kind": "character",
+      "kind": "character_ref",
       "filename": "characters/c01_girl_watercolor.png",
-      "width": 1024,
-      "height": 1024,
-      "seed": 2201,
-      "steps": 28,
-      "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, 1girl, child, young girl, short brown hair, hair ribbon, yellow dress, white socks, brown shoes, gentle smile, standing, front view, full body, looking at viewer, watercolor wash",
-      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
+      "width": 864,
+      "height": 480,
+      "source_video": "anime_p1_c01_girl__st_water_00001_.mp4",
+      "time": 2.5
     },
     {
       "id": "c02_boy_watercolor",
-      "kind": "character",
+      "kind": "character_ref",
       "filename": "characters/c02_boy_watercolor.png",
-      "width": 1024,
-      "height": 1024,
-      "seed": 2202,
-      "steps": 28,
-      "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, 1boy, child, young boy, short black hair, blue t-shirt, beige shorts, sneakers, energetic smile, standing, front view, full body, watercolor wash",
-      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
+      "width": 864,
+      "height": 480,
+      "source_video": "anime_p1_c02_boy__st_water_00001_.mp4",
+      "time": 2.5
     },
     {
       "id": "c10_dragon_watercolor",
@@ -108,11 +102,11 @@
       "filename": "characters/c10_dragon_watercolor.png",
       "width": 1024,
       "height": 1024,
-      "seed": 2203,
+      "seed": 2601,
       "steps": 28,
       "cfg": 6.5,
-      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, soft watercolor painting, visible paper texture, gentle bleeding pigments, delicate brush strokes, character reference sheet, multiple views, full body, centered, plain white background, simple background, solo, dragon, small dragon, teal scales, small wings, short horns, cute fantasy creature, standing, front view, full body, no humans, watercolor wash",
-      "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digits, worst quality, low quality, signature, watermark, username, blurry, nsfw, photorealistic, 3d, flat color, flat shading, cel shading, hard edges, solid background, grey background, blue background, gradient background, scenery, complex background, abstract background, brush, palette"
+      "positive": "masterpiece, best quality, traditional watercolor illustration, anime style, character reference sheet, multiple views, full body, chibi, deformed proportions, cute dragon, big head, small round body, short legs, small wings, short tail, teal scales, short horns, big bright eyes, simple cute shapes, warm cream watercolor paper background, subtle paper texture, simple background, centered",
+      "negative": "realistic, detailed anatomy, long body, slender, tall, adult dragon, fierce, scary, sharp teeth, complex spikes, text, watermark, human, complex background, photorealistic, 3d, cel shading, flat color, dark background, frame, border"
     }
   ]
 }
