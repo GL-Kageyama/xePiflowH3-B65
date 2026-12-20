@@ -190,6 +190,7 @@
 | 2026-12-21 | 草稿 draft.md を作成。12シーン・28カット、台詞なし、動き・カメラ・間を記述。 |
 | 2026-12-21 | 場面設計 SCENE_DESIGN.md とショットリスト SHOT_LIST.md を作成。 |
 | 2026-12-21 | soul-voice-teller レビュー（whole-work-review / revise-for-reader / entertainment）を実施し、draft・design・scene_design・storyboard を改稿。 |
+| 2026-12-21 | 2巡目レビュー（追加ブラッシュアップ）：少女と少年の小さな関係動作、S10-C1の望遠カメラ、冒頭と結末の水面の反響を追加。 |
 
 ## 10. 要件受領ログ（五月雨投稿）
 
