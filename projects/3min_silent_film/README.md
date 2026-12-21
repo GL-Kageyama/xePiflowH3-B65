@@ -36,6 +36,29 @@
 - 画像生成時の運用: 通常 ComfyUI（8188）は素材の追加・再生成が続く間は起動したままにする（毎回停止しない）。H3 ComfyUI（8189）とは同時起動しない。
 - 実行結果: `results/assets_manifest.json`
 
+## カット別参照アセット
+
+- 28カット分: `assets/cuts/S1-C1/ref_01.png` 〜 `S12-C3/ref_01.png`
+- 追加アセット: 必要な15カットに `ref_02.png`（S1-C2, S2-C1, S3-C1, S3-C2, S4-C1, S4-C2, S5-C2, S6-C1, S6-C2, S7-C2, S8-C2, S9-C3, S10-C1, S11-C1, S12-C1）。`results/cut_assets_manifest.json` の `extra_assets` に記録
+- 生成スクリプト: `scripts/make_cut_assets.py`（キャラタグ・カット別プロンプト・カット別ネガティブ・`--extras` で追加アセット生成）
+- 検品スクリプト: `scripts/audit_cut_assets.py`（Qwen3-VL-4B-Instruct のキャプション＋yes/no監査、`--extras` で追加アセット監査）
+- VLM: `Qwen3-VL-4B-Instruct`（`/home/kage/models/Qwen3-VL-4B-Instruct`、約8.3GB、bf16/XPU）。旧SmolVLM-500M監査は `results/smolvlm500/` に退避。モデル取得: `scripts/download_vlm.py`
+- 年齢チェック: `scripts/check_age.py` → `results/age_check_qwen3vl.json` / `results/age_class_qwen3vl.json`（全46枚: children 22・child 1・not applicable 23、teenagers/adults 0。年齢フラグ残存なし。S5-C1・S1-C2・S4-C2・S10-C1 を再生成/修正、S6-C3・S8-C1 の追加参照は削除）
+- 共通素材監査: `scripts/audit_common_assets.py` → `results/common_assets_vlm_audit.json`
+- カット別参照バンドル: `scripts/build_cut_ref_bundles.py` → `results/cut_ref_bundles.json`、`qa/CUT_REF_BUNDLES.md`（1カット複数参照の束・カバレッジ検証28/28 pass・SHA256記録）
+- 過去生成画像の再評価: `scripts/evaluate_ref_candidates.py` → `scripts/rank_ref_candidates.py` → `qa/REF_CANDIDATE_RANKING.md`。94候補から5件を `scripts/adopt_history_selection.py` で再採用（`results/history_selection.json` / `qa/HISTORY_SELECTION.md`、PNG埋め込みメタデータからseed/promptを復元）
+- 再現性検証: 同一 seed/プロンプトで再生成し画素差 MAE 0.82/255（知覚上同一、XPUはビット完全一致なし）を `results/reproducibility_check.json` に記録
+- コンタクトシート生成: `scripts/make_cut_contacts.py` → `qa/cut_contacts/`
+- カット全体像資料: `scripts/make_cut_sheets.py` → `assets/cut_contact_sheet.png`（全28カット一覧）、`qa/cut_sheets/<Cut>.jpg`（各カットの全参照ボード）、`qa/CUT_ASSET_BOOK.pdf`（29ページ）、`qa/CUT_ASSET_BOOK.md`（索引・詳細）
+- マニフェスト確定: `scripts/finalize_cut_assets.py`、検品記録生成: `scripts/build_cut_review_md.py`
+- マニフェスト: `results/cut_assets_manifest.json`（qc / vlm_caption / char_audit / supplement_refs / qc_note / provenance_note）
+- VLMキャプション・監査: `results/cut_assets_vlm_captions.json`、`results/cut_assets_vlm_audit.json`
+- 検品記録: `qa/CUT_ASSET_REVIEW.md`、キャラクター監査: `qa/CHARACTER_AUDIT.md`
+- 検証ループ: キャラクター設定正本化後に7巡の検証→レビュー→再生成を実施（28/28採用）。さらに追加アセットを6巡回し15/15を採用、過去生成5件を再採用、年齢・キャラ設定修正5件を実施（詳細は `qa/CUT_ASSET_REVIEW.md` / `qa/CHARACTER_AUDIT.md`）
+- 1カットの生成には複数枚参照を使用可: 主参照 `ref_01`＋追加 `ref_02`＋共通キャラ/背景/小物＋カット間参照（動作・集合・ドラゴン等）。各カットの補完参照はマニフェストの `supplement_refs`、最終的な参照束は `results/cut_ref_bundles.json` に記録
+- **アセットの用途**: カット参照アセットは**雰囲気・キャラクター・構図の参照用**であり、動画の開始画像として固定するものではない。基本方式は `P2`（prompt-only）。画像条件付けが必要な場合も R2V / ControlNet 等の参照として扱い、I2V/FL2VA の開始・終了フレーム用途は **S1-C1 / S12-C1 のみ必要時検討**（要テスト）
+- キャラクター設定正本: `assets/characters/CHARACTER_SETTINGS.md`
+
 ## 基本仕様（既定）
 
 | 項目 | 内容 |

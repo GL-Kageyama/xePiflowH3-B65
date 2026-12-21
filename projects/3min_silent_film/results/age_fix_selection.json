@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-21",
+  "selection": [
+    {
+      "cid": "S1-C2",
+      "filename": "ref_01.png",
+      "cand": "S1-C2_68001.png",
+      "seed": 68002,
+      "ages": "girl 6-8",
+      "audit": {
+        "girl": "Yes",
+        "boy": "No",
+        "girl_long_hair": "No",
+        "girl_adult": "No",
+        "any_teen_adult": "No",
+        "extra_people": "No",
+        "bad_accessory": "No",
+        "whale": "No",
+        "rainbow_body": "No",
+        "multiple_whales": "No",
+        "red_blue": "No"
+      },
+      "reason": "age/character fix: child girl (6-8), short brown hair, yellow ribbon, white collar, no red ribbon/blue collar; whale present"
+    },
+    {
+      "cid": "S4-C2",
+      "filename": "ref_02.png",
+      "cand": "S4-C2_65001.png",
+      "seed": 66008,
+      "ages": "Boy 8-10, girl 6-8",
+      "audit": {
+        "girl": "Yes",
+        "boy": "Yes",
+        "girl_long_hair": "No",
+        "boy_adult": "No",
+        "girl_adult": "No",
+        "any_teen_adult": "No",
+        "extra_people": "No",
+        "bad_accessory": "No",
+        "children_small": "Yes"
+      },
+      "reason": "age/character fix: girl 6-8 / boy 8-10, short hair, no boy_adult/girl_adult flags, looking up at sky"
+    },
+    {
+      "cid": "S10-C1",
+      "filename": "ref_01.png",
+      "cand": "S10-C1_69001.png",
+      "seed": 69021,
+      "ages": "No children visible.",
+      "audit": {
+        "girl": "No",
+        "boy": "No",
+        "girl_long_hair": "No",
+        "boy_adult": "No",
+        "girl_adult": "No",
+        "any_teen_adult": "No",
+        "extra_people": "No",
+        "bad_accessory": "No",
+        "whale": "Yes",
+        "rainbow_body": "Yes",
+        "multiple_whales": "No",
+        "children_small": "No"
+      },
+      "reason": "age fix: whale-only rainbow circling image (no children in main); children are in ref_02 (boy 6-8/girl 8-10)"
+    }
+  ],
+  "candidate_eval": "results/age_fix_candidates_eval.json",
+  "removed_extras": [
+    {
+      "cid": "S6-C3",
+      "filename": "ref_02.png",
+      "reason": "large dragon / 2 dragons / child setting mismatch; removed and covered by c10 + whale_main"
+    },
+    {
+      "cid": "S8-C1",
+      "filename": "ref_02.png",
+      "reason": "serpentine/large dragon, long hair, boy adult flags, or missing dragon; removed and covered by c01/c02/c10"
+    }
+  ]
+}

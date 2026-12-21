@@ -109,6 +109,7 @@
 - 条件付け保存後は TE が VRAM に残るため、生成前にサーバーをクリーン再起動する。
 - 作品用の新規プロンプトは cond キャッシュを作成し、`COND_CACHE=1` で生成する。
 - 背景・小道具の事前生成画像は、世界観の統一と H3 の参照画像（R2V / FL2VA / ControlNet 等）への再利用を想定する。ただし素材数は増やしすぎず、脚本・ショットリストで必要なものだけを生成する。生成手段・保存先は素材リスト確定時に決める。
+- **カット参照アセットの用途 `[確定]`**: 雰囲気・キャラクター・構図の参照用であり、動画の開始画像として固定しない。基本は `P2`（prompt-only）。画像条件付けを使う場合も R2V / ControlNet 等の参照として扱い、I2V/FL2VA の開始・終了フレーム用途は S1-C1 / S12-C1 のみ必要時検討（要テスト）。
 - 本生成は **864×480 / 24fps** で統一する。高解像度化が必要な場合は、本生成を変更せず、必要時に別工程でアップスケールする（Latent Upscaler 3D は限定的な検証のみのため、方式・解像度は別途確認）。
 
 ## 6. 品質・受け入れ基準（詰める項目）
@@ -237,3 +238,22 @@
 | 2026-12-21 | レビュー＆ブラッシュアップ（series-bible・REVIEW・draft改稿、S6/S9尺再配分） | README、screenplay/、qa/、scene_design/、storyboard/ | 反映済み |
 | 2026-12-21 | prop1は生成済み `prop1_rainbow_drop_00003_.png`（滴りなし・イメージに近い）を採用 | assets/props、manifest | 反映済み |
 | 2026-12-21 | prop1 は `prop1_rainbow_drop_00003_.png` から柄部分を切り落とし、しずく本体を1024×1024に再構成 | assets/props、contact_sheet | 反映済み |
+| 2026-12-21 | 28カット分の参照アセット `assets/cuts/S1-C1/ref_01.png`〜`S12-C3/ref_01.png` を生成・検品。VLMキャプションと再生成履歴を `qa/CUT_ASSET_REVIEW.md` に記録。 | assets/cuts、results、qa | 反映済み |
+| 2026-12-21 | キャラクター設定正本 `assets/characters/CHARACTER_SETTINGS.md` を制定。28カット参照を設定に照合し、不一致カットを再生成。監査記録 `qa/CHARACTER_AUDIT.md`。 | assets/characters、qa | 反映済み |
+| 2026-12-21 | キャラクター設定に基づく検証→レビュー→再生成ループを7巡実施（seed base 11001/12001/13001/14001/15001/16001/17001）。Pass 7でS7-C1を全身の小型青緑ドラゴンへ改善、S12-C1/C3は旧版へ復元。28/28カット採用。補完参照を `supplement_refs` に記録。詳細は `qa/CUT_ASSET_REVIEW.md`。 | assets/cuts、results、qa、scripts | 反映済み |
+| 2026-12-21 | カット別の追加アセット（ref_02.png）を用意。11カット分を生成・監査し、7カット（S4-C2, S6-C2, S6-C3, S7-C2, S8-C1, S10-C1, S11-C1）を採用。不採用4カットは既存のref_01と共通参照で対応。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加アセットの追加ループ（seed base 28001 / 30001）。S3-C2（少年の指さし）とS12-C1（手＋虹色しずく）を追加採用し、追加アセットは9カットに。S2-C2 / S6-C1 / S12-C3 の再試行は不採用（既存ref_01＋共通参照で補完）。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加アセットの追加ループ2（seed base 32001 / 34001 / 36001 / 38001）。S2-C1（しゃがみ＋水面へ手）、S3-C1（少年が走る）、S5-C2（二人で見上げる）を追加採用し追加アセットは12カットに。S4-C1は不採用（S3-C1/ref_02・S5-C1/ref_01・whale_mainで補完）。全カットの補完参照を共通素材・背景・小物・カット間参照まで拡充。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 1カット複数参照OKの方針で参照バンドルを検証。`results/cut_ref_bundles.json` / `qa/CUT_REF_BUNDLES.md` を生成し、28/28カット pass（キャラ・背景・小物・アクションのカバレッジ、SHA256・seed記録）。共通素材監査 `results/common_assets_vlm_audit.json` も追加。 | results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加アセットの追加ループ3（seed base 40001 / 43001）。S6-C1（岩陰のドラゴン）と S8-C2（手を上げる二人）を追加採用し追加アセットは14カットに。S2-C2（全身クジラ）と S12-C2（虹色しずく・少年欠落）は不採用。参照バンドル再検証は28/28 pass。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加アセットの追加ループ4（seed base 45001 / 47001）。S1-C2（瞳にクジラの反射）を追加採用し追加アセットは15カットに。S9-C2（ドラゴン欠落）・S11-C2（光の粒なし）・S12-C2（単体しずく未達）は不採用。参照バンドル再検証は28/28 pass。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 再現性検証: S8-C2/ref_02 を seed=44013・同一プロンプトで再生成。SHA256は非一致だが MAE 0.82/255（知覚上同一）。結果を `results/reproducibility_check.json` に記録し、再現性は seed/prompt/スクリプトで担保する方針を明記。 | results、qa、README | 反映済み |
+| 2026-12-21 | 監査VLMを SmolVLM-500M-Instruct → Qwen3-VL-4B-Instruct に更新（`/home/kage/models/Qwen3-VL-4B-Instruct`、8.3GB、XPU/bf16）。並列Range取得スクリプト `scripts/download_vlm.py` を追加。全28カット＋追加16枚＋共通素材をQwen3-VLで再監査し、S1-C2（瞳アップ）・S3-C2（少年単独の指さし）・S6-C1（岩陰のドラゴン）・S9-C3（地上のドラゴン）を再生成/再判定。バンドル再検証28/28 pass。旧監査は `results/smolvlm500/` に退避。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 年齢チェック（Qwen3-VL）：全47枚を確認。children 24・child 1・not applicable 22、teenagers/adults 0。S10-C1/ref_01 の少年のみ推定14-16歳のため S10-C1/ref_02（boy 6-8/girl 8-10）を併用。S5-C1/ref_01・S4-C2/ref_02・S8-C1/ref_02 は `boy_adult=Yes` だが推定10-12歳で境界例。`scripts/check_age.py` と results JSON に記録。 | results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 過去生成画像（`/tmp/cuts_before_*` 14世代＋現行）の重複除去94候補をQwen3-VLで再評価し、`qa/REF_CANDIDATE_RANKING.md` を作成。5件を再採用: S2-C1主参照（seed33001）、S3-C1追加（seed33003）、S4-C1追加（seed33005）、S9-C2主参照（seed9219）、S12-C1追加（seed21010）。PNG埋め込みメタデータからseed/promptを復元。バンドル189参照・28/28 pass。年齢チェック再実行は48枚で children 25・child 1・NA 22・teen/adult 0。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | カット参照アセットの用途を `[確定]`: 開始画像ではなく雰囲気・キャラクター・構図の参照用。基本 P2（prompt-only）、画像条件付けは R2V/ControlNet 参照、I2V/FL2VA は S1-C1/S12-C1 のみ必要時検討。`cut_ref_bundles.json` に `usage=atmosphere_reference` を追加。 | README、REQUIREMENTS、storyboard、screenplay、results/qa、scripts | 反映済み |
+| 2026-12-21 | S5-C1/ref_01 の年齢が高く見える問題を修正。`child, 10 years old, elementary school student, small child body` を明示し、year/older/high school 等のネガティブを追加。4 seed（60009/61009/62009/63009）をQwen3-VLで比較し、seed 62009（ages girl 6-8/boy 6-8、boy_adult/girl_adult/any_teen_adult=No、children_running=Yes）を採用。 | assets/cuts/S5-C1、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加の年齢・キャラ設定修正: S1-C2/ref_01（seed68002、子ども6-8・黄色リボン・白襟）、S4-C2/ref_02（seed66008、少女6-8・少年8-10・短髪）、S10-C1/ref_01（seed69021、クジラのみに変更し子どもはref_02へ）。S6-C3/ref_02・S8-C1/ref_02は大型/蛇状ドラゴンや年齢フラグが解消せず削除し共通参照で補完。年齢チェック再実行は46枚で children 22・child 1・NA 23・teen/adult 0、年齢フラグ残存なし。 | assets/cuts、results、qa、scripts、README | 反映済み |
+| 2026-12-21 | S3-C2/ref_01 をユーザー選定の `S3-C2_00013_.png`（seed 29002）へ差し替え。少女＋少年、10-12歳、短髪、黄色リボン/ドレス、少年短パン、`girl_adult/boy_adult/any_teen_adult=No`。指さしは `ref_02`（少年単独）で補完。旧版は `/tmp/selection_before_s3c2/` に退避。 | assets/cuts/S3-C2、results、qa、README | 反映済み |
+| 2026-12-21 | カット全体像資料を作成: 全28カット一覧 `assets/cut_contact_sheet.png`、各カットの全参照ボード `qa/cut_sheets/<Cut>.jpg`（28枚）、まとめPDF `qa/CUT_ASSET_BOOK.pdf`（29ページ）、索引 `qa/CUT_ASSET_BOOK.md`。生成スクリプト `scripts/make_cut_sheets.py`。 | assets、qa、scripts、README | 反映済み |
+| 2026-12-21 | 追加アセットの追加ループ5（seed base 49001 / 51001 / 53001）。S9-C3（丘に降りるドラゴン）を追加採用し追加アセットは16カットに。S1-C1（クラゲ状の抽象）・S10-C2（ドラゴン欠落）・S12-C3（水たまりが空のみ）は不採用。参照バンドル再検証は28/28 pass。 | assets/cuts、results、qa、scripts、README | 反映済み |

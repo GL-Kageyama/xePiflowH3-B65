@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21",
+  "cid": "S3-C2",
+  "filename": "ref_01.png",
+  "source": "/home/kage/ComfyUI/output/film_cuts/S3-C2_00013_.png",
+  "seed": 29002,
+  "ages": "girl 10-12, boy 10-12",
+  "audit": {
+    "ages": "girl 10-12, boy 10-12",
+    "girl": "Yes",
+    "boy": "Yes",
+    "dragon": "No",
+    "whale": "No",
+    "extra_people": "No",
+    "bad_accessory": "No",
+    "girl_long_hair": "No",
+    "girl_wings": "No",
+    "boy_adult": "No",
+    "boy_shorts": "Yes",
+    "girl_adult": "No",
+    "any_teen_adult": "No",
+    "dragon_young": "No",
+    "dragon_teal": "No",
+    "dragon_single": "No",
+    "dragon_fullbody": "No",
+    "rainbow_body": "No",
+    "multiple_whales": "No",
+    "boy_pointing": "No"
+  },
+  "caption": "This is a vibrant, watercolor-style illustration depicting two young children in a sunlit, narrow alleyway between buildings.\n\n**Main Subject:**\nThe central focus is on a girl and a boy standing close together, looking upward with expressions of wonder and excitement.\n\n**Characters:**\n- **The Girl (Left):** She has short, brown hair with a small yellow bow on the right side. She is wearing a white short-sleeved shirt under a bright yellow pinafore dress. Her face is filled with joy and excitement; her mouth is open in a happy gasp, and her"
+}

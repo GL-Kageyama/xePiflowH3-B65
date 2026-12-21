@@ -1,0 +1,273 @@
+{
+  "S1-C1": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "whale_from_puddle": "Yes.",
+    "whale_body_rainbow": "Purple.",
+    "whale_tail_visible": "No."
+  },
+  "S1-C2": {
+    "girl": "Yes.",
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No."
+  },
+  "S2-C1": {
+    "girl": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No."
+  },
+  "S2-C2": {
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "puddle_reflection": "Yes."
+  },
+  "S3-C1": {
+    "girl": "Yes.",
+    "boy": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S3-C2": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S4-C1": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S4-C2": {
+    "whale": "Yes.",
+    "girl": "No.",
+    "boy": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "No."
+  },
+  "S5-C1": {
+    "girl": "Yes.",
+    "boy": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S5-C2": {
+    "girl": "Yes.",
+    "boy": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S6-C1": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "dragon": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "dragon_young": "No.",
+    "dragon_teal": "Blue-green.",
+    "dragon_single": "Yes.",
+    "dragon_fullbody": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S6-C2": {
+    "dragon": "Yes.",
+    "whale": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "dragon_young": "No.",
+    "dragon_teal": "Teal.",
+    "dragon_single": "Yes.",
+    "dragon_fullbody": "Yes."
+  },
+  "S6-C3": {
+    "girl": "Yes.",
+    "boy": "No.",
+    "dragon": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "dragon_young": "No.",
+    "dragon_teal": "No.",
+    "dragon_single": "No.",
+    "dragon_fullbody": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S7-C1": {
+    "dragon": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "dragon_young": "Yes.",
+    "dragon_teal": "Blue-green.",
+    "dragon_single": "Yes.",
+    "dragon_fullbody": "Yes."
+  },
+  "S7-C2": {
+    "dragon": "No.",
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "dragon_young": "No.",
+    "dragon_teal": "Blue-green.",
+    "dragon_single": "No.",
+    "dragon_fullbody": "No."
+  },
+  "S8-C1": {
+    "girl": "No.",
+    "boy": "No.",
+    "dragon": "No.",
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No.",
+    "dragon_young": "Yes.",
+    "dragon_teal": "Blue-green.",
+    "dragon_single": "Yes.",
+    "dragon_fullbody": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "No."
+  },
+  "S8-C2": {
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "hand_reaching": "Yes."
+  },
+  "S9-C1": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No."
+  },
+  "S9-C2": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No."
+  },
+  "S9-C3": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No."
+  },
+  "S10-C1": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No."
+  },
+  "S10-C2": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S10-C3": {
+    "whale": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "rainbow_body": "Yes.",
+    "multiple_whales": "No."
+  },
+  "S11-C1": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "dragon": "No.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "dragon_young": "No.",
+    "dragon_teal": "Blue-green.",
+    "dragon_single": "No.",
+    "dragon_fullbody": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S11-C2": {
+    "extra_people": "No.",
+    "bad_accessory": "No."
+  },
+  "S12-C1": {
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "single_drop": "Yes.",
+    "palm_leaves": "No.",
+    "hand_child": "Yes.",
+    "drop_rainbow": "No."
+  },
+  "S12-C2": {
+    "girl": "Yes.",
+    "boy": "Yes.",
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No.",
+    "boy_adult": "No.",
+    "boy_shorts": "Yes."
+  },
+  "S12-C3": {
+    "extra_people": "No.",
+    "bad_accessory": "No.",
+    "single_drop": "Yes.",
+    "palm_leaves": "No.",
+    "hand_child": "Yes.",
+    "drop_rainbow": "No."
+  }
+}

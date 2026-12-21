@@ -1,0 +1,2879 @@
+{
+  "date": "2026-12-21",
+  "cut_count": 28,
+  "status_counts": {
+    "pass": 28,
+    "review": 0
+  },
+  "usage": "atmosphere_reference",
+  "usage_note": "Cut reference assets are for atmosphere, character, and composition guidance; they are NOT mandatory first frames. Film generation defaults to P2 prompt-only. Image conditioning, if used, should be R2V/ControlNet reference use; I2V/FL2VA first/last-frame use is limited to S1-C1 and S12-C1 (test only).",
+  "note": "Multiple references per cut are allowed. Refs include style, cut ref_01/ref_02, common characters/backgrounds/props, and cross-cut action/group refs. SHA256 is recorded for reproducibility checks.",
+  "bundles": [
+    {
+      "cut": "S1-C1",
+      "required": {
+        "chars": [
+          "whale"
+        ],
+        "bgs": [
+          "bg1",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "rainbow_body",
+          "whale",
+          "whale_body_rainbow",
+          "whale_from_puddle",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S1-C1/ref_01.png",
+          "path": "assets/cuts/S1-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "6ad7ff434adaf728e4aa1b8469bd6b4f33b9188e5ee8958414cf162e9f2b9ab3",
+          "seed": 14001
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S1-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "whale"
+        ],
+        "bgs": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "eye_closeup"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "eye_closeup",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S1-C2/ref_01.png",
+          "path": "assets/cuts/S1-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "7b7a65ecb21cf616589f32ca18264e14b62970a00202e729e87f3adbddc48315",
+          "seed": 68002
+        },
+        {
+          "rel": "cuts/S1-C2/ref_02.png",
+          "path": "assets/cuts/S1-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "9a8ce78643daa7597ee89e4694e0c385e9f99527377f3d7d94821376d501c78b",
+          "seed": 56002
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        }
+      ]
+    },
+    {
+      "cut": "S2-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "whale"
+        ],
+        "bgs": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "reaching_water"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "girl",
+          "girl_crouching",
+          "rainbow_body",
+          "reaching_water",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S2-C1/ref_01.png",
+          "path": "assets/cuts/S2-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "22f4747caf7d17dd1f39bbedc549878a6679ba1972456d0f9d09873b470068c1",
+          "seed": 33001
+        },
+        {
+          "rel": "cuts/S2-C1/ref_02.png",
+          "path": "assets/cuts/S2-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "fea5cea855047ec76553537a8bc0969e3ad2ce8ecca87aaa7b536d9ca57c5d6a",
+          "seed": 35001
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        }
+      ]
+    },
+    {
+      "cut": "S2-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "whale"
+        ],
+        "bgs": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "puddle_reflection",
+          "whale_tail_visible"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "girl",
+          "puddle_reflection",
+          "rainbow_body",
+          "whale",
+          "whale_body_rainbow",
+          "whale_from_puddle",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S2-C2/ref_01.png",
+          "path": "assets/cuts/S2-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "55fd9280b6bb7b96044477a14324ffd4eed1000041610bf982fb313f4364ffef",
+          "seed": 13004
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        },
+        {
+          "rel": "cuts/S1-C1/ref_01.png",
+          "path": "assets/cuts/S1-C1/ref_01.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "6ad7ff434adaf728e4aa1b8469bd6b4f33b9188e5ee8958414cf162e9f2b9ab3",
+          "seed": 14001
+        }
+      ]
+    },
+    {
+      "cut": "S3-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy"
+        ],
+        "bgs": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "boy_running"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_running",
+          "boy_shorts",
+          "children_running",
+          "girl",
+          "girl_long_hair"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S3-C1/ref_01.png",
+          "path": "assets/cuts/S3-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "e34d55b6a04cb8072ff3fe175c4f18aba3f671ed15897d04f9a3fb442bf208dd",
+          "seed": 6005
+        },
+        {
+          "rel": "cuts/S3-C1/ref_02.png",
+          "path": "assets/cuts/S3-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "43597cf18e5c5c30a87f48d3098715fac88d4718167a84ce7cb7370d5dbd78a9",
+          "seed": 33003
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        }
+      ]
+    },
+    {
+      "cut": "S3-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "bgs": [
+          "bg1",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy_pointing"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_pointing",
+          "boy_shorts",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S3-C2/ref_01.png",
+          "path": "assets/cuts/S3-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "fca2e8e16522e0eafec530ed94614678725ae381278991b7b1771119062af402",
+          "seed": 29002
+        },
+        {
+          "rel": "cuts/S3-C2/ref_02.png",
+          "path": "assets/cuts/S3-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "51cca6b24704942fd322aaa2a641b7547a660ca467222a6732f3debaa9509268",
+          "seed": 58006
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S4-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "bgs": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "children_running"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg1"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_running",
+          "boy_shorts",
+          "children_running",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S4-C1/ref_01.png",
+          "path": "assets/cuts/S4-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "3ce71650664ed1bd89bfc822f8847cfdb7f380bd2e3e7b236e1d6306306f136f",
+          "seed": 12007
+        },
+        {
+          "rel": "cuts/S4-C1/ref_02.png",
+          "path": "assets/cuts/S4-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "f6627549bd07a318010b83f53cca5bf2b075d1acbb044ba3e5b5d4071db48902",
+          "seed": 33005
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        },
+        {
+          "rel": "cuts/S3-C1/ref_02.png",
+          "path": "assets/cuts/S3-C1/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "43597cf18e5c5c30a87f48d3098715fac88d4718167a84ce7cb7370d5dbd78a9",
+          "seed": 33003
+        },
+        {
+          "rel": "cuts/S5-C1/ref_01.png",
+          "path": "assets/cuts/S5-C1/ref_01.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "dca69c4758b5162162f8e12e52b4ab222f0f20261c22f54f200e4f59524a7aad",
+          "seed": 62009
+        }
+      ]
+    },
+    {
+      "cut": "S4-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "children_small",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S4-C2/ref_01.png",
+          "path": "assets/cuts/S4-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "16042c3586e09c860a0bcb142d947d194bb87cff66344476a147849267cf9c52",
+          "seed": 9008
+        },
+        {
+          "rel": "cuts/S4-C2/ref_02.png",
+          "path": "assets/cuts/S4-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "b2f30c39cd21b979dd7a951beaeddd3fa6957ce79c62f5ccc5e57bbd6e90096c",
+          "seed": 66008
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S5-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy"
+        ],
+        "bgs": [
+          "bg2"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "children_running",
+          "girl"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S5-C1/ref_01.png",
+          "path": "assets/cuts/S5-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "dca69c4758b5162162f8e12e52b4ab222f0f20261c22f54f200e4f59524a7aad",
+          "seed": 62009
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        }
+      ]
+    },
+    {
+      "cut": "S5-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "looking_up"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "girl",
+          "looking_up"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S5-C2/ref_01.png",
+          "path": "assets/cuts/S5-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "6bbded176f4a8ee0331c30154e270aecc8a6d3abea2183895f2e3de66341d5dd",
+          "seed": 11010
+        },
+        {
+          "rel": "cuts/S5-C2/ref_02.png",
+          "path": "assets/cuts/S5-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "04b254ca11f27e24e2187629ad88620dd360e53d44c4071fa16b75bcc01bee00",
+          "seed": 33007
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S6-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg2"
+        ],
+        "props": [],
+        "actions": [
+          "dragon_peeking"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_peeking",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "girl_wings"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S6-C1/ref_01.png",
+          "path": "assets/cuts/S6-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "51759a22a7ccbe5fe44916f1f8441b27c71eb3e7fcdafa848789aafd4f2bceec",
+          "seed": 15011
+        },
+        {
+          "rel": "cuts/S6-C1/ref_02.png",
+          "path": "assets/cuts/S6-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "5d08899de095841e25e1f565d040c7907de4dd2d997cdd17ba07635d241f76db",
+          "seed": 56010
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "cuts/S7-C2/ref_02.png",
+          "path": "assets/cuts/S7-C2/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "c19ce5deb84425cc9b3dbb9af93af773c93cee172812fb091006349bcedefe81",
+          "seed": 23006
+        }
+      ]
+    },
+    {
+      "cut": "S6-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S6-C2/ref_01.png",
+          "path": "assets/cuts/S6-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "dd498bde58847f83872c1a971dd1aabe4aa897b37629e29c5a1901f448273aa8",
+          "seed": 16012
+        },
+        {
+          "rel": "cuts/S6-C2/ref_02.png",
+          "path": "assets/cuts/S6-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "73845ce991304028c2fd5ee7aa6bf2c81747cf8d6258f2c5fadbd77bd1894073",
+          "seed": 23004
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S6-C3",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S6-C3/ref_01.png",
+          "path": "assets/cuts/S6-C3/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "17699f1389c6080e7992758895801b773c1dce62478d9257ece79391ce0b8b96",
+          "seed": 16013
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S7-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy_pointing"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_pointing",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S7-C1/ref_01.png",
+          "path": "assets/cuts/S7-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "2b4bd39e4dcf92d5dc10ee08d5440c53c1cdbff1229aaf190337d7354a09a378",
+          "seed": 17014
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        },
+        {
+          "rel": "cuts/S3-C2/ref_02.png",
+          "path": "assets/cuts/S3-C2/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "51cca6b24704942fd322aaa2a641b7547a660ca467222a6732f3debaa9509268",
+          "seed": 58006
+        }
+      ]
+    },
+    {
+      "cut": "S7-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S7-C2/ref_01.png",
+          "path": "assets/cuts/S7-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "f651b3514f29273824c56338f91ee4c601a143d42ef7ad04372df0c20e38f502",
+          "seed": 16015
+        },
+        {
+          "rel": "cuts/S7-C2/ref_02.png",
+          "path": "assets/cuts/S7-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "c19ce5deb84425cc9b3dbb9af93af773c93cee172812fb091006349bcedefe81",
+          "seed": 23006
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S8-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S8-C1/ref_01.png",
+          "path": "assets/cuts/S8-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "725152f60a66b67156317b2475a15b1e83417b558e2d5dbda8f61da61af81016",
+          "seed": 14016
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S8-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "hand_reaching",
+          "girl_hand_forward"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "girl_hand_forward",
+          "hand_reaching",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S8-C2/ref_01.png",
+          "path": "assets/cuts/S8-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "e79cb1001b49f55a4399be0f1f4ae9cc08108157b460709c9a136962f36cc2d0",
+          "seed": 6017
+        },
+        {
+          "rel": "cuts/S8-C2/ref_02.png",
+          "path": "assets/cuts/S8-C2/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "ce4f43593edd637cc45d4b57da06170bbed44ffbdab4cb4808274254230724b2",
+          "seed": 44013
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S9-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S9-C1/ref_01.png",
+          "path": "assets/cuts/S9-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "6101a07ec38daf06ee659d63cad60586dfa273933fe24910fddfa72c2a344208",
+          "seed": 6018
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        },
+        {
+          "rel": "cuts/S6-C2/ref_02.png",
+          "path": "assets/cuts/S6-C2/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "73845ce991304028c2fd5ee7aa6bf2c81747cf8d6258f2c5fadbd77bd1894073",
+          "seed": 23004
+        }
+      ]
+    },
+    {
+      "cut": "S9-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S9-C2/ref_01.png",
+          "path": "assets/cuts/S9-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "cb3537c2dfc08e91e675d3de3056971b4d8d59595ef03ad08beeee5b57c72c8e",
+          "seed": 9219
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        },
+        {
+          "rel": "cuts/S6-C2/ref_02.png",
+          "path": "assets/cuts/S6-C2/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "73845ce991304028c2fd5ee7aa6bf2c81747cf8d6258f2c5fadbd77bd1894073",
+          "seed": 23004
+        }
+      ]
+    },
+    {
+      "cut": "S9-C3",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "dragon_on_ground"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_on_ground",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S9-C3/ref_01.png",
+          "path": "assets/cuts/S9-C3/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "913f76b88323a3cb2021ff372c81e27e8b4b199a01818f76c8f6af3ce956e02c",
+          "seed": 11020
+        },
+        {
+          "rel": "cuts/S9-C3/ref_02.png",
+          "path": "assets/cuts/S9-C3/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "68950f066dd6f69db6e224c039346c08850489d62f1befc8d3ab70671c02b8c7",
+          "seed": 54017
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S10-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S10-C1/ref_01.png",
+          "path": "assets/cuts/S10-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "73bd3737dd3b5b03c1b2029fa826d35a25273e6f48abf15af1e0811cee7c0216",
+          "seed": 69021
+        },
+        {
+          "rel": "cuts/S10-C1/ref_02.png",
+          "path": "assets/cuts/S10-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "546416966fd432da876f2aa46c8fbe4020569fe1acb376b7dd41770a7e3c5572",
+          "seed": 21008
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S10-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S10-C2/ref_01.png",
+          "path": "assets/cuts/S10-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "0b73519c597090f51b0bf40956a6abbf0b3dbe18decb0e1d27a708b3c99cd0b2",
+          "seed": 12022
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S10-C3",
+      "required": {
+        "chars": [
+          "whale"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S10-C3/ref_01.png",
+          "path": "assets/cuts/S10-C3/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "5d898aeba73f82d15d83049453ab6439ddac0ed9496f28148ab7deedf0e9157e",
+          "seed": 7023
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S11-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl",
+          "whale"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "girl",
+          "rainbow_body",
+          "whale",
+          "whale_tail_visible"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S11-C1/ref_01.png",
+          "path": "assets/cuts/S11-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "26b8f364f2100d70eff3fcf519ebd2d1fa904d62a3e9be4feffa21a6ef92d804",
+          "seed": 16024
+        },
+        {
+          "rel": "cuts/S11-C1/ref_02.png",
+          "path": "assets/cuts/S11-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "bbae1665a7ab0bfb0595e9931174debb726452860dd62f31059c23ba87c8ef85",
+          "seed": 25009
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "characters/whale_main.png",
+          "path": "assets/characters/whale_main.png",
+          "role": "character:whale",
+          "exists": true,
+          "sha256": "c3d8194cd92a987fdd9acadbbb9d549e6cb9f3b12faff7ed4e6a09c095107dbd",
+          "seed": 2807
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        }
+      ]
+    },
+    {
+      "cut": "S11-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg3"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg3"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "drop_rainbow",
+          "girl",
+          "single_drop"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S11-C2/ref_01.png",
+          "path": "assets/cuts/S11-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "a0a9848fc39b9340e62c62efec0a319fb33d5b34f3a898c2717dbe386ae63a5c",
+          "seed": 11025
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        },
+        {
+          "rel": "props/prop1_rainbow_drop.png",
+          "path": "assets/props/prop1_rainbow_drop.png",
+          "role": "prop:prop1",
+          "exists": true,
+          "sha256": "55e6115187e52c6f8cb8d72449ac92231a6626ab6c537d75fed1221432021f7d",
+          "seed": 2301
+        }
+      ]
+    },
+    {
+      "cut": "S12-C1",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg2"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "single_drop",
+          "hand_child",
+          "drop_rainbow"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "drop_rainbow",
+          "girl",
+          "hand_child",
+          "single_drop"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S12-C1/ref_01.png",
+          "path": "assets/cuts/S12-C1/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "bac4fcd37d114e56ac13d5b4b0246a0e4653a88e7cf3246506588049f8d234f3",
+          "seed": 11026
+        },
+        {
+          "rel": "cuts/S12-C1/ref_02.png",
+          "path": "assets/cuts/S12-C1/ref_02.png",
+          "role": "cut_extra",
+          "exists": true,
+          "sha256": "b00d9c56662ce18c2871613d332dc5f3cf9ff54dd6db4fd938e6d6447c92d032",
+          "seed": 21010
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "props/prop1_rainbow_drop.png",
+          "path": "assets/props/prop1_rainbow_drop.png",
+          "role": "prop:prop1",
+          "exists": true,
+          "sha256": "55e6115187e52c6f8cb8d72449ac92231a6626ab6c537d75fed1221432021f7d",
+          "seed": 2301
+        }
+      ]
+    },
+    {
+      "cut": "S12-C2",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": []
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg2",
+          "bg3"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "drop_rainbow",
+          "girl",
+          "hand_child",
+          "single_drop"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S12-C2/ref_01.png",
+          "path": "assets/cuts/S12-C2/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "2c4af17d2d4dc2a2ac8d1f7b509c9a6366a3c7d3331067c3b378d2890f379427",
+          "seed": 11027
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "path": "assets/backgrounds/bg3_sky_cumulonimbus.png",
+          "role": "background:bg3",
+          "exists": true,
+          "sha256": "b7e652ab4821f02e5d0302a39aec8332369fa76f352a027b67fdc70fa1ef4156",
+          "seed": 2805
+        },
+        {
+          "rel": "props/prop1_rainbow_drop.png",
+          "path": "assets/props/prop1_rainbow_drop.png",
+          "role": "prop:prop1",
+          "exists": true,
+          "sha256": "55e6115187e52c6f8cb8d72449ac92231a6626ab6c537d75fed1221432021f7d",
+          "seed": 2301
+        },
+        {
+          "rel": "cuts/S12-C1/ref_02.png",
+          "path": "assets/cuts/S12-C1/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "b00d9c56662ce18c2871613d332dc5f3cf9ff54dd6db4fd938e6d6447c92d032",
+          "seed": 21010
+        }
+      ]
+    },
+    {
+      "cut": "S12-C3",
+      "required": {
+        "chars": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "bgs": [
+          "bg1",
+          "bg2"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "single_drop",
+          "hand_child",
+          "drop_rainbow"
+        ]
+      },
+      "coverage": {
+        "characters": [
+          "boy",
+          "dragon",
+          "girl"
+        ],
+        "backgrounds": [
+          "bg1",
+          "bg2"
+        ],
+        "props": [
+          "prop1"
+        ],
+        "actions": [
+          "boy",
+          "boy_shorts",
+          "dragon",
+          "dragon_fullbody",
+          "dragon_single",
+          "dragon_teal",
+          "dragon_young",
+          "drop_rainbow",
+          "girl",
+          "hand_child",
+          "single_drop"
+        ]
+      },
+      "missing": {
+        "characters": [],
+        "backgrounds": [],
+        "props": [],
+        "actions": [],
+        "files": []
+      },
+      "status": "pass",
+      "refs": [
+        {
+          "rel": "style/style_ref_water.png",
+          "path": "assets/style/style_ref_water.png",
+          "role": "style",
+          "exists": true,
+          "sha256": "c05a9317ba2c0ad74a2dad5a22f26f7e38511d5e404b7a1de518e1a25e50cdce",
+          "seed": null
+        },
+        {
+          "rel": "cuts/S12-C3/ref_01.png",
+          "path": "assets/cuts/S12-C3/ref_01.png",
+          "role": "cut_main",
+          "exists": true,
+          "sha256": "94e0252652ee479f40841c5e592a113b108f3aabf8dd017f114924c0e619bdfa",
+          "seed": 11028
+        },
+        {
+          "rel": "characters/c01_girl_watercolor.png",
+          "path": "assets/characters/c01_girl_watercolor.png",
+          "role": "character:girl",
+          "exists": true,
+          "sha256": "7ae97162da8be653f81d15744bfa7a3c07406affa64489c35828cb0b7fc23b1e",
+          "seed": null
+        },
+        {
+          "rel": "characters/c02_boy_watercolor.png",
+          "path": "assets/characters/c02_boy_watercolor.png",
+          "role": "character:boy",
+          "exists": true,
+          "sha256": "3a43b6657a4391e14d0a57f88caca56aefc8d60571ec0d2783158f3dd6900ee1",
+          "seed": null
+        },
+        {
+          "rel": "characters/c10_dragon_watercolor.png",
+          "path": "assets/characters/c10_dragon_watercolor.png",
+          "role": "character:dragon",
+          "exists": true,
+          "sha256": "14edbd49441b7b834491983226d547a6e14c49910942a0de5baa30fb98ebc552",
+          "seed": 3101
+        },
+        {
+          "rel": "backgrounds/bg1_waterside_puddle.png",
+          "path": "assets/backgrounds/bg1_waterside_puddle.png",
+          "role": "background:bg1",
+          "exists": true,
+          "sha256": "bc591b28aa7ecac1ca30880af15283f520dbb5b189b8bef380476d91c518a119",
+          "seed": 2803
+        },
+        {
+          "rel": "backgrounds/bg2_hilltop.png",
+          "path": "assets/backgrounds/bg2_hilltop.png",
+          "role": "background:bg2",
+          "exists": true,
+          "sha256": "e66ae11535837027c454fbc9906962aca53a5ddbd0fb834d704f8779f6ab9c70",
+          "seed": 2804
+        },
+        {
+          "rel": "props/prop1_rainbow_drop.png",
+          "path": "assets/props/prop1_rainbow_drop.png",
+          "role": "prop:prop1",
+          "exists": true,
+          "sha256": "55e6115187e52c6f8cb8d72449ac92231a6626ab6c537d75fed1221432021f7d",
+          "seed": 2301
+        },
+        {
+          "rel": "cuts/S12-C1/ref_02.png",
+          "path": "assets/cuts/S12-C1/ref_02.png",
+          "role": "cross_ref",
+          "exists": true,
+          "sha256": "b00d9c56662ce18c2871613d332dc5f3cf9ff54dd6db4fd938e6d6447c92d032",
+          "seed": 21010
+        }
+      ]
+    }
+  ]
+}

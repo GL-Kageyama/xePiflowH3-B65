@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-21",
+  "asset": "assets/cuts/S8-C2/ref_02.png",
+  "seed": 44013,
+  "method": "same manifest prompt/negative, CUT_SEED_BASE=43000, --extras --only S8-C2",
+  "original_sha256": "ce4f43593edd637cc45d4b57da06170bbed44ffbdab4cb4808274254230724b2",
+  "regenerated_sha256": "09b9f764e60daef3a99e117d917a2da84a71a7c190a6fd2648421da5f9c2f663",
+  "pixel_mae_0_255": [0.8175048828125, 0.8176007952008929, 0.8249928307911706],
+  "pixel_rms_0_255": [1.6634076907689606, 1.7748894919524858, 1.7240350404636582],
+  "visual_result": "perceptually identical; not bit-identical on XPU",
+  "restored_original": true
+}

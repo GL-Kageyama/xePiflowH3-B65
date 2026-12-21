@@ -1,0 +1,29 @@
+{
+  "characters/whale_main.png": {
+    "whale": "Yes.",
+    "rainbow_body": "Yes.",
+    "whale_tail_visible": "Yes.",
+    "multiple_whales": "No."
+  },
+  "characters/c01_girl_watercolor.png": {
+    "girl": "Yes.",
+    "girl_long_hair": "No.",
+    "girl_wings": "No."
+  },
+  "characters/c02_boy_watercolor.png": {
+    "boy": "Yes.",
+    "boy_shorts": "Yes.",
+    "boy_adult": "Child."
+  },
+  "characters/c10_dragon_watercolor.png": {
+    "dragon": "Yes.",
+    "dragon_young": "Yes.",
+    "dragon_teal": "Mint green.",
+    "dragon_single": "Yes.",
+    "dragon_fullbody": "Yes."
+  },
+  "props/prop1_rainbow_drop.png": {
+    "single_drop": "Yes.",
+    "drop_rainbow": "Yes."
+  }
+}
