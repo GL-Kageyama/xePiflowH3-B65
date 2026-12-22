@@ -1,0 +1,38 @@
+{
+  "id": "S9-C3__c01",
+  "video_sha256": "f3990c0271ba28b20c941afc5d277b5770c0714fd9378b02aeeb7b82123b190d",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 15.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible in distance, girl, boy, dragon on hilltop. Whale body shows soft watercolor bleeding into clouds.",
+      "frame2: Whale visible in distance, girl, boy, dragon on hilltop. Whale body shows soft watercolor bleeding into clouds.",
+      "frame3: Whale visible in distance, girl, boy, dragon on hilltop. Whale body shows soft watercolor bleeding into clouds."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:52:46"
+}

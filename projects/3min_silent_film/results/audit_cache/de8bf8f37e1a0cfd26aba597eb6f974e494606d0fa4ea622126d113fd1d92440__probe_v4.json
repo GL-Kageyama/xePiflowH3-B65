@@ -1,0 +1,45 @@
+{
+  "id": "S11-C1__c02",
+  "video_sha256": "de8bf8f37e1a0cfd26aba597eb6f974e494606d0fa4ea622126d113fd1d92440",
+  "stage": "probe_candidates",
+  "review_wall_sec": 25.7,
+  "vlm": {
+    "caption": "S11-C1__c02 probe frames: A watercolor-style wide shot of a girl, boy, and teal dragon on a grassy hilltop, observing a giant pale-rainbow whale in the distant sky. The whale gradually recedes in size across the frames, with subtle natural motion like breeze and ripples.",
+    "frame_notes": [
+      "frame1: Whale is large and prominent, positioned above the children. The dragon is visible, and the children are in full view. The whale's body is a soft watercolor wash with blended edges.",
+      "frame2: Whale is slightly smaller, still large and distant. The dragon and children remain visible. The whale's tail and fluke are visible, blending into the sky.",
+      "frame3: Whale is now much smaller, almost a silhouette against the sky. The dragon and children are still visible. The whale's tail is visible but smaller.",
+      "frame4: No frame provided."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters are consistently visible across frames.",
+      "The whale is visible in all frames, meeting the strict visibility requirement.",
+      "Natural motion is implied through the whale's size reduction and subtle background elements.",
+      "Composition and color palette match the intended summer vibe."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:48:17"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "S12-C1__c01",
+  "video_sha256": "50bd5860c2a235b9c8c3ec0e47aec9eca6edf05a5f913115469b7ce0a4a112cf",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl holds water drop; dragon tilts head; background village visible.",
+      "frame2: same characters; slight shift in pose; dragon's wing slightly more visible; background unchanged.",
+      "frame3: girl and boy slightly closer; dragon's head tilted more; water drop still held; background unchanged."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:55:47"
+}

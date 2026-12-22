@@ -1,0 +1,46 @@
+{
+  "id": "S6-C1__v03_over_shoulder_dragon",
+  "video_sha256": "34ba139424847345db2db2a250673e9f191bf2cc801dc64dbfd96f4e3f8931be",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 22.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s, dragon over shoulder, girl and boy visible, whale in background, watercolor washes soft and bleeding.",
+      "frame2: 0.31s, same composition, dragon slightly turned, whale still visible, watercolor style consistent.",
+      "frame3: 0.61s, dragon head turned, girl and boy faces visible, whale still present, watercolor bleeding continues.",
+      "frame4: empty frame, no content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder view from behind the dragon, showing the girl and boy on a path with the whale in the background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "All expected characters are clearly visible with correct roles and appearances.",
+      "Watercolor style is consistent with the shot description: soft bleeding, translucent washes, no hard lines.",
+      "Composition matches the over-the-shoulder shot description with the whale in the background.",
+      "Motion appeal is present with subtle natural movement implied by the frame progression."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 06:14:13"
+}

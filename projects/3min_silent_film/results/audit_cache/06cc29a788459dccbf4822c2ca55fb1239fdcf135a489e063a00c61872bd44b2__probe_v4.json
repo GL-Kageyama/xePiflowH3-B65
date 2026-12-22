@@ -1,0 +1,42 @@
+{
+  "id": "S5-C2__c02",
+  "video_sha256": "06cc29a788459dccbf4822c2ca55fb1239fdcf135a489e063a00c61872bd44b2",
+  "stage": "probe_candidates",
+  "review_wall_sec": 20.7,
+  "vlm": {
+    "caption": "S5-C2__c02: A 22f probe showing a boy and girl on a grassy hillside looking up at a giant pale-rainbow whale floating in a bright summer sky with clouds. The whale is rendered in a soft watercolor style with gentle motion in the grass and hair.",
+    "frame_notes": [
+      "frame1: Boy and girl stand on grass, whale above them, rainbow wash, clouds, breeze motion in hair and grass.",
+      "frame2: Same composition, whale slightly shifted, motion continues, soft watercolor blending.",
+      "frame3: Same composition, whale slightly shifted, motion continues, soft watercolor blending."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters visible and consistent across frames.",
+      "Natural motion and ambient details like breeze and hair movement are present.",
+      "Composition matches the shot description with the whale filling the upper half of the sky."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:41:35"
+}

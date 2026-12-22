@@ -1,0 +1,37 @@
+{
+  "id": "S3-C2__c01",
+  "video_sha256": "506fd8e65bbf1260d38859fc58c9d91dce88ad01d98cfa5dcccbb5a6d8f15d4a",
+  "stage": "probe_candidates",
+  "review_wall_sec": 13.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy points up, girl nods, whale visible above town, grass and hair slightly moved by breeze.",
+      "frame2: same pose, whale slightly shifted, background houses and trees softly blurred with watercolor wash.",
+      "frame3: whale now lower, tail visible, characters still pointing, breeze motion evident in hair and dress."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:39:18"
+}

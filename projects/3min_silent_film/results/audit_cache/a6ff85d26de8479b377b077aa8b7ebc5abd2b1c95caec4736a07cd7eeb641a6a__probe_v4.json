@@ -1,0 +1,38 @@
+{
+  "id": "S12-C2__c02",
+  "video_sha256": "a6ff85d26de8479b377b077aa8b7ebc5abd2b1c95caec4736a07cd7eeb641a6a",
+  "stage": "probe_candidates",
+  "review_wall_sec": 16.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl and boy on hilltop, dragon beside them, whale's eye and fin visible in background. Girl holds rainbow drop, boy looks up. Dragon lifts wings.",
+      "frame2: Same scene, whale's eye and fin still visible. Girl holds drop, boy looks up. Dragon lifts wings.",
+      "frame3: Girl and boy on hilltop, dragon beside them, whale's eye and fin visible in background. Girl holds rainbow drop, boy looks up. Dragon lifts wings."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:49:47"
+}

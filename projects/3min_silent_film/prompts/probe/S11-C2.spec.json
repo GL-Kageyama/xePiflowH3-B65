@@ -1,0 +1,13 @@
+{
+  "prompt_file": "prompts/probe/S11-C2.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S11-C2/ref_01.png",
+    "film_r2v/props/prop1_rainbow_drop.png"
+  ],
+  "name": "probe_S11-C2",
+  "guides": []
+}

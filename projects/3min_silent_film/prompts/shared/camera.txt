@@ -1,0 +1,1 @@
+Camera options: fixed wide, slow pan, tilt up, gentle push-in, side tracking.

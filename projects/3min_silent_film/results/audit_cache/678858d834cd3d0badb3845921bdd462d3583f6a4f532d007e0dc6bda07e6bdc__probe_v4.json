@@ -1,0 +1,37 @@
+{
+  "id": "S4-C2__c01",
+  "video_sha256": "678858d834cd3d0badb3845921bdd462d3583f6a4f532d007e0dc6bda07e6bdc",
+  "stage": "probe_candidates",
+  "review_wall_sec": 10.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:40:20"
+}

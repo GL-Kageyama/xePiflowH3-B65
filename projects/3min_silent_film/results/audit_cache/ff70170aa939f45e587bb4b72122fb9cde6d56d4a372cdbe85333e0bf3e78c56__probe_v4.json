@@ -1,0 +1,35 @@
+{
+  "id": "S1-C1__c02",
+  "video_sha256": "ff70170aa939f45e587bb4b72122fb9cde6d56d4a372cdbe85333e0bf3e78c56",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 13.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale tail and back visible emerging from water, soft watercolor wash with rainbow bleeding, background houses and clouds.",
+      "frame2: Whale body fully visible, mid-jump, water splash and rainbow droplets, consistent with reference style.",
+      "frame3: Whale head and upper body visible, splash still active, consistent with reference style."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:43:50"
+}

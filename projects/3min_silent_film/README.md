@@ -13,8 +13,11 @@
 - **設計**: 完了（`screenplay/design.md`）
 - **草稿**: 完了（`screenplay/draft.md`）
 - **全体見直し**: 完了（`screenplay/series-bible.md` / `qa/REVIEW.md`、5巡）
-- **参照素材**: 水彩スタイルの参照素材9点（クジラ2点・水彩キャラクターシート3点・背景3点・小道具1点）＋既存 `style_ref_water` を `projects/3min_silent_film/assets/` に格納済み
-- **次の工程**: `prompts/` の28カット分プロンプト・manifest、28カットの動画生成・編集
+- **参照素材**: 水彩スタイルの参照素材（クジラ・水彩キャラクターシート・背景3点・小道具・カット別参照28＋追加15）を `projects/3min_silent_film/assets/` に格納済み。`style_ref_water.png` はキャラクター混入のため削除済み。
+- **動画生成計画**: `VIDEO_GENERATION_PLAN.md` に基づき Stage 0（基盤）・Stage 1（全28カット22fアセット準拠プローブ）完了。**Stage 1は28/28 pass**（`qa/PROBE_REVIEW.md`）。
+- **方針（2026-12-22〜23）**: 水彩をよりルーズ（白い紙の余白・にじみ許容）、**cut専用参照を強・共通 backgrounds/characters/props を弱（画像参照は原則不使用）**、全プロンプトにNo extra characters制約。**各カット数候補（Stage 1は3候補）を生成して最良を選び、ステージごとに人間の了承を経て進める**（`VIDEO_GENERATION_PLAN.md`）。
+- **Stage 1（pi-H3水彩版・S6-C1 5解釈検証済み・人間の了承待ち）**: `anime_p1_c0*_st_water` と同方式の **pi-H3 1.5 DWD 2-step プロンプトのみ** に切替。さらに `anime_p2_e2_c02_boy__st_water` を参考に、背景を淡い白紙の水彩・人物の輪郭を溶かす・低彩度化を追加。S6-C1で4キャラ＋子どもの顔が見える5解釈を生成し、全5本が VLM 8観点＋`content_validity` 5で pass（詳細 `qa/S6C1_VARIANTS_REVIEW.md`）。S6-C1は第2ラウンドとして `anime_p2_e2_c02_boy__st_water` 参考のさらに白紙・低彩度・輪郭溶解版5解釈を生成。**採用は `S6-C1__v02_low_angle`（seed 18111）**（子どもの視線がクジラに向かう構図が話の筋に忠実。子どもの顔可視は検証上の参考条件であり、筋の忠実さを優先）。採用動画は `stages/variant_s6c1/adopted/`、記録は `results/variant_s6c1_adoption.json`。Stage 1全体の候補28カット2候補（56本）も検証済み（27 pass / 1 borderline、提案は `stages/01_probe/proposed/`）。**Stage 1全体の人間の了承後に確定・Stage 2へ**。H3 ComfyUIは原則起動したまま（モデル種別切替やGPUエラー時のみ再起動、`VIDEO_GENERATION_PLAN.md`）。旧R2V候補は `superseded/probe_r2v_candidates/` に退避。
+- **Stage 2 パイロット（参考・保留）**: 新方針で6/6 pass済み（`qa/PILOT_REVIEW.md`、承認版 `stages/02_pilot/approved/`）だが、**Stage 1の人間承認後に再開**する。Wave 1以降には進まない。
 
 ## 参照素材（生成済み）
 
@@ -129,6 +132,7 @@ projects/3min_silent_film/
 
 ## 関連ドキュメント
 
+- [`VIDEO_GENERATION_PLAN.md`](VIDEO_GENERATION_PLAN.md) — 動画生成・検証計画（Stage 1: 0.5〜1秒アセット準拠プローブ、ウェーブ生成、自動検証）
 - [`docs/verification/ANIME_ACTING_PLAN_ja.md`](../../docs/verification/ANIME_ACTING_PLAN_ja.md) / [`ANIME_ACTING_RESULTS_ja.md`](../../docs/verification/ANIME_ACTING_RESULTS_ja.md)
 - [`docs/verification/MULTI_CHARACTER_PLAN_ja.md`](../../docs/verification/MULTI_CHARACTER_PLAN_ja.md) / [`MULTI_CHARACTER_RESULTS_ja.md`](../../docs/verification/MULTI_CHARACTER_RESULTS_ja.md)
 - [`docs/verification/LONG_DURATION_PLAN_ja.md`](../../docs/verification/LONG_DURATION_PLAN_ja.md) / [`LONG_DURATION_RESULTS_ja.md`](../../docs/verification/LONG_DURATION_RESULTS_ja.md)

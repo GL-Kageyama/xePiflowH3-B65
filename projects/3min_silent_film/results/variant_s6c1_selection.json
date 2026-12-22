@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-23 06:51:08",
+  "stage": "probe_candidates",
+  "proposal_only": true,
+  "human_approval_required": true,
+  "note": "Selections are proposals. Stage 1 is locked only after human approval; do not start Stage 2 yet.",
+  "cut_count": 1,
+  "candidates_per_cut": 5,
+  "selected_verdict_counts": {
+    "pass": 1
+  },
+  "selected_ok": true,
+  "cuts": [
+    {
+      "id": "S6-C1",
+      "selected_candidate": "S6-C1__v01_medium_group",
+      "selected_seed": 17111,
+      "selected_verdict": "pass",
+      "selected_scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5
+      },
+      "score_sum": 50,
+      "selected_video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v01_medium_group_00001_.mp4",
+      "proposed_path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/proposed/S6-C1_17111_v1.mp4",
+      "compare_sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/compare/S6-C1_compare.jpg",
+      "selected_reason": "rank1: pass sum=50 min=5 issues=0",
+      "candidates": [
+        {
+          "id": "S6-C1__v01_medium_group",
+          "candidate": 1,
+          "seed": 17111,
+          "verdict": "pass",
+          "scores": {
+            "style_match": 5,
+            "asset_vibe_match": 5,
+            "watercolor_consistency": 5,
+            "character_consistency": 5,
+            "character_presence": 5,
+            "composition_match": 5,
+            "script_alignment": 5,
+            "motion_appeal": 5,
+            "within_shot_consistency": 5,
+            "content_validity": 5
+          },
+          "score_sum": 50,
+          "score_min": 5,
+          "issues": [],
+          "missing_expected_characters": [],
+          "unexpected_characters": [],
+          "rank": 1,
+          "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v01_medium_group_00001_.mp4",
+          "grid": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/sheets/S6-C1__v01_medium_group_grid.jpg"
+        },
+        {
+          "id": "S6-C1__v02_low_angle",
+          "candidate": 2,
+          "seed": 18111,
+          "verdict": "pass",
+          "scores": {
+            "style_match": 5,
+            "asset_vibe_match": 5,
+            "watercolor_consistency": 5,
+            "character_consistency": 5,
+            "character_presence": 5,
+            "composition_match": 5,
+            "script_alignment": 5,
+            "motion_appeal": 5,
+            "within_shot_consistency": 5,
+            "content_validity": 5
+          },
+          "score_sum": 50,
+          "score_min": 5,
+          "issues": [],
+          "missing_expected_characters": [],
+          "unexpected_characters": [],
+          "rank": 2,
+          "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v02_low_angle_00001_.mp4",
+          "grid": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/sheets/S6-C1__v02_low_angle_grid.jpg"
+        },
+        {
+          "id": "S6-C1__v03_over_shoulder_dragon",
+          "candidate": 3,
+          "seed": 19111,
+          "verdict": "pass",
+          "scores": {
+            "style_match": 5,
+            "asset_vibe_match": 5,
+            "watercolor_consistency": 5,
+            "character_consistency": 5,
+            "character_presence": 5,
+            "composition_match": 5,
+            "script_alignment": 5,
+            "motion_appeal": 5,
+            "within_shot_consistency": 5,
+            "content_validity": 5
+          },
+          "score_sum": 50,
+          "score_min": 5,
+          "issues": [],
+          "missing_expected_characters": [],
+          "unexpected_characters": [],
+          "rank": 3,
+          "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v03_over_shoulder_dragon_00001_.mp4",
+          "grid": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/sheets/S6-C1__v03_over_shoulder_dragon_grid.jpg"
+        },
+        {
+          "id": "S6-C1__v04_wide_airy",
+          "candidate": 4,
+          "seed": 20111,
+          "verdict": "pass",
+          "scores": {
+            "style_match": 5,
+            "asset_vibe_match": 5,
+            "watercolor_consistency": 5,
+            "character_consistency": 5,
+            "character_presence": 5,
+            "composition_match": 5,
+            "script_alignment": 5,
+            "motion_appeal": 5,
+            "within_shot_consistency": 5,
+            "content_validity": 5
+          },
+          "score_sum": 50,
+          "score_min": 5,
+          "issues": [],
+          "missing_expected_characters": [],
+          "unexpected_characters": [],
+          "rank": 4,
+          "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v04_wide_airy_00001_.mp4",
+          "grid": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/sheets/S6-C1__v04_wide_airy_grid.jpg"
+        },
+        {
+          "id": "S6-C1__v05_close_trio_sky_whale",
+          "candidate": 5,
+          "seed": 21111,
+          "verdict": "pass",
+          "scores": {
+            "style_match": 5,
+            "asset_vibe_match": 5,
+            "watercolor_consistency": 5,
+            "character_consistency": 5,
+            "character_presence": 5,
+            "composition_match": 5,
+            "script_alignment": 5,
+            "motion_appeal": 5,
+            "within_shot_consistency": 5,
+            "content_validity": 5
+          },
+          "score_sum": 50,
+          "score_min": 5,
+          "issues": [],
+          "missing_expected_characters": [],
+          "unexpected_characters": [],
+          "rank": 5,
+          "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v05_close_trio_sky_whale_00001_.mp4",
+          "grid": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/sheets/S6-C1__v05_close_trio_sky_whale_grid.jpg"
+        }
+      ]
+    }
+  ]
+}

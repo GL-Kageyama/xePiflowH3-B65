@@ -1,0 +1,43 @@
+{
+  "id": "S9-C3__c02",
+  "video_sha256": "6ec8f548fb229b82ddac07de9721da1c7f888c86fafca58fe4fda8dc0003de0c",
+  "stage": "probe_candidates",
+  "review_wall_sec": 24.8,
+  "vlm": {
+    "caption": "S9-C3__c02 probe frames: three sequential shots showing a girl and boy on a hilltop watching a small teal dragon land, with a pale-rainbow whale visible in the sky above clouds. The watercolor style is soft and wet, with gentle motion implied by the dragon's landing and the wind-blown grass.",
+    "frame_notes": [
+      "frame1: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is mid-air, landing. All expected characters visible.",
+      "frame2: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is on the ground. All expected characters visible.",
+      "frame3: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is on the ground. All expected characters visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters are clearly visible in every frame.",
+      "Natural motion is implied through the dragon's landing and the wind-blown grass.",
+      "Composition matches the shot description with the whale in the sky and characters on the hilltop."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:46:07"
+}

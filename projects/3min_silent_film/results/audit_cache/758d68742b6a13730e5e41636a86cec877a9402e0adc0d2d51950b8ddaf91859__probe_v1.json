@@ -1,0 +1,36 @@
+{
+  "id": "S9-C1",
+  "video_sha256": "758d68742b6a13730e5e41636a86cec877a9402e0adc0d2d51950b8ddaf91859",
+  "stage": "probe",
+  "review_wall_sec": 15.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale tail sweeps clouds; girl and boy stand on grassy hill; dragon nearby; breeze moves grass and hair; characters blink and breathe; water ripples; distant clouds drift.",
+      "frame2: Whale rises higher; girl and boy step back; dragon remains; same gentle motion; composition slightly wider.",
+      "frame3: Whale continues rising; characters still watching; dragon slightly repositioned; motion consistent with frame1.",
+      "frame4: Whale is now fully airborne; characters and dragon are visible; motion continues; composition similar to frame2."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-22 22:24:50"
+}

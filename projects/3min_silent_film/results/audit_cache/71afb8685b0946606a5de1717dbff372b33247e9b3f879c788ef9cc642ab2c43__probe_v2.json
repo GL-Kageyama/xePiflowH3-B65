@@ -1,0 +1,41 @@
+{
+  "id": "S2-C2",
+  "video_sha256": "71afb8685b0946606a5de1717dbff372b33247e9b3f879c788ef9cc642ab2c43",
+  "stage": "probe",
+  "review_wall_sec": 13.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 3,
+    "asset_vibe_match": 3,
+    "watercolor_consistency": 3,
+    "character_consistency": 4,
+    "character_presence": 4,
+    "composition_match": 3,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [
+      "Watercolor style lacks visible paper grain and wet-on-wet bleeding; edges are too sharp and uniform, not soft or irregular as in strong references."
+    ],
+    "strengths": [
+      "Character design and color palette match expected references.",
+      "Whale and girl are correctly positioned and visible in all frames.",
+      "Gentle motion cues (breeze, ripples) are present."
+    ],
+    "verdict": "pass",
+    "normalization": "visible_characters contains all expected, presence raised to 4"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 01:11:02"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt_file": "prompts/probe/S6-C1.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S6-C1/ref_01.png",
+    "film_r2v/cuts/S6-C1/ref_02.png"
+  ],
+  "name": "probe_S6-C1",
+  "guides": []
+}

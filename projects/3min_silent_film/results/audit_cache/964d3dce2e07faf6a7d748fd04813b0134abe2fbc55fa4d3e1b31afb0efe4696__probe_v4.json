@@ -1,0 +1,41 @@
+{
+  "id": "S2-C1__c02",
+  "video_sha256": "964d3dce2e07faf6a7d748fd04813b0134abe2fbc55fa4d3e1b31afb0efe4696",
+  "stage": "probe_candidates",
+  "review_wall_sec": 21.2,
+  "vlm": {
+    "caption": "S2-C1__c02: Probe frames showing a girl in a yellow dress crouching by a puddle, reaching toward water with a large, pale-rainbow whale visible in the reflection. The whale's body is softly blended into the watercolor background, matching the shot description.",
+    "frame_notes": [
+      "frame1: Girl crouches, hand near water; whale's body and tail visible in reflection; grass and hair slightly blurred by breeze.",
+      "frame2: Girl's hand touches water; whale's eye and fluke visible; water ripples; hair and ribbon flutter gently.",
+      "frame3: Girl leans forward; whale's head and dorsal fin visible; water ripples; grass sways; background clouds drift."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "Whale is consistently visible across all frames, matching the shot description.",
+      "Natural motion (hair, ripples, grass) is present and subtle.",
+      "Character designs and colors match reference hints."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:38:05"
+}

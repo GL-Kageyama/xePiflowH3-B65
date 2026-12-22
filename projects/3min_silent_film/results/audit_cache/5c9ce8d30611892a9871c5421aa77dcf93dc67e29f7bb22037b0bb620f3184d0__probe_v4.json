@@ -1,0 +1,38 @@
+{
+  "id": "S8-C2__c02",
+  "video_sha256": "5c9ce8d30611892a9871c5421aa77dcf93dc67e29f7bb22037b0bb620f3184d0",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hand reaches upward, whale's body visible above, dragon and children in background.",
+      "frame2: Girl's hand is raised higher, whale's tail fluke visible, dragon and children in background.",
+      "frame3: Girl's hand is at its highest point, whale's body visible, dragon and children in background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:51:35"
+}

@@ -1,0 +1,679 @@
+{
+  "stage": "probe",
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.532,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 10.914,
+        "diff_last10_mean": 11.021,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 188.8806,
+        "contrast": 46.0502,
+        "saturation": 0.2038,
+        "edge": 0.0457
+      }
+    },
+    {
+      "id": "S1-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.327,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.046,
+        "diff_last10_mean": 2.861,
+        "static_ratio": 0.143
+      },
+      "style": {
+        "luma": 183.7005,
+        "contrast": 44.8766,
+        "saturation": 0.2964,
+        "edge": 0.0347
+      }
+    },
+    {
+      "id": "S2-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.358,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.866,
+        "diff_last10_mean": 4.697,
+        "static_ratio": 0.143
+      },
+      "style": {
+        "luma": 191.0684,
+        "contrast": 40.5207,
+        "saturation": 0.2169,
+        "edge": 0.042
+      }
+    },
+    {
+      "id": "S2-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.337,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.495,
+        "diff_last10_mean": 3.262,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 181.3033,
+        "contrast": 41.0009,
+        "saturation": 0.3,
+        "edge": 0.035
+      }
+    },
+    {
+      "id": "S3-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.79,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 42.083,
+        "diff_last10_mean": 45.846,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 172.6807,
+        "contrast": 62.7267,
+        "saturation": 0.26,
+        "edge": 0.0526
+      }
+    },
+    {
+      "id": "S3-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.388,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.661,
+        "diff_last10_mean": 3.581,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 189.5223,
+        "contrast": 42.1945,
+        "saturation": 0.2311,
+        "edge": 0.0378
+      }
+    },
+    {
+      "id": "S4-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.584,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 11.582,
+        "diff_last10_mean": 10.764,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 177.1355,
+        "contrast": 48.4648,
+        "saturation": 0.2816,
+        "edge": 0.0352
+      }
+    },
+    {
+      "id": "S4-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.479,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 8.176,
+        "diff_last10_mean": 8.912,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 187.3772,
+        "contrast": 48.7506,
+        "saturation": 0.26,
+        "edge": 0.037
+      }
+    },
+    {
+      "id": "S5-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.624,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 10.136,
+        "diff_last10_mean": 10.02,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 188.6513,
+        "contrast": 39.2643,
+        "saturation": 0.2603,
+        "edge": 0.032
+      }
+    },
+    {
+      "id": "S5-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.332,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 4.301,
+        "diff_last10_mean": 4.304,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 189.971,
+        "contrast": 46.5017,
+        "saturation": 0.2556,
+        "edge": 0.0337
+      }
+    },
+    {
+      "id": "S6-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.448,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 5.191,
+        "diff_last10_mean": 5.194,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 197.1947,
+        "contrast": 46.0411,
+        "saturation": 0.1872,
+        "edge": 0.0316
+      }
+    },
+    {
+      "id": "S6-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.521,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 6.131,
+        "diff_last10_mean": 6.345,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 200.4691,
+        "contrast": 42.6647,
+        "saturation": 0.2218,
+        "edge": 0.0329
+      }
+    },
+    {
+      "id": "S6-C3",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.445,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 5.981,
+        "diff_last10_mean": 4.68,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 185.9096,
+        "contrast": 49.9225,
+        "saturation": 0.2572,
+        "edge": 0.0412
+      }
+    },
+    {
+      "id": "S7-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.399,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.448,
+        "diff_last10_mean": 3.706,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 196.4294,
+        "contrast": 39.655,
+        "saturation": 0.2539,
+        "edge": 0.0316
+      }
+    },
+    {
+      "id": "S7-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.387,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 6.758,
+        "diff_last10_mean": 7.554,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 185.0667,
+        "contrast": 47.6141,
+        "saturation": 0.2495,
+        "edge": 0.0315
+      }
+    },
+    {
+      "id": "S8-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.388,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 2.645,
+        "diff_last10_mean": 2.611,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 204.1507,
+        "contrast": 42.8041,
+        "saturation": 0.2414,
+        "edge": 0.0288
+      }
+    },
+    {
+      "id": "S8-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.466,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 5.183,
+        "diff_last10_mean": 4.924,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 181.7717,
+        "contrast": 49.868,
+        "saturation": 0.2801,
+        "edge": 0.0445
+      }
+    },
+    {
+      "id": "S9-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.574,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 8.808,
+        "diff_last10_mean": 8.406,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 175.4689,
+        "contrast": 58.3414,
+        "saturation": 0.3242,
+        "edge": 0.0424
+      }
+    },
+    {
+      "id": "S9-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.367,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.504,
+        "diff_last10_mean": 3.594,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 189.9561,
+        "contrast": 44.7084,
+        "saturation": 0.2707,
+        "edge": 0.034
+      }
+    },
+    {
+      "id": "S9-C3",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.45,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 5.642,
+        "diff_last10_mean": 5.044,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 192.3821,
+        "contrast": 48.637,
+        "saturation": 0.2347,
+        "edge": 0.0364
+      }
+    },
+    {
+      "id": "S10-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.378,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.378,
+        "diff_last10_mean": 3.288,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 189.4075,
+        "contrast": 38.7253,
+        "saturation": 0.258,
+        "edge": 0.0308
+      }
+    },
+    {
+      "id": "S10-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.528,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 11.77,
+        "diff_last10_mean": 13.572,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 189.567,
+        "contrast": 45.2441,
+        "saturation": 0.2403,
+        "edge": 0.0373
+      }
+    },
+    {
+      "id": "S10-C3",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.343,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 2.722,
+        "diff_last10_mean": 3.307,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 194.1295,
+        "contrast": 50.1152,
+        "saturation": 0.2695,
+        "edge": 0.037
+      }
+    },
+    {
+      "id": "S11-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.317,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.348,
+        "diff_last10_mean": 3.574,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 199.5372,
+        "contrast": 42.1769,
+        "saturation": 0.1995,
+        "edge": 0.0314
+      }
+    },
+    {
+      "id": "S11-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.371,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 2.259,
+        "diff_last10_mean": 2.224,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 185.6443,
+        "contrast": 48.611,
+        "saturation": 0.288,
+        "edge": 0.0395
+      }
+    },
+    {
+      "id": "S12-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.443,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 4.545,
+        "diff_last10_mean": 4.149,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 171.8836,
+        "contrast": 53.4132,
+        "saturation": 0.3215,
+        "edge": 0.0456
+      }
+    },
+    {
+      "id": "S12-C2",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.394,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 6.987,
+        "diff_last10_mean": 7.71,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 200.9357,
+        "contrast": 42.588,
+        "saturation": 0.172,
+        "edge": 0.0315
+      }
+    },
+    {
+      "id": "S12-C3",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.298,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.205,
+        "diff_last10_mean": 1.014,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 202.2756,
+        "contrast": 33.241,
+        "saturation": 0.241,
+        "edge": 0.0282
+      }
+    }
+  ],
+  "ok_count": 28,
+  "count": 28
+}

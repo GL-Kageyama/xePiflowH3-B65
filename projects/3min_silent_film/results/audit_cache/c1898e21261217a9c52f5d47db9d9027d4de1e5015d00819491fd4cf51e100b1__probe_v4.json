@@ -1,0 +1,42 @@
+{
+  "id": "S4-C1__c01",
+  "video_sha256": "c1898e21261217a9c52f5d47db9d9027d4de1e5015d00819491fd4cf51e100b1",
+  "stage": "probe_candidates",
+  "review_wall_sec": 19.8,
+  "vlm": {
+    "caption": "S4-C1__c01: Probe frames showing a side-tracking shot of a boy and girl running past a giant pale-rainbow whale gliding overhead in a sunlit waterside town. The whale is rendered as a soft watercolor wash, and natural motion like breeze and hair movement is present.",
+    "frame_notes": [
+      "frame1: Boy and girl running left, whale overhead, grass and tree shadows visible.",
+      "frame2: Same scene, characters slightly further along, whale still overhead.",
+      "frame3: Same scene, characters further along, whale still overhead."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters visible and consistent across frames.",
+      "Natural motion and ambient details like breeze and ripples are present.",
+      "Whale is rendered as a soft, non-solid gradient, matching the shot description."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:39:49"
+}

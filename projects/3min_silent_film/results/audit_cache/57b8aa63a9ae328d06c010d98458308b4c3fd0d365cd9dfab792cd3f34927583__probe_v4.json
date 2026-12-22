@@ -1,0 +1,42 @@
+{
+  "id": "S11-C2__c02",
+  "video_sha256": "57b8aa63a9ae328d06c010d98458308b4c3fd0d365cd9dfab792cd3f34927583",
+  "stage": "probe_candidates",
+  "review_wall_sec": 20.6,
+  "vlm": {
+    "caption": "S11-C2__c02 probe frames: three sequential shots showing a girl, boy, and teal dragon watching a large, pale-rainbow whale in a watercolor sky with drifting clouds and a glowing particle. The whale is visible in all frames, and characters show subtle motion.",
+    "frame_notes": [
+      "frame1: Whale visible with rainbow wash, glowing particle above, characters and dragon on grassy hill.",
+      "frame2: Whale and particle remain, characters and dragon slightly repositioned, subtle motion in hair and grass.",
+      "frame3: Whale is partially obscured by clouds, particle is gone, characters and dragon remain, motion is minimal."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters are consistently visible and match reference designs.",
+      "Composition and motion are plausible and subtle, matching the shot description."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:48:59"
+}

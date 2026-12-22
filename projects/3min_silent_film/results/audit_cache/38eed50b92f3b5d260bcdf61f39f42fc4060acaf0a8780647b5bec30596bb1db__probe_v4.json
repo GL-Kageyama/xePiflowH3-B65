@@ -1,0 +1,37 @@
+{
+  "id": "S3-C1__c01",
+  "video_sha256": "38eed50b92f3b5d260bcdf61f39f42fc4060acaf0a8780647b5bec30596bb1db",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 16.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, characters standing, girl looking up, boy looking at whale, grass sways slightly, distant figure in background.",
+      "frame2: Whale visible, characters walking forward, girl's dress fluttering, boy's arm extended, grass and hair moving with breeze, distant figure still visible.",
+      "frame3: Whale visible, characters standing still, both looking up, girl's hair slightly tousled, boy's hand near chest, grass and water ripples subtle."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "distant figure"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:45:44"
+}

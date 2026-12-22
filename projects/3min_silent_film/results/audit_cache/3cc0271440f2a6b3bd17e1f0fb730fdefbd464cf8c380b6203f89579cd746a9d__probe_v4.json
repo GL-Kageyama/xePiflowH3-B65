@@ -1,0 +1,37 @@
+{
+  "id": "S12-C3__c01",
+  "video_sha256": "3cc0271440f2a6b3bd17e1f0fb730fdefbd464cf8c380b6203f89579cd746a9d",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl, boy, dragon visible. Hand in foreground holds a rainbow drop. Background: grassy hill, puddle, distant town. No whale visible.",
+      "frame2: Same scene. Rainbow drop now visible in hand. Whale not visible.",
+      "frame3: Same scene. Rainbow drop in hand. Whale not visible."
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 4,
+    "script_alignment": 5,
+    "motion_appeal": 3,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:56:40"
+}

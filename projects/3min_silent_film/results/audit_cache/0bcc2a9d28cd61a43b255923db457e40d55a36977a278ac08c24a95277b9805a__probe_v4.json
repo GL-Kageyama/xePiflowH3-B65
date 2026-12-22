@@ -1,0 +1,43 @@
+{
+  "id": "S3-C1__c02",
+  "video_sha256": "0bcc2a9d28cd61a43b255923db457e40d55a36977a278ac08c24a95277b9805a",
+  "stage": "probe_candidates",
+  "review_wall_sec": 21.4,
+  "vlm": {
+    "caption": "S3-C1__c02: Probe frames showing a boy and girl on a waterside path, looking up at a giant pale-rainbow whale. The whale is a soft watercolor wash, blending into the sky and clouds.",
+    "frame_notes": [
+      "frame1: Boy runs up beside girl; both look up at whale; girl's dress flutters, boy's hair moves slightly.",
+      "frame2: Boy stops beside girl; both look up at whale; girl's dress flutters, boy's hair moves slightly.",
+      "frame3: Boy and girl stand still, looking up at whale; both are visible, with natural motion in hair and dress."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "Characters match reference designs and are visible in all frames.",
+      "Natural motion and ambient details (hair, dress, ripples) are present.",
+      "Whale is a soft, blended watercolor wash as required.",
+      "All expected characters are visible and consistent across frames."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:39:05"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "S2-C1__c01",
+  "video_sha256": "041741f1bb89ed4af481e79151568eb4ae58c6837fc2fa8fd5a97ec52d82c8f0",
+  "stage": "probe_candidates",
+  "review_wall_sec": 23.0,
+  "vlm": {
+    "caption": "S2-C1__c01: Probe frames showing a girl in a yellow dress crouching by a puddle, reaching toward water with a large, pale-rainbow whale hovering above, reflected in the surface. The whale is rendered as a soft watercolor wash, and the scene has gentle motion cues like ripples and hair movement.",
+    "frame_notes": [
+      "frame1: Girl crouches, hand near water; whale is large and pale-rainbow, partially above water, with soft edges and reflection.",
+      "frame2: Girl's posture slightly adjusted; whale remains prominent, with subtle motion in hair and water ripples.",
+      "frame3: Girl's hand is closer to water; whale is now more directly below her, with clear reflection and soft watercolor blending."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "Whale is consistently rendered as a soft, non-glossy watercolor wash.",
+      "All expected characters are visible and consistent across frames.",
+      "Natural motion cues (ripples, hair, breathing) are present and plausible.",
+      "Composition matches the shot description and loose reference hints without copying."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:37:44"
+}

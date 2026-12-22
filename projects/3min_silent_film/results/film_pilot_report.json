@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-23 00:33:48",
+  "stage": "pilot",
+  "cut_count": 6,
+  "verdict_counts": {
+    "pass": 6
+  },
+  "ok": true,
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S1-C1",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 209,
+        "duration": 8.708333,
+        "size_mb": 3.162,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 209,
+          "diff_mean": 7.078,
+          "diff_last10_mean": 5.238,
+          "static_ratio": 0.111
+        },
+        "style": {
+          "luma": 182.5758,
+          "contrast": 46.8113,
+          "saturation": 0.2017,
+          "edge": 0.0395
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_7201_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S1-C1_00001_.mp4",
+      "video_sha256": "8051460775458ce736cf8fb14c84e3077e12b15bb5db1c592fdc1adfceef4b10",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "S2-C1",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S2-C1",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 209,
+        "duration": 8.708333,
+        "size_mb": 3.325,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 209,
+          "diff_mean": 2.766,
+          "diff_last10_mean": 2.947,
+          "static_ratio": 0.087
+        },
+        "style": {
+          "luma": 171.7321,
+          "contrast": 43.0339,
+          "saturation": 0.2395,
+          "edge": 0.0485
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7202_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S2-C1_00001_.mp4",
+      "video_sha256": "811b0a6123725784ae37058f9b5d7e7b5d45ebd18539ad3772f6e06fa9316e5f",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      }
+    },
+    {
+      "id": "S3-C2",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S3-C2",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 124,
+        "duration": 5.166667,
+        "size_mb": 2.912,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 124,
+          "diff_mean": 21.082,
+          "diff_last10_mean": 8.144,
+          "static_ratio": 0.0
+        },
+        "style": {
+          "luma": 169.9108,
+          "contrast": 52.5799,
+          "saturation": 0.2794,
+          "edge": 0.0374
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7203_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S3-C2_00001_.mp4",
+      "video_sha256": "75b7d73ea6bd49e54e4bbdc73e5199c20de2a1f4fcc3cd92cc366554e2a0c6f0",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "missing_expected_characters reconciled with visible_characters; visible_characters contains all expected, presence raised to 4"
+      }
+    },
+    {
+      "id": "S6-C1",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S6-C1",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 209,
+        "duration": 8.708333,
+        "size_mb": 4.167,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 209,
+          "diff_mean": 8.804,
+          "diff_last10_mean": 2.844,
+          "static_ratio": 0.0
+        },
+        "style": {
+          "luma": 187.9528,
+          "contrast": 44.0892,
+          "saturation": 0.1852,
+          "edge": 0.0302
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_7204_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S6-C1_00001_.mp4",
+      "video_sha256": "542cd7abb72d8f3b0d3c17d9b33da36e8f6c08b245f1adbeab53784c782f4a4a",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      }
+    },
+    {
+      "id": "S12-C1",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S12-C1",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 209,
+        "duration": 8.708333,
+        "size_mb": 3.892,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 209,
+          "diff_mean": 8.377,
+          "diff_last10_mean": 1.931,
+          "static_ratio": 0.005
+        },
+        "style": {
+          "luma": 152.3235,
+          "contrast": 49.0219,
+          "saturation": 0.3144,
+          "edge": 0.0438
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_7205_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S12-C1_00001_.mp4",
+      "video_sha256": "7e06613c604fb5038151d433bcbac9837dec6665134a37a7bdea80317bbed8e4",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "S12-C3",
+      "verdict": "pass",
+      "scores": {
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 4
+      },
+      "issues": [],
+      "missing_expected_characters": [],
+      "metrics": {
+        "id": "S12-C3",
+        "ok": true,
+        "errors": [],
+        "width": 864,
+        "height": 480,
+        "fps": "24/1",
+        "nb_frames": 124,
+        "duration": 5.166667,
+        "size_mb": 2.197,
+        "has_audio_stream": true,
+        "motion": {
+          "frames": 124,
+          "diff_mean": 5.824,
+          "diff_last10_mean": 0.685,
+          "static_ratio": 0.049
+        },
+        "style": {
+          "luma": 177.8828,
+          "contrast": 40.3894,
+          "saturation": 0.2867,
+          "edge": 0.0418
+        }
+      },
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7206_v1.mp4",
+      "rejected": null,
+      "errors": [],
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_v3/S12-C3_00001_.mp4",
+      "video_sha256": "9cc03a797ccdc5e45f5453e4d7c33bbf09a9394b70d9d83fb92ff9d980942d0f",
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,993 @@
+{
+  "stage": "probe",
+  "date": "2026-12-22 22:41:25",
+  "rubric": "probe_v1",
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "video_sha256": "8cde02e5a6892e63ab9e44770f6983786416dcc6ffe9dbec4ffa848f106d9b39",
+      "stage": "probe",
+      "review_wall_sec": 12.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 21:52:24"
+    },
+    {
+      "id": "S1-C2",
+      "video_sha256": "bfb1b9b538e99324f9a5f891860d751775f421bb4d8431df03bcc821f251db05",
+      "stage": "probe",
+      "review_wall_sec": 11.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:11"
+    },
+    {
+      "id": "S2-C1",
+      "video_sha256": "ae95bda0b81e8df48f6709559ef6503cf6607ef50fa7a7f71a4b8df0000f3966",
+      "stage": "probe",
+      "review_wall_sec": 9.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:20"
+    },
+    {
+      "id": "S2-C2",
+      "video_sha256": "27a9ce577eb1aca46fedc9b71ebbf25b0edfa23ea6a7073314b0edd0fd79d3b2",
+      "stage": "probe",
+      "review_wall_sec": 9.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:30"
+    },
+    {
+      "id": "S3-C1",
+      "video_sha256": "9dd8840587d2316aa99390662e124b46043bd381fba40b1ed9c7ea4c98d965bb",
+      "stage": "probe",
+      "review_wall_sec": 9.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:39"
+    },
+    {
+      "id": "S3-C2",
+      "video_sha256": "272efaa57411fc9270a956b00aae5c4cabfc73d3373a1d575eefdc114d5ecf56",
+      "stage": "probe",
+      "review_wall_sec": 9.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:48"
+    },
+    {
+      "id": "S4-C1",
+      "video_sha256": "5cb3287b02bdb156fc9e58614ec72288dd93e528ee1dad30c59667f834a676e3",
+      "stage": "probe",
+      "review_wall_sec": 8.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:22:57"
+    },
+    {
+      "id": "S4-C2",
+      "video_sha256": "b26d605d7b9190f4a04ab3dc488fb0e8371989b08769cd67b4d108a6b1e4ae4f",
+      "stage": "probe",
+      "review_wall_sec": 8.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:23:05"
+    },
+    {
+      "id": "S5-C1",
+      "video_sha256": "c08f32ec03eb867a95f7486631f8ada8e68fa182fb4a06f38f0c018b7834e16c",
+      "stage": "probe",
+      "review_wall_sec": 8.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:23:14"
+    },
+    {
+      "id": "S5-C2",
+      "video_sha256": "b53f7e41c52e6eff3f7b8c08e1594074e68c6095204c48b1e769504a0c85ed39",
+      "stage": "probe",
+      "review_wall_sec": 11.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:41:25"
+    },
+    {
+      "id": "S6-C1",
+      "video_sha256": "97e25053015c15689c92d6379fed011b62a1be13ff3b4854863b81011a4df48d",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:23:43"
+    },
+    {
+      "id": "S6-C2",
+      "video_sha256": "8e5231a1223d57e32dd0cad8b6568a6c06bb5119fef4feda09859e65b20ad7d2",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:23:51"
+    },
+    {
+      "id": "S6-C3",
+      "video_sha256": "5d006e90e93b1112bcfe4258677bb7f364c8a72cd67b488b7fd217e5305ea0f3",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:00"
+    },
+    {
+      "id": "S7-C1",
+      "video_sha256": "1757bdf3cd772d60839a3091a3f5f0d1b57036cbc7f7e968d955cc8dd77be635",
+      "stage": "probe",
+      "review_wall_sec": 8.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:09"
+    },
+    {
+      "id": "S7-C2",
+      "video_sha256": "d0a2a84e10a067e8d9aecc778cb6d93fe4742fea07a23eba74d66ba196df246e",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:18"
+    },
+    {
+      "id": "S8-C1",
+      "video_sha256": "c9f3f899ab1170ff350bce8b336b2d9d93f663a0c936df6d2515a10e94479217",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:26"
+    },
+    {
+      "id": "S8-C2",
+      "video_sha256": "c3a09193169310b7da3675b17203ad7e7fcf5ac1647a58e809784656179ceb3d",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:35"
+    },
+    {
+      "id": "S9-C1",
+      "video_sha256": "758d68742b6a13730e5e41636a86cec877a9402e0adc0d2d51950b8ddaf91859",
+      "stage": "probe",
+      "review_wall_sec": 15.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale tail sweeps clouds; girl and boy stand on grassy hill; dragon nearby; breeze moves grass and hair; characters blink and breathe; water ripples; distant clouds drift.",
+          "frame2: Whale rises higher; girl and boy step back; dragon remains; same gentle motion; composition slightly wider.",
+          "frame3: Whale continues rising; characters still watching; dragon slightly repositioned; motion consistent with frame1.",
+          "frame4: Whale is now fully airborne; characters and dragon are visible; motion continues; composition similar to frame2."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:50"
+    },
+    {
+      "id": "S9-C2",
+      "video_sha256": "a96a8fdb2b03d6bccef1cd0297c72f88bd02c492c1e3dd3c1bc9502d09727448",
+      "stage": "probe",
+      "review_wall_sec": 8.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:24:59"
+    },
+    {
+      "id": "S9-C3",
+      "video_sha256": "82724ac8c62d12bf69a7307a4ac4eb3914535133c73c61434da94a7ad5c88f38",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:08"
+    },
+    {
+      "id": "S10-C1",
+      "video_sha256": "207a9c180ff9c03c5fd576f347b5e271def1f8f7f2d58ccb83e79390f56036ff",
+      "stage": "probe",
+      "review_wall_sec": 9.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:17"
+    },
+    {
+      "id": "S10-C2",
+      "video_sha256": "a3d78534a69b251f75ce488160232136d2291ac5107022d31d8e082620ea5efd",
+      "stage": "probe",
+      "review_wall_sec": 8.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:26"
+    },
+    {
+      "id": "S10-C3",
+      "video_sha256": "8d6a7b189333df1e1bd855b69c8a2a1fb0cea4355e23a786c59e38d10ab7fe02",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:35"
+    },
+    {
+      "id": "S11-C1",
+      "video_sha256": "ce3f306e133138dbfdc8a1af751b32ba683b0d271fb2a7d64446ebf1b146d04f",
+      "stage": "probe",
+      "review_wall_sec": 8.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:44"
+    },
+    {
+      "id": "S11-C2",
+      "video_sha256": "502bcd9fda8024c4b3495a00f173311b48536c7df025a5dc93228e746bee0e4e",
+      "stage": "probe",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:25:53"
+    },
+    {
+      "id": "S12-C1",
+      "video_sha256": "05468422da08048f21cda39db87c4484c1bff03cdff52c86a46252121205f632",
+      "stage": "probe",
+      "review_wall_sec": 8.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:26:01"
+    },
+    {
+      "id": "S12-C2",
+      "video_sha256": "a0e8dcc51898653c66b4f8cc13d428f080fd8aca6b66db62387a14db633ceba0",
+      "stage": "probe",
+      "review_wall_sec": 8.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:26:10"
+    },
+    {
+      "id": "S12-C3",
+      "video_sha256": "d5bcea55a7479de84ca256e7317e7e5beb18d4478013156f3232535b677dd1df",
+      "stage": "probe",
+      "review_wall_sec": 8.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-22 22:26:18"
+    }
+  ]
+}

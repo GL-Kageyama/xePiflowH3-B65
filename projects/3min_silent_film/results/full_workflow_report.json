@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23 01:46:47",
+  "stage": "full",
+  "cut_count": 6,
+  "written": 6,
+  "gui_dir": "/home/kage/xePiflowH3-B65/workflows/07_3min_silent_film/full/cuts",
+  "api_dir": "/home/kage/xePiflowH3-B65/workflows/07_3min_silent_film/full/api",
+  "mirror_dir": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/user/default/workflows/07_3min_silent_film/full/cuts",
+  "errors": [],
+  "ok": true
+}

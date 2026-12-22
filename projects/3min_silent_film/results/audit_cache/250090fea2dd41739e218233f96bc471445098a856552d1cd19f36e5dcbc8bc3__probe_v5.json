@@ -1,0 +1,40 @@
+{
+  "id": "S6-C1__v01_medium_group",
+  "video_sha256": "250090fea2dd41739e218233f96bc471445098a856552d1cd19f36e5dcbc8bc3",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 16.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot on a rocky hillside path with soft watercolor washes and minimal background detail.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 06:13:37"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S7-C1__c01",
+  "video_sha256": "9bcfcaeca8bd0941456bbdeef032115f7716d947b520a8e0b0374e8e5d361dd2",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 19.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale partially obscured by cloud, dragon pushing cloud, girl and boy watching from grassy hill. Girl's yellow dress and boy's blue shirt visible. Dragon's mint-green scales and cyan wings visible. Whale's pale-rainbow body and eye visible through cloud.",
+      "frame2: Whale still partially obscured, dragon pushing cloud. Boy points at cloud, girl watches. Whale's body and eye visible. Dragon's wings and tail visible. Girl's yellow dress and boy's blue shirt visible.",
+      "frame3: Whale fully visible, dragon pushing cloud. Boy points at cloud, girl watches. Whale's body, tail, eye, and pectoral fin visible. Dragon's wings and tail visible. Girl's yellow dress and boy's blue shirt visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:50:01"
+}

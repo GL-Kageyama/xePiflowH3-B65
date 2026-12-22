@@ -1,0 +1,810 @@
+{
+  "stage": "probe",
+  "date": "2026-12-23 01:18:43",
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 5,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S1-C1_7101_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 5,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_7201_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5
+      },
+      "notes": []
+    },
+    {
+      "id": "S1-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 5,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S1-C2_7102_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S2-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S2-C1_7103_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7202_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": []
+    },
+    {
+      "id": "S2-C2",
+      "probe": {
+        "verdict": "borderline",
+        "scores": {
+          "style_match": 3,
+          "asset_vibe_match": 3,
+          "watercolor_consistency": 3,
+          "character_consistency": 4,
+          "character_presence": 4,
+          "composition_match": 3
+        },
+        "issues": [
+          "Watercolor style lacks visible paper grain and wet-on-wet bleeding; edges are too sharp and uniform, not soft or irregular as in strong references."
+        ],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S2-C2_7104_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 3,
+        "asset_vibe_match": 3,
+        "watercolor_consistency": 3,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 3
+      }
+    },
+    {
+      "id": "S3-C1",
+      "probe": {
+        "verdict": "borderline",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S3-C1_7105_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S3-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S3-C2_7106_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7203_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": []
+    },
+    {
+      "id": "S4-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S4-C1_7107_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      }
+    },
+    {
+      "id": "S4-C2",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S4-C2_attempt01_717a8c68.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S5-C1",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S5-C1_attempt01_7031754f.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S5-C2",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S5-C2_attempt01_04900fcb.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S6-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S6-C1_7111_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_7204_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "S6-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S6-C2_7112_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S6-C3",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S6-C3_7113_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S7-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S7-C1_7114_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S7-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S7-C2_7115_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S8-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S8-C1_7116_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S8-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S8-C2_7117_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      }
+    },
+    {
+      "id": "S9-C1",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S9-C1_attempt01_230135b3.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S9-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 4,
+          "asset_vibe_match": 4,
+          "watercolor_consistency": 4,
+          "character_consistency": 4,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S9-C2_7119_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 4
+      }
+    },
+    {
+      "id": "S9-C3",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S9-C3_7120_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S10-C1",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S10-C1_attempt01_5b9d5bf1.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S10-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S10-C2_7122_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S10-C3",
+      "probe": {
+        "verdict": "fail",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 3,
+          "composition_match": 5
+        },
+        "issues": [
+          "missing expected characters: whale"
+        ],
+        "approved": null,
+        "rejected": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/rejected/S10-C3_attempt01_67280cec.mp4"
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 3,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S11-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S11-C1_7124_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S11-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S11-C2_7125_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S12-C1",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S12-C1_7126_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 5,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_7205_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": []
+    },
+    {
+      "id": "S12-C2",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S12-C2_7127_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      }
+    },
+    {
+      "id": "S12-C3",
+      "probe": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 5,
+          "asset_vibe_match": 5,
+          "watercolor_consistency": 5,
+          "character_consistency": 5,
+          "character_presence": 4,
+          "composition_match": 5
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/01_probe/approved/S12-C3_7128_v1.mp4",
+        "rejected": null
+      },
+      "full": {
+        "verdict": "pass",
+        "scores": {
+          "style_match": 4,
+          "asset_vibe_match": 4,
+          "watercolor_consistency": 4,
+          "character_consistency": 4,
+          "character_presence": 4,
+          "composition_match": 4
+        },
+        "issues": [],
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7206_v1.mp4",
+        "rejected": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": []
+    }
+  ]
+}

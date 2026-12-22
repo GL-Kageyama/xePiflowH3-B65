@@ -1,0 +1,44 @@
+{
+  "id": "S1-C2__c01",
+  "video_sha256": "4a59fdb117530b40a186cd20c5e61bbb2c36849decbb1c85b0adde480bf639fa",
+  "stage": "probe_candidates",
+  "review_wall_sec": 21.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress with yellow ribbon, side-profile, looking up. Pale-rainbow whale in upper left sky. Background: waterside path, distant figures. Grass and hair slightly blurred by breeze. Whale's light reflected near her face.",
+      "frame2: Same girl, same pose. Whale slightly lower and to the right. Background figures and environment unchanged. Whale's light still reflected near her face.",
+      "frame3: Girl slightly turned, looking at whale. Whale now lower and closer, angled toward her. Background figures and environment unchanged. Whale's light reflected near her face.",
+      "frame4: Empty frame."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale",
+      "background figures"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Excellent watercolor style with wet-on-wet bleeding and translucent washes.",
+      "Consistent character design and color palette across frames.",
+      "Whale is clearly visible as a soft watercolor wash, matching the shot description.",
+      "Background figures are present and consistent.",
+      "Natural motion implied by slight shifts in hair and whale position."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:37:10"
+}

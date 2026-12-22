@@ -2,9 +2,7 @@
   "style": "st_water",
   "model": "animagine-xl-4.0-opt.safetensors",
   "output_root": "assets",
-  "existing": {
-    "style_ref": "style/style_ref_water.png"
-  },
+  "existing": {},
   "assets": [
     {
       "id": "whale_main",

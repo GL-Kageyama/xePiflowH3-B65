@@ -1,0 +1,37 @@
+{
+  "id": "S4-C2__c01",
+  "video_sha256": "834592230d979e11c30256f39d180635a0b0b43cc6c3b13db59c86d22792f866",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 13.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, children visible, grass motion, clouds drifting.",
+      "frame2: Whale visible, children visible, grass motion, clouds drifting.",
+      "frame3: Whale visible, children visible, grass motion, clouds drifting."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:47:05"
+}

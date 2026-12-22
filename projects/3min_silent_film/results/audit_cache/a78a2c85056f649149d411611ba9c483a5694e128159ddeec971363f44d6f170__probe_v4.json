@@ -1,0 +1,42 @@
+{
+  "id": "S12-C3__c01",
+  "video_sha256": "a78a2c85056f649149d411611ba9c483a5694e128159ddeec971363f44d6f170",
+  "stage": "probe_candidates",
+  "review_wall_sec": 17.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl, boy, dragon visible on hilltop; hand holds rainbow drop; water reflects sky; gentle breeze implied by grass movement.",
+      "frame2: Same scene; drop slightly smaller; hand position subtle shift; water ripples; characters still.",
+      "frame3: Same scene; drop appears larger; hand position slightly different; water ripples; characters still."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Consistent watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters clearly visible in all frames.",
+      "Natural motion implied through subtle changes in drop size and hand position.",
+      "Composition matches shot description with clear foreground and background elements."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:50:05"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "S2-C2",
+  "video_sha256": "27a9ce577eb1aca46fedc9b71ebbf25b0edfa23ea6a7073314b0edd0fd79d3b2",
+  "stage": "probe",
+  "review_wall_sec": 9.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 4,
+    "character_presence": 4,
+    "composition_match": 4,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-22 22:22:30"
+}

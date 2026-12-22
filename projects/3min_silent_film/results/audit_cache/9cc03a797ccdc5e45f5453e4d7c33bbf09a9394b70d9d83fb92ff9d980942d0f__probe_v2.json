@@ -1,0 +1,36 @@
+{
+  "id": "S12-C3",
+  "video_sha256": "9cc03a797ccdc5e45f5453e4d7c33bbf09a9394b70d9d83fb92ff9d980942d0f",
+  "stage": "pilot",
+  "review_wall_sec": 8.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 4,
+    "character_presence": 4,
+    "composition_match": 4,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass",
+    "normalization": "visible_characters contains all expected, presence raised to 4"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 00:32:56"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "S12-C3__c02",
+  "video_sha256": "e8eee7468b45d0d9cd2611f182623a4500de3cfba695ac2c5820a9d5a8352e9e",
+  "stage": "probe_candidates",
+  "review_wall_sec": 15.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - Girl, boy, dragon visible. Palm holds rainbow drop. Water reflects sky. Grass and hair slightly moved by breeze.",
+      "frame2: 0.31s - Same scene. Drop slightly lower. Water ripples. Characters still. Hair and grass motion subtle.",
+      "frame3: 0.61s - Drop now resting in palm. Water ripples more. Characters still. Background grass and clouds drift slightly."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:50:21"
+}

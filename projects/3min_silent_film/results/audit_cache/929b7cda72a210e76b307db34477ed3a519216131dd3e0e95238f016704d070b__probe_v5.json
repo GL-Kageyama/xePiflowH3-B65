@@ -1,0 +1,40 @@
+{
+  "id": "S6-C1__v05_close_trio_sky_whale",
+  "video_sha256": "929b7cda72a210e76b307db34477ed3a519216131dd3e0e95238f016704d070b",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 20.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale, girl, boy, dragon visible; whale body blends into background with soft bleeding; characters in same shot; girl's face visible; boy's face visible; grass and hair slightly moved by breeze.",
+      "frame2: Whale, girl, boy, dragon visible; whale body blends into background with soft bleeding; characters in same shot; girl's face visible; boy's face visible; grass and hair slightly moved by breeze.",
+      "frame3: Whale, girl, boy, dragon visible; whale body blends into background with soft bleeding; characters in same shot; girl's face visible; boy's face visible; grass and hair slightly moved by breeze."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Intimate medium-close view with white-paper breathing room and soft wet edges.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 05:59:23"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S6-C2__c01",
+  "video_sha256": "72d218d26b44bf8ce82687d46cd2e8895e1f55fc6cdd3e52355af4d6e943441b",
+  "stage": "probe_candidates",
+  "review_wall_sec": 15.0,
+  "vlm": {
+    "caption": "S6-C2__c01: A 22f probe showing a whale and dragon flying high above a hill path where a girl and boy run. The watercolor style is soft and wet, with gentle motion implied.",
+    "frame_notes": [
+      "frame1: Whale and dragon in sky, children running below.",
+      "frame2: Whale and dragon in sky, children running below.",
+      "frame3: Whale and dragon in sky, children running below."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:42:21"
+}

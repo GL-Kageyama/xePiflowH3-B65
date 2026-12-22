@@ -1,0 +1,44 @@
+{
+  "id": "S10-C2__c01",
+  "video_sha256": "5f491bcb04304a2a0887017f6d6553470dd6cc8761b65c041b2a3bddf5331210",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 24.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon, whale visible; whale is soft translucent wash with rainbow bleeding; characters pose with arms raised; girl's ribbon and boy's shirt visible; dragon's wings flutter; grass and water show gentle ripples; no hard outlines or cel shading; paper texture implied by soft edges and bleeding.",
+      "frame2: same composition as frame1; whale, girl, boy, dragon visible; no changes in character poses or background; whale remains soft and blended; motion appears consistent with frame1; no new artifacts or inconsistencies.",
+      "frame3: same composition as frame1; whale, girl, boy, dragon visible; characters maintain pose; whale's rainbow wash continues to bleed; no visible motion or change in character positions; consistent with prior frames; no hard outlines or cel shading; paper texture implied."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters visible and consistent across frames.",
+      "Whale is rendered as a soft, bleeding watercolor wash as required.",
+      "No hard outlines or cel shading; paper texture implied.",
+      "Composition and character poses are consistent with shot description."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:53:49"
+}

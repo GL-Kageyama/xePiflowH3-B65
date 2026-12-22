@@ -1,0 +1,40 @@
+{
+  "id": "S6-C1__v02_low_angle",
+  "video_sha256": "96ab5911f03b185b31342dc08bc5a946c16b4753620d35fadff4099ea5de9159",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 14.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale and children visible, dragon partially obscured by whale.",
+      "frame2: Whale and children visible, dragon partially obscured by whale.",
+      "frame3: Whale and children visible, dragon partially obscured by whale."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot with soft watercolor bleeding, whale dominating the sky.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 06:29:07"
+}

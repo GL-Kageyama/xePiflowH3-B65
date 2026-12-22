@@ -1,0 +1,43 @@
+{
+  "id": "S10-C2__c02",
+  "video_sha256": "edb823349343ae406be19b160380793503383a221f052ea342b121aab64f4307",
+  "stage": "probe_candidates",
+  "review_wall_sec": 21.9,
+  "vlm": {
+    "caption": "S10-C2__c02 probe frames: three sequential shots showing a boy and girl waving with a teal dragon, against a backdrop of a large, rainbow-colored whale emerging from water under a cloudy sky. The watercolor style is soft and wet, with natural motion implied by the characters' gestures and the whale's position.",
+    "frame_notes": [
+      "frame1: boy and girl waving, dragon beside them, whale partially visible behind them with rainbow coloration.",
+      "frame2: same composition, whale slightly more prominent, characters and dragon appear slightly more animated.",
+      "frame3: whale is now mostly submerged, characters and dragon remain in the same position, suggesting a transition in the whale's movement."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters are clearly visible and consistent across frames.",
+      "Natural motion is implied through character gestures and whale positioning.",
+      "Composition matches the shot description with plausible framing and prop placement."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:47:11"
+}

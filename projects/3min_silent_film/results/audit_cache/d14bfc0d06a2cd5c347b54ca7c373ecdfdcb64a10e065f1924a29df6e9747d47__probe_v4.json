@@ -1,0 +1,38 @@
+{
+  "id": "S8-C2__c02",
+  "video_sha256": "d14bfc0d06a2cd5c347b54ca7c373ecdfdcb64a10e065f1924a29df6e9747d47",
+  "stage": "probe_candidates",
+  "review_wall_sec": 14.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying.",
+      "frame2: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying.",
+      "frame3: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:44:48"
+}

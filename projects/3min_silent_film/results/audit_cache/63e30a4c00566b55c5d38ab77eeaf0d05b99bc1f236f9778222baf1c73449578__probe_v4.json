@@ -1,0 +1,38 @@
+{
+  "id": "S7-C1__c01",
+  "video_sha256": "63e30a4c00566b55c5d38ab77eeaf0d05b99bc1f236f9778222baf1c73449578",
+  "stage": "probe_candidates",
+  "review_wall_sec": 14.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples.",
+      "frame2: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples.",
+      "frame3: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "boy",
+      "girl"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:43:11"
+}

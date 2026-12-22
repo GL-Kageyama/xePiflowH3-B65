@@ -1,0 +1,45 @@
+{
+  "id": "S6-C1__v03_over_shoulder_dragon",
+  "video_sha256": "f590290add62a307018b87572ef3584a7fd5bc72bbe22e64b6d0390b5a783b97",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 25.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Over-the-shoulder view from behind the dragon, showing the girl and boy in 3/4 view on a rocky path, with the whale in the background. Dragon's head turned toward them. Whale is a soft, translucent watercolor wash.",
+      "frame2: Same shot, slightly shifted. Dragon's head is still turned toward the children. Whale remains in background. No visible motion.",
+      "frame3: Same shot, slightly shifted. Dragon's head is still turned toward the children. Whale remains in background. No visible motion."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 3,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder view from behind the small teal dragon, showing the girl and boy on a rocky path with the gigantic pale-rainbow whale in the background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "All expected characters are clearly visible with correct roles and designs.",
+      "Watercolor style is consistent with the shot description: soft bleeding, translucent washes, no ink lines, white paper breathing through.",
+      "Composition matches the over-the-shoulder shot description from behind the dragon.",
+      "The whale is rendered as a soft, translucent watercolor wash, not a solid glossy gradient."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 05:58:48"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S7-C2__c02",
+  "video_sha256": "33004587452e08f6ce1d6085237674722627abead45b62e66f64f6bc43db3de8",
+  "stage": "probe_candidates",
+  "review_wall_sec": 13.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl and boy on hill, dragon flying above, sunlight gap opening.",
+      "frame2: Whale entering light, dragon flying above, girl and boy watching.",
+      "frame3: Whale fully visible, dragon perched on its back, girl and boy watching."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:43:53"
+}

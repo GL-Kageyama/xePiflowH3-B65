@@ -1,0 +1,38 @@
+{
+  "id": "S12-C3__c02",
+  "video_sha256": "2769e9f84d7a3ce58191bf386add022ef96c048862f4f2b46c984c020bdbf74a",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - girl, boy, dragon, hand holding rainbow drop, puddle reflection, grass, sky, distant town.",
+      "frame2: 0.31s - same as frame1, no change.",
+      "frame3: 0.61s - same as frame1, no change."
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 4,
+    "script_alignment": 5,
+    "motion_appeal": 3,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "hand holding rainbow drop"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:56:55"
+}

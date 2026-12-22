@@ -1,0 +1,38 @@
+{
+  "id": "S8-C1__c01",
+  "video_sha256": "86b9c1fa27cfac0b92352c000d1cd05c5c8f03419824ce0f2066efb3251334c1",
+  "stage": "probe_candidates",
+  "review_wall_sec": 15.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes.",
+      "frame2: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes.",
+      "frame3: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:44:08"
+}

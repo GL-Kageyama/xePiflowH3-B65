@@ -1,0 +1,36 @@
+{
+  "id": "S2-C2__c01",
+  "video_sha256": "841917764abd5635d62e2fd9a142d5ef6d0cf30dc1d52417c2327d736123d488",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale body visible with rainbow bleeding, girl in yellow dress standing, grass and clouds in background.",
+      "frame2: Whale body visible with rainbow bleeding, girl in yellow dress standing, grass and clouds in background.",
+      "frame3: Whale body visible with rainbow bleeding, girl in yellow dress standing, grass and clouds in background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:45:07"
+}

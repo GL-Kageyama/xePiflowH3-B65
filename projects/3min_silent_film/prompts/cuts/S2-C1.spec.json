@@ -1,0 +1,13 @@
+{
+  "prompt_file": "prompts/cuts/S2-C1.txt",
+  "width": 864,
+  "height": 480,
+  "length": 209,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S2-C1/ref_01.png",
+    "film_r2v/cuts/S2-C1/ref_02.png"
+  ],
+  "name": "full_S2-C1",
+  "guides": []
+}

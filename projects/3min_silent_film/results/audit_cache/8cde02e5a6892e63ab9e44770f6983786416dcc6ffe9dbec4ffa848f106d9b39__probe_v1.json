@@ -1,0 +1,31 @@
+{
+  "id": "S1-C1",
+  "video_sha256": "8cde02e5a6892e63ab9e44770f6983786416dcc6ffe9dbec4ffa848f106d9b39",
+  "stage": "probe",
+  "review_wall_sec": 12.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-22 21:52:24"
+}

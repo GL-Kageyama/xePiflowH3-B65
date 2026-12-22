@@ -1,0 +1,38 @@
+{
+  "id": "S10-C3__c02",
+  "video_sha256": "c689a0cfb991b77802f9ab9c60c9544fa293b72e81d1a21cc7eaa1ab9a00b3f5",
+  "stage": "probe_candidates",
+  "review_wall_sec": 17.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly.",
+      "frame2: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly.",
+      "frame3: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:47:40"
+}

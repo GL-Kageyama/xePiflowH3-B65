@@ -1,0 +1,37 @@
+{
+  "id": "S5-C1__c02",
+  "video_sha256": "872077b939018cb1dd1f50a2b9016b41857b289dc66c31261116bac06ecc6d49",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl walking on grassy hill, whale overhead, soft watercolor wash, no hard outlines, visible paper texture, gentle breeze motion.",
+      "frame2: same composition, whale slightly shifted, characters continue walking, watercolor bleeding consistent, no new artifacts.",
+      "frame3: same composition, whale slightly lower, characters walking, watercolor style consistent, no hard outlines, paper texture visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:47:46"
+}

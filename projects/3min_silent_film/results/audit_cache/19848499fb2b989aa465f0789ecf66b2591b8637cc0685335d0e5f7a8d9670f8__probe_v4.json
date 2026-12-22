@@ -1,0 +1,38 @@
+{
+  "id": "S6-C1__c01",
+  "video_sha256": "19848499fb2b989aa465f0789ecf66b2591b8637cc0685335d0e5f7a8d9670f8",
+  "stage": "probe_candidates",
+  "review_wall_sec": 15.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash.",
+      "frame2: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash.",
+      "frame3: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:41:51"
+}

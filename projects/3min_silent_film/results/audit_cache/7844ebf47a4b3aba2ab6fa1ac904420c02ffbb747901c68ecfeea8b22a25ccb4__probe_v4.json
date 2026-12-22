@@ -1,0 +1,38 @@
+{
+  "id": "S6-C2__c02",
+  "video_sha256": "7844ebf47a4b3aba2ab6fa1ac904420c02ffbb747901c68ecfeea8b22a25ccb4",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 22.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale and dragon visible; girl and boy running below. Whale is a soft translucent watercolor wash with rainbow bleeding. Dragon is teal with mint-green scales and cyan wings. Girl has brown bob, yellow dress, white collar, white socks, brown shoes. Boy has black hair, blue T-shirt, beige shorts, sneakers. Grass and hair flutter. Background: distant town, clouds.",
+      "frame2: Same composition as frame1, with slight motion: dragon slightly repositioned, whale subtly shifted. Girl and boy continue running. Watercolor bleeding and soft edges preserved. No new elements.",
+      "frame3: Whale and dragon visible; girl and boy running below. Whale is a soft translucent watercolor wash with rainbow bleeding. Dragon is teal with mint-green scales and cyan wings. Girl has brown bob, yellow dress, white collar, white socks, brown shoes. Boy has black hair, blue T-shirt, beige shorts, sneakers. Grass and hair flutter. Background: distant town, clouds."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:49:16"
+}

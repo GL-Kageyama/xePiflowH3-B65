@@ -1,0 +1,37 @@
+{
+  "id": "S5-C1__c01",
+  "video_sha256": "74523099230d7d49591786f887237469d980bef78d5a8df403cf53100f572e7f",
+  "stage": "probe_candidates",
+  "review_wall_sec": 13.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl running, whale above, grass and tree shade visible, distant town and water below.",
+      "frame2: same scene, whale slightly lower, characters continue running, motion implied.",
+      "frame3: whale now closer, lower in frame, characters still running, grass and tree shade visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:40:44"
+}

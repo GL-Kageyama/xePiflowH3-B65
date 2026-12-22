@@ -1,0 +1,38 @@
+{
+  "id": "S7-C1__c02",
+  "video_sha256": "0a6f644a41d6605af56c6c97d38ca6d61d946ad006247753f822e15e622d8a56",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 15.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale partially visible behind cloud, dragon pushing cloud, girl and boy watching from grassy hill. Whale's body and eye are visible through the cloud.",
+      "frame2: Whale and dragon still interacting with cloud, characters in same positions. Whale's body and eye visible.",
+      "frame3: Whale and dragon still interacting with cloud, characters in same positions. Whale's body and eye visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:50:16"
+}

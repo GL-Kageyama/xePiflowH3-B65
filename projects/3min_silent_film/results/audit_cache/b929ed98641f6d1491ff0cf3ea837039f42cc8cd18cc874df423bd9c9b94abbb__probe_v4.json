@@ -1,0 +1,37 @@
+{
+  "id": "S4-C1__c02",
+  "video_sha256": "b929ed98641f6d1491ff0cf3ea837039f42cc8cd18cc874df423bd9c9b94abbb",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 15.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale overhead, children running left, grass and hair blowing, soft watercolor washes, no hard outlines.",
+      "frame2: Whale overhead, children running left, grass and hair blowing, soft watercolor washes, no hard outlines.",
+      "frame3: Whale overhead, children running left, grass and hair blowing, soft watercolor washes, no hard outlines."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:46:52"
+}

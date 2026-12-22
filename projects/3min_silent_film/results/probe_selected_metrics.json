@@ -1,0 +1,33 @@
+{
+  "stage": "probe_selected",
+  "date": "2026-12-23 06:51:08",
+  "ok_count": 1,
+  "count": 1,
+  "cuts": [
+    {
+      "id": "S6-C1",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.248,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.638,
+        "diff_last10_mean": 1.192,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 225.6504,
+        "contrast": 25.347,
+        "saturation": 0.1215,
+        "edge": 0.0157
+      },
+      "candidate_id": "S6-C1__v01_medium_group"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S7-C2__c02",
+  "video_sha256": "220cac62d811e6a7a2e1362f1c3b6e275435a04baa496e2030c131e156af5613",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale and dragon visible, children visible, motion blur on dragon wings, whale body partially obscured by clouds.",
+      "frame2: Whale and dragon visible, children visible, dragon wings flapping, whale body more defined, children slightly shifted.",
+      "frame3: Whale and dragon visible, children visible, dragon wings flapping, whale body more defined, children slightly shifted."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:50:42"
+}

@@ -1,0 +1,127 @@
+{
+  "stage": "variant_s6c1",
+  "cuts": [
+    {
+      "id": "S6-C1__v01_medium_group",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.248,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.638,
+        "diff_last10_mean": 1.192,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 225.6504,
+        "contrast": 25.347,
+        "saturation": 0.1215,
+        "edge": 0.0157
+      }
+    },
+    {
+      "id": "S6-C1__v02_low_angle",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.312,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 3.273,
+        "diff_last10_mean": 3.109,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 225.5582,
+        "contrast": 30.5805,
+        "saturation": 0.0976,
+        "edge": 0.0158
+      }
+    },
+    {
+      "id": "S6-C1__v03_over_shoulder_dragon",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.248,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.587,
+        "diff_last10_mean": 1.231,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 221.9032,
+        "contrast": 29.0582,
+        "saturation": 0.1399,
+        "edge": 0.0166
+      }
+    },
+    {
+      "id": "S6-C1__v04_wide_airy",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.206,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.371,
+        "diff_last10_mean": 1.002,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 231.332,
+        "contrast": 21.9159,
+        "saturation": 0.0968,
+        "edge": 0.0133
+      }
+    },
+    {
+      "id": "S6-C1__v05_close_trio_sky_whale",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.219,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.67,
+        "diff_last10_mean": 1.407,
+        "static_ratio": 0.143
+      },
+      "style": {
+        "luma": 228.4002,
+        "contrast": 22.9716,
+        "saturation": 0.0937,
+        "edge": 0.0133
+      }
+    }
+  ],
+  "ok_count": 5,
+  "count": 5
+}

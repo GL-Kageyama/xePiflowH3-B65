@@ -1,0 +1,38 @@
+{
+  "id": "S6-C1__c02",
+  "video_sha256": "f860c31bb5b8889e4a2c64ae94e85616113fb770519028b3a71765d0ad4096a1",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, dragon and children visible, slight breeze motion on hair and grass.",
+      "frame2: Whale visible, dragon and children visible, slight breeze motion on hair and grass.",
+      "frame3: Whale visible, dragon and children visible, slight breeze motion on hair and grass."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:48:37"
+}

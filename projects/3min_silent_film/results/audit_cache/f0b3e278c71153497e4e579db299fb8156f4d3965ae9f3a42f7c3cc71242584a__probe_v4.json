@@ -1,0 +1,36 @@
+{
+  "id": "S1-C2__c01",
+  "video_sha256": "f0b3e278c71153497e4e579db299fb8156f4d3965ae9f3a42f7c3cc71242584a",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress stands on grassy bank, whale's head visible in water, bird flies above.",
+      "frame2: Girl in yellow dress stands on grassy bank, whale's head visible in water, bird flies above.",
+      "frame3: Girl in yellow dress stands on grassy bank, whale's head visible in water, bird flies above."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:44:04"
+}

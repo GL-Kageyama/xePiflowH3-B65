@@ -1,0 +1,38 @@
+{
+  "id": "S6-C3__c01",
+  "video_sha256": "96a9a1732baf8655799d5b2ea57cf7561a1220115601c04d04267048a09908be",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 15.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - girl, boy, dragon, whale visible; whale tail in sky, dragon beside girl; grass and hair flutter gently.",
+      "frame2: 0.31s - same characters; whale tail still visible; dragon slightly closer to girl; breeze motion subtle.",
+      "frame3: 0.61s - same characters; whale tail still visible; dragon now slightly further from girl; grass motion consistent."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:49:31"
+}

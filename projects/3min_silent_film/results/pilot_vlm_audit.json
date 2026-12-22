@@ -1,0 +1,217 @@
+{
+  "stage": "pilot",
+  "date": "2026-12-23 00:32:56",
+  "rubric": "probe_v2",
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "video_sha256": "8051460775458ce736cf8fb14c84e3077e12b15bb5db1c592fdc1adfceef4b10",
+      "stage": "pilot",
+      "review_wall_sec": 10.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:11"
+    },
+    {
+      "id": "S2-C1",
+      "video_sha256": "811b0a6123725784ae37058f9b5d7e7b5d45ebd18539ad3772f6e06fa9316e5f",
+      "stage": "pilot",
+      "review_wall_sec": 8.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:20"
+    },
+    {
+      "id": "S3-C2",
+      "video_sha256": "75b7d73ea6bd49e54e4bbdc73e5199c20de2a1f4fcc3cd92cc366554e2a0c6f0",
+      "stage": "pilot",
+      "review_wall_sec": 9.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "missing_expected_characters reconciled with visible_characters; visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:29"
+    },
+    {
+      "id": "S6-C1",
+      "video_sha256": "542cd7abb72d8f3b0d3c17d9b33da36e8f6c08b245f1adbeab53784c782f4a4a",
+      "stage": "pilot",
+      "review_wall_sec": 9.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:39"
+    },
+    {
+      "id": "S12-C1",
+      "video_sha256": "7e06613c604fb5038151d433bcbac9837dec6665134a37a7bdea80317bbed8e4",
+      "stage": "pilot",
+      "review_wall_sec": 8.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:47"
+    },
+    {
+      "id": "S12-C3",
+      "video_sha256": "9cc03a797ccdc5e45f5453e4d7c33bbf09a9394b70d9d83fb92ff9d980942d0f",
+      "stage": "pilot",
+      "review_wall_sec": 8.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 4,
+        "composition_match": 4,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 00:32:56"
+    }
+  ]
+}

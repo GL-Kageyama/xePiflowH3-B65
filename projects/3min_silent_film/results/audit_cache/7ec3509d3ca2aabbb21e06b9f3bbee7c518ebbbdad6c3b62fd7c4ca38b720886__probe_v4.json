@@ -1,0 +1,43 @@
+{
+  "id": "S10-C1__c01",
+  "video_sha256": "7ec3509d3ca2aabbb21e06b9f3bbee7c518ebbbdad6c3b62fd7c4ca38b720886",
+  "stage": "probe_candidates",
+  "review_wall_sec": 19.8,
+  "vlm": {
+    "caption": "S10-C1__c01: Probe frames showing a watercolor whale circling above a hilltop with a girl, boy, and dragon, with gentle motion and soft watercolor blending.",
+    "frame_notes": [
+      "frame1: Whale with rainbow tail arc, girl and boy waving, dragon beside them, grass and hair blowing gently.",
+      "frame2: Whale continues circling, characters and dragon maintain pose, background clouds drift slightly.",
+      "frame3: Whale in similar position, characters and dragon still, motion is minimal but present."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters visible and consistent with reference designs.",
+      "Gentle natural motion across frames matches shot description.",
+      "Composition and framing are plausible and consistent with the shot."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:46:27"
+}

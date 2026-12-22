@@ -1,0 +1,2191 @@
+{
+  "stage": "probe_candidates",
+  "date": "2026-12-23 02:50:21",
+  "rubric": "probe_v4",
+  "cuts": [
+    {
+      "id": "S1-C1__c01",
+      "video_sha256": "9998ffe5840744341b254272e72f98082c6b3c86397c6df82e0b0088906e3c70",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:36:39"
+    },
+    {
+      "id": "S1-C1__c02",
+      "video_sha256": "b9e6fc731f238347e90c4e223f128567910039fb5e3aabb905492589785f2424",
+      "stage": "probe_candidates",
+      "review_wall_sec": 9.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:36:49"
+    },
+    {
+      "id": "S1-C2__c01",
+      "video_sha256": "4a59fdb117530b40a186cd20c5e61bbb2c36849decbb1c85b0adde480bf639fa",
+      "stage": "probe_candidates",
+      "review_wall_sec": 21.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Girl in yellow dress with yellow ribbon, side-profile, looking up. Pale-rainbow whale in upper left sky. Background: waterside path, distant figures. Grass and hair slightly blurred by breeze. Whale's light reflected near her face.",
+          "frame2: Same girl, same pose. Whale slightly lower and to the right. Background figures and environment unchanged. Whale's light still reflected near her face.",
+          "frame3: Girl slightly turned, looking at whale. Whale now lower and closer, angled toward her. Background figures and environment unchanged. Whale's light reflected near her face.",
+          "frame4: Empty frame."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale",
+          "background figures"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Excellent watercolor style with wet-on-wet bleeding and translucent washes.",
+          "Consistent character design and color palette across frames.",
+          "Whale is clearly visible as a soft watercolor wash, matching the shot description.",
+          "Background figures are present and consistent.",
+          "Natural motion implied by slight shifts in hair and whale position."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:37:10"
+    },
+    {
+      "id": "S1-C2__c02",
+      "video_sha256": "06196b5b2bdcdc502a297be9a47b011c4cd257f7ebf43c095745da39e737ba22",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:37:21"
+    },
+    {
+      "id": "S2-C1__c01",
+      "video_sha256": "041741f1bb89ed4af481e79151568eb4ae58c6837fc2fa8fd5a97ec52d82c8f0",
+      "stage": "probe_candidates",
+      "review_wall_sec": 23.0,
+      "vlm": {
+        "caption": "S2-C1__c01: Probe frames showing a girl in a yellow dress crouching by a puddle, reaching toward water with a large, pale-rainbow whale hovering above, reflected in the surface. The whale is rendered as a soft watercolor wash, and the scene has gentle motion cues like ripples and hair movement.",
+        "frame_notes": [
+          "frame1: Girl crouches, hand near water; whale is large and pale-rainbow, partially above water, with soft edges and reflection.",
+          "frame2: Girl's posture slightly adjusted; whale remains prominent, with subtle motion in hair and water ripples.",
+          "frame3: Girl's hand is closer to water; whale is now more directly below her, with clear reflection and soft watercolor blending."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "Whale is consistently rendered as a soft, non-glossy watercolor wash.",
+          "All expected characters are visible and consistent across frames.",
+          "Natural motion cues (ripples, hair, breathing) are present and plausible.",
+          "Composition matches the shot description and loose reference hints without copying."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:37:44"
+    },
+    {
+      "id": "S2-C1__c02",
+      "video_sha256": "964d3dce2e07faf6a7d748fd04813b0134abe2fbc55fa4d3e1b31afb0efe4696",
+      "stage": "probe_candidates",
+      "review_wall_sec": 21.2,
+      "vlm": {
+        "caption": "S2-C1__c02: Probe frames showing a girl in a yellow dress crouching by a puddle, reaching toward water with a large, pale-rainbow whale visible in the reflection. The whale's body is softly blended into the watercolor background, matching the shot description.",
+        "frame_notes": [
+          "frame1: Girl crouches, hand near water; whale's body and tail visible in reflection; grass and hair slightly blurred by breeze.",
+          "frame2: Girl's hand touches water; whale's eye and fluke visible; water ripples; hair and ribbon flutter gently.",
+          "frame3: Girl leans forward; whale's head and dorsal fin visible; water ripples; grass sways; background clouds drift."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "Whale is consistently visible across all frames, matching the shot description.",
+          "Natural motion (hair, ripples, grass) is present and subtle.",
+          "Character designs and colors match reference hints."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:38:05"
+    },
+    {
+      "id": "S2-C2__c01",
+      "video_sha256": "1a0ebe196d078d5598af2b9337d61adf75a80be1f6f45122bfa6d113cf6a0711",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:38:15"
+    },
+    {
+      "id": "S2-C2__c02",
+      "video_sha256": "667227c331051b6e8d2837486561b2782df49c9599af6b36fa284a82d6d76e27",
+      "stage": "probe_candidates",
+      "review_wall_sec": 9.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:38:25"
+    },
+    {
+      "id": "S3-C1__c01",
+      "video_sha256": "f834c5e56ac3f785d0449a18706967df0b005dbff0e3dd599ce7f993243db9ba",
+      "stage": "probe_candidates",
+      "review_wall_sec": 18.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: boy running, girl in yellow dress, both looking up at rainbow whale; grass and hair slightly moved by breeze.",
+          "frame2: boy and girl standing still, both looking up at rainbow whale; slight breeze movement in hair and dress.",
+          "frame3: boy and girl standing still, both looking up at rainbow whale; no motion visible."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "Characters match reference designs and are visible in all frames.",
+          "Composition and framing are plausible for the shot description.",
+          "Natural motion is present in frame 1 and 2, though frame 3 is static.",
+          "No artifacts or unexpected characters."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:38:43"
+    },
+    {
+      "id": "S3-C1__c02",
+      "video_sha256": "0bcc2a9d28cd61a43b255923db457e40d55a36977a278ac08c24a95277b9805a",
+      "stage": "probe_candidates",
+      "review_wall_sec": 21.4,
+      "vlm": {
+        "caption": "S3-C1__c02: Probe frames showing a boy and girl on a waterside path, looking up at a giant pale-rainbow whale. The whale is a soft watercolor wash, blending into the sky and clouds.",
+        "frame_notes": [
+          "frame1: Boy runs up beside girl; both look up at whale; girl's dress flutters, boy's hair moves slightly.",
+          "frame2: Boy stops beside girl; both look up at whale; girl's dress flutters, boy's hair moves slightly.",
+          "frame3: Boy and girl stand still, looking up at whale; both are visible, with natural motion in hair and dress."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "Characters match reference designs and are visible in all frames.",
+          "Natural motion and ambient details (hair, dress, ripples) are present.",
+          "Whale is a soft, blended watercolor wash as required.",
+          "All expected characters are visible and consistent across frames."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:39:05"
+    },
+    {
+      "id": "S3-C2__c01",
+      "video_sha256": "506fd8e65bbf1260d38859fc58c9d91dce88ad01d98cfa5dcccbb5a6d8f15d4a",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: boy points up, girl nods, whale visible above town, grass and hair slightly moved by breeze.",
+          "frame2: same pose, whale slightly shifted, background houses and trees softly blurred with watercolor wash.",
+          "frame3: whale now lower, tail visible, characters still pointing, breeze motion evident in hair and dress."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:39:18"
+    },
+    {
+      "id": "S3-C2__c02",
+      "video_sha256": "2e4bc365cdb225922e8c52c5b5d704bd4960deacde21958fe5529fbc6f499cfa",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:39:29"
+    },
+    {
+      "id": "S4-C1__c01",
+      "video_sha256": "c1898e21261217a9c52f5d47db9d9027d4de1e5015d00819491fd4cf51e100b1",
+      "stage": "probe_candidates",
+      "review_wall_sec": 19.8,
+      "vlm": {
+        "caption": "S4-C1__c01: Probe frames showing a side-tracking shot of a boy and girl running past a giant pale-rainbow whale gliding overhead in a sunlit waterside town. The whale is rendered as a soft watercolor wash, and natural motion like breeze and hair movement is present.",
+        "frame_notes": [
+          "frame1: Boy and girl running left, whale overhead, grass and tree shadows visible.",
+          "frame2: Same scene, characters slightly further along, whale still overhead.",
+          "frame3: Same scene, characters further along, whale still overhead."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible and consistent across frames.",
+          "Natural motion and ambient details like breeze and ripples are present.",
+          "Whale is rendered as a soft, non-solid gradient, matching the shot description."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:39:49"
+    },
+    {
+      "id": "S4-C1__c02",
+      "video_sha256": "e93ba8380d9ce00dc3bf8bc6c74057d9a676a31787f4256e8fd58d85d3a540a3",
+      "stage": "probe_candidates",
+      "review_wall_sec": 20.9,
+      "vlm": {
+        "caption": "S4-C1__c02: Probe frames showing a side-tracking shot of a boy and girl running along a waterside street, with a large pale-rainbow whale gliding overhead. The watercolor style is soft and wet, with natural motion implied by the characters' running and the whale's slow glide.",
+        "frame_notes": [
+          "frame1: Boy and girl running left, whale overhead with rainbow wash, grass and hair blowing gently.",
+          "frame2: Same scene, characters slightly further along, whale still overhead, motion consistent.",
+          "frame3: Characters running, whale now lower in frame, watercolor washes and motion still present."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible and consistent across frames.",
+          "Natural motion and ambient details (hair, grass, ripples) are well-rendered.",
+          "Whale is rendered as a soft, blended watercolor wash, not a solid gradient."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:40:10"
+    },
+    {
+      "id": "S4-C2__c01",
+      "video_sha256": "678858d834cd3d0badb3845921bdd462d3583f6a4f532d007e0dc6bda07e6bdc",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:40:20"
+    },
+    {
+      "id": "S4-C2__c02",
+      "video_sha256": "4e93a597e652283022c589f2f971f52d92d0606963a2c67a869329d5cb8623dc",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:40:31"
+    },
+    {
+      "id": "S5-C1__c01",
+      "video_sha256": "74523099230d7d49591786f887237469d980bef78d5a8df403cf53100f572e7f",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: boy and girl running, whale above, grass and tree shade visible, distant town and water below.",
+          "frame2: same scene, whale slightly lower, characters continue running, motion implied.",
+          "frame3: whale now closer, lower in frame, characters still running, grass and tree shade visible."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:40:44"
+    },
+    {
+      "id": "S5-C1__c02",
+      "video_sha256": "476be5ac6820cf53b694783828f024f7b045dcd8f1fc5f0a3af2e82e6d31faaf",
+      "stage": "probe_candidates",
+      "review_wall_sec": 20.1,
+      "vlm": {
+        "caption": "S5-C1__c02 probe frames: A multi-frame progression showing a boy and girl running along a grassy hill path with a giant pale-rainbow whale gliding overhead. The watercolor style features soft, wet-on-wet bleeding and translucent washes, with natural motion in the grass, hair, and water.",
+        "frame_notes": [
+          "frame1: Boy and girl running; whale visible overhead with rainbow gradient.",
+          "frame2: Boy and girl running; whale visible overhead with rainbow gradient.",
+          "frame3: Boy and girl running; whale visible overhead with rainbow gradient."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible with consistent design and placement.",
+          "Natural motion and ambient details (grass, hair, water) are present.",
+          "Whale is rendered as a soft, blended watercolor wash, not a solid gradient."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:41:05"
+    },
+    {
+      "id": "S5-C2__c01",
+      "video_sha256": "da1f6fa8c76b14cda27e6ab384b0d408e46f01a9cc00713f939595d6d7979ee3",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:41:15"
+    },
+    {
+      "id": "S5-C2__c02",
+      "video_sha256": "06cc29a788459dccbf4822c2ca55fb1239fdcf135a489e063a00c61872bd44b2",
+      "stage": "probe_candidates",
+      "review_wall_sec": 20.7,
+      "vlm": {
+        "caption": "S5-C2__c02: A 22f probe showing a boy and girl on a grassy hillside looking up at a giant pale-rainbow whale floating in a bright summer sky with clouds. The whale is rendered in a soft watercolor style with gentle motion in the grass and hair.",
+        "frame_notes": [
+          "frame1: Boy and girl stand on grass, whale above them, rainbow wash, clouds, breeze motion in hair and grass.",
+          "frame2: Same composition, whale slightly shifted, motion continues, soft watercolor blending.",
+          "frame3: Same composition, whale slightly shifted, motion continues, soft watercolor blending."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible and consistent across frames.",
+          "Natural motion and ambient details like breeze and hair movement are present.",
+          "Composition matches the shot description with the whale filling the upper half of the sky."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:41:35"
+    },
+    {
+      "id": "S6-C1__c01",
+      "video_sha256": "19848499fb2b989aa465f0789ecf66b2591b8637cc0685335d0e5f7a8d9670f8",
+      "stage": "probe_candidates",
+      "review_wall_sec": 15.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash.",
+          "frame2: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash.",
+          "frame3: Whale and dragon visible; children and dragon in foreground; grass and hair flutter; whale body blends into sky with soft watercolor wash."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:41:51"
+    },
+    {
+      "id": "S6-C1__c02",
+      "video_sha256": "2206436afb0290a682cb2dc0cceca7abd0c47802d960920478b2fe9752c69e1c",
+      "stage": "probe_candidates",
+      "review_wall_sec": 15.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes.",
+          "frame2: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes.",
+          "frame3: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:42:06"
+    },
+    {
+      "id": "S6-C2__c01",
+      "video_sha256": "72d218d26b44bf8ce82687d46cd2e8895e1f55fc6cdd3e52355af4d6e943441b",
+      "stage": "probe_candidates",
+      "review_wall_sec": 15.0,
+      "vlm": {
+        "caption": "S6-C2__c01: A 22f probe showing a whale and dragon flying high above a hill path where a girl and boy run. The watercolor style is soft and wet, with gentle motion implied.",
+        "frame_notes": [
+          "frame1: Whale and dragon in sky, children running below.",
+          "frame2: Whale and dragon in sky, children running below.",
+          "frame3: Whale and dragon in sky, children running below."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:42:21"
+    },
+    {
+      "id": "S6-C2__c02",
+      "video_sha256": "6f994944761bb44352f9487d2f548307bb35c29e87c6801dbb34fa31246b9867",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:42:32"
+    },
+    {
+      "id": "S6-C3__c01",
+      "video_sha256": "580ef78397118d7a630fa47fffbbd41120c52f14179a18431ed459fe0c819d93",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Dragon lands mid-air, wings spread, girl and boy look up. Whale tail visible in sky background.",
+          "frame2: Dragon now on ground, standing beside girl and boy. Whale tail still visible in sky.",
+          "frame3: Dragon crouched beside girl and boy. Whale tail still visible in sky."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:42:46"
+    },
+    {
+      "id": "S6-C3__c02",
+      "video_sha256": "8ab2b7454bf472e40a1d16bca6fa09cd0fe665a6f7f72d0a370f8fb348c5b560",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:42:56"
+    },
+    {
+      "id": "S7-C1__c01",
+      "video_sha256": "63e30a4c00566b55c5d38ab77eeaf0d05b99bc1f236f9778222baf1c73449578",
+      "stage": "probe_candidates",
+      "review_wall_sec": 14.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples.",
+          "frame2: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples.",
+          "frame3: Whale body visible with rainbow wash, dragon pushing cloud, boy pointing, girl watching, grass swaying, water ripples."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:43:11"
+    },
+    {
+      "id": "S7-C1__c02",
+      "video_sha256": "25b31a54b1592634ecc7c066fe86301c41ba74ad4b17a0ba32492bf18eddbede",
+      "stage": "probe_candidates",
+      "review_wall_sec": 14.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale and dragon visible; children visible; motion: slight breeze on grass and hair, water ripples.",
+          "frame2: Whale and dragon visible; children visible; motion: slight breeze on grass and hair, water ripples.",
+          "frame3: Whale and dragon visible; children visible; motion: slight breeze on grass and hair, water ripples."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:43:26"
+    },
+    {
+      "id": "S7-C2__c01",
+      "video_sha256": "b7b835088eb6b18414e1498e64fa38bd94f75379333bf59ff8f0adcc7cd805ca",
+      "stage": "probe_candidates",
+      "review_wall_sec": 14.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Dragon flaps wings near cloud edge; whale not yet fully visible; children on hill.",
+          "frame2: Whale glides into light; dragon perches on its back; children still on hill.",
+          "frame3: Whale fully visible; dragon on its back; children on hill."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:43:40"
+    },
+    {
+      "id": "S7-C2__c02",
+      "video_sha256": "33004587452e08f6ce1d6085237674722627abead45b62e66f64f6bc43db3de8",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Girl and boy on hill, dragon flying above, sunlight gap opening.",
+          "frame2: Whale entering light, dragon flying above, girl and boy watching.",
+          "frame3: Whale fully visible, dragon perched on its back, girl and boy watching."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:43:53"
+    },
+    {
+      "id": "S8-C1__c01",
+      "video_sha256": "86b9c1fa27cfac0b92352c000d1cd05c5c8f03419824ce0f2066efb3251334c1",
+      "stage": "probe_candidates",
+      "review_wall_sec": 15.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes.",
+          "frame2: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes.",
+          "frame3: Whale is visible with soft watercolor wash, characters and dragon are present with minor motion blur on hair and clothes."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:44:08"
+    },
+    {
+      "id": "S8-C1__c02",
+      "video_sha256": "06830574d749eedea6734c43bc82739e223a70c01df728cef1f14262e915277f",
+      "stage": "probe_candidates",
+      "review_wall_sec": 13.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale visible, characters visible, slight breeze motion on grass and hair.",
+          "frame2: Whale visible, characters visible, slight breeze motion on grass and hair.",
+          "frame3: Whale visible, characters visible, slight breeze motion on grass and hair."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:44:22"
+    },
+    {
+      "id": "S8-C2__c01",
+      "video_sha256": "0ea3000a06d956b8232529bf94fa3620fa73df5e98f1a5c5e52e3b14327df743",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:44:33"
+    },
+    {
+      "id": "S8-C2__c02",
+      "video_sha256": "d14bfc0d06a2cd5c347b54ca7c373ecdfdcb64a10e065f1924a29df6e9747d47",
+      "stage": "probe_candidates",
+      "review_wall_sec": 14.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying.",
+          "frame2: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying.",
+          "frame3: Girl's hand reaching up, whale tail visible in background, dragon behind, boy watching, grass swaying."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:44:48"
+    },
+    {
+      "id": "S9-C1__c01",
+      "video_sha256": "095a8c03216ae4bb31ef0ad74975ae49e614d95e57121e89cd9bfd77b5b73c64",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:44:58"
+    },
+    {
+      "id": "S9-C1__c02",
+      "video_sha256": "43f5a00154120c7ad9b988fd0c385b331c889b69776f88272db03b46e3993904",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:45:09"
+    },
+    {
+      "id": "S9-C2__c01",
+      "video_sha256": "1366787573992d8761f2d253ceef432bf740a5eacbc992baa18958d0fdc953d5",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "dragon",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:45:20"
+    },
+    {
+      "id": "S9-C2__c02",
+      "video_sha256": "dcb246f4ab2a8eb7327bd4ea2e8ebc360d4961d2fac7450a4061ddc62c4b59bc",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "dragon",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:45:31"
+    },
+    {
+      "id": "S9-C3__c01",
+      "video_sha256": "77da5d81d2fbf80c37ed10703721eb1ed438bd43f26795d28d5d0cd57d7a986d",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:45:42"
+    },
+    {
+      "id": "S9-C3__c02",
+      "video_sha256": "6ec8f548fb229b82ddac07de9721da1c7f888c86fafca58fe4fda8dc0003de0c",
+      "stage": "probe_candidates",
+      "review_wall_sec": 24.8,
+      "vlm": {
+        "caption": "S9-C3__c02 probe frames: three sequential shots showing a girl and boy on a hilltop watching a small teal dragon land, with a pale-rainbow whale visible in the sky above clouds. The watercolor style is soft and wet, with gentle motion implied by the dragon's landing and the wind-blown grass.",
+        "frame_notes": [
+          "frame1: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is mid-air, landing. All expected characters visible.",
+          "frame2: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is on the ground. All expected characters visible.",
+          "frame3: Whale is visible as a soft, translucent watercolor wash in the sky. Girl and boy stand on grass. Dragon is on the ground. All expected characters visible."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters are clearly visible in every frame.",
+          "Natural motion is implied through the dragon's landing and the wind-blown grass.",
+          "Composition matches the shot description with the whale in the sky and characters on the hilltop."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:46:07"
+    },
+    {
+      "id": "S10-C1__c01",
+      "video_sha256": "7ec3509d3ca2aabbb21e06b9f3bbee7c518ebbbdad6c3b62fd7c4ca38b720886",
+      "stage": "probe_candidates",
+      "review_wall_sec": 19.8,
+      "vlm": {
+        "caption": "S10-C1__c01: Probe frames showing a watercolor whale circling above a hilltop with a girl, boy, and dragon, with gentle motion and soft watercolor blending.",
+        "frame_notes": [
+          "frame1: Whale with rainbow tail arc, girl and boy waving, dragon beside them, grass and hair blowing gently.",
+          "frame2: Whale continues circling, characters and dragon maintain pose, background clouds drift slightly.",
+          "frame3: Whale in similar position, characters and dragon still, motion is minimal but present."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible and consistent with reference designs.",
+          "Gentle natural motion across frames matches shot description.",
+          "Composition and framing are plausible and consistent with the shot."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:46:27"
+    },
+    {
+      "id": "S10-C1__c02",
+      "video_sha256": "8f0d1034bf4e1477f64db077626b45ac95476719be9f67beda4860ee51fd882d",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:46:38"
+    },
+    {
+      "id": "S10-C2__c01",
+      "video_sha256": "d62ca30d31926aac22b58e48a15123a0edc42aa86f6ef3762e8d14b09fc53cd0",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:46:50"
+    },
+    {
+      "id": "S10-C2__c02",
+      "video_sha256": "edb823349343ae406be19b160380793503383a221f052ea342b121aab64f4307",
+      "stage": "probe_candidates",
+      "review_wall_sec": 21.9,
+      "vlm": {
+        "caption": "S10-C2__c02 probe frames: three sequential shots showing a boy and girl waving with a teal dragon, against a backdrop of a large, rainbow-colored whale emerging from water under a cloudy sky. The watercolor style is soft and wet, with natural motion implied by the characters' gestures and the whale's position.",
+        "frame_notes": [
+          "frame1: boy and girl waving, dragon beside them, whale partially visible behind them with rainbow coloration.",
+          "frame2: same composition, whale slightly more prominent, characters and dragon appear slightly more animated.",
+          "frame3: whale is now mostly submerged, characters and dragon remain in the same position, suggesting a transition in the whale's movement."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters are clearly visible and consistent across frames.",
+          "Natural motion is implied through character gestures and whale positioning.",
+          "Composition matches the shot description with plausible framing and prop placement."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:47:11"
+    },
+    {
+      "id": "S10-C3__c01",
+      "video_sha256": "e1d127b7fa6cd4fa7abeb3457923f63f20cda0a10276356e43ee0964d35668d2",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:47:22"
+    },
+    {
+      "id": "S10-C3__c02",
+      "video_sha256": "c689a0cfb991b77802f9ab9c60c9544fa293b72e81d1a21cc7eaa1ab9a00b3f5",
+      "stage": "probe_candidates",
+      "review_wall_sec": 17.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly.",
+          "frame2: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly.",
+          "frame3: Whale's head and eye visible, characters standing on grass. Girl's hair and dress flutter slightly. Dragon's tail and wings show soft motion. Water ripples and clouds drift subtly."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:47:40"
+    },
+    {
+      "id": "S11-C1__c01",
+      "video_sha256": "175b178839afe9ba79eb1344303ffb4ba766a8015fa82111a314ea9fe0779f2c",
+      "stage": "probe_candidates",
+      "review_wall_sec": 11.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:47:51"
+    },
+    {
+      "id": "S11-C1__c02",
+      "video_sha256": "de8bf8f37e1a0cfd26aba597eb6f974e494606d0fa4ea622126d113fd1d92440",
+      "stage": "probe_candidates",
+      "review_wall_sec": 25.7,
+      "vlm": {
+        "caption": "S11-C1__c02 probe frames: A watercolor-style wide shot of a girl, boy, and teal dragon on a grassy hilltop, observing a giant pale-rainbow whale in the distant sky. The whale gradually recedes in size across the frames, with subtle natural motion like breeze and ripples.",
+        "frame_notes": [
+          "frame1: Whale is large and prominent, positioned above the children. The dragon is visible, and the children are in full view. The whale's body is a soft watercolor wash with blended edges.",
+          "frame2: Whale is slightly smaller, still large and distant. The dragon and children remain visible. The whale's tail and fluke are visible, blending into the sky.",
+          "frame3: Whale is now much smaller, almost a silhouette against the sky. The dragon and children are still visible. The whale's tail is visible but smaller.",
+          "frame4: No frame provided."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters are consistently visible across frames.",
+          "The whale is visible in all frames, meeting the strict visibility requirement.",
+          "Natural motion is implied through the whale's size reduction and subtle background elements.",
+          "Composition and color palette match the intended summer vibe."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:48:17"
+    },
+    {
+      "id": "S11-C2__c01",
+      "video_sha256": "d0a82b59bde03ce148c714b8b94fb757ff831e3bd01e46a1fe3ec4d4c486ab89",
+      "stage": "probe_candidates",
+      "review_wall_sec": 21.4,
+      "vlm": {
+        "caption": "S11-C2__c01: Three frames of a watercolor anime probe showing a girl, boy, and dragon watching a large, pale-rainbow whale from a hilltop under a summer sky with clouds and a drifting light particle. The whale is rendered with soft, translucent watercolor washes, matching the shot description.",
+        "frame_notes": [
+          "frame1: Whale visible with soft watercolor wash, light particle above, characters and dragon on grassy hill.",
+          "frame2: Whale visible with soft watercolor wash, light particle above, characters and dragon on grassy hill.",
+          "frame3: Whale visible with soft watercolor wash, light particle above, characters and dragon on grassy hill."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters visible and consistent across frames.",
+          "Natural motion implied by the shot description (breeze, ripples, drifting clouds)."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:48:38"
+    },
+    {
+      "id": "S11-C2__c02",
+      "video_sha256": "57b8aa63a9ae328d06c010d98458308b4c3fd0d365cd9dfab792cd3f34927583",
+      "stage": "probe_candidates",
+      "review_wall_sec": 20.6,
+      "vlm": {
+        "caption": "S11-C2__c02 probe frames: three sequential shots showing a girl, boy, and teal dragon watching a large, pale-rainbow whale in a watercolor sky with drifting clouds and a glowing particle. The whale is visible in all frames, and characters show subtle motion.",
+        "frame_notes": [
+          "frame1: Whale visible with rainbow wash, glowing particle above, characters and dragon on grassy hill.",
+          "frame2: Whale and particle remain, characters and dragon slightly repositioned, subtle motion in hair and grass.",
+          "frame3: Whale is partially obscured by clouds, particle is gone, characters and dragon remain, motion is minimal."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+          "All expected characters are consistently visible and match reference designs.",
+          "Composition and motion are plausible and subtle, matching the shot description."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:48:59"
+    },
+    {
+      "id": "S12-C1__c01",
+      "video_sha256": "ca3111c82af8a696597e894a0a55a2f123ab21eb517412673a9d7eb707027df7",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:49:10"
+    },
+    {
+      "id": "S12-C1__c02",
+      "video_sha256": "6ff8b52231e324559a9aa312ef3065a7c37f8a61894e896b71dcb7cb542cc38f",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:49:20"
+    },
+    {
+      "id": "S12-C2__c01",
+      "video_sha256": "56f201328f35690831826254b0d4e81911b70c5df12997880b92b3d44e34b25a",
+      "stage": "probe_candidates",
+      "review_wall_sec": 10.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:49:31"
+    },
+    {
+      "id": "S12-C2__c02",
+      "video_sha256": "a6ff85d26de8479b377b077aa8b7ebc5abd2b1c95caec4736a07cd7eeb641a6a",
+      "stage": "probe_candidates",
+      "review_wall_sec": 16.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Girl and boy on hilltop, dragon beside them, whale's eye and fin visible in background. Girl holds rainbow drop, boy looks up. Dragon lifts wings.",
+          "frame2: Same scene, whale's eye and fin still visible. Girl holds drop, boy looks up. Dragon lifts wings.",
+          "frame3: Girl and boy on hilltop, dragon beside them, whale's eye and fin visible in background. Girl holds rainbow drop, boy looks up. Dragon lifts wings."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:49:47"
+    },
+    {
+      "id": "S12-C3__c01",
+      "video_sha256": "a78a2c85056f649149d411611ba9c483a5694e128159ddeec971363f44d6f170",
+      "stage": "probe_candidates",
+      "review_wall_sec": 17.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Girl, boy, dragon visible on hilltop; hand holds rainbow drop; water reflects sky; gentle breeze implied by grass movement.",
+          "frame2: Same scene; drop slightly smaller; hand position subtle shift; water ripples; characters still.",
+          "frame3: Same scene; drop appears larger; hand position slightly different; water ripples; characters still."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Consistent watercolor style with wet-on-wet bleeding and soft edges.",
+          "All expected characters clearly visible in all frames.",
+          "Natural motion implied through subtle changes in drop size and hand position.",
+          "Composition matches shot description with clear foreground and background elements."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:50:05"
+    },
+    {
+      "id": "S12-C3__c02",
+      "video_sha256": "e8eee7468b45d0d9cd2611f182623a4500de3cfba695ac2c5820a9d5a8352e9e",
+      "stage": "probe_candidates",
+      "review_wall_sec": 15.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: 0.03s - Girl, boy, dragon visible. Palm holds rainbow drop. Water reflects sky. Grass and hair slightly moved by breeze.",
+          "frame2: 0.31s - Same scene. Drop slightly lower. Water ripples. Characters still. Hair and grass motion subtle.",
+          "frame3: 0.61s - Drop now resting in palm. Water ripples more. Characters still. Background grass and clouds drift slightly."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 02:50:21"
+    }
+  ]
+}

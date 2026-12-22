@@ -1,0 +1,37 @@
+{
+  "id": "S1-C1",
+  "video_sha256": "944929c1d1c0a475227dfba34152f03192f3585e96da3fc18e67cd9c266de583",
+  "stage": "probe",
+  "review_wall_sec": 24.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in red coat stands on path beside puddle, no whale yet. Background: wooden fence, green trees, house with red roof, blue sky with white clouds. Watercolor style with soft edges and pigment blending.",
+      "frame2: Whale begins to rise from puddle, creating splash. Girl remains in same position. Background unchanged. Whale is pale-rainbow with blue-purple tones, water droplets sparkle. Style matches watercolor.",
+      "frame3: Whale fully emerged, mid-air, with rainbow-tinted water droplets. Girl still present. Background shows more of the town path and buildings. Composition matches reference.",
+      "frame4: Whale is now fully airborne, above the puddle, with rainbow-colored water trail. Girl is still visible. Background shows more urban elements. Style and composition consistent."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "artifact_check": "ok",
+    "visible_characters": [
+      "girl in red coat"
+    ],
+    "missing_expected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with consistent pigment bleeding and soft edges.",
+      "Whale design matches reference: pale-rainbow, blue-purple tones, sparkling droplets.",
+      "Character design, outfit, and proportions match reference.",
+      "Composition and background elements are accurately placed and consistent across frames.",
+      "No artifacts, extra people, or text/watermarks."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-22 21:19:54"
+}

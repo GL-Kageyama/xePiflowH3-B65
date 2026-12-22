@@ -95,9 +95,7 @@
       "cfg": 6.5
     }
   ],
-  "existing": {
-    "style_ref": "style/style_ref_water.png"
-  },
+  "existing": {},
   "style": "st_water",
   "model": "animagine-xl-4.0-opt.safetensors"
 }

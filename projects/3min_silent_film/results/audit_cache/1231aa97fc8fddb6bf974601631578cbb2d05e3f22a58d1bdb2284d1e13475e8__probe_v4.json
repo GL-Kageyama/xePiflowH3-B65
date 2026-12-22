@@ -1,0 +1,41 @@
+{
+  "id": "S2-C1__c02",
+  "video_sha256": "1231aa97fc8fddb6bf974601631578cbb2d05e3f22a58d1bdb2284d1e13475e8",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 23.2,
+  "vlm": {
+    "caption": "S2-C1__c02 probe frames: A 22f sequence showing a girl in a yellow dress crouching by a puddle, reaching toward water, with a large pale-rainbow whale hovering above. The watercolor style features soft bleeding pigments, translucent washes, and no hard outlines. The whale is visible in all frames, and the girl's posture and the water's reflection are consistent.",
+    "frame_notes": [
+      "frame1: Whale and girl visible; whale's body and eye are soft watercolor washes; girl's hand is near water surface.",
+      "frame2: Whale and girl visible; whale's body and eye are soft watercolor washes; girl's hand is near water surface.",
+      "frame3: Whale and girl visible; whale's body and eye are soft watercolor washes; girl's hand is near water surface."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding pigments and translucent washes.",
+      "All expected characters visible and consistent across frames.",
+      "Natural motion implied by the girl's posture and the whale's soft form.",
+      "No artifacts or unexpected characters."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:44:53"
+}

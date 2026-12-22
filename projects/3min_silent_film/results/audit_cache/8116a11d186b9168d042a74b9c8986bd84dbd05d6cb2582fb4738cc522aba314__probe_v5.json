@@ -1,0 +1,41 @@
+{
+  "id": "S6-C1__v04_wide_airy",
+  "video_sha256": "8116a11d186b9168d042a74b9c8986bd84dbd05d6cb2582fb4738cc522aba314",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 17.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, children and dragon visible, soft watercolor style, no hard lines, pale background, no detailed grass or rocks.",
+      "frame2: Whale visible, children and dragon visible, soft watercolor style, no hard lines, pale background, no detailed grass or rocks.",
+      "frame3: Whale visible, children and dragon visible, soft watercolor style, no hard lines, pale background, no detailed grass or rocks.",
+      "frame4: No content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, airy view with large white-paper space and soft watercolor washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 06:14:30"
+}

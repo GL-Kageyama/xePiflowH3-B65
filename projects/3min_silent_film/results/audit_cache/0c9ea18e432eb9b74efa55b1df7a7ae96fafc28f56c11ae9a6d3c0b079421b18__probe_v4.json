@@ -1,0 +1,37 @@
+{
+  "id": "S3-C1__c02",
+  "video_sha256": "0c9ea18e432eb9b74efa55b1df7a7ae96fafc28f56c11ae9a6d3c0b079421b18",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy running up to girl, both looking up at whale; whale is large and translucent with rainbow bleeding.",
+      "frame2: boy and girl standing still, both looking up at whale; whale is large and translucent with rainbow bleeding.",
+      "frame3: boy and girl standing still, both looking up at whale; whale is large and translucent with rainbow bleeding."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:45:58"
+}

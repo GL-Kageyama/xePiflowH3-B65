@@ -1,0 +1,40 @@
+{
+  "id": "S6-C1__v01_medium_group",
+  "video_sha256": "638d30f54522cd6a5f9b80c9c6ba0eac9e5b4ce2e264dfc111e10bcbdaf3a9af",
+  "stage": "variant_s6c1",
+  "review_wall_sec": 16.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot on a rocky hillside path, with characters centered and the whale floating in the pale watercolor sky behind them.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 05:58:09"
+}

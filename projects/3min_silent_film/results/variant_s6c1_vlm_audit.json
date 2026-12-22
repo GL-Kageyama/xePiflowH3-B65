@@ -1,0 +1,210 @@
+{
+  "stage": "variant_s6c1",
+  "date": "2026-12-23 06:50:37",
+  "rubric": "probe_v5",
+  "cuts": [
+    {
+      "id": "S6-C1__v01_medium_group",
+      "video_sha256": "422d9dd051cf40be4c1171b541d943054100908b6412dc3487d383bcec6e4339",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 18.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot on a rocky hillside path, with characters and whale softly painted against a blank white paper background with minimal wet washes.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:28:52"
+    },
+    {
+      "id": "S6-C1__v02_low_angle",
+      "video_sha256": "e51e0ad6f8ff7d8c6337d7287ac5e10d782b56b7ff616963f83b52cdcc7038b3",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 18.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot with soft watercolor bleeding on white paper, showing children, dragon, and whale in a single frame.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:50:24"
+    },
+    {
+      "id": "S6-C1__v03_over_shoulder_dragon",
+      "video_sha256": "2c0499a3ec37446cc236f22b28275a2b2a78e65b51dbe32833d55f05d3719be8",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 19.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Over-the-shoulder view from behind the dragon, showing the girl and boy facing the dragon. The whale is visible in the background as a soft, translucent rainbow wash.",
+          "frame2: Same shot, slightly adjusted angle. The whale remains visible in the background. The dragon's head is turned toward the children.",
+          "frame3: The whale's eye is now clearly visible, and the children's faces are readable. The dragon is still in the foreground, looking at the children."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Over-the-shoulder view from behind the small teal dragon, with the girl and boy in the foreground and the gigantic pale-rainbow whale in the background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:29:26"
+    },
+    {
+      "id": "S6-C1__v04_wide_airy",
+      "video_sha256": "fa7fb176fec6526d8eb84546664b6c8e220e7d75d676d117c2fdb78cec10385e",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, airy medium shot on white watercolor paper with soft bleeding washes and minimal background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:50:37"
+    },
+    {
+      "id": "S6-C1__v05_close_trio_sky_whale",
+      "video_sha256": "46b4c42f4a44e86fecd02aa0f9c4f12623de8bf5a1ca950b235b84a03cd23c1e",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 14.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Intimate medium-close view with white-paper minimalism, soft wet-on-wet watercolor bleeding, and a gentle, drifting whale in the background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:29:53"
+    }
+  ]
+}

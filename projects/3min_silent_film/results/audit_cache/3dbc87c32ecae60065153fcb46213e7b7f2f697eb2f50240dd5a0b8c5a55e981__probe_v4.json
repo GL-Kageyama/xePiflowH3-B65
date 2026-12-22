@@ -1,0 +1,43 @@
+{
+  "id": "S11-C1__c01",
+  "video_sha256": "3dbc87c32ecae60065153fcb46213e7b7f2f697eb2f50240dd5a0b8c5a55e981",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 21.9,
+  "vlm": {
+    "caption": "S11-C1__c01: Probe frames showing a watercolor-style shot of a girl, boy, and dragon observing a giant rainbow whale in the sky. The whale is rendered as a soft, translucent watercolor wash with bleeding pigments. The characters are visible in all frames, with minor variations in pose and motion.",
+    "frame_notes": [
+      "frame1: Girl, boy, and dragon visible. Whale is large and prominent in the sky. Grass and hair show gentle motion.",
+      "frame2: Same characters and whale. Whale appears slightly smaller. Motion is subtle, consistent with breeze and breathing.",
+      "frame3: Same characters and whale. Whale is now smaller and lower in the sky. Motion continues gently."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding pigments and soft edges.",
+      "All expected characters are consistently visible.",
+      "Natural motion and subtle changes across frames match the shot description.",
+      "Whale is rendered as a translucent watercolor wash, not a solid gradient."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:54:57"
+}

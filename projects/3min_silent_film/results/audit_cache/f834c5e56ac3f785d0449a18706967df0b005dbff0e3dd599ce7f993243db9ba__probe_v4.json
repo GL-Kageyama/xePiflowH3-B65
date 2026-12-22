@@ -1,0 +1,43 @@
+{
+  "id": "S3-C1__c01",
+  "video_sha256": "f834c5e56ac3f785d0449a18706967df0b005dbff0e3dd599ce7f993243db9ba",
+  "stage": "probe_candidates",
+  "review_wall_sec": 18.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy running, girl in yellow dress, both looking up at rainbow whale; grass and hair slightly moved by breeze.",
+      "frame2: boy and girl standing still, both looking up at rainbow whale; slight breeze movement in hair and dress.",
+      "frame3: boy and girl standing still, both looking up at rainbow whale; no motion visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "Characters match reference designs and are visible in all frames.",
+      "Composition and framing are plausible for the shot description.",
+      "Natural motion is present in frame 1 and 2, though frame 3 is static.",
+      "No artifacts or unexpected characters."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:38:43"
+}

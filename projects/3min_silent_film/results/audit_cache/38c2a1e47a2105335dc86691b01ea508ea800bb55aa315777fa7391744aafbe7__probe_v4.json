@@ -1,0 +1,38 @@
+{
+  "id": "S10-C1__c02",
+  "video_sha256": "38c2a1e47a2105335dc86691b01ea508ea800bb55aa315777fa7391744aafbe7",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible with rainbow bleed, girl and boy waving, dragon beside them. Background shows distant houses and water.",
+      "frame2: Whale visible with rainbow bleed, girl and boy waving, dragon beside them. Background shows distant houses and water.",
+      "frame3: Whale visible with rainbow bleed, girl and boy waving, dragon beside them. Background shows distant houses and water."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:53:25"
+}

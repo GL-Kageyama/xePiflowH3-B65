@@ -1,0 +1,47 @@
+{
+  "stage": "probe_selected",
+  "date": "2026-12-23 06:51:08",
+  "cuts": [
+    {
+      "id": "S6-C1",
+      "video_sha256": "422d9dd051cf40be4c1171b541d943054100908b6412dc3487d383bcec6e4339",
+      "stage": "variant_s6c1",
+      "review_wall_sec": 18.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot on a rocky hillside path, with characters and whale softly painted against a blank white paper background with minimal wet washes.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 06:28:52",
+      "candidate_id": "S6-C1__v01_medium_group"
+    }
+  ]
+}

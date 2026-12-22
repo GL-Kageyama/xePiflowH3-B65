@@ -1,0 +1,48 @@
+{
+  "project": "3min_silent_film",
+  "stage": "probe_selected",
+  "date": "2026-12-23 06:51:08",
+  "human_approval_required": true,
+  "cut_count": 1,
+  "cuts": [
+    {
+      "id": "S6-C1",
+      "base_cut": "S6-C1",
+      "candidate": 1,
+      "variant": "v01_medium_group",
+      "frames": 22,
+      "seed": 17111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v01_medium_group.txt",
+      "cond_name": "variant_S6-C1_v01_medium_group",
+      "output_prefix": "pih3/film_variants/S6-C1_v01_medium_group",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v01_medium_group_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v01_medium_group_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ],
+      "selected_candidate": "S6-C1__v01_medium_group",
+      "candidate_count": 5,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    }
+  ]
+}

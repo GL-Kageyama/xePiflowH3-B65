@@ -1,0 +1,28 @@
+Styl3_transf3r.
+subject_definitions:
+<Picture 1> is a loose cut-specific visual reference for this shot: use it only as a light hint for the characters, pale summer palette, setting and watercolor mood. Do NOT copy or trace its exact composition, poses, outlines, framing or drawing; the shot description below takes priority, and everything should be reinterpreted freely in loose, bleeding watercolor.
+<Picture 2> is a loose secondary reference for pose and action hints only; do not copy its composition or drawing. Reinterpret the action freely.
+<Subject 1> is a 10-year-old girl with a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks and brown shoes.
+<Subject 2> is a 10-year-old boy with short black hair, a blue T-shirt, beige shorts and sneakers.
+<Subject 3> is a small young teal dragon with mint-green scales, large pale-cyan wings, short horns, bright eyes, a compact body and a short tail.
+<Subject 4> is a gigantic gentle whale with a rounded pale-rainbow iridescent body, a single tail fluke, two pectoral fins and a small calm eye.
+
+summary:
+[loose bleeding watercolor + light cut references + weak prop hint + new animated content] Render all subjects in loose, wet traditional watercolor with generous wet-on-wet bleeding, pigment dissolving into bare white paper, soft faded edges and translucent washes. Use the cut reference pictures only as light hints for characters, pale palette and setting — never reproduce or copy the reference image; keep the shot description and the loose watercolor style primary. The giant whale is a soft translucent watercolor wash with pale rainbow pigments bleeding into wet paper, not a solid glossy gradient. Any prop picture is only a weak secondary hint. Only the listed subjects may appear; do not add extra people, children, townspeople, bystanders, animals or crowds. Animate the shot described below; do not simply copy a still image.
+
+retention_analysis:
+<Picture 1>: loose reference only - light hints for characters, palette, setting and watercolor mood; do NOT copy composition/drawing; prompt takes priority.
+<Picture 2>: loose reference only - pose/action hint; do NOT copy composition/drawing; reinterpret freely.
+<Subject 1>: new - animated appearance in this cut.
+<Subject 2>: new - animated appearance in this cut.
+<Subject 3>: new - animated appearance in this cut.
+<Subject 4>: new - animated appearance in this cut.
+
+detailed_description:
+Loose, wet traditional watercolor painting on textured white watercolor paper: generous wet-on-wet pigment bleeding, color running and blooming into unpainted white paper, soft dissolved silhouettes, uneven translucent washes, visible brush marks and water blooms; leave large areas of bare white paper and let edges bleed and fade instead of staying closed. Paint the gigantic pale-rainbow whale as a soft translucent watercolor wash whose rainbow pigments bleed and dissolve into the wet paper; never a solid glossy rainbow gradient, crisp vector outline, cel-shaded or 3D form. Keep the watercolor medium obvious even in close-ups. Avoid clean digital cel shading, hard outlines, 3D CG and photographic rendering.
+Only the subjects explicitly listed for this shot may appear. Do not add extra people, children, townspeople, bystanders, animals, crowds or background figures; keep the setting free of any unnamed character.
+[Shot 1] Close-up of the girl's hand reaching up toward the sky and stopping in mid-air; the boy in a blue T-shirt watches her hand, the small teal dragon tilts its head behind them, and the tail of a gigantic pale-rainbow whale rests high in the sky. Gentle natural secondary motion: a summer breeze moves grass and hair, ribbons and clothes flutter softly, characters blink and breathe, water ripples and distant clouds drift.
+
+overall_soundscape: Gentle summer breeze, soft rustling grass, quiet water ripples and a distant calm town ambience; no voices and no dialogue.
+
+non_diegetic_music: None.

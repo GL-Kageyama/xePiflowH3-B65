@@ -1,0 +1,42 @@
+{
+  "id": "S4-C1__c02",
+  "video_sha256": "e93ba8380d9ce00dc3bf8bc6c74057d9a676a31787f4256e8fd58d85d3a540a3",
+  "stage": "probe_candidates",
+  "review_wall_sec": 20.9,
+  "vlm": {
+    "caption": "S4-C1__c02: Probe frames showing a side-tracking shot of a boy and girl running along a waterside street, with a large pale-rainbow whale gliding overhead. The watercolor style is soft and wet, with natural motion implied by the characters' running and the whale's slow glide.",
+    "frame_notes": [
+      "frame1: Boy and girl running left, whale overhead with rainbow wash, grass and hair blowing gently.",
+      "frame2: Same scene, characters slightly further along, whale still overhead, motion consistent.",
+      "frame3: Characters running, whale now lower in frame, watercolor washes and motion still present."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and translucent washes.",
+      "All expected characters visible and consistent across frames.",
+      "Natural motion and ambient details (hair, grass, ripples) are well-rendered.",
+      "Whale is rendered as a soft, blended watercolor wash, not a solid gradient."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:40:10"
+}

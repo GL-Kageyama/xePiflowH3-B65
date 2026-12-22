@@ -1,0 +1,38 @@
+{
+  "id": "S6-C1__c02",
+  "video_sha256": "2206436afb0290a682cb2dc0cceca7abd0c47802d960920478b2fe9752c69e1c",
+  "stage": "probe_candidates",
+  "review_wall_sec": 15.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes.",
+      "frame2: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes.",
+      "frame3: Whale is visible, dragon and children are visible. Whale's body is large and soft, blending into the sky with watercolor washes."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:42:06"
+}

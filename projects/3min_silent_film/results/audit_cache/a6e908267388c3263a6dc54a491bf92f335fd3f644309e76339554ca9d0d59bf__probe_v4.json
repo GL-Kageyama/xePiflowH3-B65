@@ -1,0 +1,38 @@
+{
+  "id": "S10-C2__c02",
+  "video_sha256": "a6e908267388c3263a6dc54a491bf92f335fd3f644309e76339554ca9d0d59bf",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 14.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, characters visible, girl waves, boy waves, dragon flutters wings, grass and hair move slightly.",
+      "frame2: Whale visible, characters visible, girl waves, boy waves, dragon flutters wings, grass and hair move slightly.",
+      "frame3: Whale visible, characters visible, girl waves, boy waves, dragon flutters wings, grass and hair move slightly."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:54:04"
+}

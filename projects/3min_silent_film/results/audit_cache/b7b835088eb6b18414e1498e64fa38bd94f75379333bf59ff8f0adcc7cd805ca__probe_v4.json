@@ -1,0 +1,38 @@
+{
+  "id": "S7-C2__c01",
+  "video_sha256": "b7b835088eb6b18414e1498e64fa38bd94f75379333bf59ff8f0adcc7cd805ca",
+  "stage": "probe_candidates",
+  "review_wall_sec": 14.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Dragon flaps wings near cloud edge; whale not yet fully visible; children on hill.",
+      "frame2: Whale glides into light; dragon perches on its back; children still on hill.",
+      "frame3: Whale fully visible; dragon on its back; children on hill."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 02:43:40"
+}

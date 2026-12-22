@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-18 / 総数: 279 JSON（README除く）
+最終更新: 2026-12-22 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -25,13 +25,18 @@ workflows/
 │   ├── character_style/                  # 40本: アニメ検証 Phase 1（10キャラ×4スタイル）
 │   ├── expression/                       # 58本: アニメ検証 Phase 2（表現・感情・遷移・微表情）
 │   # 予定: acting/ (Phase 3), movement/ (Phase 4), integration/ (Phase 5)
-└── 06_multi_character/
-    ├── methods/                          # 12本: 複数人検証 Phase 0（M0〜M4方式互換性テスト）
-    ├── conversation/                     # 24本: 複数人検証 Phase 1（2人会話・関係性・カメラ）
-    ├── action/                           # 14本: 複数人検証 Phase 2（2人アクション・相互作用・カメラ）
-    ├── three_person/                     # 12本: 複数人検証 Phase 3（3人グループ×M0/M1b）
-    ├── five_person/                      # 6本: 複数人検証 Phase 4（5人最大・T01/T02・隊形）
-    └── control_camera/                   # 10本: 複数人検証 Phase 5（AddGuide/ControlNet/FL2VA/Camera LoRA）
+├── 06_multi_character/
+│   ├── methods/                          # 12本: 複数人検証 Phase 0（M0〜M4方式互換性テスト）
+│   ├── conversation/                     # 24本: 複数人検証 Phase 1（2人会話・関係性・カメラ）
+│   ├── action/                           # 14本: 複数人検証 Phase 2（2人アクション・相互作用・カメラ）
+│   ├── three_person/                     # 12本: 複数人検証 Phase 3（3人グループ×M0/M1b）
+│   ├── five_person/                      # 6本: 複数人検証 Phase 4（5人最大・T01/T02・隊形）
+│   └── control_camera/                   # 10本: 複数人検証 Phase 5（AddGuide/ControlNet/FL2VA/Camera LoRA）
+└── 07_3min_silent_film/
+    ├── probe/cuts/                       # 28本: Stage 1 22f R2Vアセット準拠プローブ（GUI）
+    ├── probe/api/                        # 28本: 同APIプロンプトグラフ
+    ├── full/cuts/                        # 6本: Stage 2 本生成パイロット（GUI）
+    └── full/api/                         # 6本: 同APIプロンプトグラフ
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -54,6 +59,8 @@ workflows/
 | `06_multi_character/three_person/` | 12 | 複数人検証 Phase 3: 6グループ×M0/M1b（3人シーン） |
 | `06_multi_character/five_person/` | 6 | 複数人検証 Phase 4: 5人最大（T01/T02×M0/M1b＋隊形2） |
 | `06_multi_character/control_camera/` | 10 | 複数人検証 Phase 5: AddGuide2・ControlNet4・FL2VA2・Camera LoRA2 |
+| `07_3min_silent_film/probe/` | 56 | 3分無声水彩アニメ Stage 1: 22fアセット準拠プローブ（GUI `cuts/` 28 + API `api/` 28）。詳細は `07_3min_silent_film/README.md` |
+| `07_3min_silent_film/full/` | 12 | 3分無声水彩アニメ Stage 2: 本生成パイロット6カット（GUI `cuts/` 6 + API `api/` 6）。詳細は `07_3min_silent_film/README.md` |
 
 ## 配置・命名ポリシー
 

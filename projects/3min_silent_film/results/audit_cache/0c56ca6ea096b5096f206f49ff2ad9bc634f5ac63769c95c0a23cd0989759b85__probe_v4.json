@@ -1,0 +1,38 @@
+{
+  "id": "S9-C2__c02",
+  "video_sha256": "0c56ca6ea096b5096f206f49ff2ad9bc634f5ac63769c95c0a23cd0989759b85",
+  "stage": "probe_pih3_candidates",
+  "review_wall_sec": 17.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale, dragon, girl, boy visible. Whale is a soft translucent watercolor wash with rainbow bleeding. Dragon, girl, and boy are in their defined outfits. Grass and hair show gentle breeze motion. Background town is visible.",
+      "frame2: Whale, dragon, girl, boy visible. Whale and dragon are slightly repositioned. Characters maintain consistent outfits and proportions. Background remains consistent. Motion is subtle.",
+      "frame3: Whale, dragon, girl, boy visible. Whale is now lower in the frame, with rainbow trail more prominent. Dragon is slightly ahead. Characters are in same positions. Motion is consistent with breeze and breathing."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "dragon",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 03:52:30"
+}
