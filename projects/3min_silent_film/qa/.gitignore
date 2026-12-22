@@ -1,0 +1,14 @@
+# Verification image assets are generated locally and must not be committed.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.avif
+*.heic
+*.JPG
+*.JPEG
+*.PNG

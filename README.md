@@ -65,6 +65,53 @@
 - `bench/`、`tools/`、`xfa/`、`samples/` — 上流 B60 由来のベンチ・調査資産、サンプル動画
 - マシン全体の運用手順: `/home/kage/ComfyUI/RUNBOOK.md`
 
+## Git LFS（画像・動画）
+
+このリポジトリは Git LFS を利用して、今後の画像・動画メディアを管理します。
+
+- `.gitattributes` で画像・動画拡張子（`.png` / `.jpg` / `.jpeg` / `.webp` / `.gif` / `.bmp` / `.tif` / `.tiff` / `.avif` / `.heic` / `.mp4` / `.mov` / `.webm` / `.mkv` / `.avi`）を LFS 対象に設定しています。
+- **既存の参照アセット**（`projects/3min_silent_film/assets/` など、LFS設定以前にコミット済みの画像）は通常のGitオブジェクトのまま維持しています（方針C）。履歴書き換え（`git lfs migrate import`）は行っていません。
+- 今後の画像・動画は LFS に保存し、**設定コミットとは別のコミット**で追加・プッシュします。
+- 検証用画像（`projects/3min_silent_film/qa/` 配下）は `qa/.gitignore` で除外し、コミットしません。
+- 最終動画（v2 R2V）は `projects/3min_silent_film/final/` に LFS で格納しています:
+  - `final/3min_silent_film_v2_r2v_with_audio.mp4`
+  - `final/3min_silent_film_v2_r2v_silent.mp4`
+
+### セットアップ・取得
+
+このマシンでは `~/.local/bin/git-lfs` に導入済みです。別環境では Git LFS をインストールしてください。
+
+```bash
+# 初回のみ（Git LFS の導入）
+# 例: sudo apt install git-lfs  または公式バイナリを ~/.local/bin に配置
+git lfs install
+
+# リポジトリ取得
+git clone https://github.com/GL-Kageyama/xePiflowH3-B65.git
+cd xePiflowH3-B65
+git lfs pull
+```
+
+### 画像・動画の追加
+
+```bash
+# LFS対象の確認（filter: lfs と表示される）
+git check-attr filter -- path/to/media.mp4
+
+# メディアは設定コミットと分けてコミット・プッシュする
+git add path/to/media.mp4
+git commit -m "Add media via Git LFS"
+git lfs push origin main        # pre-push hook でも自動アップロードされる
+git push origin main
+
+# 確認
+git lfs ls-files
+git lfs status
+```
+
+- GitHub の Git LFS にはアカウントごとにストレージ・帯域の上限があります。大きな動画を追加する前に残量を確認してください。
+- 既存の参照画像を将来的にLFSへ移したい場合は、履歴書き換え（`git lfs migrate import`）または別途移行コミットが必要です。実施時はバックアップと関係者への周知を行ってください。
+
 ## クイックスタート（B65）
 
 ```bash

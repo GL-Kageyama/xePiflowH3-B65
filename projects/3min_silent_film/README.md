@@ -73,7 +73,7 @@
 | スタイル | `st_water`（水彩アニメ）を踏襲。演技・動き・場面設計は `st_sketch`（ラフアニメ）検証の実績を参照 |
 | キャラクター | アニメ検証の10キャラ（`prompts/anime/characters.json`）をプールとして使用。全員登場は必須ではなく、脚本に応じて数名に絞る。主役級は少女 `c01_girl` と少年 `c02_boy` の両方（確定）。既存にない役どころは新規オリジナルキャラクターを追加可（本作はクジラ） |
 | 音声 | 生成音声付き版＋`-an` 無声版を出力 |
-| 出力先 | `$XEPI_ROOT/verify_film/` および `$XEPI_ROOT/ComfyUI/output/pih3/`（動画本体はリポジトリに入れない） |
+| 出力先 | `$XEPI_ROOT/verify_film/` および `$XEPI_ROOT/ComfyUI/output/pih3/`（作業用動画はHDD管理。最終動画はGit LFSで `final/` に格納） |
 | 世界観素材 | 背景・小道具は事前画像生成可。数は増やしすぎず、脚本・ショットに必要な最小限に絞る |
 
 - 脚本には、**話の筋を作る資料（プロット・あらすじ・シーン構成）**と、**動きの設計（キャラの動き・視線・身振り・間・カメラ）**を必ず含める。
@@ -116,6 +116,16 @@ projects/3min_silent_film/
 5. **生成・検品**（`scripts/`, `qa/`）: 生成、コンタクトシート確認、必要カット再生成。
 6. **編集・出力**（`results/`）: ffmpeg で連結、音声付き版と無声版を出力、ffprobe で尺・フレーム数を確認。
 7. **結果記録**: 制作検証の結果を `docs/verification/` にまとめ、ワークフロー・リポジトリへ反映。
+
+## Git LFS・最終動画
+
+- 検証用画像（`qa/` 配下の jpg/png/webp 等）は `qa/.gitignore` で除外し、コミットしません。
+- 最終動画（v2 R2V）は Git LFS で `final/` に格納しています。
+  - `final/3min_silent_film_v2_r2v_with_audio.mp4`
+  - `final/3min_silent_film_v2_r2v_silent.mp4`
+- 取得: `git lfs install` → `git lfs pull`
+- 既存の参照アセット（`assets/`）は通常Git管理のまま（方針C）。今後の画像・動画は `.gitattributes` によりLFS管理します。
+- 詳細はリポジトリ直下 [`README.md`](../../README.md) の「Git LFS（画像・動画）」を参照してください。
 
 ## 関連ドキュメント
 
