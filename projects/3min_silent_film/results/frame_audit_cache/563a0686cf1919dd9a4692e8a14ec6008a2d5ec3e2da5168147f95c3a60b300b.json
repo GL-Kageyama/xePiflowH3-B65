@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale's skin shows solid dark blue-gray shading with defined highlights, not a soft translucent pale-rainbow watercolor effect.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.4,
+  "cached": false
+}

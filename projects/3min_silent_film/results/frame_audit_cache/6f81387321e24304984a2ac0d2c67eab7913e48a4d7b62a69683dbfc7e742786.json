@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A small blue-green dragon with large wings and bright eyes is visible between the boy and girl in image 1, matching the color and general design of the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

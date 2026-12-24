@@ -1,0 +1,16 @@
+{
+  "prompt_file": "prompts/ref_variants_v2/S12-C1.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S12-C1/ref_01.png",
+    "film_r2v/cuts/S12-C1/ref_02.png",
+    "film_r2v/characters/c01_girl_watercolor.png",
+    "film_r2v/characters/c02_boy_watercolor.png",
+    "film_r2v/characters/c10_dragon_watercolor.png"
+  ],
+  "name": "refvar2_S12-C1",
+  "guides": []
+}

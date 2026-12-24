@@ -1,0 +1,37 @@
+{
+  "id": "S1-C1__v01_script",
+  "video_sha256": "b19840d3e3a02bea880d6cb6097a095c3288df1e7728eaf6a6d4b9f15a9ea868",
+  "stage": "variant_all",
+  "review_wall_sec": 20.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale is barely visible as a pale, translucent splash in the water. Background houses and figures are faint, blurred watercolor washes.",
+      "frame2: Whale's head and upper body emerge from the water, showing soft rainbow washes. Background remains blurred with faint houses and figures.",
+      "frame3: Whale is fully visible, mid-leap, with rainbow pigments bleeding into the paper. Background houses and figures are still faintly visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "High-angle wide shot, tilting upward to follow the whale's leap, with soft, wet watercolor washes and blurred background elements.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:24:55"
+}

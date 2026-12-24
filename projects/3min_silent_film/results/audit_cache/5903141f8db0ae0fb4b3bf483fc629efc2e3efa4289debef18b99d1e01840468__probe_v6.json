@@ -1,0 +1,40 @@
+{
+  "id": "S7-C1__v05_detail",
+  "video_sha256": "5903141f8db0ae0fb4b3bf483fc629efc2e3efa4289debef18b99d1e01840468",
+  "stage": "variant_all",
+  "review_wall_sec": 13.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle, foreground-detail interpretation with soft-focus watercolor washes and minimal background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:41:55"
+}

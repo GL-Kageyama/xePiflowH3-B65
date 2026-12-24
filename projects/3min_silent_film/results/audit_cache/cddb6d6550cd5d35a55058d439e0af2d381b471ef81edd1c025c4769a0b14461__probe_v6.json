@@ -1,0 +1,39 @@
+{
+  "id": "S3-C2__s02",
+  "video_sha256": "cddb6d6550cd5d35a55058d439e0af2d381b471ef81edd1c025c4769a0b14461",
+  "stage": "ref_variants",
+  "review_wall_sec": 12.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle, following the whale's movement from the children's perspective.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 12:57:55"
+}

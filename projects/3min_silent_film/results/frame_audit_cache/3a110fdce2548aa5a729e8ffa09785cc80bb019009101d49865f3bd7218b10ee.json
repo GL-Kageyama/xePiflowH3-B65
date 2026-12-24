@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl's palms are not open but cupped, and the object is a multi-faceted crystal, not a teardrop-shaped water drop.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

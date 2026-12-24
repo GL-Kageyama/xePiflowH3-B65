@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The foreground hand matches the yellow sleeve of the girl seen from behind, and no other girl is visible in the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

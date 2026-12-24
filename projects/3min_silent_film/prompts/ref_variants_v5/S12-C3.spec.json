@@ -1,0 +1,16 @@
+{
+  "prompt_file": "prompts/ref_variants_v5/S12-C3.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/props/prop1_rainbow_drop.png",
+    "film_r2v/characters/c01_girl_watercolor.png",
+    "film_r2v/characters/c02_boy_watercolor.png",
+    "film_r2v/characters/c10_dragon_watercolor.png",
+    "film_r2v/loop3/girl_small_hands.png"
+  ],
+  "name": "refvar5_S12-C3",
+  "guides": []
+}

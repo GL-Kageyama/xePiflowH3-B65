@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "The girl is visible wearing a yellow dress and has a short brown bob hairstyle.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.0,
+  "cached": false
+}

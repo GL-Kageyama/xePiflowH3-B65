@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "Image 1 retains the same horizontal composition and relative positioning of the girl, boy, and dragon as in image 2, with the horizon and large cloud shapes preserved.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

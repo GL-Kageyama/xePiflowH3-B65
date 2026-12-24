@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The boy in a blue T-shirt points upward, the girl in a yellow dress stands beside him, and a large whale with rainbow coloring floats above them near a town.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

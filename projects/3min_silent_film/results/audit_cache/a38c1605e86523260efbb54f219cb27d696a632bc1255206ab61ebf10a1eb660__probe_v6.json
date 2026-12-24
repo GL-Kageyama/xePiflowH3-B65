@@ -1,0 +1,40 @@
+{
+  "id": "S6-C3__s03",
+  "video_sha256": "a38c1605e86523260efbb54f219cb27d696a632bc1255206ab61ebf10a1eb660",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:39:49"
+}

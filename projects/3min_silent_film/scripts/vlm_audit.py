@@ -147,13 +147,31 @@ def reconcile_character_fields(parsed, expected: list[str]):
     return parsed
 
 
-def load_vlm():
+def _ensure_sdnq(mid: str) -> None:
+    """Register the SDNQ quantizer for pre-quantized SDNQ checkpoints (13.6)."""
+    if "sdnq" not in mid.lower():
+        return
+    try:
+        import sdnq  # noqa: F401
+    except ImportError:
+        import sys
+        p = "/home/kage/models/sdnq_pkg"
+        if Path(p).exists():
+            sys.path.insert(0, p)
+            import sdnq  # noqa: F401
+        else:
+            raise
+
+
+def load_vlm(model_id: str | None = None):
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor
+    mid = model_id or MODEL_ID
     device = "xpu" if torch.xpu.is_available() else "cpu"
-    processor = AutoProcessor.from_pretrained(MODEL_ID)
+    _ensure_sdnq(mid)
+    processor = AutoProcessor.from_pretrained(mid)
     model = AutoModelForImageTextToText.from_pretrained(
-        MODEL_ID, dtype=torch.bfloat16, low_cpu_mem_usage=True
+        mid, dtype=torch.bfloat16, low_cpu_mem_usage=True
     )
     model = model.to(device)
     model.eval()

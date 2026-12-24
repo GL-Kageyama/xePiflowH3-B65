@@ -1,0 +1,40 @@
+{
+  "id": "S8-C1__v03_wide",
+  "video_sha256": "e60b04c02f92395fa0f6a796f2c84f2d361fc4011123bbe6297e12e1a2ad6dde",
+  "stage": "variant_all",
+  "review_wall_sec": 12.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental shot on white watercolor paper, with soft bleeding washes and minimal background detail.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:43:46"
+}

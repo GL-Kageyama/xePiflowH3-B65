@@ -1,0 +1,37 @@
+{
+  "id": "S1-C1__v04_alt",
+  "video_sha256": "dc5ca93d1220b5fbbe1e0340fe3fe51be01f1558303d2dbb3a9eb79135aff379",
+  "stage": "variant_all",
+  "review_wall_sec": 12.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot of a shallow puddle reflecting sky and clouds, with a gigantic pale-rainbow whale leaping from the water.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:25:36"
+}

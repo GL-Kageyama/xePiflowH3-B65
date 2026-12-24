@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows only the whale's head breaking the water surface, with no visible tail fluke, pectoral fins, or eye, and its body is not iridescent rainbow but solid blue.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

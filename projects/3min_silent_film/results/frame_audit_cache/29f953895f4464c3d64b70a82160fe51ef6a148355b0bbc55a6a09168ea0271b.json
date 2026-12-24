@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The foreground hand is small and matches the yellow sleeve visible on the girl standing behind the puddle, and only one girl is present in the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

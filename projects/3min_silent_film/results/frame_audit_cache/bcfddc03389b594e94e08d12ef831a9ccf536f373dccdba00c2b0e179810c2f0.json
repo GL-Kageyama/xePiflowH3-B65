@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a girl reaching up toward a whale, while Image 2 shows only a hand reaching up, with no whale or girl visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

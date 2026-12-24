@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The teal dragon is visible flapping wings at the cloud edge, the whale glides into sunlight from a gap, and the girl and boy stand on the hill below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

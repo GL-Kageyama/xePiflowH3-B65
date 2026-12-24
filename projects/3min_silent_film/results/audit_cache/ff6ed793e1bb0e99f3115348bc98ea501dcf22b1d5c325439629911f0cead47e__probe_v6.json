@@ -1,0 +1,38 @@
+{
+  "id": "S2-C2__s03",
+  "video_sha256": "ff6ed793e1bb0e99f3115348bc98ea501dcf22b1d5c325439629911f0cead47e",
+  "stage": "ref_variants",
+  "review_wall_sec": 12.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Close-up on puddle reflection with gentle pan toward girl's eyes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:38:29"
+}

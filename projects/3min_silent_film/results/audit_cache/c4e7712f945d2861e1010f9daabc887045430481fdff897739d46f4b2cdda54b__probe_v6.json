@@ -1,0 +1,45 @@
+{
+  "id": "S9-C1__v02_focus",
+  "video_sha256": "c4e7712f945d2861e1010f9daabc887045430481fdff897739d46f4b2cdda54b",
+  "stage": "variant_all",
+  "review_wall_sec": 22.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale is visible, children and dragon are visible. Whale is large and soft, blending into background. Children and dragon are small, pale, and blurred. No clear facial features.",
+      "frame2: Whale is visible, children and dragon are visible. Whale is large and soft, blending into background. Children and dragon are small, pale, and blurred. No clear facial features.",
+      "frame3: Whale is visible, children and dragon are visible. Whale is large and soft, blending into background. Children and dragon are small, pale, and blurred. No clear facial features."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle wide shot, soft-focus watercolor sketch on white paper, whale rising into sky, children and dragon watching from hilltop.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters are visible and match the reference designs.",
+      "Whale is correctly rendered as a soft, translucent, bleeding wash.",
+      "Composition and motion are plausible for the scripted action."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:46:15"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S2-C1__v01_script",
+  "video_sha256": "ecd1a1f0baf58b68ce94267f80e09d90fe87af6f7011ec04f8d33ddc038942eb",
+  "stage": "variant_all",
+  "review_wall_sec": 12.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot across a shallow puddle with a hovering whale, girl crouching at the edge.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:27:39"
+}

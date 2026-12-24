@@ -1,0 +1,11 @@
+{
+  "qid": "extra_character",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Only the whale is visible, with no other characters present.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.7,
+  "cached": false
+}

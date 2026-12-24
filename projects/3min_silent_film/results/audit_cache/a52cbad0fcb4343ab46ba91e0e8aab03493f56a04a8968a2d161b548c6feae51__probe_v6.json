@@ -1,0 +1,40 @@
+{
+  "id": "S12-C3__v03_wide",
+  "video_sha256": "a52cbad0fcb4343ab46ba91e0e8aab03493f56a04a8968a2d161b548c6feae51",
+  "stage": "variant_all",
+  "review_wall_sec": 14.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental shot on white watercolor paper with soft bleeding washes, showing three figures behind a puddle with a hand holding a rainbow water drop in the foreground.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:58:53"
+}

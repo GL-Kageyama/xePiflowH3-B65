@@ -1,0 +1,39 @@
+{
+  "id": "S12-C1__v02_focus",
+  "video_sha256": "e6b25801e981eb25059cee594805207cfefefe32056108350a60897122b5e636",
+  "stage": "variant_all",
+  "review_wall_sec": 13.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Close-up, soft-focus watercolor sketch on white paper, emphasizing the teardrop-shaped rainbow-tinted water drop held in the girl's palms.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:55:25"
+}

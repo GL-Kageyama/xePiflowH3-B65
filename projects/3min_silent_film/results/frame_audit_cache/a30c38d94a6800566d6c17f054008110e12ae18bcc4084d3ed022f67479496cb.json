@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The raised hand is clearly the girl's small hand with a yellow sleeve, stopped mid-air, while the boy watches.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

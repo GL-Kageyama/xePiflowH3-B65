@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The dragon in image 1 is teal with red spines and lacks the mint-green scales, large pale-cyan wings, and short horns of the reference.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The hands holding the drop are large and adult-sized, not small child hands, and there are no visible yellow sleeves.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

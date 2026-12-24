@@ -1,0 +1,39 @@
+{
+  "id": "S5-C1__v04_alt",
+  "video_sha256": "818d7213eab9bc6957665f8908381e324f0f6c452e7ecb8a37a28561c39c06bd",
+  "stage": "variant_all",
+  "review_wall_sec": 13.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle side view with tall grass foreground, soft watercolor washes, and a giant whale drifting overhead.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:35:55"
+}

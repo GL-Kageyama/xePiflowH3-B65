@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "The whale's tail is visibly rendered with soft, translucent pale-rainbow watercolor washes.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

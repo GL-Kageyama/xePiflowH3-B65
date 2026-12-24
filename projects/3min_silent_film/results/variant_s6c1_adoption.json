@@ -5,8 +5,10 @@
   "seed": 18111,
   "reason": "子どもの視線がクジラに向かう構図が話の筋に忠実。子どもの顔可視は検証レベルの参考条件であり、筋の忠実さを優先。",
   "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_variants/S6-C1_v02_low_angle_00001_.mp4",
-  "adopted_path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/adopted/S6-C1_v02_low_angle_18111_v1.mp4",
+  "adopted_path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/pending/S6-C1_v02_low_angle_18111_v1.mp4",
   "compare_sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/variant_s6c1/compare/S6-C1_compare.jpg",
-  "human_approved": true,
-  "content_priority": "story_fidelity_over_face_visibility"
+  "human_approved": false,
+  "content_priority": "story_fidelity_over_face_visibility",
+  "status": "pending",
+  "note": "2026-12-23: 全28カット5パターンのStage 1検証完了まで採用可否は保留。v02は有力候補。"
 }

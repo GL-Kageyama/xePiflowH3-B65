@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy's hands are holding the water drop, not the girl's.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.7,
+  "cached": false
+}

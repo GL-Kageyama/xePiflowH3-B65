@@ -1,0 +1,39 @@
+{
+  "id": "S5-C2__v02_focus",
+  "video_sha256": "349c42d95da11f7904693d79bb29328c68db24cd6a197ed7e94cf0e3a766b7c6",
+  "stage": "variant_all",
+  "review_wall_sec": 13.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot with soft-focus watercolor washes on white paper, emphasizing the children's upward gaze at the whale.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:36:35"
+}

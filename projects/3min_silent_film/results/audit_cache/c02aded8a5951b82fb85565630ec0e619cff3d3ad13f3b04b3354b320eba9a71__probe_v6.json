@@ -1,0 +1,42 @@
+{
+  "id": "S2-C2__v01_script",
+  "video_sha256": "c02aded8a5951b82fb85565630ec0e619cff3d3ad13f3b04b3354b320eba9a71",
+  "stage": "variant_all",
+  "review_wall_sec": 20.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress with yellow ribbon, looking toward sky. Giant pale-rainbow whale visible in reflection, tail gliding through water. Soft watercolor washes, blurred edges, no ink lines.",
+      "frame2: Same composition, whale slightly more visible in reflection. Girl's posture unchanged. Watercolor bleeding and soft focus maintained.",
+      "frame3: Whale's tail is more prominent in reflection. Girl's gaze remains fixed toward the sky. Watercolor style consistent with previous frames."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle close-up on water surface reflection, panning slightly toward the girl's gaze, with soft watercolor washes and minimal background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible with correct roles and actions.",
+      "Consistent composition and motion across frames."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:28:58"
+}

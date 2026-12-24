@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is depicted as a large, blue, and white creature with a single visible eye, but lacks the pale-rainbow iridescent body and distinct pectoral fins shown in the reference image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

@@ -1,0 +1,60 @@
+{
+  "project": "3min_silent_film",
+  "stage": "ref_variants_v10_base",
+  "loop": "loop9_s12c1_extra_seeds_v10",
+  "cut_count": 1,
+  "cuts": [
+    {
+      "id": "S12-C1",
+      "base_cut": "S12-C1",
+      "scene": 12,
+      "frames": 22,
+      "seed": 7126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants_v2/S12-C1.txt",
+      "spec_file": "prompts/ref_variants_v2/S12-C1.spec.json",
+      "cond_name": "refvar2_S12-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar2_S12-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        }
+      ]
+    }
+  ],
+  "note": "reuses existing cond refvar2_S12-C1 (no new encode)"
+}

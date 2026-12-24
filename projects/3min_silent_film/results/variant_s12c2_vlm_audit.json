@@ -1,0 +1,231 @@
+{
+  "stage": "variant_s12c2",
+  "date": "2026-12-23 07:36:38",
+  "rubric": "probe_v6",
+  "cuts": [
+    {
+      "id": "S12-C2__v01_balanced_medium",
+      "video_sha256": "657ee5015c72e1e41a95534eed38998672cac0328814465b49395a7304ad0b27",
+      "stage": "variant_s12c2",
+      "review_wall_sec": 25.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: girl, boy, dragon visible; girl holds rainbow water drop; boy looks up; dragon lifts wings; soft watercolor bleed; no hard lines; background is pale washes.",
+          "frame2: same as frame1; slight shift in gaze; no new motion; watercolor style consistent.",
+          "frame3: same as frame1; girl looks up; boy looks at her; dragon wings slightly raised; motion is minimal; style consistent.",
+          "frame4: empty frame; no characters or motion; no content to evaluate."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot on soft pale watercolor paper with minimal background; characters and dragon are softly painted with wet, bleeding edges.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet bleeding and soft edges.",
+          "All expected characters visible and consistent.",
+          "Composition matches the shot description with minimal background.",
+          "Motion is subtle and natural, matching the breeze and breathing."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 07:35:07"
+    },
+    {
+      "id": "S12-C2__v02_low_angle_sky",
+      "video_sha256": "dc2c55b7103d2644c6d3fb4e24f7b9c1948e5c5c3d6fc7be51090f2fededcf43",
+      "stage": "variant_s12c2",
+      "review_wall_sec": 22.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: girl, boy, dragon visible; girl holds water drop, boy looks up, dragon lifts wings; soft watercolor bleed, low angle, pale background.",
+          "frame2: same characters, slightly more defined; dragon wings more visible; watercolor style consistent.",
+          "frame3: girl and boy visible, dragon partially visible; watercolor bleed continues; low angle, soft focus.",
+          "frame4: empty frame, no characters or elements visible."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 3,
+        "interpretation_summary": "Low-angle, wide shot with soft watercolor bleed on white paper, minimal background, characters and dragon visible with gentle motion.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [
+          "Frame 4 is empty, which breaks the continuity of the shot and implies a missing or incomplete frame."
+        ],
+        "strengths": [
+          "Consistent watercolor style and character design across frames.",
+          "Proper low-angle composition and soft focus as described.",
+          "Characters and dragon are correctly placed and visible in frames 1-3."
+        ],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 07:35:30"
+    },
+    {
+      "id": "S12-C2__v03_intimate_close",
+      "video_sha256": "9be9fc83075e1ec25eaaa703b54a0d5f63754747cec5c290d5db1727f2ea2c0d",
+      "stage": "variant_s12c2",
+      "review_wall_sec": 22.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: 0.03s - girl, boy, dragon visible; girl holds rainbow drop, boy looks up, dragon behind them; soft watercolor bleed, pale background, no ink lines.",
+          "frame2: 0.31s - same composition; slight shift in dragon's wing position; consistent watercolor style, soft edges, no hard lines.",
+          "frame3: 0.61s - same composition; girl smiles, boy looks up; watercolor bleeding continues; no new elements introduced."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Intimate medium-close, white-paper minimal, soft watercolor sketch with dissolved edges and pale background washes.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+          "All expected characters visible and consistent across frames.",
+          "Fidelity to shot description: girl holds rainbow drop, boy looks up, dragon behind them."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 07:35:52"
+    },
+    {
+      "id": "S12-C2__v04_wide_airy",
+      "video_sha256": "678a14cc8e205444d9082590a2ec9ac32ea176a1f9549a48adcb7f7b70f907ac",
+      "stage": "variant_s12c2",
+      "review_wall_sec": 24.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: girl, boy, dragon visible; girl holds rainbow water drop; boy looks up; dragon lifts wings; soft watercolor bleed; no hard lines; background is pale washes.",
+          "frame2: same composition as frame1; slight shift in dragon's wing position; no new motion or change in character presence.",
+          "frame3: girl looks up at sky with smile; boy looks at her; dragon remains behind; all characters visible with soft edges; background remains minimal.",
+          "frame4: empty frame; no characters or motion; likely placeholder or error."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, airy composition with large white-paper space and soft watercolor washes; characters are softly painted with dissolved edges and pale pastel colors.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+          "All expected characters visible and consistent across frames.",
+          "Fidelity to shot description: girl holds water drop, boy looks up, dragon lifts wings.",
+          "Minimalist background matches the 'airy' aesthetic."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 07:36:16"
+    },
+    {
+      "id": "S12-C2__v05_over_shoulder",
+      "video_sha256": "dc2000bb0822b7049ed8f23b62f86a37986049608f9260d713d6faa187c26437",
+      "stage": "variant_s12c2",
+      "review_wall_sec": 22.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Over-the-shoulder view, foreground character's back to camera, girl and boy with dragon visible in mid-ground, girl holding rainbow object, boy looking up, dragon with wings up.",
+          "frame2: Same composition as frame1, slightly more focused on the characters, no significant change in action or framing.",
+          "frame3: Same composition as frame1 and frame2, characters appear slightly more centered, girl smiling, boy looking at her, dragon still behind them with wings up."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Over-the-shoulder shot, medium view, characters and dragon visible with soft watercolor bleeding and minimal background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [
+          "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+          "All expected characters visible and consistent with reference designs.",
+          "Framing and composition match the over-the-shoulder shot description.",
+          "Natural motion implied through character positioning and slight variations."
+        ],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 07:36:38"
+    }
+  ]
+}

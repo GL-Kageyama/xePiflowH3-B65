@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The pointing hand is clearly the boy's small child hand, matching his size and proportions.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy is wearing a blue T-shirt but the shorts are brownish-gray, not beige, and his hair is orange, not black.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.6,
+  "cached": false
+}

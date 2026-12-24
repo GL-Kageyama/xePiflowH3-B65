@@ -1,0 +1,44 @@
+{
+  "id": "S12-C2__v02_focus",
+  "video_sha256": "3f16d78966b85275c7b81a741853ff4142467308734654fd67fd361828b0c3d9",
+  "stage": "variant_all",
+  "review_wall_sec": 20.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl stand on grass with dragon; girl holds rainbow drop, both look at it; soft watercolor washes, blurred edges, no ink lines.",
+      "frame2: same scene, slightly closer; girl smiles, boy looks up; dragon lifts wings; background remains minimal, pale washes.",
+      "frame3: girl turns head to look up at sky with smile; boy looks up beside her; dragon behind them; soft focus, wet watercolor style.",
+      "frame4: empty frame, no content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium close-up, soft-focus watercolor sketch on white paper, characters dissolving into background with gentle motion.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible with correct roles and actions.",
+      "Natural motion and composition align with shot description."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:57:01"
+}

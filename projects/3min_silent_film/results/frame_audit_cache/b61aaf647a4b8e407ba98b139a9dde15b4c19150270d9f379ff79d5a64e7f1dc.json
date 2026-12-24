@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A large whale with a pale-rainbow iridescent body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference in image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.8,
+  "cached": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "S6-C3__v01_script",
+  "video_sha256": "f9cf9a510946a8b57320355d6a454f89d0715d60c8a6dd553b5f8e549f196bfb",
+  "stage": "variant_all",
+  "review_wall_sec": 13.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot, soft-focus watercolor sketch on white paper with minimal background washes, characters and whale blending into the paper texture.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:39:47"
+}

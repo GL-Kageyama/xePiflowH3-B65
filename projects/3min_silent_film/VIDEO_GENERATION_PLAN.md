@@ -38,14 +38,19 @@
 | Stage | 内容 | 生成 | 主な成果物 | 次へ進む条件（ゲート） |
 |---|---|---|---|---|
 | **Stage 0** | 計画・共通プロンプト・参照シート・検証ツール・カット別ワークフロー基盤の構築 | なし | 共通プロンプト部品、検証スクリプト、カット別参照シート、R2Vワークフローひな形、`cut_status.json` | 静的検証OK、参照不足0、検証プロンプト確定、22fプローブ実行可否の確認 |
-| **Stage 1** | **全28カットのアセット準拠プローブ**（0.5〜1秒、各カット別解釈5パターン→最良を選択） | 22f（0.917秒）を第一候補 × 5パターン | `film_probe_cand/` の候補、候補比較シート、選択レポート、`film_probe/` の採用28本、VLMプローブ監査、プローブ用ワークフロー | 28/28がアセット準拠ゲート通過＋**人間の了承**。システム的な不整合がある場合はStage 0へ戻る |
+| **Stage 1** | **全28カットのカット参照準拠プローブ**（0.5〜1秒、各カット数パターン→最良を選択、採用可否保留） | 22f（0.917秒）を第一候補 × 3シード | `film_probe_cand/` の候補、候補比較シート、選択レポート、`film_probe/` の採用28本、VLMプローブ監査、プローブ用ワークフロー | 28/28がアセット準拠ゲート通過＋**人間の了承**。システム的な不整合がある場合はStage 0へ戻る |
 | **Stage 2** | 本生成パイロット（代表6カット、各カット数候補→最良を選択） | 124f/209f | パイロット動画、6フレームシート＋参照シート、VLM厳格監査、本生成用プロンプト/参照ルール確定 | 6/6が本生成ゲート通過＋**人間の了承**、VLM閾値・生成時間・プロンプト共通部品を確定 |
 | **Stage 3** | Wave 1（Scene 1–4の残り5カット） | 124f/209f | Wave 1動画・監査・採用版 | 5/5合格、パイロットとの境界・キャラ連続性OK |
 | **Stage 4** | Wave 2（Scene 5–8の8カット） | 124f/209f | Wave 2動画・監査・採用版 | 8/8合格、ドラゴン/クジラの連続性OK |
 | **Stage 5** | Wave 3（Scene 9–12の残り9カット） | 124f/209f | Wave 3動画・監査・採用版 | 9/9合格、S12-C1/C3との連続性OK |
 | **Stage 6** | 最終編集・最終検証 | 連結のみ | 音声付き・無声の最終動画、ffprobeレポート、LFSメディア | 全28カット合格、4322f / 約180秒、最終スポットチェックOK |
 
-> 進捗メモ（2026-12-23）: **Stage 1に戻って再実施中**。`anime_p1_c0*_st_water` と同じ **pi-H3 1.5 DWD 2-step プロンプトのみ（参照画像は検品シートのみ）** に切替し、`anime_p2_e2_c02_boy__st_water` も参考に、背景を淡い白紙の水彩・人物輪郭の溶解・低彩度化を追加。**S6-C1の第2ラウンド5解釈では v02_low_angle（seed 18111）を採用**（子どもの視線がクジラに向かう筋の忠実さを優先。顔可視は検証上の参考条件）。採用動画 `stages/variant_s6c1/adopted/`、記録 `results/variant_s6c1_adoption.json`、レビュー `qa/S6C1_VARIANTS_REVIEW.md`。Stage 1の既存28カット候補（2本ずつ）は検証済みだが、**今後は別カットもこの水彩スタイルで5解釈ずつ生成**して最良を選ぶ。Stage 2パイロットは参考成果として保留し、Stage 1承認後に再開する。H3 ComfyUIは原則起動したまま（再起動はTE↔DiT切替・GPUエラー時のみ）。次ステージには進まない。
+> 進捗メモ（2026-12-23）: **Stage 1に戻って再実施中（採用可否は保留）**。カット参照画像の構図が活かされていない問題を確認し、**R2V（Ref2VA+Turbo4step）で `assets/cuts` の ref_01/ref_02 を主構図参照**とする方式へ再切替。水彩の風合いはプロンプト（白紙余白・淡いにじみ・輪郭溶解・低彩度）で維持。全28カット×3シード（84本）を生成し、Tier0 84/84 OK、VLM監査84/84 pass、選好28/28 pass。**修正ループ: S2-C2/S5-C1/S6-C3/S11-C2のwhale欠落をプロンプト修正→cond再エンコード→12候補再生成→再監査し、12本すべてpass**（比較シート `stages/ref_variants/compare/`、提案 `stages/ref_variants/proposed/`、レビュー `qa/REF_VARIANTS_REVIEW.md`）。S6-C1は `S6-C1__v02_low_angle` が有力候補だが保留。**人間の了承後に確定・Stage 2へ**。H3 ComfyUIは原則起動したまま（再起動はTE↔DiT切替・GPUエラー時のみ）。
+> 進捗メモ（2026-12-24）: **Stage 1の範囲内で「検品→修正→再生成→再検品」を2ループ実施（採用可否は保留継続）**。Loop1=v2（6カットにキャラ正本参照追加）で同一シード8Bフラグ33→12（ref除く29→6）、Loop2=v3（4カット再調整）で20→17（ref除く12→9）。良好候補 S12-C1__v2s01 / S1-C2__v2s01 / S6-C1__v3s01・v3s02、残課題 S12-C3の手・S6-C2の髪型・S1-C1のクジラ色。詳細 `qa/REF_VARIANTS_LOOP1_REVIEW.md`、集計 `results/ref_variants_stage1_loop_report.json`。
+> 進捗メモ（2026-12-24 Loop3=v4）: 残課題3カットにクロップ参照追加・STYLE矛盾修正・whale主参照化を実施。同一シード8Bフラグは15→16（改善0）で**頭打ち**。ArtiMuseはS6-C2 45.2→48.1、S1-C1 39.2→40.5に改善。S12-C3の手は未解消、S1-C1はv1維持提案。**自動ループは停止し、人間確認へ**。
+> 進捗メモ（2026-12-24 Loop4=v5、S12-C3）: over-the-shoulder構図＋同一人物の腕接続＋小さな子どもの手を明示。同一シード8Bフラグ5→3、**v5s01はhand_ownership/role_binding/duplicate/script/identity/outfitすべてpass（残りref_compositionのみ）**、ArtiMuse 48.24→52.21。文脈問題解消を確認。
+> 進捗メモ（2026-12-24 Loop5=v6 不採用 / Loop6=v7）: v6はv5s01完成フレームを `arm_ref` に追加したが、**複合フレーム参照のため3シードすべてが同じ構図をコピー**し自由構図が失われた → **無効撤回**（生成済みフレーム/複合画像を参照に使わない原則を再確認）。v7は**独立素材のみ**（prop1 + c01/c02/c10 + girl_small_hands）＋自由構図＋腕の連続性をプロンプトで幾何学的に明示。3/3生成、全候補で `hand_ownership 3/3`・`arm_connection 3/3`・`role_binding 3/3`・`duplicate clean`・`script 3/3`・`outfit 3/3`、残りは `ref_composition`（参考）と部分クロップの `character_identity:girl`（2/3フレーム）。ArtiMuse **v7s01 49.30 / v7s02 50.76 / v7s03 54.49**（v5s01 52.21）。比較シート `S12-C3_v1_v2_v3_v4_v5_v6_v7.jpg` / `S12-C3_v7_candidates.jpg`、無効v6 `S12-C3_v6_candidates_INVALID.jpg`。**採用可否は保留（v7候補群＋v5s01を人間ゲートへ）**。
+> 進捗メモ（2026-12-24 Loop7=v8 / Loop8=v9 / Loop9=v10 全カット3パターン）: **v8**=全28カット×3シード=84本を独立素材のみ＋自由構図で生成・検品（8B v3＋mech＋ArtiMuse、clean_nonref 22/84）。**v9**=クリーン0の16カットを修正（否定色語廃止、脚本/関係/構図の具体化、S12-C1に独立手＋しずく参照）→48本（clean 3/48: S6-C3 v9s02、S7-C2 v9s03、S12-C2 v9s01）。**v10**=S12-C1をv2独立手参照レシピでv3再検証＋追加3シード（v2s01 clean、v10s01は少女identityのみ・ArtiMuse 59.0）。**全カット上位3パターン84本を選定**（`results/ref_variants_stage1_final3_manifest.json`）。レビュー `qa/STAGE1_ALL_CUTS_LOOP_REVIEW.md`、集計 `results/ref_variants_stage1_loop_report.json`（loop7〜9）。残課題: S1-C1クジラ色/跳躍、S2-C1/C2反射解釈、S3-C1停止見上げ、S4-C2/S9-C3/S10-C3遠景identity、S8-C2手、S11-C2遠景クジラ＋粒。**Stage 1 確定（2026-12-24 人間承認済み）**: 24カットは3パターンすべて、残り4カット（S1-C1/S2-C1/S2-C2/S3-C1）は推奨1のみ承認（承認パターン76本、`results/ref_variants_stage1_approved_manifest.json`）。**Stage 2は未着手**。
 
 ## 4. Stage 0: 生成前の基盤固定
 
@@ -122,9 +127,10 @@ Stage 1は「演技・動き・脚本全体の検証」ではなく、**スタ�
 
 ### 5.2 プローブ用プロンプトと参照
 
-- **2026-12-23切替: Stage 1プローブは pi-H3 1.5 DWD 2-step のプロンプトのみ（参照画像なし）で生成する。** これはご提示の `anime_p1_c01_girl__st_water` / `c02_boy__st_water` と同じ方式で、参照画像に寄りすぎるセル画感を避け、白紙余白・にじみの水彩に寄せるため。カット専用参照は**検品用シート（VLM/目視比較）にのみ使用**し、条件付けには使わない。
-- Stage 1のプロンプトは、うしろの共通スタイル（`prompts/probe_pih3/<Cut>.txt`）＋キャラクター定義＋カット代表ビート＋no-extra制約で構成する。
-- 旧R2V方式（cut main/extraを緩めのヒント）の候補は `verify_film/superseded/probe_r2v_candidates/` に退避済み。
+- **2026-12-23再切替: Stage 1は R2V（Ref2VA + Turbo4step）で `assets/cuts/<Cut>/ref_01.png`（＋`ref_02.png`）を主構図・モチーフ参照として使用する。** pi-H3 プロンプトのみは水彩の風合いは良かったが、カット参照画像の構図が活かされない問題があったため、R2V参照ベースに戻した。水彩の風合いはプロンプト（白紙余白・淡いにじみ・輪郭溶解・低彩度）で維持する。S1-C1テストで参照の斜め跳躍・町並み・虹・水たまりの構図が再現されることを確認済み。
+- カット参照は `prompts/ref_variants/<Cut>.spec.json` に固定し、condは `$XEPI_ROOT/cond_r2v/refvar_<Cut>.pt`（28本）。
+- Stage 1のプロンプトは脚本のアクション＋カメラ（`scripts/cut_scene_specs.py`）＋水彩スタイルで構成する。
+- pi-H3プロンプトのみの候補は `verify_film/stages/variant_all/` に参考として保持（採用候補はR2V版）。旧R2V緩め参照候補は `verify_film/superseded/probe_r2v_candidates/` に退避済み。
 - プローブ用プロンプトは、共通部品（スタイル・キャラ・サウンド・副次運動）＋そのカットの代表的なアセット配置（誰が・どこに・何を持って見えるか）で構成する。
   - 例: S1-C1なら「水たまり・空・虹色のクジラ」が0.9秒内に読めること
   - S6-C1なら「少女・少年・ドラゴン・クジラ＋岩場」が読めること
@@ -177,10 +183,11 @@ Stage 1は「演技・動き・脚本全体の検証」ではなく、**スタ�
 
 ### 5.4 複数候補の生成と採用（2026-12-23追加）
 
-- 各カットにつき **別解釈5パターン**を22fで生成する（S6-C1で確立した採用スタイル: 背景は淡い白紙の水彩、人物輪郭を溶かす、低彩度、クジラは淡いにじむ水彩、参照画像は検品シートのみ）。
-  - 候補1〜5: 構図・視点・余白の解釈を変え、筋（カットテーマ・アクション・視線）は保つ。
-  - pi-H3 1.5 DWD 2-step プロンプトのみ。プロンプト: `prompts/variants_pih3/<Cut>_v0*.txt`、マニフェスト: `results/variant_<cut>_manifest.json`
-  - 2026-12-23追記: S6-C1第2ラウンドでは v02_low_angle を採用（子どもの視線がクジラに向かう筋の忠実さを優先）。子どもの顔が大きく見えることは検証レベルの希望であり、筋の忠実さより優先しない。
+- **2026-12-23: Stage 1はカット参照ベースで各カット3シード（数パターン、合計84本）を生成。** 22f / 864×480 / 24fps。カット参照 `ref_01`（＋`ref_02`）を主構図・モチーフ参照、プロンプトは脚本のアクション＋カメラ＋水彩スタイル。
+  - プロンプト: `prompts/ref_variants/<Cut>.txt`、spec: `prompts/ref_variants/<Cut>.spec.json`
+  - マニフェスト: `results/ref_variants_manifest.json`（84候補）、cond: `results/ref_variants_base_manifest.json`（28本）
+  - 候補はシード違い（s01/s02/s03）。参照の構図を保ちつつ、動き・表情・細部の揺らぎを比較する。
+  - **各カットの採用可否は保留**。全カットの検品・修正・再生成ループ後に判断する。
   - コンテンツ検証は `content_validity`（話の筋・テーマ・期待キャラの役割・行動/視線・小物/設定）を最優先し、顔可視は参考条件とする。
 - 候補ごとに 3フレームシート、Tier 0メトリクス、VLM監査を実行する。
 - 自動ランキング（pass > borderline > fail、スコア合計、issue数、シード優先）で候補を並べ、
@@ -229,6 +236,31 @@ Stage 1は「演技・動き・脚本全体の検証」ではなく、**スタ�
 - `results/cut_status.json` の `probe` セクション
 - `qa/` 配下のプローブ用コンタクトシート（**Gitコミット対象外**）
 - プローブ用のプロンプト・spec・cond・GUI/APIワークフロー
+
+### 5.8 Stage 1 修正・再生成ループ実績（2026-12-24、採用可否は保留）
+
+- **Loop 1（v2）**: 6カット（S12-C1/S12-C3/S6-C2/S6-C1/S1-C1/S1-C2）にキャラ正本参照（c01/c02/c10/whale）を追加し、衣装・手・クジラ色・脚本ビートを明示。cond `refvar2_*` → 2シード再生成（12本）→ 8B品物検品＋機械検証＋ArtiMuseで再検品。
+  - 同一シード6カットの8Bフラグ: **33 → 12**（ref_compositionを除くと **29 → 6**）。改善5/6、退行1（S1-C1）。
+  - 主な改善: S12-C1（7→1、手・少女・衣装・脚本pass）、S12-C3（8→2、衣装/identity/script pass、手は残）、S6-C2（8→2、衣装/script/クジラpass、少女の髪型残）、S6-C1（5→2）、S1-C2（4→1、whale pass）。
+- **Loop 2（v3）**: 残課題4カット（S12-C3/S6-C2/S1-C1/S6-C1）に限定しプロンプト・参照を再調整（S12-C3はカット参照を外し小さな手＋黄色袖、S6-C2は短いボブ明記、S1-C1は白い入道雲＋淡い虹色水彩、S6-C1は大きな淡い青緑の翼）。cond `refvar3_*` → 2シード再生成（8本）→ 再検品。
+  - v2→v3 同一シード8組: **20 → 17**（ref_composition除く **12 → 9**）。改善4・同等3・退行1。
+  - S6-C1は outfit:dragon 解消（ref_compositionのみ）。S12-C3の手（大人サイズ/黄色袖不明瞭）、S6-C2の少女の髪型（肩丈・ウェーブ）、S1-C1のクジラ色・雲は未解消。v3でS6-C2のArtiMuseは41.17→45.22に改善、S1-C1は43.54→39.19に低下（**S1-C1はv1候補維持を提案**）。
+- **Loop 3（v4）**: 残課題3カット（S12-C3/S6-C2/S1-C1）に、STYLE固定文「Picture 1 = PRIMARY composition」の除去、正本c01からの頭部/手クロップ参照追加、S1-C1はwhale_mainを主参照化。cond `refvar4_*` → 2シード再生成（6本）→ 再検品。
+  - v3→v4 同一シード6組: **15 → 16**（ref_composition除く9→10、改善0・同等5・退行1）。8Bフラグは頭打ち。
+  - 一方 **ArtiMuseは改善**: S6-C2 **45.22→48.07**、S1-C1 **39.19→40.46**（S12-C3 48.82→48.24）。目視でも白い入道雲・淡いパステル虹色のクジラ・短いボブ＋黄色リボンが改善。
+  - S12-C3の手は全ループでno、S6-C2の少女髪型は8B判定のみ残る（人間目視で判断可）、S1-C1は8B判定が残るためv1維持を提案。→ **自動ループはここで停止**（3ループ目で改善なし）。人間確認または別方式（I2V/FL2VA/インペイント）へ。
+- **Loop 4（v5、S12-C3のみ）**: 構図を **over-the-shoulder** に変更し、「少女自身の右腕が黄色い袖の肩から連続して手前に伸び、小さな子どもの手のひらにしずく」「画面内の少女は1人だけ（奥に別の少女を描かない）」「少年とドラゴンは水辺の向こう」を明示。参照は prop1＋c01/c02/c10＋`girl_small_hands`。cond `refvar5_S12-C3` → 2シード再生成（2本）→ 8B（role_binding/duplicate_character込み）＋機械検証＋ArtiMuse。
+  - v4→v5 同一シード2組: **5 → 3**（ref_composition除く **3 → 1**、改善2・同等0・退行0）。**v5s01**: script 3/3、identity 3/3、outfit 3/3、hand_ownership 3/3、role_binding 3/3、duplicate_character 0/3 clean、extra clean、残りはref_compositionのみ。v5s02はhand_ownershipのみno。
+  - ArtiMuse: **48.24 → 52.21**（過去最高）。目視でも少女の背中〜黄色袖の腕〜小さな手が連続し、奥に別の少女は写らない。
+  - 検品メソッドの検証: 8Bの `role_binding=yes` / `hand_ownership=yes` / `duplicate_character=no` が一貫し矛盾なし。**構図変更＋関係記述で文脈問題が解消**。
+- **Loop 5（v6、S12-C3のみ）・不採用撤回**: `arm_connection` 質問を追加したが8Bはv5s02の不連続手でも誤yes。そこでv5s01の完成フレームを `arm_ref` に追加したところ、**3シードすべてがv5s01の同じ構図をコピー**（8Bは hand/arm/role/duplicate pass、`script_fidelity 2/3`、ArtiMuse 49.55/52.14/47.75）。**複合フレーム参照は独立素材原則に反するため無効**（`film_ref_variants_v6/` と loop5ワークフローは無効記録、再利用禁止）。
+- **Loop 6（v7、S12-C3のみ）**: 参照は**独立素材のみ**（prop1 + c01/c02/c10 + girl_small_hands）。各参照を「standalone design sheet・構図は自由」とし、腕の連続性（肩→見える肘→前腕→手首→小さな手、枠外からの単独進入禁止、少女1人）をプロンプトで明示。cond `refvar7_S12-C3` → 3シード（7128/8128/9128）→ 3本生成（259.7/38.1/36.0秒）→ 再検品。
+  - **v7全3候補**: script 3/3、hand_ownership 3/3、arm_connection 3/3、role_binding 3/3、duplicate clean、outfit 3/3、extra clean。残フラグは ref_composition（参考）と character_identity:girl（フレーム単位1/3 yes、部分クロップの2フレームのみno）。
+  - ArtiMuse: **v7s01 49.30 / v7s02 50.76 / v7s03 54.49**（v5s01 52.21）。v5/v6とは異なる構図（少女は左端、池の中央）で独立素材から自由に構成。v7シード間の差は小さい（OTSプロンプト由来）。
+  - 比較シート: `S12-C3_v1_v2_v3_v4_v5_v6_v7.jpg`、`S12-C3_v7_candidates.jpg`、`S12-C3_v6_candidates_INVALID.jpg`。
+- **候補（提案・採用は保留）**: 良好 `S12-C3__v5s01`（全pass・残りref_compositionのみ・ArtiMuse 52.21）および **`S12-C3__v7s01〜v7s03`**（独立素材・自由構図、hand/arm/role/duplicate/script/outfit pass、ArtiMuse 49.30/50.76/54.49）。`S12-C1__v2s01` / `S1-C2__v2s01` / `S6-C1__v3s01`・`v3s02`（残フラグはref_compositionのみ）。要人間確認 `S12-C3__v5s02`（hand_ownershipのみno）、`S6-C2__v4s02`（ArtiMuse 48.07、8Bは少女髪型のみ）。`S1-C1`はv1維持を提案。その他22カットはv1のまま保持。**S12-C3はv7候補群を第一候補、v5s01をバックアップとして人間ゲートへ**。
+- **ref_composition**: v2/v3は脚本＋キャラ正本を優先して参照を再構成するため、カット参照との構図一致は参考指標（全候補no）。これ単独では再生成しない。
+- 記録: レビュー `qa/REF_VARIANTS_LOOP1_REVIEW.md`、集計 `results/ref_variants_stage1_loop_report.json`、比較シート `$XEPI_ROOT/verify_film/stages/ref_variants_loop/compare/<Cut>_v1_v2_v3.jpg`（6枚）・`S12-C3_v1_v2_v3_v4_v5_v6_v7.jpg`、スクリプト `scripts/build_ref_variants_v2.py`〜`v7.py`、`scripts/make_ref_variants_compare.py`。**参照は独立素材のみ（生成済みフレーム/複合画像を参照に使わない）**。**Stage 1の採用確定・Stage 2移行は人間の了承後**。
 
 ## 6. Stage 2〜5: 本生成（124f/209f）のパイロットとウェーブ
 
@@ -499,4 +531,85 @@ $XEPI_ROOT/verify_film/stages/
 - 既存の `projects/3min_silent_film/final/`（旧v2）は比較用のレガシーとして残し、新計画の最終動画は `06_final/` に出力後、必要に応じてGit LFSへ別コミットで格納する。
 
 
+
+## 13. 検品能力の改善とVLMモデル検証（2026-12-23改訂）
+
+### 13.1 参照セットを役割分担する
+- **カット参照（`cuts/<Cut>/ref_01`、`ref_02`）**: 構図・ポーズ・モチーフ・画風の参照。
+- **キャラクター正本（`characters/c01_girl_watercolor.png`, `c02_boy_watercolor.png`, `c10_dragon_watercolor.png`, `whale_main.png`）**: 造形・衣装・色の同定参照。ドラゴン回・少女/少年回は必ず該当キャラの正本をR2V参照に追加する。
+- **小物/背景**: 必要なカットのみ（`prop1_rainbow_drop.png`, BG1〜BG3）。他カットの場面・人物が混ざらないよう、カットに必要なものだけを使う。
+- **脚本優先**: カット参照と脚本（`SHOT_LIST.md`）が矛盾する場合は**脚本を優先**する。参照はポーズ・デザイン・雰囲気の参考に留める。
+  - 例: S6-C2は脚本では「ドラゴン＋クジラ＋下に少女・少年」だが、cut ref_01/ref_02はドラゴン単体。ドラゴンはref_01＋`c10_dragon_watercolor.png`、クジラは`whale_main.png`、少女・少年は`c01`/`c02`を追加し、脚本の配置をプロンプトで指定する。
+  - 例: S12-C3はcut refが「両手＋球体」で少女の手と分からない。`c01_girl_watercolor.png`を追加し、「少女の小さな手、黄色い袖、大人の手ではない、背後に少女・少年・ドラゴン」を明示する。
+- 参照を追加したらR2V condを再エンコードし、候補ごとに参照の寄与を確認する。
+
+### 13.2 検品を多層化する（VLM 4B単体に依存しない）
+- **原寸フレーム単位のVLMチェック**: 縮小3フレームシートの一括判定をやめ、原寸フレームを1枚ずつ渡して**1質問1項目**でyes/no確認する。
+- **検品項目を分離**:
+  - `script_fidelity`（脚本のアクション・カメラ・配置）
+  - `ref_composition_match`（cut refとの構図一致）
+  - `character_identity_match`（c01/c02/c10/whale正本との一致）
+  - `outfit_color_match`（少女=黄色ワンピース/黄色リボン、少年=青Tシャツ/ベージュ短パン）
+  - `hand_ownership`（手が誰のものか、子どもの手か、余分な手・人物がないか）
+  - `extra_character_check`（許可4キャラ以外・重複・別デザイン）
+- **機械検証の併用**:
+  - キャラクター正本との画像類似度（CLIP/DINO等の埋め込み）
+  - 人物領域の衣装色（HSV/RGBヒストグラム）で黄色/青色を判定
+  - 参照構図との類似度（構図ガイド・エッジ/色分布）
+  - 顔・人物・手の検出器による人数カウント
+  - カットごとの脚本チェックリストJSONによるルール判定
+- **VLMの役割**: 4Bはスクリーニング（候補絞り込み）のみ。最終検品はより強いVLM（7B/8Bクラス以上）＋複数モデル合議＋人間の目視で行う。4Bのpassを最終承認に使わない。
+- **人間ゲート**: 6フレーム＋参照シートを並べたコンタクトシートで、手・服・ドラゴン・余分人物・脚本整合を人間が最終確認する。
+- **実装済み（2026-12-23）**: `scripts/build_script_checklists.py`（カット別チェックリストJSON）／`vlm_frame_checks.py`（原寸1問1答VLM、4B/8B切替・キャッシュ）／`mech_checks.py`（CLIP+DINOv2・構図・人物領域衣装色・検出器）／`multi_layer_report.py`（4層統合）／`make_human_review_sheets.py`（6フレーム＋参照＋フラグの人間ゲートシート）。`ref_variants` 86候補で実測: mech 86/86・フラグ15候補、フレームVLM 4Bは選好28本822問を2227秒（S12-C3の赤ワンピース・大人の手等を検出）。詳細 `docs/verification/MULTILAYER_INSPECTION_ja.md`、統合 `qa/MULTILAYER_REVIEW.md`、人間ゲートシート `$XEPI_ROOT/verify_film/stages/ref_variants/human_review/`（28枚）。
+
+### 13.3 VLM 7B/8B・32B の実機検証
+- この機体: Intel Arc Pro B65（XPU VRAM 34.2GB）、システムRAM 30GB、SSD空き150GB、HDD空き1.5TB。
+- 現在のローカルVLMは `Qwen3-VL-4B-Instruct` のみ。`Qwen3-VL-8B-Instruct`（7Bクラス、bf16 約17.5GB）、`Qwen3-VL-32B-Instruct`（32B、bf16 約66.7GB）を検証対象とする。Qwen2.5-VL-7B/32Bも同サイズクラス。
+- 検証結果は `docs/VLM_MODEL_VERIFICATION.md` に記録する（ロード可否・VRAM/RAM使用量・1枚あたり推論時間・実用可否）。
+- **実測（2026-12-23）**: `Qwen3-VL-8B-Instruct`（17.5GB）は並列DLで取得完了、XPUロード可（H3停止、bf16、RAM RSS約4GB）。フレーム1問1答は1.8〜3.6秒/問（`S12-C3__s02` 30問=125.1秒）。4Bは1問約2.7秒。32B bf16（66.7GB）はVRAM/RAM非搭載のため量子化版の検証待ち。詳細 `docs/VLM_MODEL_VERIFICATION.md`。
+
+### 13.4 ArtiMuse-8B による審美・絵画品質の検証（2026-12-23追加）
+- **対象**: `Thunderbolt215215/ArtiMuse`（CVPR 2026、Apache-2.0、OpenGVLab/InternVL3-8Bベース、7.94B params / bf16 15.9GB・4シャード）。
+- **目的**: 多層検品の第5層として**美学スコア（0–100）**と**8属性講評**（Composition & Design / Visual Elements & Structure / Technical Execution / Originality & Creativity / Theme & Communication / Emotion & Viewer Response / Overall Gestalt / Comprehensive Evaluation）を追加し、人間ゲートの参考指標にする。キャラ同一性・衣装・手・脚本忠実度は引き続きQwen3-VL側（4B/8B）と機械検証が担当し、ArtiMuseはその代替にしない。
+- **方式**: 重みは `/home/kage/models/ArtiMuse-8B` に並列DL（`scripts/download_vlm.py`）。HFリポジトリのカスタムコード（`chat`/`batch_chat`）を `trust_remote_code=True` で使用し、美学スコアはGitHub master `modeling_artimuse.py` と同じ**101美学トークン（`aa`〜`ey`）のlogits softmax期待値（0–100）**を自前ラッパで算出する。flash-attn未導入のため eager attention。実行時は H3 ComfyUI を停止（VRAM 34.2GB / RAM 30GB）。
+- **検証項目**: ロード可否・時間、RAM RSS/VRAM、1フレームのスコア推論時間、8属性講評の生成時間（`max_new_tokens` を絞る）、選好28本の代表フレームでのスコア分布・相対比較の妥当性。不成立時は専用venv（Python 3.12 + `transformers==4.37.2` + torch 2.15.0+xpu）でGitHub版 `modeling_artimuse.py` の `score()`/`chat()` を試す。
+- **記録**: `docs/VLM_MODEL_VERIFICATION.md`（ArtiMuse節）、`results/ref_variants_artimuse.json`、スクリプト `scripts/artimuse_eval.py`。
+- **注意**: スコア0–100は学習データ基準の絶対値であり、本作（水彩アニメ）での意味は限定的。**候補間・カット間の相対比較と傾向監視**に使い、自動合否ゲートには使わない（人間ゲートの補助情報）。
+- **実測（2026-12-23）**: 重み取得完了（15.9GB、約56分）。HF版カスタムコードは transformers 5.27.1 で `all_tied_weights_keys` 非互換だったが、`scripts/artimuse_eval.py` のクラス限定互換シムで解決（旧venv不要、eager attention）。XPUロード **4.6〜5.0秒**、美学スコアは定常 **0.2秒/フレーム**（選好28本×3フレーム84枚=24.9秒）、8属性講評は **約5秒/属性**（max_new_tokens=200）。84枚のスコアは **min 33.09 / median 49.77 / max 61.95**（低: S4-C1 37.8・S1-C1 38.2、高: S6-C1 59.8・S12-C1 59.4）。`multi_layer_report.py` と人間ゲートシートに「審美ArtiMuse」を追加（attention外・自動合否に使わない）。詳細 `docs/VLM_MODEL_VERIFICATION.md`。
+
+### 13.5 2層の検品層（2026-12-23確定）
+検品は **2層のVLM検品層**＋機械検証＋人間ゲートで構成する。
+
+| 層 | モデル | 検品内容 | 出力 |
+|---|---|---|---|
+| **① 品物の検品** | `Qwen3-VL-8B-Instruct`（＋機械検証） | 何が写っているか・正しいか: キャラ同一性、衣装/色、手の持ち主、参照構図、余分な人物、脚本のビート | 原寸1問1答のyes/no（`script_fidelity` / `ref_composition` / `character_identity` / `outfit` / `hand_ownership` / `extra_character`）＋CLIP/DINOv2・構図・人物領域衣装色・検出器 |
+| **② 美的感覚の検品** | `ArtiMuse-8B` | 絵として美しいか: 美学スコアと専門講評 | 美学スコア0–100＋8属性講評（Composition & Design / Visual Elements & Structure / Technical Execution / Originality & Creativity / Theme & Communication / Emotion & Viewer Response / Overall Gestalt / Comprehensive Evaluation） |
+| 補助（スクリーニング） | `Qwen3-VL-4B-Instruct` | 候補の絞り込み | シートVLM（`probe_v6`）＋フレーム1問1答（**合否に使わない**） |
+
+- **最終判断は人間ゲート**: 6フレーム＋参照＋両層の結果を並べたコンタクトシートで確認する（`results/<stage>_multilayer.json`、`qa/MULTILAYER_REVIEW.md`、`human_review/<candidate>.jpg`）。
+- **実行順**: 両8BはVRAM 34.2GBに同時搭載しない（H3 ComfyUI停止、順次実行）。ArtiMuse-8Bは約5秒ロード・0.2秒/フレーム、Qwen3-VL-8Bは約60〜80秒ロード・1.8〜3.6秒/問。
+- **attention**: 品物検品（Qwen3-VL-8Bのフレーム1問1答＋機械検証）＋シート/Tier0の信号。4Bフレーム検品は `screen` として併記し、attentionには入れない。美的感覚スコアは相対比較の参考値でattention外。
+- **実測（2026-12-23）**: Qwen3-VL-8Bで選好28本×3フレーム・**822問を実行（2097.9秒、平均74.9秒/本、1問1.8〜3.6秒）**。フラグ候補数: `ref_composition` 22、`script_fidelity` 21、`character_identity:girl` 21、`character_identity:boy` 16、`outfit:girl` 15、`outfit:boy` 13、`character_identity:whale` 12、`outfit:whale` 11、`outfit:dragon` 6、`character_identity:dragon` 4、`hand_ownership` 2（S12-C1/S12-C3）、`extra_character` 0。4Bフレーム検品との一致率 **85.9%（706/822問）**。統合 `qa/MULTILAYER_REVIEW.md` は8Bを品物検品層としてattentionを算出（attention 36/86候補、選好28本は全件何らかの信号あり）。出力 `results/ref_variants_frame_vlm_8b.json`、`results/ref_variants_multilayer.json`。
+
+### 13.6 Qwen3-VL-32B 4bit検証（2026-12-24 検証済み）
+- **目的**: 8Bより検出の幅が広い 32B を、**最終生成（Stage 2以降の本生成）における演技確認**に使えるか検証する。日常の候補スクリーニングは 4B/8B のまま。
+- **制約**: bf16 32B（約65GB）は VRAM 34.2GB / RAM 30GB に搭載不可。**4bit量子化（約18〜21GB）のみ現実的**。H3 ComfyUI 停止状態で実行し、8B/ArtiMuse とは同時搭載しない。
+- **候補**:
+  1. **SDNQ uint4-svd-r32**（`Disty0/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32`、20.59GB）: `pip install sdnq` ＋ transformers `Qwen3VLForConditionalGeneration`。SDNQはPyTorch実装で **XPU対応を明記**（Triton/Inductor不可時はeager fallback）。現行 `vlm_frame_checks.py` に組み込みやすい。**最有力**。`sdnq` は GPL-3.0（個人・研究利用、再配布しない）。
+  2. **GGUF Q4_K_M**（`unsloth/Qwen3-VL-32B-Instruct-GGUF`、19.76GB）＋ `mmproj-F16.gguf`（1.20GB）: llama.cpp系ランタイムが必要（**未導入・コンパイラ無し**）。プリビルド（Vulkan/SYCL/CPU）の入手可否を確認。CPU実行は可能だが遅い。代替候補に Q3_K_M 15.97GB / IQ4_XS 17.71GB / UD-Q4_K_XL 20.06GB。
+  3. **unsloth bnb-4bit**（約20GB、bitsandbytes）: XPU対応が限定的なため優先度低。
+- **検証項目**: XPUロード可否・ロード時間、RAM RSS/VRAM、1問あたり推論時間、4bit化による品質劣化（同一フレームで8BとA/B比較）、演技確認向け質問（`script_fidelity` / 視線・姿勢・手・余分人物）での検出幅、既存8B結果との一致率。
+- **使いどころ**: 選好・採用候補の最終演技確認（カットごとに代表3〜6フレーム、または8Bで0/3・要確認のカットに限定）。全候補・全フレームには使わない。合否は最終的に人間ゲート。
+- **記録**: `docs/OBSERVATION_MODELS_ja.md`（候補欄）、`docs/VLM_MODEL_VERIFICATION.md`（検証結果を追記）。モデル導入時は台帳を更新する。
+
+### 13.7 検品方法の確立（2026-12-24、S12-C3の文脈問題を受けて）
+
+- **標準手順を文書化**: `docs/verification/INSPECTION_METHOD_ja.md`。層は **L0 脚本コンテキスト → L1 品物検品（Qwen3-VL-8B）→ L2 機械検証 → L3 美的感覚（ArtiMuse-8B）→ L4 仲裁（32B 4bit、矛盾・重要カットのみ）→ L5 人間ゲート**。
+- **Script Context（新設、チェックリスト v2）**: カットごとに「部分描写の所有者・同一人物関係・重複禁止」を定義（`RELATION_CUTS`）。質問 `role_binding`（前景の手/腕が画面内の同じキャラ本人のものか）と `duplicate_character`（同じキャラが2個体に分裂していないか）を追加。対象: S12-C3 / S12-C1 / S8-C2 / S2-C1 / S3-C2 / S10-C2。
+- **矛盾ルール**: 同一候補で質問間が矛盾したら自動passにしない（例: `role_binding=yes` かつ `hand_ownership=no`）。`multi_layer_report.py` に `vlm_consistency` を追加し attention に表示。矛盾・`role_binding=no`・`duplicate_character=yes`・部分一致は L4（32B）＋人間確認へ。
+- **S12-C3の校正結果（2026-12-24）**: v1は `role_binding=no`（赤ドレス）、v2/v3/v4は `role_binding=yes`・`duplicate_character=no` だが `hand_ownership=no`（大人の手）で**質問間矛盾**。8Bは「同じ少女の黄色袖」と認めつつ「大人サイズ」とも判定し、ユーザー指摘の「奥にもうひとり女の子が写っている（同じ人物に見えない）」は `duplicate_character=no` では拾えない**構図・映像文法の問題**。→ 人間ゲートに「同じ人物に見えるか」を必須化し、生成側は over-the-shoulder／腕の接続を明示する構図へ変更する（次ループまたは I2V/インペイント）。
+- **ネガティブプロンプト**: 現行の H3 Ref2VA（R2V）4step Turbo 経路には**ネガティブプロンプト入力が無い**（`MiniMaxH3ReferenceToVideo` は positive のみ、`BasicGuider` で CFGなし、`H3R2VCondLoad` も positive のみ）。関係性・同一人物性の制御はネガティブでは解決しないため、**ポジティブな関係記述＋構図指定（同一人物の腕がつながって見える）／参照クロップ／I2V・FL2VA・インペイント**を優先する。CFG対応の標準経路でネガティブを試す場合は別途検証（未実施・非推奨）。
+- 校正データ: `results/ref_variants_relation_check_S12-C3.json`。
+- **実測（2026-12-24, SDNQ uint4）**: 取得20.59GB → `/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32`、`sdnq 0.3.1` を `/home/kage/models/sdnq_pkg` に隔離導入（`vlm_audit.load_vlm()` が自動import）。XPUロード **18.6秒（温）/55.6秒（冷）**、H3停止でVRAM内・システムRAM約7GB。1問1答は **55.9〜132.5秒/問（中央値83.9秒・平均88.7秒）**＝コンパイラ無しでeagerフォールバックのため8Bの約25〜45倍遅い。3カット16問の比較で **8B一致12/16（75%）・4B一致13/16（81%）**（S12-C3 script 32B=yes/8B=no、S6-C2 script 32B=yes/8B=no、S6-C2 whale identity 32B=no/8B=yes、S1-C1 script 32B=yes/8B=no）。32Bは脚本ビートと属性を分けて判定する傾向。4bit化の明白な破綻は16問では見られず。
+- **結論・運用**: 最終生成の演技確認用として**限定運用で実用可**。1カット代表1〜3フレーム×3〜5問（`script_fidelity` 中心＋`hand_ownership`/`character_identity`/`extra_character`）を、8Bで0/3・要確認のカットや重要カット（S1-C1/S6-C2/S8-C2/S12-C1/S12-C3等）に限定する（3〜5問で約4〜8分/フレーム）。**全候補・全フレームには使わない**。比較データ `results/qwen32b_sdnq_compare.json`、スクリプト `scripts/qwen32b_sdnq_compare.py`、詳細 `docs/VLM_MODEL_VERIFICATION.md`。高速化はコンパイラ導入（torch.compile/Triton）や画像リサイズの余地あり（未検証）。
 

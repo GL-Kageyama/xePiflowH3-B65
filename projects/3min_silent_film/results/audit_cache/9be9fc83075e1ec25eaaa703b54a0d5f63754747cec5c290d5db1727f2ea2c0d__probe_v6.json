@@ -1,0 +1,43 @@
+{
+  "id": "S12-C2__v03_intimate_close",
+  "video_sha256": "9be9fc83075e1ec25eaaa703b54a0d5f63754747cec5c290d5db1727f2ea2c0d",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 22.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - girl, boy, dragon visible; girl holds rainbow drop, boy looks up, dragon behind them; soft watercolor bleed, pale background, no ink lines.",
+      "frame2: 0.31s - same composition; slight shift in dragon's wing position; consistent watercolor style, soft edges, no hard lines.",
+      "frame3: 0.61s - same composition; girl smiles, boy looks up; watercolor bleeding continues; no new elements introduced."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Intimate medium-close, white-paper minimal, soft watercolor sketch with dissolved edges and pale background washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and consistent across frames.",
+      "Fidelity to shot description: girl holds rainbow drop, boy looks up, dragon behind them."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:35:52"
+}

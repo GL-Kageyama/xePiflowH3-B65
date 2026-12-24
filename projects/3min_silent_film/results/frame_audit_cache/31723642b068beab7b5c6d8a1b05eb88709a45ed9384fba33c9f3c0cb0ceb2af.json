@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A girl in a yellow dress with a white collar and yellow hair ribbon is visible in image 1, matching the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

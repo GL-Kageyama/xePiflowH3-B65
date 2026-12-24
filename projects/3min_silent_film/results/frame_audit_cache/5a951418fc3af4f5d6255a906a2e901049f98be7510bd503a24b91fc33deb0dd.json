@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The girl in image 1 has a brown bob with a white streak, wears a yellow dress with a white collar, and is not wearing white socks or brown shoes, and is not visible in the frame.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

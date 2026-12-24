@@ -1,0 +1,1 @@
+{"stage": "test_r2v_s1c1", "id": "S1-C1", "cond_name": "r2v_test_s1c1", "status": "success", "wall": 249.9, "ok": true, "cond": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/cond_r2v/r2v_test_s1c1.pt", "images": 1, "frames": 22, "ts": "2026-12-23 11:15:02"}

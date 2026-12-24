@@ -1,0 +1,43 @@
+{
+  "id": "S2-C1__v04_alt",
+  "video_sha256": "1633273f939e2f2c6359caac0c0929fbe921cff462f323843fba5bcd21c88f85",
+  "stage": "variant_all",
+  "review_wall_sec": 19.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl crouching at water's edge, whale visible above, reflection in water, soft watercolor washes, no hard lines or cel shading.",
+      "frame2: same composition, whale slightly shifted, girl's hand extended toward water, soft bleeding edges, pale background.",
+      "frame3: girl reaching toward water, whale partially visible, watercolor texture consistent, no solid outlines or glossy gradients."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, behind-the-girl perspective across a shallow puddle reflecting a hovering whale.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Whale is consistently rendered as a translucent, soft wash.",
+      "All expected characters are visible with correct roles and actions.",
+      "Composition and motion are plausible and natural."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:28:25"
+}

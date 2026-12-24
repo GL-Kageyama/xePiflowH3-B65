@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A large, iridescent whale with a rounded body and single tail fluke is visible in the water, matching the color scheme and general form of the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

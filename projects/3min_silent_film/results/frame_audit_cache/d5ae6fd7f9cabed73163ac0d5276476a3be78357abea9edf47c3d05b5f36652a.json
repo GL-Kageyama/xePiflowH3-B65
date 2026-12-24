@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The boy and girl are running side-on along a street beside water, with houses, a pole, and a tree casting shade behind them, and a large whale with rainbow coloring glides overhead.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A large whale with a pale-rainbow iridescent body, single tail fluke, pectoral fins, and a small calm eye is visible in the sky of image 1.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.7,
+  "cached": false
+}

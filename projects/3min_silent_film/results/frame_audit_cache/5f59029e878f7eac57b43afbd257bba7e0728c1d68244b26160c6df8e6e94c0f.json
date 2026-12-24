@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl's open palms hold a clear, rainbow-tinted water drop; the boy leans in beside her, and the teal dragon tilts its head nearby, all on a hilltop.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.6,
+  "cached": false
+}

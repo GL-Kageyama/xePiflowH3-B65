@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The boy is wearing a blue T-shirt but his lower body is not visible, so shorts cannot be confirmed.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

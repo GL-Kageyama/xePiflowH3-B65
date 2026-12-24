@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the whale and dragon as large, floating entities above the children, while Image 2 shows the dragon as a large, grounded creature behind the children on a hill.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

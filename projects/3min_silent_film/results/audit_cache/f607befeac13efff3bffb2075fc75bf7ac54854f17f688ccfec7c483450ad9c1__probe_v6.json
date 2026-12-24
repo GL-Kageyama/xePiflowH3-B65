@@ -1,0 +1,39 @@
+{
+  "id": "S12-C2__s02",
+  "video_sha256": "f607befeac13efff3bffb2075fc75bf7ac54854f17f688ccfec7c483450ad9c1",
+  "stage": "ref_variants",
+  "review_wall_sec": 16.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl holds rainbow water drop, boy looks up, dragon behind them, all visible.",
+      "frame2: girl holds rainbow water drop, boy looks up, dragon behind them, all visible.",
+      "frame3: girl holds rainbow water drop, boy looks up, dragon behind them, all visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot, girl centered, boy and dragon in background, soft watercolor washes and paper texture.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:11:48"
+}

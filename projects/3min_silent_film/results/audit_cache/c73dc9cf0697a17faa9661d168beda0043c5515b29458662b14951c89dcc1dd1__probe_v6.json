@@ -1,0 +1,40 @@
+{
+  "id": "S8-C2__v04_alt",
+  "video_sha256": "c73dc9cf0697a17faa9661d168beda0043c5515b29458662b14951c89dcc1dd1",
+  "stage": "variant_all",
+  "review_wall_sec": 15.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hand reaching up, whale above, dragon behind, boy watching.",
+      "frame2: Girl's hand raised higher, whale above, dragon behind, boy watching.",
+      "frame3: Girl's hand raised, whale above, dragon behind, boy watching."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder shot from behind the girl, looking up toward the sky with the whale and dragon in the background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:45:14"
+}

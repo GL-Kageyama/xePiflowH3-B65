@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:whale",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is rendered with solid, glossy gradients and dark shading, not a soft translucent pale-rainbow watercolor.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 71.6,
+  "cached": false
+}

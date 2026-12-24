@@ -1,0 +1,38 @@
+{
+  "id": "S1-C1__s01",
+  "video_sha256": "1ec41d2315c938a59d67649ad168f972510183bf607d916a92cdb77f132c4b25",
+  "stage": "ref_variants",
+  "review_wall_sec": 16.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, high-angle watercolor view of a shallow puddle with a giant whale leaping from it, set against a summer town backdrop with soft, bleeding washes and visible paper texture.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 12:54:22"
+}

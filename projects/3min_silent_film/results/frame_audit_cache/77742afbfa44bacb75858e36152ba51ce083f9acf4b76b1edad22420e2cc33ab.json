@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The dragon in image 1 is not visible; only a small green creature is seen in the foreground, but it is not a dragon and does not match the description.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

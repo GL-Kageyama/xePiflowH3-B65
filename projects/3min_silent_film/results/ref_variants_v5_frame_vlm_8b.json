@@ -1,0 +1,748 @@
+{
+  "stage": "ref_variants_v5",
+  "date": "2026-12-24 06:34:19",
+  "rubric": "frame_q_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "model_role": "final_review_candidate",
+  "note": "4B results are screening only; final approval needs a 7B/8B+ model, multi-model consensus and human visual review.",
+  "manifest": "results/ref_variants_v5_manifest.json",
+  "frames_per_cut": 3,
+  "questions": [
+    "script_fidelity",
+    "ref_composition",
+    "character_identity",
+    "outfit",
+    "hand_ownership",
+    "extra_character",
+    "role_binding",
+    "duplicate_character"
+  ],
+  "count": 2,
+  "ok_count": 2,
+  "cuts": [
+    {
+      "id": "S12-C3__v5s01",
+      "base_cut": "S12-C3",
+      "seed": 7128,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f00_0.05.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holds a clear rainbow-tinted water drop in the foreground, with a puddle reflecting the sky and the girl, boy, and teal dragon standing behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl in the foreground holding an object, with a boy and dragon in the background across a pond, while Image 2 shows hands holding a bubble against a sky, with no horizon or ground elements.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow hair ribbon, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in the background of image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "yes",
+              "detail": "The foreground hand holding the drop is small, with a yellow sleeve, matching the girl's dress, and the boy and dragon are clearly visible behind her.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the yellow sleeve of the girl standing behind the puddle, and no other girl is visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f01_0.46.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holds a clear rainbow-tinted water drop in the foreground, with a shallow puddle reflecting the sky and the girl, boy, and teal dragon standing still behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl in the foreground holding a crystal, a boy and dragon in the midground, and a pond with reflections, while Image 2 is a close-up of hands holding a bubble against a sky background with no horizon or ground elements.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow hair ribbon, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in the background of image 1, matching the reference design.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "yes",
+              "detail": "The foreground hand holding the drop is small, with a yellow sleeve, and clearly belongs to the girl, while the boy and dragon are visible behind her.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the yellow sleeve of the girl seen from behind, and only one girl is visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f02_0.87.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holds a clear rainbow-tinted water drop in the foreground, with a shallow puddle reflecting the sky and the girl, boy, and teal dragon standing still behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl in the foreground holding an object, a boy and dragon in the midground, and a pond with reflections, while Image 2 shows hands holding a bubble against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green wings and short horns is visible in the background of image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "yes",
+              "detail": "The foreground hand holding the drop is small, with a yellow sleeve, and clearly belongs to the girl shown from behind.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the yellow sleeve of the girl seen from behind, and only one girl is visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "hand_ownership": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": true
+        },
+        "role_binding": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "duplicate_character": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": true
+        }
+      },
+      "flags": [
+        "ref_composition"
+      ],
+      "wall": 25.2
+    },
+    {
+      "id": "S12-C3__v5s02",
+      "base_cut": "S12-C3",
+      "seed": 8128,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f00_0.05.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holds a rainbow-tinted water drop in the foreground, with a puddle reflecting the sky and the girl, boy, and teal dragon visible behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl in the foreground holding an object, with a boy and dragon in the background across a pond, while Image 2 shows hands holding a bubble against a sky, with no characters or landscape elements.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in the background of image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm holding the drop is an adult hand, not a small child's hand, and there is no visible yellow sleeve on the hand or arm.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the visible yellow sleeve of the girl standing behind the puddle, and no other girl is present in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f01_0.46.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holding a rainbow-tinted water drop is in the foreground, with a puddle reflecting the sky and the girl, boy, and teal dragon visible behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl in the foreground holding a teardrop, a boy and dragon in the midground, and a pond with reflections, while Image 2 shows hands holding a bubble against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in the background of image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the background has a teal/mint-green body and large, pale-cyan wings.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm holding the drop is an adult hand, not a small child's hand, and there is no visible yellow sleeve on the hand or arm.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the visible yellow sleeve of the girl standing behind the puddle, and no other girl is present in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f02_0.87.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl's open palm holds a clear rainbow-tinted water drop in the foreground, with a puddle reflecting the sky and the girl, boy, and teal dragon standing behind it on the grassy hilltop.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows a girl in the foreground holding a bubble, with a boy and dragon in the background across a pond, while Image 2 is a close-up of hands holding a bubble against a sky background, with no characters or landscape.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the background of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is wearing a yellow dress and a yellow bow in her short brown hair, clearly visible in the frame.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm holding the drop is an adult hand, not a small child's hand, and there is no visible yellow sleeve on the hand or arm.",
+              "ok": false,
+              "cached": true,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": true,
+              "parse_error": false
+            },
+            "role_binding": {
+              "answer": "yes",
+              "detail": "The foreground hand matches the visible yellow sleeve of the girl standing behind the puddle, and no other girl is present in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "duplicate_character": {
+              "answer": "no",
+              "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "hand_ownership": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": true
+        },
+        "role_binding": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "duplicate_character": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": true
+        }
+      },
+      "flags": [
+        "ref_composition",
+        "hand_ownership"
+      ],
+      "wall": 14.0
+    }
+  ]
+}

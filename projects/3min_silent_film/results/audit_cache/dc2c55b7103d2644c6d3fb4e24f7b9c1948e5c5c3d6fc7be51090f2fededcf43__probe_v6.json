@@ -1,0 +1,47 @@
+{
+  "id": "S12-C2__v02_low_angle_sky",
+  "video_sha256": "dc2c55b7103d2644c6d3fb4e24f7b9c1948e5c5c3d6fc7be51090f2fededcf43",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 22.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl holds water drop, boy looks up, dragon lifts wings; soft watercolor bleed, low angle, pale background.",
+      "frame2: same characters, slightly more defined; dragon wings more visible; watercolor style consistent.",
+      "frame3: girl and boy visible, dragon partially visible; watercolor bleed continues; low angle, soft focus.",
+      "frame4: empty frame, no characters or elements visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 4,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 3,
+    "interpretation_summary": "Low-angle, wide shot with soft watercolor bleed on white paper, minimal background, characters and dragon visible with gentle motion.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [
+      "Frame 4 is empty, which breaks the continuity of the shot and implies a missing or incomplete frame."
+    ],
+    "strengths": [
+      "Consistent watercolor style and character design across frames.",
+      "Proper low-angle composition and soft focus as described.",
+      "Characters and dragon are correctly placed and visible in frames 1-3."
+    ],
+    "verdict": "pass",
+    "normalization": "visible_characters contains all expected, presence raised to 4"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:35:30"
+}

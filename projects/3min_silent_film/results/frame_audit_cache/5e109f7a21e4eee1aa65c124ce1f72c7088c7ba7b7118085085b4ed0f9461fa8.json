@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Both images show the girl and boy standing side-by-side on a grassy hill under a cloudy sky, with the dragon flying to their right, maintaining the same core composition.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

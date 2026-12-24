@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children and dragon on a cliff overlooking the ocean with a whale in the sky, while Image 2 shows the children on a grassy hill with a dragon in the sky, and no ocean or whale.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.1,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a girl, boy, and dragon on grass by water, while image 2 is a sky scene with clouds and a rainbow, lacking any ground or characters.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

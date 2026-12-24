@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The hand in the foreground is large and adult-like, not a small child's hand, and the yellow sleeve is not visible on the arm holding it.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.6,
+  "cached": false
+}

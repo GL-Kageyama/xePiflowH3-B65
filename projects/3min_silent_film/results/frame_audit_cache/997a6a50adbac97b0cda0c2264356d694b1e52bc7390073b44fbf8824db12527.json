@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The dragon in image 1 has teal-green scales, large wings, and a compact body consistent with the reference, and its color palette matches the mint-green and pale-cyan tones of image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

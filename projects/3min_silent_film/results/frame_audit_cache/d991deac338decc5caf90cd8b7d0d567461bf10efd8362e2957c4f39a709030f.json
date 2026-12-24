@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a full scene with multiple characters and a whale, while Image 2 is a single hand reaching upward, lacking the main layout and composition of the cut reference.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

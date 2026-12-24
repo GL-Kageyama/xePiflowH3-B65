@@ -1,0 +1,198 @@
+{
+  "project": "3min_silent_film",
+  "stage": "variant_s11c1",
+  "generation_mode": "piH3_1_5_DWD_2step_prompt_only_watercolor_variants",
+  "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "adapter": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+  "steps": 2,
+  "sampler": "euler",
+  "scheduler": "pi-Flow",
+  "date": "2026-12-23 08:32:41",
+  "base_cut": "S11-C1",
+  "candidates_per_cut": 5,
+  "cut_count": 5,
+  "reference_policy": "prompt-only; cut refs only in audit reference sheet",
+  "content_priority": "story_fidelity_primary; face_visibility_secondary",
+  "cuts": [
+    {
+      "id": "S11-C1__v01_script",
+      "base_cut": "S11-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v01_script.txt",
+      "cond_name": "variant_S11-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S11-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v02_focus",
+      "base_cut": "S11-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v02_focus.txt",
+      "cond_name": "variant_S11-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S11-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v03_wide",
+      "base_cut": "S11-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v03_wide.txt",
+      "cond_name": "variant_S11-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S11-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v04_alt",
+      "base_cut": "S11-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v04_alt.txt",
+      "cond_name": "variant_S11-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S11-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v05_detail",
+      "base_cut": "S11-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v05_detail.txt",
+      "cond_name": "variant_S11-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S11-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    }
+  ]
+}

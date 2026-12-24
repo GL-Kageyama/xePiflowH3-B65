@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The small teal dragon is visible on the grass beside the girl and boy, and the tail of a gigantic pale-rainbow whale is visible in the sky behind them.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

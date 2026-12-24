@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a simpler street layout with fewer architectural details compared to Image 2's complex, multi-towered background.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

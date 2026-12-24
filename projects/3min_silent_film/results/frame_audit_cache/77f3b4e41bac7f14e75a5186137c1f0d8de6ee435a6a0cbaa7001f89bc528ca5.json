@@ -1,0 +1,11 @@
+{
+  "qid": "duplicate_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only one girl is visible, with no duplicated or extra same-character figures.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.8,
+  "cached": false
+}

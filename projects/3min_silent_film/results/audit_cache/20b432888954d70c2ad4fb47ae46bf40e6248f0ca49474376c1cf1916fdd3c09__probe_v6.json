@@ -1,0 +1,40 @@
+{
+  "id": "S9-C3__v05_detail",
+  "video_sha256": "20b432888954d70c2ad4fb47ae46bf40e6248f0ca49474376c1cf1916fdd3c09",
+  "stage": "variant_all",
+  "review_wall_sec": 12.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, high-angle shot with soft watercolor bleeding and minimal background detail.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:49:05"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "S12-C3__s04",
+  "video_sha256": "99c6ebc7c2735d8eaf425179265d6884252b8a86fef4d4e240d1538d707b79dc",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle perspective, foreground palm with water drop, background characters on grassy hill with puddle reflection.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 14:21:40"
+}

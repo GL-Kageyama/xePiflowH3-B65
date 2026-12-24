@@ -1,0 +1,103 @@
+{
+  "tag": "v10",
+  "stage": "ref_variants_v10",
+  "count": 3,
+  "clean_nonref": 0,
+  "flag_counts": {
+    "arm_connection": 2,
+    "character_identity:girl": 1,
+    "hand_ownership": 2,
+    "role_binding": 2,
+    "script_fidelity": 2
+  },
+  "cuts": {
+    "S12-C1": [
+      {
+        "id": "S12-C1__v10s01",
+        "base_cut": "S12-C1",
+        "seed": 9126,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "2/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 59.009,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S12-C1__v10s03",
+        "base_cut": "S12-C1",
+        "seed": 11126,
+        "flags": [
+          "arm_connection",
+          "hand_ownership",
+          "ref_composition",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "arm_connection",
+          "hand_ownership",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "1/3"
+        },
+        "artimuse_avg": 55.453,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S12-C1__v10s02",
+        "base_cut": "S12-C1",
+        "seed": 10126,
+        "flags": [
+          "arm_connection",
+          "hand_ownership",
+          "ref_composition",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "arm_connection",
+          "hand_ownership",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3"
+        },
+        "artimuse_avg": 54.512,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "S6-C2__v02_focus",
+  "video_sha256": "72b7cc72224780ef6ced546ce61da2a8af7fdf79872cc8565f1d1dbc98c60b8a",
+  "stage": "variant_all",
+  "review_wall_sec": 13.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, soft-focus watercolor sketch on white paper, emphasizing the dragon's flight beside the whale with children running below.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:38:53"
+}

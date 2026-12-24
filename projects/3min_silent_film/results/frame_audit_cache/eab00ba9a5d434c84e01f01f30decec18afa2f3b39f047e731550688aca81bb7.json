@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale leaping from water in a street with fences and trees, while Image 2 shows a whale leaping in a street with buildings and a rainbow, differing in background elements and horizon placement.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

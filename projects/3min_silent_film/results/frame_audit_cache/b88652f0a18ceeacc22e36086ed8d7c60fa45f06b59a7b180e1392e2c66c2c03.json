@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children running toward a whale in the sky, while Image 2 shows them running across a field with mountains in the background, differing in horizon placement and main elements.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

@@ -1,0 +1,41 @@
+{
+  "id": "S9-C2__s01",
+  "video_sha256": "66b4869894c7b861e9cef5f27d8786d85ca2612f9565ad99d559caeedc4b1f2b",
+  "stage": "ref_variants",
+  "review_wall_sec": 12.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, side-tracking shot with soft watercolor bleeding and white paper texture.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "dragon",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:06:09"
+}

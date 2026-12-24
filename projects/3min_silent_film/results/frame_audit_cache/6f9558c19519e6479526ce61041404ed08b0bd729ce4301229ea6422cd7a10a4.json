@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a girl with a yellow bow and yellow dress, but she is not visible in the frame; only hands and a dragon are shown.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

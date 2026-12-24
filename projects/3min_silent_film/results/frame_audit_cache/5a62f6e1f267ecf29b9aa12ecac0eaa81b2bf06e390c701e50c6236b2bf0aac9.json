@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl, boy, and teal dragon are visible on the grassy hilltop, and the large whale is in the distant sky, appearing to grow smaller as it flies away.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

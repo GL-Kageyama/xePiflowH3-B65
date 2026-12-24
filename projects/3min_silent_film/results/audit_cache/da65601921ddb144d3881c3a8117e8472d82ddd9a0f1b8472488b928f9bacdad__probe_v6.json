@@ -1,0 +1,40 @@
+{
+  "id": "S11-C2__v02_focus",
+  "video_sha256": "da65601921ddb144d3881c3a8117e8472d82ddd9a0f1b8472488b928f9bacdad",
+  "stage": "variant_all",
+  "review_wall_sec": 13.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle, soft-focus watercolor wash with white paper breathing room, emphasizing the whale's gentle drift and the children's upward gaze.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:54:19"
+}

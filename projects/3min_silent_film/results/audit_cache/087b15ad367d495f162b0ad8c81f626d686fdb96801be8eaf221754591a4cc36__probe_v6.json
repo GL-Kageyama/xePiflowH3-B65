@@ -1,0 +1,39 @@
+{
+  "id": "S5-C1__s03",
+  "video_sha256": "087b15ad367d495f162b0ad8c81f626d686fdb96801be8eaf221754591a4cc36",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low tracking shot from behind the children as they climb a grassy hill, with the whale visible in the bright sky above.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:39:09"
+}

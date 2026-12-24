@@ -1,0 +1,4688 @@
+{
+  "project": "3min_silent_film",
+  "stage": "variant_all",
+  "generation_mode": "piH3_1_5_DWD_2step_prompt_only_watercolor_cutscenes",
+  "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "adapter": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+  "steps": 2,
+  "sampler": "euler",
+  "scheduler": "pi-Flow",
+  "base_cut_count": 28,
+  "candidates_per_cut": 5,
+  "cut_count": 140,
+  "reference_policy": "prompt-only; cut refs only in audit reference sheet",
+  "content_priority": "story_fidelity_primary; face_visibility_secondary",
+  "source": "SHOT_LIST.md / screenplay zero-base cut_scene_specs.py",
+  "cuts": [
+    {
+      "id": "S1-C1__v01_script",
+      "base_cut": "S1-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C1_v01_script.txt",
+      "cond_name": "variant_S1-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S1-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S1-C1__v02_focus",
+      "base_cut": "S1-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C1_v02_focus.txt",
+      "cond_name": "variant_S1-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S1-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S1-C1__v03_wide",
+      "base_cut": "S1-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C1_v03_wide.txt",
+      "cond_name": "variant_S1-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S1-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S1-C1__v04_alt",
+      "base_cut": "S1-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C1_v04_alt.txt",
+      "cond_name": "variant_S1-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S1-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S1-C1__v05_detail",
+      "base_cut": "S1-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C1_v05_detail.txt",
+      "cond_name": "variant_S1-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S1-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S1-C2__v01_script",
+      "base_cut": "S1-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C2_v01_script.txt",
+      "cond_name": "variant_S1-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S1-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S1-C2__v02_focus",
+      "base_cut": "S1-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C2_v02_focus.txt",
+      "cond_name": "variant_S1-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S1-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S1-C2__v03_wide",
+      "base_cut": "S1-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C2_v03_wide.txt",
+      "cond_name": "variant_S1-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S1-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S1-C2__v04_alt",
+      "base_cut": "S1-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C2_v04_alt.txt",
+      "cond_name": "variant_S1-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S1-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S1-C2__v05_detail",
+      "base_cut": "S1-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S1-C2_v05_detail.txt",
+      "cond_name": "variant_S1-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S1-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S1-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S1-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C1__v01_script",
+      "base_cut": "S2-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C1_v01_script.txt",
+      "cond_name": "variant_S2-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S2-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C1__v02_focus",
+      "base_cut": "S2-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C1_v02_focus.txt",
+      "cond_name": "variant_S2-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S2-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C1__v03_wide",
+      "base_cut": "S2-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C1_v03_wide.txt",
+      "cond_name": "variant_S2-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S2-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C1__v04_alt",
+      "base_cut": "S2-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C1_v04_alt.txt",
+      "cond_name": "variant_S2-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S2-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C1__v05_detail",
+      "base_cut": "S2-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C1_v05_detail.txt",
+      "cond_name": "variant_S2-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S2-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S2-C2__v01_script",
+      "base_cut": "S2-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C2_v01_script.txt",
+      "cond_name": "variant_S2-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S2-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S2-C2__v02_focus",
+      "base_cut": "S2-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C2_v02_focus.txt",
+      "cond_name": "variant_S2-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S2-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S2-C2__v03_wide",
+      "base_cut": "S2-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C2_v03_wide.txt",
+      "cond_name": "variant_S2-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S2-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S2-C2__v04_alt",
+      "base_cut": "S2-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C2_v04_alt.txt",
+      "cond_name": "variant_S2-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S2-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S2-C2__v05_detail",
+      "base_cut": "S2-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S2-C2_v05_detail.txt",
+      "cond_name": "variant_S2-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S2-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S2-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S2-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S3-C1__v01_script",
+      "base_cut": "S3-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C1_v01_script.txt",
+      "cond_name": "variant_S3-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S3-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C1__v02_focus",
+      "base_cut": "S3-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C1_v02_focus.txt",
+      "cond_name": "variant_S3-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S3-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C1__v03_wide",
+      "base_cut": "S3-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C1_v03_wide.txt",
+      "cond_name": "variant_S3-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S3-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C1__v04_alt",
+      "base_cut": "S3-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C1_v04_alt.txt",
+      "cond_name": "variant_S3-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S3-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C1__v05_detail",
+      "base_cut": "S3-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C1_v05_detail.txt",
+      "cond_name": "variant_S3-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S3-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C2__v01_script",
+      "base_cut": "S3-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C2_v01_script.txt",
+      "cond_name": "variant_S3-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S3-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C2__v02_focus",
+      "base_cut": "S3-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C2_v02_focus.txt",
+      "cond_name": "variant_S3-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S3-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C2__v03_wide",
+      "base_cut": "S3-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C2_v03_wide.txt",
+      "cond_name": "variant_S3-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S3-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C2__v04_alt",
+      "base_cut": "S3-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C2_v04_alt.txt",
+      "cond_name": "variant_S3-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S3-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S3-C2__v05_detail",
+      "base_cut": "S3-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S3-C2_v05_detail.txt",
+      "cond_name": "variant_S3-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S3-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S3-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S3-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C1__v01_script",
+      "base_cut": "S4-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C1_v01_script.txt",
+      "cond_name": "variant_S4-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S4-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C1__v02_focus",
+      "base_cut": "S4-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C1_v02_focus.txt",
+      "cond_name": "variant_S4-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S4-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C1__v03_wide",
+      "base_cut": "S4-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C1_v03_wide.txt",
+      "cond_name": "variant_S4-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S4-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C1__v04_alt",
+      "base_cut": "S4-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C1_v04_alt.txt",
+      "cond_name": "variant_S4-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S4-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C1__v05_detail",
+      "base_cut": "S4-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C1_v05_detail.txt",
+      "cond_name": "variant_S4-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S4-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C2__v01_script",
+      "base_cut": "S4-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C2_v01_script.txt",
+      "cond_name": "variant_S4-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S4-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C2__v02_focus",
+      "base_cut": "S4-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C2_v02_focus.txt",
+      "cond_name": "variant_S4-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S4-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C2__v03_wide",
+      "base_cut": "S4-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C2_v03_wide.txt",
+      "cond_name": "variant_S4-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S4-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C2__v04_alt",
+      "base_cut": "S4-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C2_v04_alt.txt",
+      "cond_name": "variant_S4-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S4-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S4-C2__v05_detail",
+      "base_cut": "S4-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S4-C2_v05_detail.txt",
+      "cond_name": "variant_S4-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S4-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S4-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S4-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S5-C1__v01_script",
+      "base_cut": "S5-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C1_v01_script.txt",
+      "cond_name": "variant_S5-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S5-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S5-C1__v02_focus",
+      "base_cut": "S5-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C1_v02_focus.txt",
+      "cond_name": "variant_S5-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S5-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S5-C1__v03_wide",
+      "base_cut": "S5-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C1_v03_wide.txt",
+      "cond_name": "variant_S5-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S5-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S5-C1__v04_alt",
+      "base_cut": "S5-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C1_v04_alt.txt",
+      "cond_name": "variant_S5-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S5-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S5-C1__v05_detail",
+      "base_cut": "S5-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C1_v05_detail.txt",
+      "cond_name": "variant_S5-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S5-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S5-C2__v01_script",
+      "base_cut": "S5-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C2_v01_script.txt",
+      "cond_name": "variant_S5-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S5-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S5-C2__v02_focus",
+      "base_cut": "S5-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C2_v02_focus.txt",
+      "cond_name": "variant_S5-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S5-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S5-C2__v03_wide",
+      "base_cut": "S5-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C2_v03_wide.txt",
+      "cond_name": "variant_S5-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S5-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S5-C2__v04_alt",
+      "base_cut": "S5-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C2_v04_alt.txt",
+      "cond_name": "variant_S5-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S5-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S5-C2__v05_detail",
+      "base_cut": "S5-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S5-C2_v05_detail.txt",
+      "cond_name": "variant_S5-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S5-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S5-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S5-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C1__v01_script",
+      "base_cut": "S6-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v01_script.txt",
+      "cond_name": "variant_S6-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S6-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C1__v02_focus",
+      "base_cut": "S6-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v02_focus.txt",
+      "cond_name": "variant_S6-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S6-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C1__v03_wide",
+      "base_cut": "S6-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v03_wide.txt",
+      "cond_name": "variant_S6-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S6-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C1__v04_alt",
+      "base_cut": "S6-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v04_alt.txt",
+      "cond_name": "variant_S6-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S6-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C1__v05_detail",
+      "base_cut": "S6-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C1_v05_detail.txt",
+      "cond_name": "variant_S6-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S6-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C2__v01_script",
+      "base_cut": "S6-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C2_v01_script.txt",
+      "cond_name": "variant_S6-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S6-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C2__v02_focus",
+      "base_cut": "S6-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C2_v02_focus.txt",
+      "cond_name": "variant_S6-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S6-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C2__v03_wide",
+      "base_cut": "S6-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C2_v03_wide.txt",
+      "cond_name": "variant_S6-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S6-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C2__v04_alt",
+      "base_cut": "S6-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C2_v04_alt.txt",
+      "cond_name": "variant_S6-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S6-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C2__v05_detail",
+      "base_cut": "S6-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C2_v05_detail.txt",
+      "cond_name": "variant_S6-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S6-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S6-C3__v01_script",
+      "base_cut": "S6-C3",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C3_v01_script.txt",
+      "cond_name": "variant_S6-C3_v01_script",
+      "output_prefix": "pih3/film_variants/S6-C3_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C3_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C3_v01_script_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S6-C3__v02_focus",
+      "base_cut": "S6-C3",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C3_v02_focus.txt",
+      "cond_name": "variant_S6-C3_v02_focus",
+      "output_prefix": "pih3/film_variants/S6-C3_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C3_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C3_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S6-C3__v03_wide",
+      "base_cut": "S6-C3",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C3_v03_wide.txt",
+      "cond_name": "variant_S6-C3_v03_wide",
+      "output_prefix": "pih3/film_variants/S6-C3_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C3_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C3_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S6-C3__v04_alt",
+      "base_cut": "S6-C3",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C3_v04_alt.txt",
+      "cond_name": "variant_S6-C3_v04_alt",
+      "output_prefix": "pih3/film_variants/S6-C3_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C3_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C3_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S6-C3__v05_detail",
+      "base_cut": "S6-C3",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S6-C3_v05_detail.txt",
+      "cond_name": "variant_S6-C3_v05_detail",
+      "output_prefix": "pih3/film_variants/S6-C3_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S6-C3_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S6-C3_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C1__v01_script",
+      "base_cut": "S7-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C1_v01_script.txt",
+      "cond_name": "variant_S7-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S7-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C1__v02_focus",
+      "base_cut": "S7-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C1_v02_focus.txt",
+      "cond_name": "variant_S7-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S7-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C1__v03_wide",
+      "base_cut": "S7-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C1_v03_wide.txt",
+      "cond_name": "variant_S7-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S7-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C1__v04_alt",
+      "base_cut": "S7-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C1_v04_alt.txt",
+      "cond_name": "variant_S7-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S7-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C1__v05_detail",
+      "base_cut": "S7-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C1_v05_detail.txt",
+      "cond_name": "variant_S7-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S7-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S7-C2__v01_script",
+      "base_cut": "S7-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C2_v01_script.txt",
+      "cond_name": "variant_S7-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S7-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S7-C2__v02_focus",
+      "base_cut": "S7-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C2_v02_focus.txt",
+      "cond_name": "variant_S7-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S7-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S7-C2__v03_wide",
+      "base_cut": "S7-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C2_v03_wide.txt",
+      "cond_name": "variant_S7-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S7-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S7-C2__v04_alt",
+      "base_cut": "S7-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C2_v04_alt.txt",
+      "cond_name": "variant_S7-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S7-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S7-C2__v05_detail",
+      "base_cut": "S7-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S7-C2_v05_detail.txt",
+      "cond_name": "variant_S7-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S7-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S7-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S7-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S8-C1__v01_script",
+      "base_cut": "S8-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C1_v01_script.txt",
+      "cond_name": "variant_S8-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S8-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S8-C1__v02_focus",
+      "base_cut": "S8-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C1_v02_focus.txt",
+      "cond_name": "variant_S8-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S8-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S8-C1__v03_wide",
+      "base_cut": "S8-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C1_v03_wide.txt",
+      "cond_name": "variant_S8-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S8-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S8-C1__v04_alt",
+      "base_cut": "S8-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C1_v04_alt.txt",
+      "cond_name": "variant_S8-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S8-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S8-C1__v05_detail",
+      "base_cut": "S8-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C1_v05_detail.txt",
+      "cond_name": "variant_S8-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S8-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S8-C2__v01_script",
+      "base_cut": "S8-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C2_v01_script.txt",
+      "cond_name": "variant_S8-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S8-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S8-C2__v02_focus",
+      "base_cut": "S8-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C2_v02_focus.txt",
+      "cond_name": "variant_S8-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S8-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S8-C2__v03_wide",
+      "base_cut": "S8-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C2_v03_wide.txt",
+      "cond_name": "variant_S8-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S8-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S8-C2__v04_alt",
+      "base_cut": "S8-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C2_v04_alt.txt",
+      "cond_name": "variant_S8-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S8-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S8-C2__v05_detail",
+      "base_cut": "S8-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S8-C2_v05_detail.txt",
+      "cond_name": "variant_S8-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S8-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S8-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S8-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S9-C1__v01_script",
+      "base_cut": "S9-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C1_v01_script.txt",
+      "cond_name": "variant_S9-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S9-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C1__v02_focus",
+      "base_cut": "S9-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C1_v02_focus.txt",
+      "cond_name": "variant_S9-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S9-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C1__v03_wide",
+      "base_cut": "S9-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C1_v03_wide.txt",
+      "cond_name": "variant_S9-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S9-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C1__v04_alt",
+      "base_cut": "S9-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C1_v04_alt.txt",
+      "cond_name": "variant_S9-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S9-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C1__v05_detail",
+      "base_cut": "S9-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C1_v05_detail.txt",
+      "cond_name": "variant_S9-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S9-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C2__v01_script",
+      "base_cut": "S9-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C2_v01_script.txt",
+      "cond_name": "variant_S9-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S9-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C2__v02_focus",
+      "base_cut": "S9-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C2_v02_focus.txt",
+      "cond_name": "variant_S9-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S9-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C2__v03_wide",
+      "base_cut": "S9-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C2_v03_wide.txt",
+      "cond_name": "variant_S9-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S9-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C2__v04_alt",
+      "base_cut": "S9-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C2_v04_alt.txt",
+      "cond_name": "variant_S9-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S9-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C2__v05_detail",
+      "base_cut": "S9-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C2_v05_detail.txt",
+      "cond_name": "variant_S9-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S9-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S9-C3__v01_script",
+      "base_cut": "S9-C3",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C3_v01_script.txt",
+      "cond_name": "variant_S9-C3_v01_script",
+      "output_prefix": "pih3/film_variants/S9-C3_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C3_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C3_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S9-C3__v02_focus",
+      "base_cut": "S9-C3",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C3_v02_focus.txt",
+      "cond_name": "variant_S9-C3_v02_focus",
+      "output_prefix": "pih3/film_variants/S9-C3_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C3_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C3_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S9-C3__v03_wide",
+      "base_cut": "S9-C3",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C3_v03_wide.txt",
+      "cond_name": "variant_S9-C3_v03_wide",
+      "output_prefix": "pih3/film_variants/S9-C3_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C3_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C3_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S9-C3__v04_alt",
+      "base_cut": "S9-C3",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C3_v04_alt.txt",
+      "cond_name": "variant_S9-C3_v04_alt",
+      "output_prefix": "pih3/film_variants/S9-C3_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C3_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C3_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S9-C3__v05_detail",
+      "base_cut": "S9-C3",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S9-C3_v05_detail.txt",
+      "cond_name": "variant_S9-C3_v05_detail",
+      "output_prefix": "pih3/film_variants/S9-C3_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S9-C3_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S9-C3_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C1__v01_script",
+      "base_cut": "S10-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C1_v01_script.txt",
+      "cond_name": "variant_S10-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S10-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C1__v02_focus",
+      "base_cut": "S10-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C1_v02_focus.txt",
+      "cond_name": "variant_S10-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S10-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C1__v03_wide",
+      "base_cut": "S10-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C1_v03_wide.txt",
+      "cond_name": "variant_S10-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S10-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C1__v04_alt",
+      "base_cut": "S10-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C1_v04_alt.txt",
+      "cond_name": "variant_S10-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S10-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C1__v05_detail",
+      "base_cut": "S10-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C1_v05_detail.txt",
+      "cond_name": "variant_S10-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S10-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S10-C2__v01_script",
+      "base_cut": "S10-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C2_v01_script.txt",
+      "cond_name": "variant_S10-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S10-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C2__v02_focus",
+      "base_cut": "S10-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C2_v02_focus.txt",
+      "cond_name": "variant_S10-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S10-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C2__v03_wide",
+      "base_cut": "S10-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C2_v03_wide.txt",
+      "cond_name": "variant_S10-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S10-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C2__v04_alt",
+      "base_cut": "S10-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C2_v04_alt.txt",
+      "cond_name": "variant_S10-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S10-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C2__v05_detail",
+      "base_cut": "S10-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C2_v05_detail.txt",
+      "cond_name": "variant_S10-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S10-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C3__v01_script",
+      "base_cut": "S10-C3",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C3_v01_script.txt",
+      "cond_name": "variant_S10-C3_v01_script",
+      "output_prefix": "pih3/film_variants/S10-C3_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C3_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C3_v01_script_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C3__v02_focus",
+      "base_cut": "S10-C3",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C3_v02_focus.txt",
+      "cond_name": "variant_S10-C3_v02_focus",
+      "output_prefix": "pih3/film_variants/S10-C3_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C3_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C3_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C3__v03_wide",
+      "base_cut": "S10-C3",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C3_v03_wide.txt",
+      "cond_name": "variant_S10-C3_v03_wide",
+      "output_prefix": "pih3/film_variants/S10-C3_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C3_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C3_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C3__v04_alt",
+      "base_cut": "S10-C3",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C3_v04_alt.txt",
+      "cond_name": "variant_S10-C3_v04_alt",
+      "output_prefix": "pih3/film_variants/S10-C3_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C3_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C3_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S10-C3__v05_detail",
+      "base_cut": "S10-C3",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S10-C3_v05_detail.txt",
+      "cond_name": "variant_S10-C3_v05_detail",
+      "output_prefix": "pih3/film_variants/S10-C3_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S10-C3_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S10-C3_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v01_script",
+      "base_cut": "S11-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v01_script.txt",
+      "cond_name": "variant_S11-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S11-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v02_focus",
+      "base_cut": "S11-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v02_focus.txt",
+      "cond_name": "variant_S11-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S11-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v03_wide",
+      "base_cut": "S11-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v03_wide.txt",
+      "cond_name": "variant_S11-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S11-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v04_alt",
+      "base_cut": "S11-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v04_alt.txt",
+      "cond_name": "variant_S11-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S11-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C1__v05_detail",
+      "base_cut": "S11-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C1_v05_detail.txt",
+      "cond_name": "variant_S11-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S11-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C2__v01_script",
+      "base_cut": "S11-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C2_v01_script.txt",
+      "cond_name": "variant_S11-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S11-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C2__v02_focus",
+      "base_cut": "S11-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C2_v02_focus.txt",
+      "cond_name": "variant_S11-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S11-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C2__v03_wide",
+      "base_cut": "S11-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C2_v03_wide.txt",
+      "cond_name": "variant_S11-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S11-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C2__v04_alt",
+      "base_cut": "S11-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C2_v04_alt.txt",
+      "cond_name": "variant_S11-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S11-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S11-C2__v05_detail",
+      "base_cut": "S11-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S11-C2_v05_detail.txt",
+      "cond_name": "variant_S11-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S11-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S11-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S11-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C1__v01_script",
+      "base_cut": "S12-C1",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C1_v01_script.txt",
+      "cond_name": "variant_S12-C1_v01_script",
+      "output_prefix": "pih3/film_variants/S12-C1_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C1_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C1_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 3
+        }
+      ]
+    },
+    {
+      "id": "S12-C1__v02_focus",
+      "base_cut": "S12-C1",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C1_v02_focus.txt",
+      "cond_name": "variant_S12-C1_v02_focus",
+      "output_prefix": "pih3/film_variants/S12-C1_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C1_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C1_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 3
+        }
+      ]
+    },
+    {
+      "id": "S12-C1__v03_wide",
+      "base_cut": "S12-C1",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C1_v03_wide.txt",
+      "cond_name": "variant_S12-C1_v03_wide",
+      "output_prefix": "pih3/film_variants/S12-C1_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C1_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C1_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 3
+        }
+      ]
+    },
+    {
+      "id": "S12-C1__v04_alt",
+      "base_cut": "S12-C1",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C1_v04_alt.txt",
+      "cond_name": "variant_S12-C1_v04_alt",
+      "output_prefix": "pih3/film_variants/S12-C1_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C1_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C1_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 3
+        }
+      ]
+    },
+    {
+      "id": "S12-C1__v05_detail",
+      "base_cut": "S12-C1",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C1_v05_detail.txt",
+      "cond_name": "variant_S12-C1_v05_detail",
+      "output_prefix": "pih3/film_variants/S12-C1_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C1_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C1_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null,
+          "picture": 2
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 3
+        }
+      ]
+    },
+    {
+      "id": "S12-C2__v01_script",
+      "base_cut": "S12-C2",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v01_script.txt",
+      "cond_name": "variant_S12-C2_v01_script",
+      "output_prefix": "pih3/film_variants/S12-C2_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C2__v02_focus",
+      "base_cut": "S12-C2",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v02_focus.txt",
+      "cond_name": "variant_S12-C2_v02_focus",
+      "output_prefix": "pih3/film_variants/S12-C2_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C2__v03_wide",
+      "base_cut": "S12-C2",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v03_wide.txt",
+      "cond_name": "variant_S12-C2_v03_wide",
+      "output_prefix": "pih3/film_variants/S12-C2_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C2__v04_alt",
+      "base_cut": "S12-C2",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v04_alt.txt",
+      "cond_name": "variant_S12-C2_v04_alt",
+      "output_prefix": "pih3/film_variants/S12-C2_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C2__v05_detail",
+      "base_cut": "S12-C2",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v05_detail.txt",
+      "cond_name": "variant_S12-C2_v05_detail",
+      "output_prefix": "pih3/film_variants/S12-C2_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C3__v01_script",
+      "base_cut": "S12-C3",
+      "candidate": 1,
+      "variant": "v01_script",
+      "frames": 22,
+      "seed": 7128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C3_v01_script.txt",
+      "cond_name": "variant_S12-C3_v01_script",
+      "output_prefix": "pih3/film_variants/S12-C3_v01_script",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C3_v01_script_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C3_v01_script_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C3__v02_focus",
+      "base_cut": "S12-C3",
+      "candidate": 2,
+      "variant": "v02_focus",
+      "frames": 22,
+      "seed": 8128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C3_v02_focus.txt",
+      "cond_name": "variant_S12-C3_v02_focus",
+      "output_prefix": "pih3/film_variants/S12-C3_v02_focus",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C3_v02_focus_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C3_v02_focus_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C3__v03_wide",
+      "base_cut": "S12-C3",
+      "candidate": 3,
+      "variant": "v03_wide",
+      "frames": 22,
+      "seed": 9128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C3_v03_wide.txt",
+      "cond_name": "variant_S12-C3_v03_wide",
+      "output_prefix": "pih3/film_variants/S12-C3_v03_wide",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C3_v03_wide_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C3_v03_wide_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C3__v04_alt",
+      "base_cut": "S12-C3",
+      "candidate": 4,
+      "variant": "v04_alt",
+      "frames": 22,
+      "seed": 10128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C3_v04_alt.txt",
+      "cond_name": "variant_S12-C3_v04_alt",
+      "output_prefix": "pih3/film_variants/S12-C3_v04_alt",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C3_v04_alt_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C3_v04_alt_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    },
+    {
+      "id": "S12-C3__v05_detail",
+      "base_cut": "S12-C3",
+      "candidate": 5,
+      "variant": "v05_detail",
+      "frames": 22,
+      "seed": 11128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C3_v05_detail.txt",
+      "cond_name": "variant_S12-C3_v05_detail",
+      "output_prefix": "pih3/film_variants/S12-C3_v05_detail",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C3_v05_detail_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C3_v05_detail_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ]
+    }
+  ]
+}

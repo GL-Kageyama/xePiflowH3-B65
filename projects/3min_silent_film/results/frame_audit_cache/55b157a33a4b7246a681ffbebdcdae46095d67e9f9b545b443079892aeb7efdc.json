@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the girl and whale in a side-profile view with a landscape horizon, while Image 2 presents them in a frontal, close-up composition with no horizon line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

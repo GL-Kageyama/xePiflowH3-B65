@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "No whale is visible in the frame, and there is no faint pale-rainbow glow of a whale or a glowing rainbow-tinted light particle drifting down.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

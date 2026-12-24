@@ -1,0 +1,80 @@
+{
+  "cut": "S12-C2",
+  "version": "script_checklist_v3",
+  "scene": 12,
+  "frames": 124,
+  "sec": "5.17",
+  "action_ja": "少女がしずくを見て空を見上げ、小さく笑む。少年も空を見る",
+  "camera_ja": "少女のミディアム、背景に空",
+  "notes_ja": "BG2/BG3。c01/c02/c10",
+  "action_en": "Medium view of the girl on the hilltop looking at the rainbow water drop in her hands and then up at the sky with a small smile; the boy looks up beside her and the small teal dragon lifts its wings behind them.",
+  "camera_en": "Medium of the girl, sky behind.",
+  "focus_en": "the girl's face turning from the drop to the sky with a small smile",
+  "wide_en": "the hilltop, three small figures and sky",
+  "alt_en": "low angle from the grass looking up at the girl, boy and dragon",
+  "detail_en": "the drop in her cupped hands in the foreground, her face soft above",
+  "expected_characters": [
+    "girl",
+    "boy",
+    "dragon"
+  ],
+  "allowed_characters": [
+    "girl",
+    "boy",
+    "dragon",
+    "whale"
+  ],
+  "required_elements": [
+    "girl: brown bob, yellow hair ribbon, yellow dress",
+    "boy: black hair, blue T-shirt, beige shorts",
+    "small teal dragon with pale-cyan wings",
+    "clear rainbow-tinted teardrop water drop"
+  ],
+  "drop_motif": true,
+  "puddle_motif": false,
+  "outfit_rules": {
+    "girl": "a plain yellow dress with a white collar and a yellow hair ribbon, short brown bob",
+    "boy": "a blue T-shirt, beige shorts and short black hair",
+    "dragon": "a small teal/mint-green dragon with large pale-cyan wings"
+  },
+  "hand_check": false,
+  "extra_check": true,
+  "relations": {
+    "role_binding": null,
+    "arm_connection": null,
+    "duplicate_character": null
+  },
+  "refs": [
+    "cuts/S12-C2/ref_01.png"
+  ],
+  "prompt_file": "prompts/ref_variants/S12-C2.txt",
+  "vlm_questions": {
+    "script_fidelity": "Does this single frame read as the shot: Medium view of the girl on the hilltop looking at the rainbow water drop in her hands and then up at the sky with a small smile; the boy looks up beside her and the small teal dragon lifts its wings behind them.?",
+    "ref_composition": "Image 1 is the generated frame; Image 2 is the cut reference image (a loose composition reference). Does image 1 follow the main layout/composition of image 2 (same placement of the main elements, horizon and big shapes), allowing free watercolor reinterpretation?",
+    "character_identity": {
+      "girl": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old girl with a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks and brown shoes visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "boy": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old boy with short black hair, a blue T-shirt, beige shorts and sneakers visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "dragon": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a small young teal dragon with mint-green scales, large pale-cyan wings, short horns, bright eyes, a compact body and a short tail visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame."
+    },
+    "outfit": {
+      "girl": "Is the girl in this frame wearing a yellow dress and a yellow hair ribbon (short brown bob)? Ignore details too small to see in this frame.",
+      "boy": "Is the boy in this frame wearing a blue T-shirt and beige shorts (short black hair)? Ignore details too small to see in this frame.",
+      "dragon": "Is the dragon in this frame teal/mint-green with large pale-cyan wings? Ignore details too small to see in this frame."
+    },
+    "hand_ownership": null,
+    "extra_character": "Allowed characters in this film are ONLY: girl, boy, small teal dragon, gigantic pale-rainbow whale. Expected in this cut: girl, boy, dragon. Are ANY other characters visible in this frame (extra people, adults, extra children, animals, townsfolk, bystanders, background figures)? Answer yes if any extra character appears, otherwise no."
+  },
+  "mech_expectations": {
+    "characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "expected_person_count": 2,
+    "yellow_expected": true,
+    "blue_expected": true,
+    "composition_refs": [
+      "cuts/S12-C2/ref_01.png"
+    ]
+  }
+}

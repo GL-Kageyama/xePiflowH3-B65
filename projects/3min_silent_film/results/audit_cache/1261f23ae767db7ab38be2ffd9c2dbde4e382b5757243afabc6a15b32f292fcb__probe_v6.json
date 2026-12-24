@@ -1,0 +1,43 @@
+{
+  "id": "S2-C2__v04_alt",
+  "video_sha256": "1261f23ae767db7ab38be2ffd9c2dbde4e382b5757243afabc6a15b32f292fcb",
+  "stage": "variant_all",
+  "review_wall_sec": 22.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl in yellow dress, whale with pale rainbow wash, soft watercolor bleeding into white paper, high angle view, girl looking up at whale.",
+      "frame2: same composition, whale slightly shifted, girl still looking up, watercolor washes remain soft and translucent.",
+      "frame3: whale tail visible, girl in yellow dress, same soft watercolor style, high angle, girl looking up at whale."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "High-angle close-up of a puddle reflection with a giant pale-rainbow whale gliding through it, a girl in a yellow dress looking up from the right edge.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible with correct roles and action.",
+      "Gentle motion implied by frame progression.",
+      "Consistent composition and color palette across frames."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:29:46"
+}

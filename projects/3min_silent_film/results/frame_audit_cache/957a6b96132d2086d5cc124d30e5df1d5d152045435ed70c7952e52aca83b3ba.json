@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The foreground hand is not visibly attached to the girl in the red dress, and the girl behind the puddle wears a red dress, not a yellow one.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.5,
+  "cached": false
+}

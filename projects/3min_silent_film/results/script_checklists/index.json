@@ -1,0 +1,147 @@
+{
+  "version": "script_checklist_v3",
+  "date": "2026-12-24 06:41:00",
+  "cut_count": 28,
+  "cuts": [
+    {
+      "cut": "S1-C1",
+      "path": "results/script_checklists/S1-C1.json",
+      "scene": 1
+    },
+    {
+      "cut": "S1-C2",
+      "path": "results/script_checklists/S1-C2.json",
+      "scene": 1
+    },
+    {
+      "cut": "S2-C1",
+      "path": "results/script_checklists/S2-C1.json",
+      "scene": 2
+    },
+    {
+      "cut": "S2-C2",
+      "path": "results/script_checklists/S2-C2.json",
+      "scene": 2
+    },
+    {
+      "cut": "S3-C1",
+      "path": "results/script_checklists/S3-C1.json",
+      "scene": 3
+    },
+    {
+      "cut": "S3-C2",
+      "path": "results/script_checklists/S3-C2.json",
+      "scene": 3
+    },
+    {
+      "cut": "S4-C1",
+      "path": "results/script_checklists/S4-C1.json",
+      "scene": 4
+    },
+    {
+      "cut": "S4-C2",
+      "path": "results/script_checklists/S4-C2.json",
+      "scene": 4
+    },
+    {
+      "cut": "S5-C1",
+      "path": "results/script_checklists/S5-C1.json",
+      "scene": 5
+    },
+    {
+      "cut": "S5-C2",
+      "path": "results/script_checklists/S5-C2.json",
+      "scene": 5
+    },
+    {
+      "cut": "S6-C1",
+      "path": "results/script_checklists/S6-C1.json",
+      "scene": 6
+    },
+    {
+      "cut": "S6-C2",
+      "path": "results/script_checklists/S6-C2.json",
+      "scene": 6
+    },
+    {
+      "cut": "S6-C3",
+      "path": "results/script_checklists/S6-C3.json",
+      "scene": 6
+    },
+    {
+      "cut": "S7-C1",
+      "path": "results/script_checklists/S7-C1.json",
+      "scene": 7
+    },
+    {
+      "cut": "S7-C2",
+      "path": "results/script_checklists/S7-C2.json",
+      "scene": 7
+    },
+    {
+      "cut": "S8-C1",
+      "path": "results/script_checklists/S8-C1.json",
+      "scene": 8
+    },
+    {
+      "cut": "S8-C2",
+      "path": "results/script_checklists/S8-C2.json",
+      "scene": 8
+    },
+    {
+      "cut": "S9-C1",
+      "path": "results/script_checklists/S9-C1.json",
+      "scene": 9
+    },
+    {
+      "cut": "S9-C2",
+      "path": "results/script_checklists/S9-C2.json",
+      "scene": 9
+    },
+    {
+      "cut": "S9-C3",
+      "path": "results/script_checklists/S9-C3.json",
+      "scene": 9
+    },
+    {
+      "cut": "S10-C1",
+      "path": "results/script_checklists/S10-C1.json",
+      "scene": 10
+    },
+    {
+      "cut": "S10-C2",
+      "path": "results/script_checklists/S10-C2.json",
+      "scene": 10
+    },
+    {
+      "cut": "S10-C3",
+      "path": "results/script_checklists/S10-C3.json",
+      "scene": 10
+    },
+    {
+      "cut": "S11-C1",
+      "path": "results/script_checklists/S11-C1.json",
+      "scene": 11
+    },
+    {
+      "cut": "S11-C2",
+      "path": "results/script_checklists/S11-C2.json",
+      "scene": 11
+    },
+    {
+      "cut": "S12-C1",
+      "path": "results/script_checklists/S12-C1.json",
+      "scene": 12
+    },
+    {
+      "cut": "S12-C2",
+      "path": "results/script_checklists/S12-C2.json",
+      "scene": 12
+    },
+    {
+      "cut": "S12-C3",
+      "path": "results/script_checklists/S12-C3.json",
+      "scene": 12
+    }
+  ]
+}

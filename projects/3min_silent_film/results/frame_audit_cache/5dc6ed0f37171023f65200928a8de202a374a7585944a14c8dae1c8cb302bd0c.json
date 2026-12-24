@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a small blue-green dragon-like creature, not a whale, and no whale is visible at all.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

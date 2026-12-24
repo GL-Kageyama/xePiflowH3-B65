@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows children and a dragon on a grassy foreground with a sky background, while Image 2 is a sky-only composition with no ground or characters.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

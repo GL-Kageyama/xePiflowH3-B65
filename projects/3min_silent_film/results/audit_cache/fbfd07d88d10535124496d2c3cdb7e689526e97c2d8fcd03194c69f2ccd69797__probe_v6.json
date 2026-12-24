@@ -1,0 +1,41 @@
+{
+  "id": "S5-C1__s01",
+  "video_sha256": "fbfd07d88d10535124496d2c3cdb7e689526e97c2d8fcd03194c69f2ccd69797",
+  "stage": "ref_variants",
+  "review_wall_sec": 12.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low tracking shot from behind children climbing a grassy hill, with distant water and town under a pale rainbow.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl"
+    ],
+    "missing_expected_characters": [
+      "whale"
+    ],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 12:59:33"
+}

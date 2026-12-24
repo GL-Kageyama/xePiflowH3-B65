@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows two children and a dragon, but no 10-year-old boy with short black hair, blue T-shirt, beige shorts, and sneakers is visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "S1-C2__v01_script",
+  "video_sha256": "662879420b227798a1d8da1d68505d894b6991294d8878385e62ed713a659384",
+  "stage": "variant_all",
+  "review_wall_sec": 21.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress with yellow ribbon, side profile, looking up. Pale-rainbow whale visible in upper left sky, reflected in her eye. Background: soft watercolor washes, no detailed elements.",
+      "frame2: Same girl, slightly more turned toward the whale. Whale still visible in upper left. Background remains minimal, with soft washes.",
+      "frame3: Girl looking up, whale now lower in frame, closer to her. Background: minimal watercolor washes, no detailed elements."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Side-profile close-up, gentle pan toward the sky, minimal watercolor background with soft bleeding washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Whale is consistently rendered as a soft, translucent, bleeding wash.",
+      "All expected characters are visible and correctly positioned.",
+      "Composition matches the script-faithful interpretation of the girl looking up."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:26:16"
+}

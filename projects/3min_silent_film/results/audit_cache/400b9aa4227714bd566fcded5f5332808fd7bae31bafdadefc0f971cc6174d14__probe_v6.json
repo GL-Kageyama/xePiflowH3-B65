@@ -1,0 +1,40 @@
+{
+  "id": "S8-C2__v01_script",
+  "video_sha256": "400b9aa4227714bd566fcded5f5332808fd7bae31bafdadefc0f971cc6174d14",
+  "stage": "variant_all",
+  "review_wall_sec": 15.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hand reaching up, whale above, boy and dragon in background.",
+      "frame2: Girl's hand raised, whale above, boy and dragon in background.",
+      "frame3: Girl's hand raised, whale above, boy and dragon in background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Close-up of girl's hand reaching upward, with whale, boy, and dragon in soft watercolor background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:44:28"
+}

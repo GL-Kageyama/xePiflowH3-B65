@@ -1,0 +1,38 @@
+{
+  "id": "S3-C1__v04_alt",
+  "video_sha256": "35b00f0982f6d29fe1a507744ea7b0c3a726904db9accf859dcf7e45a6e88ec5",
+  "stage": "variant_all",
+  "review_wall_sec": 15.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl walking away, back view, soft watercolor washes, minimal background.",
+      "frame2: same pair, slightly more detail in background, still soft focus, walking away.",
+      "frame3: same pair, now holding hands, looking up toward sky, more defined background elements."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, rear view, tracking shot following children walking away and then stopping to look up.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:31:17"
+}

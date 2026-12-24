@@ -1,0 +1,38 @@
+{
+  "id": "S1-C2__s02",
+  "video_sha256": "f6d9cf22976c3c01fbe02acd507c69392aff1a8ea63cd7aaf3047a0e4174702e",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Side-profile close-up with gentle pan toward the sky, capturing the girl's upward gaze and the whale's flight.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 12:55:14"
+}

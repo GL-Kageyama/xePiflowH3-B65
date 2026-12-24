@@ -1,0 +1,11 @@
+{
+  "qid": "arm_connection",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The hand holding the object is not visibly connected to any arm or body; it appears as a detached hand.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

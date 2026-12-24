@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "The whale's body, fins, and tail show soft, blended watercolor washes with pale rainbow hues, not solid glossy gradients.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

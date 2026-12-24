@@ -1,0 +1,40 @@
+{
+  "id": "S8-C2__v03_wide",
+  "video_sha256": "cd662329dd4f183009eb7e730ffbc63fc2def823fbcd70a4116ba930ff10077e",
+  "stage": "variant_all",
+  "review_wall_sec": 13.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental shot with soft watercolor bleeding, showing girl reaching upward, boy watching, dragon tilting head, and whale's tail high in sky.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:44:58"
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Image 1 maintains the same horizon line and composition, showing the whale arcing across the sky with the dragon following, matching the layout of image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

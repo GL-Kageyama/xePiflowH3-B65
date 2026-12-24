@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The clouds are white and fluffy, not towering cumulonimbus, and the whale is not rising from a puddle but appears to be leaping through air above it.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.7,
+  "cached": false
+}

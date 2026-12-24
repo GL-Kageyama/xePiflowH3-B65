@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a boy and a dragon in the foreground with a clear horizon, while Image 2 shows only a hand holding a water droplet against a sky background with no horizon or characters.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

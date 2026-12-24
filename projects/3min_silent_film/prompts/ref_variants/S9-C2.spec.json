@@ -1,0 +1,12 @@
+{
+  "prompt_file": "prompts/ref_variants/S9-C2.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S9-C2/ref_01.png"
+  ],
+  "name": "refvar_S9-C2",
+  "guides": []
+}

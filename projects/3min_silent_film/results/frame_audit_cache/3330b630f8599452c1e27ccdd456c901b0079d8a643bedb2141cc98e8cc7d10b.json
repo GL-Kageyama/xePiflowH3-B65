@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The palm in the foreground is large and adult-sized, not a small child's hand.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.8,
+  "cached": false
+}

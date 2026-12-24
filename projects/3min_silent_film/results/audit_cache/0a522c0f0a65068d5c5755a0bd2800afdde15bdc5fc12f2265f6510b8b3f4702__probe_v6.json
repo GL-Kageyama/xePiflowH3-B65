@@ -1,0 +1,44 @@
+{
+  "id": "S12-C3__v01_script",
+  "video_sha256": "0a522c0f0a65068d5c5755a0bd2800afdde15bdc5fc12f2265f6510b8b3f4702",
+  "stage": "variant_all",
+  "review_wall_sec": 22.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - Hand holds rainbow drop; background: sky, grass, girl, boy, dragon. Watercolor washes, soft edges, no ink lines.",
+      "frame2: 0.31s - Same composition, slightly wider view. Hand, drop, puddle, characters. Soft focus, wet watercolor style.",
+      "frame3: 0.61s - Same composition, slightly wider view. Hand, drop, puddle, characters. Soft focus, wet watercolor style."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot with soft focus, capturing the hand, drop, and characters on a grassy hilltop against a pale sky.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and consistent with design.",
+      "Composition matches the script's final view with the palm and drop in foreground.",
+      "No unexpected characters or artifacts."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:58:18"
+}

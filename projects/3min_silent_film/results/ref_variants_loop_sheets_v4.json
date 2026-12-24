@@ -1,0 +1,16 @@
+{
+  "sheets": [
+    {
+      "cut": "S12-C3",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_loop/compare/S12-C3_v1_v2_v3_v4.jpg"
+    },
+    {
+      "cut": "S6-C2",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_loop/compare/S6-C2_v1_v2_v3_v4.jpg"
+    },
+    {
+      "cut": "S1-C1",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_loop/compare/S1-C1_v1_v2_v3_v4.jpg"
+    }
+  ]
+}

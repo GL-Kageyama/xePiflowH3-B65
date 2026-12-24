@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The dragon visible has teal/mint-green body but its wings are not clearly visible or appear to be a darker shade, not pale-cyan.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

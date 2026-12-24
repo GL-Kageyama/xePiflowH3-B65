@@ -1,0 +1,11 @@
+{
+  "qid": "extra_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Two additional children are visible in the background, standing on a path under a tree.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

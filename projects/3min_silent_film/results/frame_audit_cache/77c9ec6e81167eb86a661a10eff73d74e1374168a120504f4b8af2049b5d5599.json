@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The teal dragon with pale-cyan wings is visible at the cloud's edge, sunlight streams through the gap, and the giant pale-rainbow whale glides into the light while the girl and boy stand below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

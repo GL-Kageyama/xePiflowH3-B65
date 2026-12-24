@@ -1,0 +1,39 @@
+{
+  "id": "S5-C1__s01",
+  "video_sha256": "4a45a14b17f177ad683441d8923cc8e8240b56aa94981d6dcf8e928c0ae018d7",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low tracking shot from behind children ascending a grassy hill, with a giant pale-rainbow whale visible in the sky above.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:38:42"
+}

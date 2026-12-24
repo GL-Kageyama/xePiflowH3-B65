@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The whale is positioned similarly in the upper half of the frame in both images, with the children and dragon below, maintaining the same overall composition.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

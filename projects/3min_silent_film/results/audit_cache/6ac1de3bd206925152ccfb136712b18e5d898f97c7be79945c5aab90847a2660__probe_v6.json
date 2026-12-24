@@ -1,0 +1,45 @@
+{
+  "id": "S12-C1__v04_alt",
+  "video_sha256": "6ac1de3bd206925152ccfb136712b18e5d898f97c7be79945c5aab90847a2660",
+  "stage": "variant_all",
+  "review_wall_sec": 23.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hands hold a teardrop-shaped rainbow-tinted water drop; boy looks on; dragon tilts head beside them. Soft watercolor washes, blurred edges, pale background.",
+      "frame2: Same scene, slightly closer on hands and drop; boy's gaze is more focused; dragon's head is slightly turned. Watercolor bleeding continues.",
+      "frame3: Same scene, boy leans in closer; dragon's head is tilted more; hands and drop are centered. Background remains minimal and soft.",
+      "frame4: Empty frame, no content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder close-up from behind the girl, focusing on her open palms holding a rainbow-tinted water drop, with the boy and dragon in soft focus beside them.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and correctly positioned.",
+      "Fidelity to the shot description: close-up, over-the-shoulder, hands holding drop, boy looking, dragon beside them.",
+      "No unexpected characters or artifacts."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:56:02"
+}

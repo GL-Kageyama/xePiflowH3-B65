@@ -1,0 +1,39 @@
+{
+  "id": "S4-C1__v04_alt",
+  "video_sha256": "b7d55739e967d68370148b04efc128d1c150cf464d02ec3a19f5a1d439009f52",
+  "stage": "variant_all",
+  "review_wall_sec": 13.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot tracking children running past houses with a giant whale overhead, all rendered in soft, bleeding watercolor on white paper.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:33:41"
+}

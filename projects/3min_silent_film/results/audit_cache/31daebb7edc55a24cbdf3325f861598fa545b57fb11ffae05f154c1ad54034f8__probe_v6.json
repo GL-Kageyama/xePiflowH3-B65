@@ -1,0 +1,43 @@
+{
+  "id": "S3-C1__v05_detail",
+  "video_sha256": "31daebb7edc55a24cbdf3325f861598fa545b57fb11ffae05f154c1ad54034f8",
+  "stage": "variant_all",
+  "review_wall_sec": 19.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl running toward camera, soft watercolor washes, pale background, no hard lines or details.",
+      "frame2: boy and girl running, slightly more defined, still soft edges, background remains blurred and minimal.",
+      "frame3: boy and girl stopped, looking up, foreground feet visible, background still minimal and blurred."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle, foreground-detail interpretation with soft watercolor washes and minimal background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Characters match reference designs and are visible in all frames.",
+      "Scripted action (running, stopping, looking up) is clearly readable.",
+      "Composition respects foreground-detail interpretation and minimal background."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:31:36"
+}

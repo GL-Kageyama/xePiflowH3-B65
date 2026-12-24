@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl in image 1 has a short brown bob and is wearing a yellow dress, but her hair is not tied with a yellow ribbon and her shoes are not visible to confirm they are brown.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

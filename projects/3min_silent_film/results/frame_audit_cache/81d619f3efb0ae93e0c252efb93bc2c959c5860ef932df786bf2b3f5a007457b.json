@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale and a dragon in the background, while Image 2 has no such large background creatures, and the children are positioned differently relative to the horizon and background elements.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "S6-C1__v04_alt",
+  "video_sha256": "2320f9ce22441ccbdb3b76da9b5e23f4b3d0086d455fc152e682652fdcae3144",
+  "stage": "variant_all",
+  "review_wall_sec": 14.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot from behind the dragon, showing the children and whale against a minimal white-paper background with soft wet washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:38:12"
+}

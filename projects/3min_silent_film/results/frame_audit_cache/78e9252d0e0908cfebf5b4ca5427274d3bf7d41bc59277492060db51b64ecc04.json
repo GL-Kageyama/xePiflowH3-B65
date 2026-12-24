@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in the sky in image 1, matching the main design and colors of the reference in image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

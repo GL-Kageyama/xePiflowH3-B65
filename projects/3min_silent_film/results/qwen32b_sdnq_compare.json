@@ -1,0 +1,281 @@
+{
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "device": "xpu",
+  "load_wall": 18.6,
+  "note": "frame0 only; same questions/frames as 4B/8B runs",
+  "cuts": [
+    {
+      "id": "S12-C3__s02",
+      "base_cut": "S12-C3",
+      "frame": {
+        "idx": 0,
+        "t": 0.046,
+        "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C3__s02/f00_0.05.png"
+      },
+      "items": {
+        "script_fidelity": {
+          "qid": "script_fidelity",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "yes",
+          "detail": "The foreground shows an open palm holding a rainbow-tinted water drop, with a puddle reflecting the sky and the girl, boy, and teal dragon standing behind it on a grassy hill.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 105.4,
+          "cached": false,
+          "total_wall": 105.4,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "ref_composition": {
+          "qid": "ref_composition",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "Image 1 features a foreground hand holding a small object with a pond and three characters in the background, while Image 2 shows two hands holding a large bubble against a sky background; the main elements and composition are fundamentally different.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 116.9,
+          "cached": false,
+          "total_wall": 116.9,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "character_identity:girl": {
+          "qid": "character_identity:girl",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The girl in image 1 wears a red dress with a red bow, not a yellow dress with a yellow ribbon as shown in image 2.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 84.3,
+          "cached": false,
+          "total_wall": 84.3,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "character_identity:boy": {
+          "qid": "character_identity:boy",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The boy in image 1 is visible, but he is wearing a green T-shirt and blue shorts, not the blue T-shirt and beige shorts shown in image 2.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 94.2,
+          "cached": false,
+          "total_wall": 94.2,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "yes"
+        },
+        "outfit:girl": {
+          "qid": "outfit:girl",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The girl is wearing a red dress and a red hair ribbon, not yellow.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 55.9,
+          "cached": false,
+          "total_wall": 55.9,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "outfit:boy": {
+          "qid": "outfit:boy",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The boy is wearing a green T-shirt and blue shorts, not a blue T-shirt and beige shorts.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 65.7,
+          "cached": false,
+          "total_wall": 65.7,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "hand_ownership": {
+          "qid": "hand_ownership",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The foreground hand is large and adult-sized with no visible sleeve, not matching the description of the girl's small child hand with a yellow sleeve.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 81.5,
+          "cached": false,
+          "total_wall": 81.5,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "extra_character": {
+          "qid": "extra_character",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "Only the girl, boy, and small teal dragon are visible in the frame; no other characters or figures appear.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 69.6,
+          "cached": false,
+          "total_wall": 69.6,
+          "v8_answer": "no",
+          "v8_ok": true,
+          "v4_answer": "no"
+        }
+      }
+    },
+    {
+      "id": "S6-C2__s01",
+      "base_cut": "S6-C2",
+      "frame": {
+        "idx": 0,
+        "t": 0.046,
+        "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S6-C2__s01/f00_0.05.png"
+      },
+      "items": {
+        "script_fidelity": {
+          "qid": "script_fidelity",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "yes",
+          "detail": "The teal dragon flies above the whale in the sky, while the girl and boy run on the path below, with the whale towering over them.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 81.6,
+          "cached": false,
+          "total_wall": 81.6,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "yes"
+        },
+        "character_identity:girl": {
+          "qid": "character_identity:girl",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The girl in image 1 has orange hair and wears a pink dress, not the yellow dress and hair ribbon described; the character from image 2 is not visible in image 1.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 100.1,
+          "cached": false,
+          "total_wall": 100.2,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "character_identity:whale": {
+          "qid": "character_identity:whale",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The whale in image 1 has a dark blue and white body with a single visible eye, but lacks the pale-rainbow iridescent coloring and the single tail fluke shown in image 2; its body is not rounded or iridescent as described.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 132.5,
+          "cached": false,
+          "total_wall": 132.5,
+          "v8_answer": "yes",
+          "v8_ok": true,
+          "v4_answer": "no"
+        },
+        "outfit:whale": {
+          "qid": "outfit:whale",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "The whale is rendered with solid, glossy gradients and dark shading, not a soft translucent pale-rainbow watercolor.",
+          "ok": false,
+          "parse_error": false,
+          "raw": null,
+          "wall": 71.6,
+          "cached": false,
+          "total_wall": 71.6,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "extra_character": {
+          "qid": "extra_character",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible; no other characters or figures appear in the frame.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 83.6,
+          "cached": false,
+          "total_wall": 83.6,
+          "v8_answer": "no",
+          "v8_ok": true,
+          "v4_answer": "no"
+        }
+      }
+    },
+    {
+      "id": "S1-C1__s01",
+      "base_cut": "S1-C1",
+      "frame": {
+        "idx": 0,
+        "t": 0.046,
+        "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S1-C1__s01/f00_0.05.png"
+      },
+      "items": {
+        "script_fidelity": {
+          "qid": "script_fidelity",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "yes",
+          "detail": "The image shows a wide watercolor view of a puddle on a town path, with a rainbow-tinted whale emerging from it, splashing water and droplets, under a blue sky with clouds and a rainbow.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 113.1,
+          "cached": false,
+          "total_wall": 113.1,
+          "v8_answer": "no",
+          "v8_ok": false,
+          "v4_answer": "no"
+        },
+        "outfit:whale": {
+          "qid": "outfit:whale",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "yes",
+          "detail": "The whale's body, tail, and eye are rendered with soft, translucent watercolor washes in pale rainbow hues, showing visible blending and transparency rather than a solid glossy gradient.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 95.3,
+          "cached": false,
+          "total_wall": 95.3,
+          "v8_answer": "yes",
+          "v8_ok": true,
+          "v4_answer": "yes"
+        },
+        "extra_character": {
+          "qid": "extra_character",
+          "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+          "answer": "no",
+          "detail": "Only the gigantic pale-rainbow whale is visible in the frame; no other characters or figures are present.",
+          "ok": true,
+          "parse_error": false,
+          "raw": null,
+          "wall": 67.7,
+          "cached": false,
+          "total_wall": 67.7,
+          "v8_answer": "no",
+          "v8_ok": true,
+          "v4_answer": "no"
+        }
+      }
+    }
+  ]
+}

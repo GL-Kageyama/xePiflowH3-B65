@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is shown breaching out of water with a blue body and white splash, lacking the pale-rainbow iridescent coloration and visible tail fluke, pectoral fins, or eye seen in the reference image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.5,
+  "cached": false
+}

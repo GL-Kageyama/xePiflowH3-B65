@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The hand holding the drop is adult-sized and lacks a visible yellow sleeve, contradicting the requirement for a small child's hand with a yellow sleeve.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.6,
+  "cached": false
+}

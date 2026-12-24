@@ -1,0 +1,40 @@
+{
+  "id": "S7-C1__v04_alt",
+  "video_sha256": "cc8301575505dfc319bf2ce9f120e1b20beecfc1fb878b157d547ab8a2700bf4",
+  "stage": "variant_all",
+  "review_wall_sec": 15.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale partially visible behind clouds, dragon near cloud, boy pointing, girl watching from hill.",
+      "frame2: Whale more visible, dragon still near cloud, boy pointing, girl watching from hill.",
+      "frame3: Whale fully visible, dragon near cloud, boy pointing, girl watching from hill."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle shot from hill, looking up at whale and dragon against cloudy sky.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:41:42"
+}

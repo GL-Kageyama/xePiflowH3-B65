@@ -1,0 +1,39 @@
+{
+  "id": "S3-C2__v01_script",
+  "video_sha256": "2f86718f73a2c836872d895ee9872312a1bec2e705d7542fee6a89fbbe32fe39",
+  "stage": "variant_all",
+  "review_wall_sec": 17.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy pointing up, girl nodding, whale above, background is soft watercolor washes with distant houses.",
+      "frame2: boy pointing up, girl nodding, whale above, background is soft watercolor washes with distant houses.",
+      "frame3: boy and girl running away, whale still above, background is soft watercolor washes with distant houses."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot with soft watercolor washes and minimal background detail, following the children's gaze upward to the whale.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:31:54"
+}

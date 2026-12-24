@@ -1,0 +1,75 @@
+{
+  "cut": "S3-C1",
+  "version": "script_checklist_v3",
+  "scene": 3,
+  "frames": 124,
+  "sec": "5.17",
+  "action_ja": "少年が走ってきて停止。少女の視線を追い、空を見上げる",
+  "camera_ja": "少年を追う横移動 → 二人のミディアム",
+  "notes_ja": "BG1。c01/c02",
+  "action_en": "On a quiet summer waterside town street, the boy in a blue T-shirt runs up beside the girl in a yellow dress and stops; both look up toward the bright sky.",
+  "camera_en": "Side tracking following the boy as he runs in, ending in a medium two-shot of the girl and boy.",
+  "focus_en": "the boy arriving and following the girl's gaze up",
+  "wide_en": "the waterside path and open sky around the two children",
+  "alt_en": "low angle from behind the two children looking toward the sky",
+  "detail_en": "the boy's stopping feet in the foreground, the girl and sky beyond",
+  "expected_characters": [
+    "girl",
+    "boy"
+  ],
+  "allowed_characters": [
+    "girl",
+    "boy",
+    "dragon",
+    "whale"
+  ],
+  "required_elements": [
+    "girl: brown bob, yellow hair ribbon, yellow dress",
+    "boy: black hair, blue T-shirt, beige shorts"
+  ],
+  "drop_motif": false,
+  "puddle_motif": false,
+  "outfit_rules": {
+    "girl": "a plain yellow dress with a white collar and a yellow hair ribbon, short brown bob",
+    "boy": "a blue T-shirt, beige shorts and short black hair"
+  },
+  "hand_check": false,
+  "extra_check": true,
+  "relations": {
+    "role_binding": null,
+    "arm_connection": null,
+    "duplicate_character": null
+  },
+  "refs": [
+    "cuts/S3-C1/ref_01.png",
+    "cuts/S3-C1/ref_02.png"
+  ],
+  "prompt_file": "prompts/ref_variants/S3-C1.txt",
+  "vlm_questions": {
+    "script_fidelity": "Does this single frame read as the shot: On a quiet summer waterside town street, the boy in a blue T-shirt runs up beside the girl in a yellow dress and stops; both look up toward the bright sky.?",
+    "ref_composition": "Image 1 is the generated frame; Image 2 is the cut reference image (a loose composition reference). Does image 1 follow the main layout/composition of image 2 (same placement of the main elements, horizon and big shapes), allowing free watercolor reinterpretation?",
+    "character_identity": {
+      "girl": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old girl with a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks and brown shoes visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "boy": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old boy with short black hair, a blue T-shirt, beige shorts and sneakers visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame."
+    },
+    "outfit": {
+      "girl": "Is the girl in this frame wearing a yellow dress and a yellow hair ribbon (short brown bob)? Ignore details too small to see in this frame.",
+      "boy": "Is the boy in this frame wearing a blue T-shirt and beige shorts (short black hair)? Ignore details too small to see in this frame."
+    },
+    "hand_ownership": null,
+    "extra_character": "Allowed characters in this film are ONLY: girl, boy, small teal dragon, gigantic pale-rainbow whale. Expected in this cut: girl, boy. Are ANY other characters visible in this frame (extra people, adults, extra children, animals, townsfolk, bystanders, background figures)? Answer yes if any extra character appears, otherwise no."
+  },
+  "mech_expectations": {
+    "characters": [
+      "girl",
+      "boy"
+    ],
+    "expected_person_count": 2,
+    "yellow_expected": true,
+    "blue_expected": true,
+    "composition_refs": [
+      "cuts/S3-C1/ref_01.png",
+      "cuts/S3-C1/ref_02.png"
+    ]
+  }
+}

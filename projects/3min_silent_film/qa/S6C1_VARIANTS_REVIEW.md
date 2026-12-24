@@ -1,8 +1,9 @@
 # S6-C1 別解釈5パターン検証 第2ラウンド（2026-12-23）
 
-> **採用（2026-12-23 人間判断）: `S6-C1__v02_low_angle`（seed 18111）をS6-C1の採用版とする。**  
+> **有力候補（2026-12-23 採用可否は保留）: `S6-C1__v02_low_angle`（seed 18111）。**  
 > 理由: 子どもの視線がクジラに向かう構図が話の筋に忠実。子どもの顔が見えることは検証レベルの希望であり、筋の忠実さを優先する。  
-> 採用動画: `$XEPI_ROOT/verify_film/stages/variant_s6c1/adopted/S6-C1_v02_low_angle_18111_v1.mp4`  
+> 全28カット5パターンのStage 1検証が完了するまで採用は確定しない（採用可否保留）。  
+> 候補動画: `$XEPI_ROOT/verify_film/stages/variant_s6c1/pending/S6-C1_v02_low_angle_18111_v1.mp4`  
 > 記録: `results/variant_s6c1_adoption.json`
 
 ## 目的

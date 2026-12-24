@@ -1,0 +1,45 @@
+{
+  "id": "S12-C2__v04_wide_airy",
+  "video_sha256": "678a14cc8e205444d9082590a2ec9ac32ea176a1f9549a48adcb7f7b70f907ac",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 24.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl holds rainbow water drop; boy looks up; dragon lifts wings; soft watercolor bleed; no hard lines; background is pale washes.",
+      "frame2: same composition as frame1; slight shift in dragon's wing position; no new motion or change in character presence.",
+      "frame3: girl looks up at sky with smile; boy looks at her; dragon remains behind; all characters visible with soft edges; background remains minimal.",
+      "frame4: empty frame; no characters or motion; likely placeholder or error."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, airy composition with large white-paper space and soft watercolor washes; characters are softly painted with dissolved edges and pale pastel colors.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and consistent across frames.",
+      "Fidelity to shot description: girl holds water drop, boy looks up, dragon lifts wings.",
+      "Minimalist background matches the 'airy' aesthetic."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:36:16"
+}

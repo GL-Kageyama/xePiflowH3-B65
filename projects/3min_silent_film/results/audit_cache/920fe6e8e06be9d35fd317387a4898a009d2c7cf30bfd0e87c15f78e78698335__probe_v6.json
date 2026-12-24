@@ -1,0 +1,47 @@
+{
+  "id": "S12-C2__v04_alt",
+  "video_sha256": "920fe6e8e06be9d35fd317387a4898a009d2c7cf30bfd0e87c15f78e78698335",
+  "stage": "variant_all",
+  "review_wall_sec": 21.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl holds rainbow drop, boy looks up, dragon lifts wings; soft watercolor bleed, pale background, no ink lines.",
+      "frame2: same composition as frame1; slight shift in dragon's wing position; consistent watercolor style and character placement.",
+      "frame3: girl looks up at sky, boy looks up beside her, dragon lifts wings; same watercolor style; no visible whale.",
+      "frame4: empty frame; no characters or props visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 4,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 3,
+    "interpretation_summary": "Low-angle, wide shot from grass, showing girl, boy, and dragon against a minimal watercolor background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [
+      "Whale is missing; required by shot description and character visibility rules."
+    ],
+    "strengths": [
+      "Excellent watercolor style with wet-on-wet bleeding and soft edges.",
+      "Consistent character design and composition across frames.",
+      "Minimalist background matches the shot description."
+    ],
+    "verdict": "pass",
+    "normalization": "missing_expected_characters reconciled with visible_characters; visible_characters contains all expected, presence raised to 4"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:57:36"
+}

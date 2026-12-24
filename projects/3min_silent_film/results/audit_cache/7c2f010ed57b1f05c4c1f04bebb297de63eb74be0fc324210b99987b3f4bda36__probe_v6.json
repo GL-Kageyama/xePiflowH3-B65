@@ -1,0 +1,45 @@
+{
+  "id": "S2-C2__s01",
+  "video_sha256": "7c2f010ed57b1f05c4c1f04bebb297de63eb74be0fc324210b99987b3f4bda36",
+  "stage": "ref_variants",
+  "review_wall_sec": 23.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress stands on grassy bank, reflection shows upside-down version of her. No whale visible.",
+      "frame2: Girl in yellow dress stands on grassy bank, reflection shows upside-down version of her. A pale rainbow whale tail glides through the water's reflection, creating ripples.",
+      "frame3: Girl in yellow dress stands on grassy bank, reflection shows upside-down version of her. A pale rainbow whale tail glides through the water's reflection, creating ripples."
+    ],
+    "style_match": 3,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 3,
+    "character_consistency": 4,
+    "character_presence": 3,
+    "composition_match": 4,
+    "script_alignment": 4,
+    "motion_appeal": 3,
+    "within_shot_consistency": 4,
+    "content_validity": 3,
+    "interpretation_summary": "Low-angle close-up on water surface, panning toward the girl's position.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl"
+    ],
+    "missing_expected_characters": [
+      "whale"
+    ],
+    "unexpected_characters": [],
+    "issues": [
+      "Whale is not visible in frame 1, which is required by the shot description.",
+      "Watercolor style is inconsistent: frame 2 and 3 show a more defined, less bleeding wash than the reference, and frame 1 lacks the wet-on-wet bleeding effect."
+    ],
+    "strengths": [
+      "The girl's pose and reflection are consistent across frames.",
+      "The whale tail is visible in frames 2 and 3, matching the script's action."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 12:56:29"
+}

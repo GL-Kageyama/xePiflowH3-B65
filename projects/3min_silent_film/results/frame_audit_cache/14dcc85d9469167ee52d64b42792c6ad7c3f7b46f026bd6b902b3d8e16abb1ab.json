@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl is shown in side-profile close-up with short brown bob, yellow ribbon, and yellow dress beside a waterside path, and a whale with a rainbow spray is visible in the upper left sky near her face.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy is wearing a green shirt and dark green shorts, not blue and beige.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

@@ -1,0 +1,39 @@
+{
+  "id": "S12-C3__v04_alt",
+  "video_sha256": "fdc552f568c84204bcd68af9ab0484d26e995908e85d968e3cd05f9db9dac125",
+  "stage": "variant_all",
+  "review_wall_sec": 13.8,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, close-up shot from puddle level, focusing on the rainbow water drop in the foreground with the girl, boy, and dragon visible in the background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:59:07"
+}

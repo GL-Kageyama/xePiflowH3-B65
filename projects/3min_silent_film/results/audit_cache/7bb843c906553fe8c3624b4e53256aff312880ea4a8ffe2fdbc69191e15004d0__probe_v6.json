@@ -1,0 +1,43 @@
+{
+  "id": "S1-C2__v04_alt",
+  "video_sha256": "7bb843c906553fe8c3624b4e53256aff312880ea4a8ffe2fdbc69191e15004d0",
+  "stage": "variant_all",
+  "review_wall_sec": 24.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress with brown bob and yellow ribbon, side-profile, looking up. A pale-rainbow whale is visible in the upper left sky, with its reflection near her face. Background is soft watercolor washes of blue and green, with a path and distant houses. No hard lines or ink. Whale is translucent and bleeding into the paper.",
+      "frame2: Same girl, same pose. Whale is slightly lower in the sky, still translucent and bleeding. Background remains soft, with minimal detail. The whale's reflection is still visible near her face.",
+      "frame3: Girl, same pose. Whale is now lower and closer to the ground, still translucent and bleeding. Background is consistent with previous frames. The whale's reflection is still visible near her face."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder, side-profile close-up of the girl looking up at the sky, with the whale drifting slowly above her.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Whale is consistently rendered as a translucent, bleeding wash.",
+      "All expected characters are visible and correctly positioned.",
+      "Composition and motion are plausible and natural."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:27:05"
+}

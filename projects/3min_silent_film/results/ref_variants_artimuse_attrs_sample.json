@@ -1,0 +1,180 @@
+{
+  "stage": "ref_variants",
+  "date": "2026-12-23 21:07:39",
+  "rubric": "artimuse_score_v1",
+  "model_id": "/home/kage/models/ArtiMuse-8B",
+  "model_key": "ArtiMuse-8B",
+  "device": "xpu",
+  "score_scale": "0-100 (101 aesthetic tokens aa..ey softmax expectation)",
+  "preprocess": "resize",
+  "aspects": [
+    "Composition & Design",
+    "Theme & Communication",
+    "Overall Gestalt"
+  ],
+  "attributes_on": "first",
+  "load_wall": 4.6,
+  "count": 3,
+  "ok_count": 3,
+  "cuts": [
+    {
+      "id": "S1-C1__s01",
+      "base_cut": "S1-C1",
+      "seed": 7101,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "3395abdd0f6d17973ca9d5137322ef6e76f819b7fccad491c914e9474e21a842",
+          "score": 42.443,
+          "wall": 1.8,
+          "cached": true,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S1-C1__s01/f00_0.05.png",
+          "attributes": {
+            "Composition & Design": {
+              "text": "The image features a whimsical scene with a whale emerging from a puddle in an urban setting, accompanied by a rainbow. The composition is dynamic, with the whale's tail creating a focal point and guiding the viewer's eye through the splash. However, the layout is somewhat cluttered, with the buildings and sky appearing flat and lacking depth. The use of vibrant colors enhances the playful atmosphere, but the overall balance is uneven, and the elements feel disjointed. The design could benefit from more cohesive integration of the urban backdrop and the fantastical whale, improving visual harmony and focus.",
+              "wall": 7.2
+            },
+            "Theme & Communication": {
+              "text": "The image effectively communicates a whimsical and imaginative theme by depicting a whale emerging from a puddle in an urban setting, accompanied by a rainbow. The vibrant colors and playful composition evoke a sense of wonder and fantasy, successfully capturing the viewer's attention. However, the narrative remains somewhat ambiguous, leaving the story open to interpretation. While the visual elements are engaging, the lack of clear context or deeper cultural or societal implications limits the image's ability to convey a more profound message. Overall, the theme is clear and visually appealing, but the message could benefit from additional layers of meaning.",
+              "wall": 5.3
+            },
+            "Overall Gestalt": {
+              "text": "The image presents a whimsical scene of a whale emerging from a puddle in an urban setting, with a rainbow arching overhead. While the concept is imaginative, the execution suffers from noticeable AI-generated artifacts, such as unnatural textures and inconsistent lighting, which detract from the overall cohesion. The vibrant colors and playful elements evoke a sense of wonder, but the lack of seamless integration between the elements weakens the visual impact. The scene feels disjointed, failing to fully captivate the viewer due to its technical inconsistencies and lack of artistic finesse.",
+              "wall": 5.0
+            }
+          }
+        },
+        {
+          "frame_sha256": "9668ba88ba3b16b910460c88f4778d6ba6fa8f759bde7e8ed8f785ead51941dd",
+          "score": 39.055,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S1-C1__s01/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "36c83f6f5abecda9b693fdafda0392a4206e60a11ae397442a3d44135a1169a1",
+          "score": 33.086,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S1-C1__s01/f02_0.87.png"
+        }
+      ],
+      "score_mean": 38.195,
+      "score_max": 42.443,
+      "wall": 17.5
+    },
+    {
+      "id": "S6-C1__s01",
+      "base_cut": "S6-C1",
+      "seed": 7111,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "77499cffb9459eae730a3a0a0ed444d7109fb85e6addda81efd10f36bbe12477",
+          "score": 57.627,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S6-C1__s01/f00_0.05.png",
+          "attributes": {
+            "Composition & Design": {
+              "text": "The image exhibits a harmonious and balanced composition, with the two characters positioned on the left, creating a sense of scale and perspective. The large, ethereal creature in the background adds a dynamic focal point, enhancing the narrative depth. The use of light and shadow, along with the soft, pastel color palette, contributes to a dreamy, whimsical atmosphere. The layout is aesthetically pleasing, with a clear visual hierarchy that guides the viewer's eye from the foreground to the background. The overall design is cohesive, effectively combining elements to evoke a sense of wonder and adventure.",
+              "wall": 5.4
+            },
+            "Theme & Communication": {
+              "text": "The image effectively communicates a theme of wonder and exploration, with the children gazing at a fantastical, dragon-like creature. The vibrant colors and whimsical setting evoke a sense of magic and curiosity, successfully capturing the viewer's imagination. The narrative is clear, suggesting a moment of discovery and awe. The artist's use of light and shadow enhances the dreamlike quality, while the characters' expressions and body language convey a shared sense of amazement. Overall, the image is visually engaging and successfully conveys its intended message of enchantment and adventure.",
+              "wall": 5.0
+            },
+            "Overall Gestalt": {
+              "text": "The image possesses a strong overall gestalt, with a harmonious blend of elements that create a captivating and cohesive scene. The vibrant colors and dynamic composition draw the viewer in, while the whimsical characters and fantastical creature evoke a sense of wonder and imagination. The use of light and shadow enhances the dreamlike atmosphere, and the characters' expressions and postures contribute to the narrative's emotional depth. The artwork successfully combines these elements to create an engaging and aesthetically pleasing visual experience, effectively capturing the viewer's attention and imagination.",
+              "wall": 4.9
+            }
+          }
+        },
+        {
+          "frame_sha256": "c16fe9ad890ed6c1dff79a425237c4b2e076c0fb58e8ebe9282aa6a96759c14e",
+          "score": 59.936,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S6-C1__s01/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "d8663b70b0cba1ad8f1370b74a2b311f4f5b333cd02ec12cf76e5c68ec659991",
+          "score": 61.95,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S6-C1__s01/f02_0.87.png"
+        }
+      ],
+      "score_mean": 59.838,
+      "score_max": 61.95,
+      "wall": 15.4
+    },
+    {
+      "id": "S12-C2__s01",
+      "base_cut": "S12-C2",
+      "seed": 7127,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "fc1755197a89846da0c092382fac954b2511af0fd06cf3819f827d2be28fbee1",
+          "score": 53.151,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C2__s01/f00_0.05.png",
+          "attributes": {
+            "Composition & Design": {
+              "text": "The image demonstrates a balanced composition with the two children and the Pokémon character positioned to create a harmonious scene. The use of vibrant colors, particularly the rainbow egg, draws the viewer's attention effectively. The background, featuring a clear sky and grassy field, complements the foreground elements without overwhelming them. The layout is aesthetically pleasing, with a clear focal point on the egg, and the characters' expressions and postures contribute to a sense of interaction and narrative. The overall design is cohesive, with no apparent issues of imbalance or monotony, resulting in a visually engaging and well-executed composition.",
+              "wall": 5.9
+            },
+            "Theme & Communication": {
+              "text": "The image effectively communicates a theme of childhood wonder and the joy of discovery, with the girl presenting a rainbow-colored egg to the boy, who is accompanied by a Pokémon. The bright, cheerful colors and the clear, sunny background enhance the sense of innocence and magic. The characters' expressions and body language convey a narrative of curiosity and excitement, making the scene relatable and engaging. The cultural significance of Pokémon and the universal appeal of childhood themes are well-integrated, ensuring the message is clear and impactful. Overall, the image successfully captures and conveys its intended theme with clarity and emotional resonance.",
+              "wall": 5.7
+            },
+            "Overall Gestalt": {
+              "text": "The image presents a charming and cohesive scene with a strong sense of narrative and character interaction. The vibrant colors and clear, expressive lines contribute to its visual appeal, while the natural setting and whimsical elements like the rainbow egg and dragon-like creature enhance the overall whimsy. However, the AI-generated nature of the image is evident, with some inconsistencies in the details and proportions, which slightly detract from the realism and depth. Despite these minor flaws, the image successfully captures a playful and engaging moment, making it aesthetically pleasing and artistically impactful.",
+              "wall": 4.9
+            }
+          }
+        },
+        {
+          "frame_sha256": "5bcc79327b435ca3baaf93ab280d5db91f977721e96e5434ef52f4f6b18bc2c0",
+          "score": 52.55,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C2__s01/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "12b1b11d579e40fd9041bb229c93e8a79ae90dae90d03aa82bdbf406fad85bc5",
+          "score": 49.82,
+          "wall": 0.2,
+          "cached": true,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C2__s01/f02_0.87.png"
+        }
+      ],
+      "score_mean": 51.84,
+      "score_max": 53.151,
+      "wall": 16.6
+    }
+  ]
+}

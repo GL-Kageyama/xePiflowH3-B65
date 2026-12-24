@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A gigantic whale with rainbow hues is shown rising into the sky above a grassy hill, while a girl, boy, and teal dragon watch from below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

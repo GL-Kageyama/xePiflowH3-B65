@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale breaching in a pond surrounded by grass and distant hills, while Image 2 shows a whale leaping in a city alley with buildings and a rainbow, differing in setting and horizon placement.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

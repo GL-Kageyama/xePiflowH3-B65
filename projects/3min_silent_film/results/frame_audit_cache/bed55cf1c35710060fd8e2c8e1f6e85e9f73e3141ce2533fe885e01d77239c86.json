@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The palm in the foreground is an adult hand, not a small child's hand with a yellow sleeve.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

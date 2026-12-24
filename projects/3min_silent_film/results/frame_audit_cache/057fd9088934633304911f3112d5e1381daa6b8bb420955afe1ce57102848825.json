@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "Image 1 features a foreground hand holding a small object with a pond and three characters in the background, while Image 2 shows two hands holding a large bubble against a sky background; the main elements and composition are fundamentally different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 116.9,
+  "cached": false
+}

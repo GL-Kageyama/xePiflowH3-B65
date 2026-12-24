@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and is holding a crystal with the girl, matching the canonical design.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

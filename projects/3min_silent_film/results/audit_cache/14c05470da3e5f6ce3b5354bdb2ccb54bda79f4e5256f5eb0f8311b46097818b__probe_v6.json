@@ -1,0 +1,41 @@
+{
+  "id": "S11-C2__s01",
+  "video_sha256": "14c05470da3e5f6ce3b5354bdb2ccb54bda79f4e5256f5eb0f8311b46097818b",
+  "stage": "ref_variants",
+  "review_wall_sec": 14.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3",
+      "frame4"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, low-angle shot from hilltop, tilting down to characters' hands, capturing a summer sky with distant whale glow and drifting rainbow particle.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:40:03"
+}

@@ -1,0 +1,33 @@
+{
+  "project": "3min_silent_film",
+  "stage": "test_r2v_s1c1",
+  "generation_mode": "R2V_ref2va_turbo4step_composition_test",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "steps": 4,
+  "sampler": "res_multistep",
+  "scheduler": "simple",
+  "cut_count": 1,
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "base_cut": "S1-C1",
+      "scene": 1,
+      "frames": 22,
+      "seed": 42,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/test_r2v_S1C1.txt",
+      "spec_file": "prompts/test_r2v_S1C1.spec.json",
+      "cond_name": "r2v_test_s1c1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/r2v_test_s1c1.pt",
+      "output_prefix": "pih3/test_r2v_s1c1",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/test_r2v_s1c1_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/test_r2v_s1c1_00001_.mp4",
+      "expected_chars": ["whale"],
+      "pictures": [{"picture": 1, "kind": "cut_main", "rel": "cuts/S1-C1/ref_01.png", "char": null}]
+    }
+  ]
+}

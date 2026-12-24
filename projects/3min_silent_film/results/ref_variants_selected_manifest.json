@@ -1,0 +1,1087 @@
+{
+  "project": "3min_silent_film",
+  "stage": "probe_selected",
+  "date": "2026-12-23 14:22:24",
+  "human_approval_required": true,
+  "cut_count": 28,
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "base_cut": "S1-C1",
+      "scene": 1,
+      "frames": 22,
+      "seed": 7101,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S1-C1.txt",
+      "spec_file": "prompts/ref_variants/S1-C1.spec.json",
+      "cond_name": "refvar_S1-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S1-C1.pt",
+      "expected_chars": [
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S1-C1/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S1-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S1-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S1-C1_s01_00001_.mp4",
+      "selected_candidate": "S1-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S1-C2",
+      "base_cut": "S1-C2",
+      "scene": 1,
+      "frames": 22,
+      "seed": 7102,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S1-C2.txt",
+      "spec_file": "prompts/ref_variants/S1-C2.spec.json",
+      "cond_name": "refvar_S1-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S1-C2.pt",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S1-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S1-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S1-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S1-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S1-C2_s01_00001_.mp4",
+      "selected_candidate": "S1-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S2-C1",
+      "base_cut": "S2-C1",
+      "scene": 2,
+      "frames": 22,
+      "seed": 7103,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S2-C1.txt",
+      "spec_file": "prompts/ref_variants/S2-C1.spec.json",
+      "cond_name": "refvar_S2-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S2-C1.pt",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S2-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S2-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S2-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S2-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S2-C1_s01_00001_.mp4",
+      "selected_candidate": "S2-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S2-C2",
+      "base_cut": "S2-C2",
+      "scene": 2,
+      "frames": 22,
+      "seed": 7104,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S2-C2.txt",
+      "spec_file": "prompts/ref_variants/S2-C2.spec.json",
+      "cond_name": "refvar_S2-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S2-C2.pt",
+      "expected_chars": [
+        "girl",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S2-C2/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S2-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S2-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S2-C2_s01_00001_.mp4",
+      "selected_candidate": "S2-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S3-C1",
+      "base_cut": "S3-C1",
+      "scene": 3,
+      "frames": 22,
+      "seed": 7105,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S3-C1.txt",
+      "spec_file": "prompts/ref_variants/S3-C1.spec.json",
+      "cond_name": "refvar_S3-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S3-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S3-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S3-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S3-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S3-C1_s01_00001_.mp4",
+      "selected_candidate": "S3-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S3-C2",
+      "base_cut": "S3-C2",
+      "scene": 3,
+      "frames": 22,
+      "seed": 7106,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S3-C2.txt",
+      "spec_file": "prompts/ref_variants/S3-C2.spec.json",
+      "cond_name": "refvar_S3-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S3-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S3-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S3-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S3-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S3-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S3-C2_s01_00001_.mp4",
+      "selected_candidate": "S3-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S4-C1",
+      "base_cut": "S4-C1",
+      "scene": 4,
+      "frames": 22,
+      "seed": 7107,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S4-C1.txt",
+      "spec_file": "prompts/ref_variants/S4-C1.spec.json",
+      "cond_name": "refvar_S4-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S4-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S4-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S4-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S4-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S4-C1_s01_00001_.mp4",
+      "selected_candidate": "S4-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S4-C2",
+      "base_cut": "S4-C2",
+      "scene": 4,
+      "frames": 22,
+      "seed": 7108,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S4-C2.txt",
+      "spec_file": "prompts/ref_variants/S4-C2.spec.json",
+      "cond_name": "refvar_S4-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S4-C2.pt",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S4-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S4-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S4-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S4-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S4-C2_s01_00001_.mp4",
+      "selected_candidate": "S4-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S5-C1",
+      "base_cut": "S5-C1",
+      "scene": 5,
+      "frames": 22,
+      "seed": 7109,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S5-C1.txt",
+      "spec_file": "prompts/ref_variants/S5-C1.spec.json",
+      "cond_name": "refvar_S5-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S5-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S5-C1/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S5-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S5-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S5-C1_s01_00001_.mp4",
+      "selected_candidate": "S5-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S5-C2",
+      "base_cut": "S5-C2",
+      "scene": 5,
+      "frames": 22,
+      "seed": 7110,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S5-C2.txt",
+      "spec_file": "prompts/ref_variants/S5-C2.spec.json",
+      "cond_name": "refvar_S5-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S5-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S5-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S5-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S5-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S5-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S5-C2_s01_00001_.mp4",
+      "selected_candidate": "S5-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S6-C1",
+      "base_cut": "S6-C1",
+      "scene": 6,
+      "frames": 22,
+      "seed": 7111,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S6-C1.txt",
+      "spec_file": "prompts/ref_variants/S6-C1.spec.json",
+      "cond_name": "refvar_S6-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S6-C1.pt",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S6-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S6-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S6-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S6-C1_s01_00001_.mp4",
+      "selected_candidate": "S6-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S6-C2",
+      "base_cut": "S6-C2",
+      "scene": 6,
+      "frames": 22,
+      "seed": 7112,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S6-C2.txt",
+      "spec_file": "prompts/ref_variants/S6-C2.spec.json",
+      "cond_name": "refvar_S6-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S6-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S6-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S6-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S6-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S6-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S6-C2_s01_00001_.mp4",
+      "selected_candidate": "S6-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S6-C3",
+      "base_cut": "S6-C3",
+      "scene": 6,
+      "frames": 22,
+      "seed": 7113,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S6-C3.txt",
+      "spec_file": "prompts/ref_variants/S6-C3.spec.json",
+      "cond_name": "refvar_S6-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S6-C3.pt",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S6-C3/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S6-C3_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S6-C3_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S6-C3_s01_00001_.mp4",
+      "selected_candidate": "S6-C3__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S7-C1",
+      "base_cut": "S7-C1",
+      "scene": 7,
+      "frames": 22,
+      "seed": 7114,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S7-C1.txt",
+      "spec_file": "prompts/ref_variants/S7-C1.spec.json",
+      "cond_name": "refvar_S7-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S7-C1.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S7-C1/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S7-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S7-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S7-C1_s01_00001_.mp4",
+      "selected_candidate": "S7-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S7-C2",
+      "base_cut": "S7-C2",
+      "scene": 7,
+      "frames": 22,
+      "seed": 7115,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S7-C2.txt",
+      "spec_file": "prompts/ref_variants/S7-C2.spec.json",
+      "cond_name": "refvar_S7-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S7-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S7-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S7-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S7-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S7-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S7-C2_s01_00001_.mp4",
+      "selected_candidate": "S7-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S8-C1",
+      "base_cut": "S8-C1",
+      "scene": 8,
+      "frames": 22,
+      "seed": 7116,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S8-C1.txt",
+      "spec_file": "prompts/ref_variants/S8-C1.spec.json",
+      "cond_name": "refvar_S8-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S8-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S8-C1/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S8-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S8-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S8-C1_s01_00001_.mp4",
+      "selected_candidate": "S8-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S8-C2",
+      "base_cut": "S8-C2",
+      "scene": 8,
+      "frames": 22,
+      "seed": 7117,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S8-C2.txt",
+      "spec_file": "prompts/ref_variants/S8-C2.spec.json",
+      "cond_name": "refvar_S8-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S8-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S8-C2/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S8-C2/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S8-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S8-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S8-C2_s01_00001_.mp4",
+      "selected_candidate": "S8-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S9-C1",
+      "base_cut": "S9-C1",
+      "scene": 9,
+      "frames": 22,
+      "seed": 7118,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S9-C1.txt",
+      "spec_file": "prompts/ref_variants/S9-C1.spec.json",
+      "cond_name": "refvar_S9-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S9-C1.pt",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S9-C1/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S9-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S9-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S9-C1_s01_00001_.mp4",
+      "selected_candidate": "S9-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S9-C2",
+      "base_cut": "S9-C2",
+      "scene": 9,
+      "frames": 22,
+      "seed": 7119,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S9-C2.txt",
+      "spec_file": "prompts/ref_variants/S9-C2.spec.json",
+      "cond_name": "refvar_S9-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S9-C2.pt",
+      "expected_chars": [
+        "whale",
+        "dragon",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S9-C2/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S9-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S9-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S9-C2_s01_00001_.mp4",
+      "selected_candidate": "S9-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S9-C3",
+      "base_cut": "S9-C3",
+      "scene": 9,
+      "frames": 22,
+      "seed": 7120,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S9-C3.txt",
+      "spec_file": "prompts/ref_variants/S9-C3.spec.json",
+      "cond_name": "refvar_S9-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S9-C3.pt",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S9-C3/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S9-C3/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S9-C3_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S9-C3_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S9-C3_s01_00001_.mp4",
+      "selected_candidate": "S9-C3__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S10-C1",
+      "base_cut": "S10-C1",
+      "scene": 10,
+      "frames": 22,
+      "seed": 7121,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S10-C1.txt",
+      "spec_file": "prompts/ref_variants/S10-C1.spec.json",
+      "cond_name": "refvar_S10-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S10-C1.pt",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S10-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S10-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S10-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S10-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S10-C1_s01_00001_.mp4",
+      "selected_candidate": "S10-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S10-C2",
+      "base_cut": "S10-C2",
+      "scene": 10,
+      "frames": 22,
+      "seed": 7122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S10-C2.txt",
+      "spec_file": "prompts/ref_variants/S10-C2.spec.json",
+      "cond_name": "refvar_S10-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S10-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S10-C2/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S10-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S10-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S10-C2_s01_00001_.mp4",
+      "selected_candidate": "S10-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S10-C3",
+      "base_cut": "S10-C3",
+      "scene": 10,
+      "frames": 22,
+      "seed": 7123,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S10-C3.txt",
+      "spec_file": "prompts/ref_variants/S10-C3.spec.json",
+      "cond_name": "refvar_S10-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S10-C3.pt",
+      "expected_chars": [
+        "whale",
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S10-C3/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S10-C3_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S10-C3_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S10-C3_s01_00001_.mp4",
+      "selected_candidate": "S10-C3__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S11-C1",
+      "base_cut": "S11-C1",
+      "scene": 11,
+      "frames": 22,
+      "seed": 7124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S11-C1.txt",
+      "spec_file": "prompts/ref_variants/S11-C1.spec.json",
+      "cond_name": "refvar_S11-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S11-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S11-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S11-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S11-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S11-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S11-C1_s01_00001_.mp4",
+      "selected_candidate": "S11-C1__s01",
+      "candidate_count": 4,
+      "selection_reason": "rank1: pass sum=49 min=4 issues=0"
+    },
+    {
+      "id": "S11-C2",
+      "base_cut": "S11-C2",
+      "scene": 11,
+      "frames": 22,
+      "seed": 7125,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S11-C2.txt",
+      "spec_file": "prompts/ref_variants/S11-C2.spec.json",
+      "cond_name": "refvar_S11-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S11-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S11-C2/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S11-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S11-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S11-C2_s01_00001_.mp4",
+      "selected_candidate": "S11-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S12-C1",
+      "base_cut": "S12-C1",
+      "scene": 12,
+      "frames": 22,
+      "seed": 7126,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S12-C1.txt",
+      "spec_file": "prompts/ref_variants/S12-C1.spec.json",
+      "cond_name": "refvar_S12-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S12-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S12-C1/ref_01.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "cut_extra",
+          "rel": "cuts/S12-C1/ref_02.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S12-C1_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S12-C1_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S12-C1_s01_00001_.mp4",
+      "selected_candidate": "S12-C1__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    },
+    {
+      "id": "S12-C2",
+      "base_cut": "S12-C2",
+      "scene": 12,
+      "frames": 22,
+      "seed": 7127,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S12-C2.txt",
+      "spec_file": "prompts/ref_variants/S12-C2.spec.json",
+      "cond_name": "refvar_S12-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S12-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 1,
+      "variant": "s01",
+      "output_prefix": "pih3/film_ref_variants/S12-C2_s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S12-C2_s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S12-C2_s01_00001_.mp4",
+      "selected_candidate": "S12-C2__s01",
+      "candidate_count": 3,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0; user-preferred candidate 1"
+    },
+    {
+      "id": "S12-C3",
+      "base_cut": "S12-C3",
+      "scene": 12,
+      "frames": 22,
+      "seed": 8128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants/S12-C3.txt",
+      "spec_file": "prompts/ref_variants/S12-C3.spec.json",
+      "cond_name": "refvar_S12-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar_S12-C3.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "cut_main",
+          "rel": "cuts/S12-C3/ref_01.png",
+          "char": null
+        }
+      ],
+      "candidate": 2,
+      "variant": "s02",
+      "output_prefix": "pih3/film_ref_variants/S12-C3_s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_ref_variants/S12-C3_s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants/S12-C3_s02_00001_.mp4",
+      "selected_candidate": "S12-C3__s02",
+      "candidate_count": 4,
+      "selection_reason": "rank1: pass sum=50 min=5 issues=0"
+    }
+  ]
+}

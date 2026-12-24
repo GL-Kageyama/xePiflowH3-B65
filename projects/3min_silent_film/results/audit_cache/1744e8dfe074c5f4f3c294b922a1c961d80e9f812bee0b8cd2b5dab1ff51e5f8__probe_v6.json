@@ -1,0 +1,44 @@
+{
+  "id": "S6-C1__v01_script",
+  "video_sha256": "1744e8dfe074c5f4f3c294b922a1c961d80e9f812bee0b8cd2b5dab1ff51e5f8",
+  "stage": "variant_all",
+  "review_wall_sec": 18.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, dragon, girl, boy on rock; soft watercolor washes, pale colors, blurred edges.",
+      "frame2: Whale visible, dragon, girl, boy on rock; same composition, slightly different whale angle.",
+      "frame3: Whale visible, dragon, girl, boy on rock; same composition, whale slightly lower in frame."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot from rock, characters gazing upward at whale, soft watercolor minimalism.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding edges and translucent whale.",
+      "All expected characters visible and correctly rendered.",
+      "Composition and motion consistent with script."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:37:32"
+}

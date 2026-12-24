@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Both images show the girl and boy standing on a grassy slope looking up at a large dragon in the sky, maintaining the same horizon and main compositional layout.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

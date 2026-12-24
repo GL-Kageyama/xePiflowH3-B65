@@ -1,0 +1,11 @@
+{
+  "qid": "extra_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Two additional children in yellow and blue dresses are visible in the background on the right side of the frame.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

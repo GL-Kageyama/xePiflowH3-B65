@@ -1,0 +1,47 @@
+{
+  "id": "S11-C2__s02",
+  "video_sha256": "2783f7fc7a237c2fdcc9a68f6b0a9f41a1b56abbd7c30d9b70dd50fc8536a751",
+  "stage": "ref_variants",
+  "review_wall_sec": 20.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Sky with clouds and a faint rainbow glow; no characters.",
+      "frame2: Girl and boy from behind, looking toward distant castle; no whale or dragon visible.",
+      "frame3: Girl, boy, and teal dragon visible on hilltop; whale not visible."
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 4,
+    "character_presence": 3,
+    "composition_match": 4,
+    "script_alignment": 4,
+    "motion_appeal": 3,
+    "within_shot_consistency": 4,
+    "content_validity": 3,
+    "interpretation_summary": "Wide shot, low angle, from sky to hilltop, showing characters watching a distant landscape.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [
+      "whale"
+    ],
+    "unexpected_characters": [],
+    "issues": [
+      "Whale is not visible in any frame, violating the requirement that if any part of the whale is visible, it must be included in visible_characters."
+    ],
+    "strengths": [
+      "Watercolor style is consistent with the loose, wet, bleeding washes and paper texture.",
+      "Characters are correctly placed and consistent in appearance and color.",
+      "Natural motion is suggested across frames, though minimal."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:10:27"
+}

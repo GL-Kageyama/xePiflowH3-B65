@@ -1,0 +1,40 @@
+{
+  "id": "S9-C2__s02",
+  "video_sha256": "ea1f67e22b08ee04a576f9a55494dc4c9d400a9ec4712f433c0e573dd2d1d742",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, side-tracking shot with gentle camera pull-back, emphasizing scale and soft watercolor atmosphere.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "dragon",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:06:22"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "S12-C1__v05_detail",
+  "video_sha256": "a39386f50baec4819ff47d95383914bb74418979059b289e222cb6175ded7fd0",
+  "stage": "variant_all",
+  "review_wall_sec": 20.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Close-up of open palms holding a rainbow-tinted water drop; girl and boy look down, dragon tilts head beside them. Soft watercolor washes, blurred edges, pale background.",
+      "frame2: Same composition, slightly shifted; drop appears slightly larger, hands more open. Same soft watercolor style, no hard lines.",
+      "frame3: Same composition, drop slightly lower; boy leans in closer, dragon's head tilted more. Background remains minimal, watercolor bleeding visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Extreme close-up on hands holding a rainbow drop, with children and dragon in soft, blurred foreground against minimal watercolor background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and correctly positioned.",
+      "Scripted action clearly readable: children observing the drop, dragon nearby."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:56:23"
+}

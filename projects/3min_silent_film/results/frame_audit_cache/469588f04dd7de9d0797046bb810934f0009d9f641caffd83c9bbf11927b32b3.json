@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a girl in the foreground holding a teardrop, a boy and dragon in the midground, and a pond with reflections, while Image 2 shows hands holding a bubble against a sky background with no ground or characters.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.4,
+  "cached": false
+}

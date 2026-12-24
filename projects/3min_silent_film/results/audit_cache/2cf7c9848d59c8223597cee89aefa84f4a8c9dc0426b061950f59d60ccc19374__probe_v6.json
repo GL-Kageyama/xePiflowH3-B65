@@ -1,0 +1,40 @@
+{
+  "id": "S12-C2__v04_wide_airy",
+  "video_sha256": "2cf7c9848d59c8223597cee89aefa84f4a8c9dc0426b061950f59d60ccc19374",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 22.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale is visible as a soft, translucent, pale-rainbow wash behind the children and dragon. The girl holds a small object, the boy looks up, and the dragon is beside them. The whale's form is blurred and bleeding into the background.",
+      "frame2: Whale is visible as a soft, translucent, pale-rainbow wash behind the children and dragon. The girl holds a small object, the boy looks up, and the dragon is beside them. The whale's form is blurred and bleeding into the background.",
+      "frame3: Whale is visible as a soft, translucent, pale-rainbow wash behind the children and dragon. The girl holds a small object, the boy looks up, and the dragon is beside them. The whale's form is blurred and bleeding into the background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, airy composition with large unpainted white-paper space and soft, bleeding watercolor washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:18:53"
+}

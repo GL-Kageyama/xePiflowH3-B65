@@ -1,0 +1,85 @@
+{
+  "cut": "S9-C1",
+  "version": "script_checklist_v3",
+  "scene": 9,
+  "frames": 209,
+  "sec": "8.71",
+  "action_ja": "クジラが上昇を開始。淡い虹色に光が当たり、尾の一振りで雲が割れる。ドラゴンが後を追って浮かび上がる",
+  "camera_ja": "下からティルトアップ。上昇前に一瞬ためる",
+  "notes_ja": "BG3。whale/c01/c02/c10",
+  "action_en": "Low on the grassy hilltop, a gigantic pale-rainbow whale turns and rises into the high summer sky, its tail sweeping clouds apart; the girl, the boy and the small teal dragon watch from below and step back.",
+  "camera_en": "Tilt up from below, with a brief pause before the rise.",
+  "focus_en": "the whale beginning to rise and its tail parting the clouds",
+  "wide_en": "the hilltop, tiny children below and tall bright sky",
+  "alt_en": "low angle from behind the children looking up",
+  "detail_en": "grass and hair in the foreground, whale tail and parting clouds above",
+  "expected_characters": [
+    "whale",
+    "girl",
+    "boy",
+    "dragon"
+  ],
+  "allowed_characters": [
+    "girl",
+    "boy",
+    "dragon",
+    "whale"
+  ],
+  "required_elements": [
+    "gigantic pale-rainbow whale (any visible part: body, tail, fin or eye counts)",
+    "girl: brown bob, yellow hair ribbon, yellow dress",
+    "boy: black hair, blue T-shirt, beige shorts",
+    "small teal dragon with pale-cyan wings"
+  ],
+  "drop_motif": false,
+  "puddle_motif": false,
+  "outfit_rules": {
+    "whale": "a gigantic rounded pale-rainbow whale (soft translucent watercolor wash, single tail fluke, pectoral fins, small calm eye)",
+    "girl": "a plain yellow dress with a white collar and a yellow hair ribbon, short brown bob",
+    "boy": "a blue T-shirt, beige shorts and short black hair",
+    "dragon": "a small teal/mint-green dragon with large pale-cyan wings"
+  },
+  "hand_check": false,
+  "extra_check": true,
+  "relations": {
+    "role_binding": null,
+    "arm_connection": null,
+    "duplicate_character": null
+  },
+  "refs": [
+    "cuts/S9-C1/ref_01.png"
+  ],
+  "prompt_file": "prompts/ref_variants/S9-C1.txt",
+  "vlm_questions": {
+    "script_fidelity": "Does this single frame read as the shot: Low on the grassy hilltop, a gigantic pale-rainbow whale turns and rises into the high summer sky, its tail sweeping clouds apart; the girl, the boy and the small teal dragon watch from below and step back.?",
+    "ref_composition": "Image 1 is the generated frame; Image 2 is the cut reference image (a loose composition reference). Does image 1 follow the main layout/composition of image 2 (same placement of the main elements, horizon and big shapes), allowing free watercolor reinterpretation?",
+    "character_identity": {
+      "whale": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a gigantic gentle whale with a rounded pale-rainbow iridescent body, a single tail fluke, two pectoral fins and a small calm eye visible in image 1 and consistent with image 2? Any visible part of the whale (body, tail, fin or eye) counts as visible, and the whale may appear distant or small; judge the main design and colors. Ignore details too small to see in this frame.",
+      "girl": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old girl with a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks and brown shoes visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "boy": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old boy with short black hair, a blue T-shirt, beige shorts and sneakers visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "dragon": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a small young teal dragon with mint-green scales, large pale-cyan wings, short horns, bright eyes, a compact body and a short tail visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame."
+    },
+    "outfit": {
+      "whale": "Is the whale in this frame (any visible part: body, tail, fin or eye) rendered as a soft translucent pale-rainbow watercolor, not a solid glossy gradient?",
+      "girl": "Is the girl in this frame wearing a yellow dress and a yellow hair ribbon (short brown bob)? Ignore details too small to see in this frame.",
+      "boy": "Is the boy in this frame wearing a blue T-shirt and beige shorts (short black hair)? Ignore details too small to see in this frame.",
+      "dragon": "Is the dragon in this frame teal/mint-green with large pale-cyan wings? Ignore details too small to see in this frame."
+    },
+    "hand_ownership": null,
+    "extra_character": "Allowed characters in this film are ONLY: girl, boy, small teal dragon, gigantic pale-rainbow whale. Expected in this cut: whale, girl, boy, dragon. Are ANY other characters visible in this frame (extra people, adults, extra children, animals, townsfolk, bystanders, background figures)? Answer yes if any extra character appears, otherwise no."
+  },
+  "mech_expectations": {
+    "characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "expected_person_count": 2,
+    "yellow_expected": true,
+    "blue_expected": true,
+    "composition_refs": [
+      "cuts/S9-C1/ref_01.png"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "The whale's body shows blended, translucent pale-rainbow hues typical of watercolor, not solid glossy gradients.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

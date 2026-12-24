@@ -1,0 +1,40 @@
+{
+  "id": "S11-C1__s02",
+  "video_sha256": "5a661e4f44020dbc7e46fde8af3cbdbb0e212a7bfa70cea437c4ac6302deca23",
+  "stage": "ref_variants",
+  "review_wall_sec": 13.2,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, static shot on a grassy hilltop with soft watercolor bleeding and minimal white paper breathing room.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:09:40"
+}

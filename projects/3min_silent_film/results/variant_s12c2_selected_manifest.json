@@ -1,0 +1,47 @@
+{
+  "project": "3min_silent_film",
+  "stage": "probe_selected",
+  "date": "2026-12-23 07:36:57",
+  "human_approval_required": true,
+  "cut_count": 1,
+  "cuts": [
+    {
+      "id": "S12-C2",
+      "base_cut": "S12-C2",
+      "candidate": 1,
+      "variant": "v01_balanced_medium",
+      "frames": 22,
+      "seed": 17122,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/variants_pih3/S12-C2_v01_balanced_medium.txt",
+      "cond_name": "variant_S12-C2_v01_balanced_medium",
+      "output_prefix": "pih3/film_variants/S12-C2_v01_balanced_medium",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_variants/S12-C2_v01_balanced_medium_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_variants/S12-C2_v01_balanced_medium_00001_.mp4",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "kind": "cut_main",
+          "rel": "cuts/S12-C2/ref_01.png",
+          "char": null,
+          "picture": 1
+        },
+        {
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null,
+          "picture": 2
+        }
+      ],
+      "selected_candidate": "S12-C2__v01_balanced_medium",
+      "candidate_count": 5,
+      "selection_reason": "rank1: pass sum=49 min=4 issues=0; user-preferred candidate 1"
+    }
+  ]
+}

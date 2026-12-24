@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a girl holding a bubble in the foreground with two children and a dragon in the background, while Image 2 is a close-up of hands holding a bubble against a sky background, with no other characters or horizon line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.1,
+  "cached": false
+}

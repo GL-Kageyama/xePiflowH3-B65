@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "The whale is centrally positioned, leaping above a street with buildings on either side and a rainbow in the background, matching the overall layout and composition of image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

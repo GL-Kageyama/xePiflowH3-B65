@@ -1,0 +1,40 @@
+{
+  "id": "S7-C1__v01_script",
+  "video_sha256": "680f800b4a2d293357d6792762d94f34e5528a96306e6485c5e2f2176ba59bcf",
+  "stage": "variant_all",
+  "review_wall_sec": 17.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl on grassy hill, pointing at cloud; dragon on cloud; whale partially visible behind cloud.",
+      "frame2: boy and girl on grassy hill, pointing at cloud; dragon on cloud; whale partially visible behind cloud.",
+      "frame3: boy and girl on grassy hill, pointing at cloud; dragon on cloud; whale partially visible behind cloud."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, side-view shot with soft-focus watercolor washes, capturing the whale, dragon, and children in a natural composition.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "whale",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:41:00"
+}

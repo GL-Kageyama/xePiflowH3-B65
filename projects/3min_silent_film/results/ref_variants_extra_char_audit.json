@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-23 14:00:16",
+  "cuts": [
+    {
+      "cut": "S1-C1",
+      "candidate": "S1-C1__s01",
+      "expected": "whale",
+      "result": {
+        "visible": [
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 0,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S1-C2",
+      "candidate": "S1-C2__s01",
+      "expected": "girl, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 1,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S2-C1",
+      "candidate": "S2-C1__s01",
+      "expected": "girl, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 1,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S2-C2",
+      "candidate": "S2-C2__s01",
+      "expected": "girl, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 1,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S3-C1",
+      "candidate": "S3-C1__s01",
+      "expected": "girl, boy",
+      "result": {
+        "visible": [
+          "girl",
+          "boy"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S3-C2",
+      "candidate": "S3-C2__s01",
+      "expected": "girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S4-C1",
+      "candidate": "S4-C1__s01",
+      "expected": "girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S4-C2",
+      "candidate": "S4-C2__s01",
+      "expected": "whale, girl, boy",
+      "result": {
+        "visible": [
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S5-C1",
+      "candidate": "S5-C1__s01",
+      "expected": "girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S5-C2",
+      "candidate": "S5-C2__s01",
+      "expected": "girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S6-C1",
+      "candidate": "S6-C1__s01",
+      "expected": "dragon, girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl (brown bob, yellow ribbon, yellow dress)",
+          "boy (black hair, blue T-shirt, beige shorts)",
+          "small teal dragon (mint-green scales, pale-cyan wings)",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S6-C2",
+      "candidate": "S6-C2__s01",
+      "expected": "dragon, whale, girl, boy",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S6-C3",
+      "candidate": "S6-C3__s01",
+      "expected": "dragon, girl, boy, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S7-C1",
+      "candidate": "S7-C1__s01",
+      "expected": "dragon, whale, girl, boy",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S7-C2",
+      "candidate": "S7-C2__s01",
+      "expected": "dragon, whale, girl, boy",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S8-C1",
+      "candidate": "S8-C1__s01",
+      "expected": "girl, boy, dragon, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 3,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S8-C2",
+      "candidate": "S8-C2__s01",
+      "expected": "girl, boy, dragon, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S9-C1",
+      "candidate": "S9-C1__s01",
+      "expected": "whale, girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 3,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S9-C2",
+      "candidate": "S9-C2__s01",
+      "expected": "whale, dragon, girl, boy",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S9-C3",
+      "candidate": "S9-C3__s01",
+      "expected": "whale, girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S10-C1",
+      "candidate": "S10-C1__s01",
+      "expected": "whale, girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S10-C2",
+      "candidate": "S10-C2__s01",
+      "expected": "girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S10-C3",
+      "candidate": "S10-C3__s01",
+      "expected": "whale, girl, boy, dragon",
+      "result": {
+        "visible": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 3,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S11-C1",
+      "candidate": "S11-C1__s01",
+      "expected": "girl, boy, dragon, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "teal dragon",
+          "gigantic pale-rainbow whale"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S11-C2",
+      "candidate": "S11-C2__s01",
+      "expected": "girl, boy, dragon, whale",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": "No unexpected characters detected. All visible characters match the allowed set: girl, boy, and small teal dragon. Background elements (sky, clouds, distant rainbow glow, floating light particle) are consistent with the shot description. No duplicates or wrong designs observed."
+      }
+    },
+    {
+      "cut": "S12-C1",
+      "candidate": "S12-C1__s01",
+      "expected": "girl, boy, dragon",
+      "result": {
+        "visible": [
+          "boy",
+          "small teal dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 1,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S12-C2",
+      "candidate": "S12-C2__s01",
+      "expected": "girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    },
+    {
+      "cut": "S12-C3",
+      "candidate": "S12-C3__s02",
+      "expected": "girl, boy, dragon",
+      "result": {
+        "visible": [
+          "girl",
+          "boy",
+          "small teal dragon"
+        ],
+        "extra_characters": [],
+        "duplicate_or_wrong_design": [],
+        "people_count_estimate": 2,
+        "verdict": "ok",
+        "notes": ""
+      }
+    }
+  ]
+}

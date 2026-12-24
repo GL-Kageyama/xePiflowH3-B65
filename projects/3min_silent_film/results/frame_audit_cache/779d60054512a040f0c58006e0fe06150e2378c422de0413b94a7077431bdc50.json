@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The boy and girl are visible in the lower foreground on grass, looking up at a large whale curving across the sky above them, with white clouds and a bright blue sky in the background.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

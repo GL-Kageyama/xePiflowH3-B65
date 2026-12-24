@@ -1,0 +1,38 @@
+{
+  "id": "S2-C2__v03_wide",
+  "video_sha256": "2eb61e86deeac93f3f014200e44041d952dfda95af90c7f4b5792afee61a712a",
+  "stage": "variant_all",
+  "review_wall_sec": 13.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental shot with soft watercolor bleeding on white paper, showing a girl and a whale in a summer sky with a puddle reflection.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:29:23"
+}

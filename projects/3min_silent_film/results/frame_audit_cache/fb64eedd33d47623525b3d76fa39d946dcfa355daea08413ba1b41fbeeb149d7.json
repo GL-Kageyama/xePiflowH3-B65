@@ -1,0 +1,11 @@
+{
+  "qid": "arm_connection",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl's yellow sleeve and wrist are visibly continuous with her arm, connecting seamlessly from shoulder to hand.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

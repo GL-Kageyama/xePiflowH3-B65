@@ -1,0 +1,44 @@
+{
+  "id": "S12-C3__v05_detail",
+  "video_sha256": "0fc939f3a3803245629845e945ef1acac1a5c5ca69b26d6554a262b159718638",
+  "stage": "variant_all",
+  "review_wall_sec": 23.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: 0.03s - hands holding a rainbow drop, background: girl, boy, dragon on grassy hilltop with puddle reflection, soft watercolor washes, no ink lines, characters blurred into paper.",
+      "frame2: 0.31s - same composition, drop slightly larger, characters and puddle more defined, watercolor bleeding continues, no hard edges.",
+      "frame3: 0.61s - same composition, drop centered, characters and puddle fully visible, watercolor style consistent, no new elements introduced."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Extreme close-up of a rainbow water drop in a hand, with the girl, boy, and dragon visible in the background through a shallow puddle, all rendered in soft, wet watercolor with blurred edges and no ink lines.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and paper texture.",
+      "All expected characters visible and consistent with reference designs.",
+      "Composition matches shot description: foreground drop, background characters and puddle.",
+      "No unexpected characters or artifacts."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:59:31"
+}

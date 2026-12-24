@@ -1,0 +1,39 @@
+{
+  "id": "S10-C2__v05_detail",
+  "video_sha256": "691bd093f9653e98e3c65af3d818162e0a41622433b5dcd2fbf1bb2fae7e1adb",
+  "stage": "variant_all",
+  "review_wall_sec": 15.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl with yellow ribbon covers face; boy waves; dragon visible in background.",
+      "frame2: Girl waves hand; boy waves; dragon visible in background.",
+      "frame3: Girl waves hand; boy waves; dragon visible in background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium view on hilltop, foreground hand and ribbon, soft-focus background with minimal watercolor washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:51:40"
+}

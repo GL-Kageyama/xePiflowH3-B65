@@ -1,0 +1,17 @@
+{
+  "prompt_file": "prompts/ref_variants_v9/S3-C2.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/characters/c01_girl_watercolor.png",
+    "film_r2v/characters/c02_boy_watercolor.png",
+    "film_r2v/characters/whale_main.png",
+    "film_r2v/loop3/girl_head_bob.png",
+    "film_r2v/backgrounds/bg1_waterside_puddle.png",
+    "film_r2v/backgrounds/bg3_sky_cumulonimbus.png"
+  ],
+  "name": "refvar9_S3-C2",
+  "guides": []
+}

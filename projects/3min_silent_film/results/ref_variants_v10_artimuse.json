@@ -1,0 +1,134 @@
+{
+  "stage": "ref_variants_v10",
+  "date": "2026-12-24 14:32:39",
+  "rubric": "artimuse_score_v1",
+  "model_id": "/home/kage/models/ArtiMuse-8B",
+  "model_key": "ArtiMuse-8B",
+  "device": "xpu",
+  "score_scale": "0-100 (101 aesthetic tokens aa..ey softmax expectation)",
+  "preprocess": "resize",
+  "aspects": [],
+  "attributes_on": "first",
+  "load_wall": 35.7,
+  "count": 3,
+  "ok_count": 3,
+  "cuts": [
+    {
+      "id": "S12-C1__v10s01",
+      "base_cut": "S12-C1",
+      "seed": 9126,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "157ab2f179c68e1425af910188aeeb4d23c9fa5b5bf403dee892916d3d16bc4d",
+          "score": 60.96,
+          "wall": 2.0,
+          "cached": false,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s01/f00_0.05.png"
+        },
+        {
+          "frame_sha256": "9366d5d8905bdd8b328395726b3d15ddd2d2ad630c18d626ae4cd55bf83cde97",
+          "score": 57.849,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s01/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "4c4e1dffa59003f2d478eb694aff6d61fedc5f3b62da4364daa44c4ce4f9f2e3",
+          "score": 58.219,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s01/f02_0.87.png"
+        }
+      ],
+      "score_mean": 59.009,
+      "score_max": 60.96,
+      "wall": 2.4
+    },
+    {
+      "id": "S12-C1__v10s02",
+      "base_cut": "S12-C1",
+      "seed": 10126,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "20103baa1269ab49b55d3f51807b54fce5dd305cfa54baa967373d8a4a593ee1",
+          "score": 54.214,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s02/f00_0.05.png"
+        },
+        {
+          "frame_sha256": "1731ba353d4776f23dae9afa9677668e40e6279ee2747951050fb4d3fa048af2",
+          "score": 57.222,
+          "wall": 0.3,
+          "cached": false,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s02/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "c332ad879025f05cc97dcd248e47bf46d1bcda9ae26ac6cd734df4c82a911d1d",
+          "score": 52.101,
+          "wall": 0.3,
+          "cached": false,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s02/f02_0.87.png"
+        }
+      ],
+      "score_mean": 54.512,
+      "score_max": 57.222,
+      "wall": 0.8
+    },
+    {
+      "id": "S12-C1__v10s03",
+      "base_cut": "S12-C1",
+      "seed": 11126,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "db7320a4baa40aa4708d91f1692e8d6146045b065e2912b276b7a41d11921e25",
+          "score": 56.392,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s03/f00_0.05.png"
+        },
+        {
+          "frame_sha256": "a4d4025435fd12ef28b37f46df3d5c7c4c90cc771354944b46276b0d06ac0a74",
+          "score": 53.845,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s03/f01_0.46.png"
+        },
+        {
+          "frame_sha256": "f5a659c7568c1c75424bac510f49d5d92a84b8b29bfe1813092e123eaa8247d1",
+          "score": 56.122,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v10/frames/S12-C1__v10s03/f02_0.87.png"
+        }
+      ],
+      "score_mean": 55.453,
+      "score_max": 56.392,
+      "wall": 0.6
+    }
+  ]
+}

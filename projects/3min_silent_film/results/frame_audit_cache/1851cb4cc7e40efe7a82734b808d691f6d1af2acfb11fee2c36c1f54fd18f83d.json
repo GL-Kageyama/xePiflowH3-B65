@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A small teal dragon with mint-green scales, large pale-cyan wings, short horns, bright eyes, a compact body, and a short tail is visible in image 1 and matches the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.2,
+  "cached": false
+}

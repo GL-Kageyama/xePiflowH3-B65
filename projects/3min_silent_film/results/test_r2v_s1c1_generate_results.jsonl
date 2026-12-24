@@ -1,0 +1,1 @@
+{"stage": "test_r2v_s1c1", "id": "S1-C1", "status": "success", "wall": 248.0, "ok": true, "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/test_r2v_s1c1_00001_.mp4", "output_exists": true, "seed": 42, "frames": 22, "ts": "2026-12-23 11:20:38"}

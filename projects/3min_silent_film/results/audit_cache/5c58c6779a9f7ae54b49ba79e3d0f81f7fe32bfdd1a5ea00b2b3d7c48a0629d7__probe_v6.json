@@ -1,0 +1,46 @@
+{
+  "id": "S5-C1__s03",
+  "video_sha256": "5c58c6779a9f7ae54b49ba79e3d0f81f7fe32bfdd1a5ea00b2b3d7c48a0629d7",
+  "stage": "ref_variants",
+  "review_wall_sec": 16.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 3,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 3,
+    "character_consistency": 5,
+    "character_presence": 3,
+    "composition_match": 4,
+    "script_alignment": 4,
+    "motion_appeal": 4,
+    "within_shot_consistency": 4,
+    "content_validity": 3,
+    "interpretation_summary": "Low tracking shot from behind the children as they run up a grassy hill.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "boy",
+      "girl"
+    ],
+    "missing_expected_characters": [
+      "whale"
+    ],
+    "unexpected_characters": [],
+    "issues": [
+      "The whale is not visible in any frame, violating the requirement that its presence must be confirmed if it appears."
+    ],
+    "strengths": [
+      "Gentle motion and natural poses",
+      "Consistent watercolor style and character design",
+      "Good composition and framing"
+    ],
+    "verdict": "fail"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:00:02"
+}

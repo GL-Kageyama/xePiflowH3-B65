@@ -1,0 +1,39 @@
+{
+  "id": "S10-C2__v04_alt",
+  "video_sha256": "e6f7ac536117443a448cc6768abc8fe3dd0763a4684ad8e897b083c60e84b2ed",
+  "stage": "variant_all",
+  "review_wall_sec": 17.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl waves, boy waves, dragon wings flutter; soft watercolor bleed, pale colors, no ink lines.",
+      "frame2: girl, boy, dragon visible; girl waves, boy waves, dragon wings flutter; soft watercolor bleed, pale colors, no ink lines.",
+      "frame3: girl, boy, dragon visible; girl waves, boy waves, dragon wings flutter; soft watercolor bleed, pale colors, no ink lines."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle, wide shot from grass looking up at waving children and dragon on hilltop.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:51:25"
+}

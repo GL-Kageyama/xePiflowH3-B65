@@ -1,0 +1,40 @@
+{
+  "id": "S7-C2__v01_script",
+  "video_sha256": "4ecc34371a6cbe3be559099725e5708f3192d27af22be76e687f8a39c4e5f895",
+  "stage": "variant_all",
+  "review_wall_sec": 17.5,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale partially visible, dragon in sky, children on hill, soft watercolor washes, no hard lines.",
+      "frame2: Whale more visible, dragon slightly lower, children still on hill, same soft watercolor style.",
+      "frame3: Whale fully visible, dragon in sky, children on hill, consistent watercolor bleeding and soft edges."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, upward tilt shot with soft watercolor washes on white paper, showing children on a hill watching a whale glide through clouds as a dragon flaps nearby.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:42:13"
+}

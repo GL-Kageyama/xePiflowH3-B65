@@ -1,0 +1,337 @@
+{
+  "stage": "ref_variants",
+  "date": "2026-12-23 19:59:27",
+  "rubric": "frame_q_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "model_role": "final_review_candidate",
+  "note": "4B results are screening only; final approval needs a 7B/8B+ model, multi-model consensus and human visual review.",
+  "manifest": "results/ref_variants_manifest.json",
+  "frames_per_cut": 3,
+  "questions": [
+    "script_fidelity",
+    "ref_composition",
+    "character_identity",
+    "outfit",
+    "hand_ownership",
+    "extra_character"
+  ],
+  "count": 1,
+  "ok_count": 1,
+  "cuts": [
+    {
+      "id": "S12-C3__s02",
+      "base_cut": "S12-C3",
+      "seed": 8128,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C3__s02/f00_0.05.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The hand in the foreground is not the girl's hand, and the dragon is not teal but blue.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a foreground hand holding a bubble, while Image 2 shows hands holding a large bubble against a sky background, with different foreground and background compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a red bow and red dress, not a yellow ribbon and yellow dress as in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "The boy in image 1 has brown hair, not black, and wears a green shirt and blue shorts, not a blue T-shirt and beige shorts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "no",
+              "detail": "The dragon in image 1 is blue and yellow, not teal with mint-green scales as described in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is wearing a red dress and a red bow in her hair.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy is wearing a green T-shirt and blue shorts, not beige, and has brown hair, not black.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings, matching the description.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm in the foreground is an adult hand, not a small child's hand with a yellow sleeve.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C3__s02/f01_0.46.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The hand in the foreground is not the girl's, as the girl is standing behind the puddle, and the hand is shown palm-up with a water drop, not matching the girl's position or identity.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a foreground hand holding a bubble, while Image 2 shows hands holding a large bubble against a sky background, with different foreground and background compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a red bow and red dress, not a yellow ribbon and yellow dress as in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short brown hair, a green shirt, and blue shorts, which are not consistent with the blue T-shirt and beige shorts in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible standing beside the boy in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is wearing a red dress and a red bow in her hair.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings, matching the description.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm in the foreground is an adult hand, not a small child's hand with a yellow sleeve.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C3__s02/f02_0.87.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The hand in the foreground is not the girl's, and the dragon is not teal but light blue.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a foreground hand holding a bubble, while Image 2 shows hands holding a large bubble against a sky background, with different foreground and background compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a red bow and red dress, not a yellow ribbon and yellow dress as in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue shirt, and beige shorts, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "no",
+              "detail": "The dragon in image 1 is blue and yellow, not teal with mint-green scales as described in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is wearing a red dress and a red bow in her hair.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon has a teal/mint-green body and large pale-cyan wings visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "hand_ownership": {
+              "answer": "no",
+              "detail": "The palm in the foreground is an adult hand, not a small child's hand with a yellow sleeve.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no extra characters or animals appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 2,
+          "no": 1,
+          "total": 3,
+          "ok": false
+        },
+        "character_identity:dragon": {
+          "yes": 1,
+          "no": 2,
+          "total": 3,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "outfit:boy": {
+          "yes": 2,
+          "no": 1,
+          "total": 3,
+          "ok": false
+        },
+        "outfit:dragon": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        },
+        "hand_ownership": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 3,
+          "total": 3,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy",
+        "character_identity:dragon",
+        "outfit:girl",
+        "outfit:boy",
+        "hand_ownership"
+      ],
+      "wall": 125.1
+    }
+  ]
+}

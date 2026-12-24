@@ -1,0 +1,40 @@
+{
+  "id": "S10-C3__v05_detail",
+  "video_sha256": "0b07fd645696c3785d412bb9fca54ba978db3c78b199eb75cc9143f3aa041e47",
+  "stage": "variant_all",
+  "review_wall_sec": 13.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Low-angle close-up of the whale's eye and sky, with children and dragon on a hill below, all rendered in soft, bleeding watercolor.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:52:47"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "S8-C2__v02_focus",
+  "video_sha256": "8f9ae82d287e9f434ac8996b85320ae57565def74aec4c1bef70c99dde1cb1b1",
+  "stage": "variant_all",
+  "review_wall_sec": 17.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl's hand reaches upward toward the sky; whale is visible above; dragon and boy are visible behind.",
+      "frame2: Girl's hand is still extended; whale is visible above; dragon and boy are visible behind.",
+      "frame3: Girl's hand is still extended; whale is visible above; dragon and boy are visible behind."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Close-up on the girl's outstretched hand, with the whale, dragon, and boy visible in the background, all rendered in soft, bleeding watercolor.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:44:45"
+}

@@ -1,0 +1,68 @@
+{
+  "project": "3min_silent_film",
+  "loop": "loop6_independent_assets_free_composition",
+  "generation_mode": "R2V_ref2va_turbo4step_independent_assets",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "steps": 4,
+  "sampler": "res_multistep",
+  "scheduler": "simple",
+  "date": "2026-12-24 07:18:45",
+  "reference_policy": "independent design assets only (prop + c01/c02/c10 + girl_small_hands); no composed frame refs; free composition per seed; script priority",
+  "cuts": [
+    {
+      "id": "S12-C3",
+      "base_cut": "S12-C3",
+      "scene": 12,
+      "frames": 22,
+      "seed": 7128,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/ref_variants_v7/S12-C3.txt",
+      "spec_file": "prompts/ref_variants_v7/S12-C3.spec.json",
+      "cond_name": "refvar7_S12-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/refvar7_S12-C3.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "prop",
+          "rel": "props/prop1_rainbow_drop.png",
+          "char": null
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_small_hands.png",
+          "char": "girl_hands"
+        }
+      ]
+    }
+  ],
+  "stage": "ref_variants_v7_base",
+  "cut_count": 1
+}

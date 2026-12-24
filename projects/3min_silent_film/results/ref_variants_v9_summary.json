@@ -1,0 +1,1335 @@
+{
+  "tag": "v9",
+  "stage": "ref_variants_v9",
+  "count": 48,
+  "clean_nonref": 3,
+  "flag_counts": {
+    "character_identity:boy": 1,
+    "character_identity:dragon": 6,
+    "character_identity:girl": 20,
+    "character_identity:whale": 5,
+    "hand_ownership": 3,
+    "outfit:boy": 2,
+    "outfit:dragon": 8,
+    "outfit:girl": 3,
+    "outfit:whale": 2,
+    "script_fidelity": 38
+  },
+  "cuts": {
+    "S1-C1": [
+      {
+        "id": "S1-C1__v9s03",
+        "base_cut": "S1-C1",
+        "seed": 9101,
+        "flags": [
+          "character_identity:whale",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:whale",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 49.949,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S1-C1__v9s02",
+        "base_cut": "S1-C1",
+        "seed": 8101,
+        "flags": [
+          "character_identity:whale",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:whale",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 43.943,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S1-C1__v9s01",
+        "base_cut": "S1-C1",
+        "seed": 7101,
+        "flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:whale": "1/3",
+          "outfit:whale": "2/3"
+        },
+        "artimuse_avg": 49.331,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S2-C1": [
+      {
+        "id": "S2-C1__v9s01",
+        "base_cut": "S2-C1",
+        "seed": 7103,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3"
+        },
+        "artimuse_avg": 51.31,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S2-C1__v9s03",
+        "base_cut": "S2-C1",
+        "seed": 9103,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3"
+        },
+        "artimuse_avg": 46.615,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S2-C1__v9s02",
+        "base_cut": "S2-C1",
+        "seed": 8103,
+        "flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:girl": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "2/3",
+          "role_binding": "3/3"
+        },
+        "artimuse_avg": 57.411,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S2-C2": [
+      {
+        "id": "S2-C2__v9s02",
+        "base_cut": "S2-C2",
+        "seed": 8104,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 43.426,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 1
+      },
+      {
+        "id": "S2-C2__v9s01",
+        "base_cut": "S2-C2",
+        "seed": 7104,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 43.267,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 2
+      },
+      {
+        "id": "S2-C2__v9s03",
+        "base_cut": "S2-C2",
+        "seed": 9104,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 39.716,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S3-C1": [
+      {
+        "id": "S3-C1__v9s02",
+        "base_cut": "S3-C1",
+        "seed": 8105,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 46.181,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S3-C1__v9s01",
+        "base_cut": "S3-C1",
+        "seed": 7105,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 44.412,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S3-C1__v9s03",
+        "base_cut": "S3-C1",
+        "seed": 9105,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 43.825,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S3-C2": [
+      {
+        "id": "S3-C2__v9s03",
+        "base_cut": "S3-C2",
+        "seed": 9106,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 44.78,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 1
+      },
+      {
+        "id": "S3-C2__v9s01",
+        "base_cut": "S3-C2",
+        "seed": 7106,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 41.452,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 2
+      },
+      {
+        "id": "S3-C2__v9s02",
+        "base_cut": "S3-C2",
+        "seed": 8106,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 41.358,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S4-C2": [
+      {
+        "id": "S4-C2__v9s03",
+        "base_cut": "S4-C2",
+        "seed": 9108,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 42.55,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S4-C2__v9s01",
+        "base_cut": "S4-C2",
+        "seed": 7108,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 42.138,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S4-C2__v9s02",
+        "base_cut": "S4-C2",
+        "seed": 8108,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 35.692,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S6-C3": [
+      {
+        "id": "S6-C3__v9s02",
+        "base_cut": "S6-C3",
+        "seed": 8113,
+        "flags": [
+          "ref_composition"
+        ],
+        "nonref_flags": [],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 57.761,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S6-C3__v9s03",
+        "base_cut": "S6-C3",
+        "seed": 9113,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 54.566,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S6-C3__v9s01",
+        "base_cut": "S6-C3",
+        "seed": 7113,
+        "flags": [
+          "character_identity:whale",
+          "outfit:dragon",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "2/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 54.988,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S7-C1": [
+      {
+        "id": "S7-C1__v9s03",
+        "base_cut": "S7-C1",
+        "seed": 9114,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 50.276,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S7-C1__v9s01",
+        "base_cut": "S7-C1",
+        "seed": 7114,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 48.346,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 2
+      },
+      {
+        "id": "S7-C1__v9s02",
+        "base_cut": "S7-C1",
+        "seed": 8114,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 44.928,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 3
+      }
+    ],
+    "S7-C2": [
+      {
+        "id": "S7-C2__v9s03",
+        "base_cut": "S7-C2",
+        "seed": 9115,
+        "flags": [
+          "ref_composition"
+        ],
+        "nonref_flags": [],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 45.394,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S7-C2__v9s01",
+        "base_cut": "S7-C2",
+        "seed": 7115,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 41.851,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S7-C2__v9s02",
+        "base_cut": "S7-C2",
+        "seed": 8115,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 37.37,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S8-C2": [
+      {
+        "id": "S8-C2__v9s01",
+        "base_cut": "S8-C2",
+        "seed": 7117,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3"
+        },
+        "artimuse_avg": 51.771,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 1
+      },
+      {
+        "id": "S8-C2__v9s02",
+        "base_cut": "S8-C2",
+        "seed": 8117,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 48.871,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 2
+      },
+      {
+        "id": "S8-C2__v9s03",
+        "base_cut": "S8-C2",
+        "seed": 9117,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "role_binding": "3/3"
+        },
+        "artimuse_avg": 47.388,
+        "mech_flags": [
+          "person_count_high:4>2+1",
+          "composition_low"
+        ],
+        "rank": 3
+      }
+    ],
+    "S9-C1": [
+      {
+        "id": "S9-C1__v9s03",
+        "base_cut": "S9-C1",
+        "seed": 9118,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 48.436,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S9-C1__v9s02",
+        "base_cut": "S9-C1",
+        "seed": 8118,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 45.108,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S9-C1__v9s01",
+        "base_cut": "S9-C1",
+        "seed": 7118,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:dragon",
+          "ref_composition"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:dragon"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 43.221,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S9-C3": [
+      {
+        "id": "S9-C3__v9s02",
+        "base_cut": "S9-C3",
+        "seed": 8120,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "ref_composition": "1/3"
+        },
+        "artimuse_avg": 54.115,
+        "mech_flags": [
+          "composition_low"
+        ],
+        "rank": 1
+      },
+      {
+        "id": "S9-C3__v9s03",
+        "base_cut": "S9-C3",
+        "seed": 9120,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 51.709,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S9-C3__v9s01",
+        "base_cut": "S9-C3",
+        "seed": 7120,
+        "flags": [
+          "outfit:dragon",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "ref_composition": "1/3"
+        },
+        "artimuse_avg": 53.685,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S10-C3": [
+      {
+        "id": "S10-C3__v9s02",
+        "base_cut": "S10-C3",
+        "seed": 8123,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "1/3"
+        },
+        "artimuse_avg": 46.216,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S10-C3__v9s01",
+        "base_cut": "S10-C3",
+        "seed": 7123,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 43.053,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S10-C3__v9s03",
+        "base_cut": "S10-C3",
+        "seed": 9123,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 47.126,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S11-C2": [
+      {
+        "id": "S11-C2__v9s01",
+        "base_cut": "S11-C2",
+        "seed": 7125,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 50.078,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S11-C2__v9s02",
+        "base_cut": "S11-C2",
+        "seed": 8125,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "2/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 45.506,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S11-C2__v9s03",
+        "base_cut": "S11-C2",
+        "seed": 9125,
+        "flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:dragon",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "2/3",
+          "character_identity:girl": "1/3",
+          "character_identity:whale": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3"
+        },
+        "artimuse_avg": 45.568,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S12-C1": [
+      {
+        "id": "S12-C1__v9s01",
+        "base_cut": "S12-C1",
+        "seed": 7126,
+        "flags": [
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "2/3",
+          "hand_ownership": "1/3",
+          "outfit:boy": "2/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "2/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 54.581,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S12-C1__v9s02",
+        "base_cut": "S12-C1",
+        "seed": 8126,
+        "flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:dragon",
+          "outfit:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "2/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "hand_ownership": "2/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "1/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 53.358,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S12-C1__v9s03",
+        "base_cut": "S12-C1",
+        "seed": 9126,
+        "flags": [
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "hand_ownership": "2/3",
+          "outfit:boy": "2/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "1/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 52.838,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ],
+    "S12-C2": [
+      {
+        "id": "S12-C2__v9s01",
+        "base_cut": "S12-C2",
+        "seed": 7127,
+        "flags": [
+          "ref_composition"
+        ],
+        "nonref_flags": [],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 51.501,
+        "mech_flags": [],
+        "rank": 1
+      },
+      {
+        "id": "S12-C2__v9s02",
+        "base_cut": "S12-C2",
+        "seed": 8127,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 50.775,
+        "mech_flags": [],
+        "rank": 2
+      },
+      {
+        "id": "S12-C2__v9s03",
+        "base_cut": "S12-C2",
+        "seed": 9127,
+        "flags": [
+          "outfit:dragon",
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "nonref_flags": [
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 51.09,
+        "mech_flags": [],
+        "rank": 3
+      }
+    ]
+  }
+}

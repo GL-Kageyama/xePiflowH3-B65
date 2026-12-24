@@ -1,0 +1,39 @@
+{
+  "id": "S12-C1__v01_script",
+  "video_sha256": "881078e45f23d44eafb1704fcf02fa66acd41638d63730d00b9804dd20ec627a",
+  "stage": "variant_all",
+  "review_wall_sec": 13.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Close-up, soft-focus watercolor sketch on white paper, focusing on the palms holding the rainbow drop with the dragon beside them.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:55:12"
+}

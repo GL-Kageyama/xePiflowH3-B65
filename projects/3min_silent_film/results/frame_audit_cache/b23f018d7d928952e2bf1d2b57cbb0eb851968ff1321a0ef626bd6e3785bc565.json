@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The girl in image 1 wears a yellow dress with a white collar, but her hair ribbon is yellow and her shoes are not visible, and she is not wearing brown shoes as described.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.4,
+  "cached": false
+}

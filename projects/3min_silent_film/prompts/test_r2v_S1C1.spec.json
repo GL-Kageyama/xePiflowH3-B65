@@ -1,0 +1,12 @@
+{
+  "prompt_file": "prompts/test_r2v_S1C1.txt",
+  "width": 864,
+  "height": 480,
+  "length": 22,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/cuts/S1-C1/ref_01.png"
+  ],
+  "name": "r2v_test_s1c1",
+  "guides": []
+}

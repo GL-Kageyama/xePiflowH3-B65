@@ -1,0 +1,42 @@
+{
+  "id": "S1-C2__v05_detail",
+  "video_sha256": "ee2c8f2820226e02a101fe9acd4fb79c23555d8fcc4e8539aa0335b0f4e77cc5",
+  "stage": "variant_all",
+  "review_wall_sec": 21.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Girl in yellow dress, side-profile, looking up. Pale-rainbow whale visible in upper left sky. Soft watercolor washes, blurred edges, no ink lines. Background is pale, wet paper with minimal washes.",
+      "frame2: Same girl, slightly turned, still looking up. Whale remains in upper left. Composition similar to frame1, with soft focus and bleeding pigments.",
+      "frame3: Girl's head turned slightly more, eye now more visible. Whale still present. Watercolor style consistent with frames 1 and 2. Background remains minimal and unpainted white paper with faint washes."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Extreme close-up of girl's eye with whale reflection, foreground detail with soft, wet watercolor background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Whale is consistently visible as a soft, translucent wash.",
+      "Character design matches reference: girl with yellow dress and ribbon, whale with pale rainbow."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:27:27"
+}

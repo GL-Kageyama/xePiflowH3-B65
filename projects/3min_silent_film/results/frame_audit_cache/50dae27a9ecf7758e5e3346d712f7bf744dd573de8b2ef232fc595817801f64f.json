@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A large whale with a pale-rainbow iridescent body, single tail fluke, and pectoral fins is visible in the sky above the children, matching the general design and color scheme of the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.1,
+  "cached": false
+}

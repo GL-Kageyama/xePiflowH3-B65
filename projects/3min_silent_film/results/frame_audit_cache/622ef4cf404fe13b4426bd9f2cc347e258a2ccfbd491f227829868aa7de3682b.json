@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a large whale in the sky and a small dragon-like creature near the water, but the dragon is not teal with mint-green scales and pale-cyan wings as described; it appears to be a different creature with a greenish hue and is not clearly visible enough to confirm the specific design detai",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.1,
+  "cached": false
+}

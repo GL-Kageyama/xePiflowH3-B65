@@ -1,0 +1,44 @@
+{
+  "id": "S6-C3__v05_detail",
+  "video_sha256": "805fc54aa6b8a10c4658edd6196692edf5705f6d89bfc625da1703ce6f425def",
+  "stage": "variant_all",
+  "review_wall_sec": 17.1,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: dragon lands, children stand, whale tail visible in sky",
+      "frame2: dragon crouches, children stand, whale tail visible in sky",
+      "frame3: dragon stands beside children, whale tail visible in sky"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide shot, low-angle, foreground dragon with children and whale tail in background, soft watercolor washes",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding edges and translucent whale",
+      "All expected characters visible and correctly placed",
+      "Natural motion and composition align with script"
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:40:43"
+}

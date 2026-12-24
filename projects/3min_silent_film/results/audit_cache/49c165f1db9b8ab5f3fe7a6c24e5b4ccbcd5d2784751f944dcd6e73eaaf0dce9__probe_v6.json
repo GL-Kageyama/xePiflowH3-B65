@@ -1,0 +1,41 @@
+{
+  "id": "S9-C2__s03",
+  "video_sha256": "49c165f1db9b8ab5f3fe7a6c24e5b4ccbcd5d2784751f944dcd6e73eaaf0dce9",
+  "stage": "ref_variants",
+  "review_wall_sec": 15.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale arcs across sky with rainbow trail; no characters visible.",
+      "frame2: Whale continues arc; girl and dragon visible from behind; no boy.",
+      "frame3: Whale and dragon visible; girl and boy visible on hillside."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 4,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 4,
+    "interpretation_summary": "Wide shot, side-tracking camera following whale's arc, revealing characters on hillside.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "dragon",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass",
+    "normalization": "visible_characters contains all expected, presence raised to 4"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:06:37"
+}

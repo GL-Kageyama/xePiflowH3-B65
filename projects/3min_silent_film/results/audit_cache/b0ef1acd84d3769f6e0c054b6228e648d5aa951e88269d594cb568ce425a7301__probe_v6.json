@@ -1,0 +1,37 @@
+{
+  "id": "S1-C1__v03_wide",
+  "video_sha256": "b0ef1acd84d3769f6e0c054b6228e648d5aa951e88269d594cb568ce425a7301",
+  "stage": "variant_all",
+  "review_wall_sec": 13.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental interpretation with soft, bleeding watercolor washes on white paper, minimal background detail, and a giant pale-rainbow whale rising from a puddle.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:25:23"
+}

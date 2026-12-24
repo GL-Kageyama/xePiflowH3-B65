@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "yes",
+  "detail": "A small teal dragon with large pale-cyan wings and bright eyes is visible in the upper left of image 1, matching the general design and color scheme of image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

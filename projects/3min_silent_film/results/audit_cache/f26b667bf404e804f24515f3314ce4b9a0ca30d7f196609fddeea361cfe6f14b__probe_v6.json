@@ -1,0 +1,42 @@
+{
+  "id": "S3-C1__v02_focus",
+  "video_sha256": "f26b667bf404e804f24515f3314ce4b9a0ca30d7f196609fddeea361cfe6f14b",
+  "stage": "variant_all",
+  "review_wall_sec": 19.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy running up beside girl, both looking up; soft watercolor washes, blurred edges, pale colors, no ink lines.",
+      "frame2: boy stops beside girl, both looking up; same style, slightly closer framing, soft motion blur on boy's arm.",
+      "frame3: boy and girl standing still, looking up; same style, slightly more centered composition, soft brushwork."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Soft-focus, white-paper minimal composition with characters dissolving into the background, emphasizing the boy's arrival and shared gaze upward.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "Characters match reference designs and action faithfully.",
+      "No unexpected characters or artifacts."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:30:43"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "S10-C1__v02_focus",
+  "video_sha256": "668c355ce0ece9032411ff70365634927f058377c82a61e092451b5f600d557d",
+  "stage": "variant_all",
+  "review_wall_sec": 21.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale, girl, boy, dragon visible; whale tail draws rainbow ring; characters wave; soft watercolor bleed; paper texture visible.",
+      "frame2: Whale, girl, boy, dragon visible; whale tail draws rainbow ring; characters wave; soft watercolor bleed; paper texture visible.",
+      "frame3: Whale, girl, boy, dragon visible; whale tail draws rainbow ring; characters wave; soft watercolor bleed; paper texture visible."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Telephoto view centered on the sky, focusing on the whale's final circle and its tail drawing a pale rainbow ring, with children and dragon waving below.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and paper texture.",
+      "All expected characters visible and correctly rendered.",
+      "Natural motion and soft focus as described.",
+      "Consistent composition and script alignment across frames."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:49:41"
+}

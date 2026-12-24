@@ -15,3 +15,7 @@
 *.webm filter=lfs diff=lfs merge=lfs -text
 *.mkv filter=lfs diff=lfs merge=lfs -text
 *.avi filter=lfs diff=lfs merge=lfs -text
+# Small Stage-1 loop crop/reference PNGs stored as normal Git blobs
+# (GitHub rejects LFS uploads to this public fork)
+projects/3min_silent_film/assets/loop3/*.png -filter -diff -merge -text
+projects/3min_silent_film/assets/loop6/*.png -filter -diff -merge -text

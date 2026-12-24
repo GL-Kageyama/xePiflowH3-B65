@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a blue whale-like shape emerging from water, but it lacks the pale-rainbow iridescent coloration and specific features like the single tail fluke and pectoral fins visible in the reference image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.2,
+  "cached": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "S12-C2__v01_script",
+  "video_sha256": "227ea9f9729081349ca2b65d06a0d984ffdb3dc1fb816382e07012c285a834c3",
+  "stage": "variant_all",
+  "review_wall_sec": 18.0,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl holding rainbow drop, boy beside her, dragon behind, all soft watercolor with bleeding edges.",
+      "frame2: same composition, slightly shifted, girl still holding drop, boy and dragon visible.",
+      "frame3: girl looking up at sky, boy looking up, dragon with wings lifted, all characters visible with soft edges."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium shot, white-paper minimal, characters softly bleeding into background with pale washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding edges and soft focus.",
+      "All expected characters visible and consistent with script.",
+      "Composition matches shot description with natural motion."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:56:41"
+}

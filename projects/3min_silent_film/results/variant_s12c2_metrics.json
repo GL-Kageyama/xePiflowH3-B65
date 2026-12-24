@@ -1,0 +1,127 @@
+{
+  "stage": "variant_s12c2",
+  "cuts": [
+    {
+      "id": "S12-C2__v01_balanced_medium",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.194,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.097,
+        "diff_last10_mean": 0.779,
+        "static_ratio": 0.238
+      },
+      "style": {
+        "luma": 232.0465,
+        "contrast": 26.5171,
+        "saturation": 0.1038,
+        "edge": 0.013
+      }
+    },
+    {
+      "id": "S12-C2__v02_low_angle_sky",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.191,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.094,
+        "diff_last10_mean": 0.798,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 233.9291,
+        "contrast": 25.6385,
+        "saturation": 0.0979,
+        "edge": 0.0119
+      }
+    },
+    {
+      "id": "S12-C2__v03_intimate_close",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.204,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 1.155,
+        "diff_last10_mean": 0.78,
+        "static_ratio": 0.19
+      },
+      "style": {
+        "luma": 230.9999,
+        "contrast": 27.1263,
+        "saturation": 0.1142,
+        "edge": 0.0123
+      }
+    },
+    {
+      "id": "S12-C2__v04_wide_airy",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.169,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 0.814,
+        "diff_last10_mean": 0.648,
+        "static_ratio": 0.333
+      },
+      "style": {
+        "luma": 237.3151,
+        "contrast": 23.4489,
+        "saturation": 0.0829,
+        "edge": 0.0101
+      }
+    },
+    {
+      "id": "S12-C2__v05_over_shoulder",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 22,
+      "duration": 0.916667,
+      "size_mb": 0.166,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 22,
+        "diff_mean": 0.96,
+        "diff_last10_mean": 0.845,
+        "static_ratio": 0.286
+      },
+      "style": {
+        "luma": 195.4995,
+        "contrast": 65.2953,
+        "saturation": 0.1505,
+        "edge": 0.0142
+      }
+    }
+  ],
+  "ok_count": 5,
+  "count": 5
+}

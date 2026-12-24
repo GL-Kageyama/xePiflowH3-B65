@@ -1,0 +1,633 @@
+{
+  "stage": "ref_variants",
+  "date": "2026-12-23 21:46:58",
+  "count": 28,
+  "sheets": [
+    {
+      "base_cut": "S1-C1",
+      "candidate": "S1-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S1-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 38.195,
+        "score_max": 42.443,
+        "frames": [
+          42.443,
+          39.055,
+          33.086
+        ]
+      }
+    },
+    {
+      "base_cut": "S1-C2",
+      "candidate": "S1-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S1-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(2/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:whale(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 46.952,
+        "score_max": 48.283,
+        "frames": [
+          45.157,
+          47.417,
+          48.283
+        ]
+      }
+    },
+    {
+      "base_cut": "S2-C1",
+      "candidate": "S2-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S2-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:whale(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 50.631,
+        "score_max": 52.253,
+        "frames": [
+          49.921,
+          52.253,
+          49.72
+        ]
+      }
+    },
+    {
+      "base_cut": "S2-C2",
+      "candidate": "S2-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S2-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:girl(1/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 51.905,
+        "score_max": 52.847,
+        "frames": [
+          51.958,
+          52.847,
+          50.909
+        ]
+      }
+    },
+    {
+      "base_cut": "S3-C1",
+      "candidate": "S3-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S3-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(1/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 40.206,
+        "score_max": 41.398,
+        "frames": [
+          40.028,
+          39.193,
+          41.398
+        ]
+      }
+    },
+    {
+      "base_cut": "S3-C2",
+      "candidate": "S3-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S3-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(1/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:whale(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 38.467,
+        "score_max": 39.855,
+        "frames": [
+          36.589,
+          38.957,
+          39.855
+        ]
+      }
+    },
+    {
+      "base_cut": "S4-C1",
+      "candidate": "S4-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S4-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:whale(2/3)",
+        "item_vlm:outfit:whale(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 37.785,
+        "score_max": 40.309,
+        "frames": [
+          40.309,
+          37.147,
+          35.9
+        ]
+      }
+    },
+    {
+      "base_cut": "S4-C2",
+      "candidate": "S4-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S4-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 46.058,
+        "score_max": 47.625,
+        "frames": [
+          43.92,
+          47.625,
+          46.629
+        ]
+      }
+    },
+    {
+      "base_cut": "S5-C1",
+      "candidate": "S5-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S5-C1__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "mech:composition_low"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 41.713,
+        "score_max": 46.742,
+        "frames": [
+          46.742,
+          40.448,
+          37.949
+        ]
+      }
+    },
+    {
+      "base_cut": "S5-C2",
+      "candidate": "S5-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S5-C2__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:outfit:whale(1/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 44.246,
+        "score_max": 51.231,
+        "frames": [
+          51.231,
+          44.524,
+          36.983
+        ]
+      }
+    },
+    {
+      "base_cut": "S6-C1",
+      "candidate": "S6-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S6-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:character_identity:dragon(0/3)",
+        "item_vlm:character_identity:boy(2/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:whale(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 59.838,
+        "score_max": 61.95,
+        "frames": [
+          57.627,
+          59.936,
+          61.95
+        ]
+      }
+    },
+    {
+      "base_cut": "S6-C2",
+      "candidate": "S6-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S6-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:whale(2/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:whale(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "mech:identity_low:dino:girl:0.0701"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 42.634,
+        "score_max": 47.385,
+        "frames": [
+          47.385,
+          38.746,
+          41.771
+        ]
+      }
+    },
+    {
+      "base_cut": "S6-C3",
+      "candidate": "S6-C3__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S6-C3__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(1/3)",
+        "item_vlm:ref_composition(2/3)",
+        "item_vlm:character_identity:boy(2/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:boy(2/3)",
+        "item_vlm:outfit:whale(2/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 52.848,
+        "score_max": 54.595,
+        "frames": [
+          54.595,
+          52.991,
+          50.959
+        ]
+      }
+    },
+    {
+      "base_cut": "S7-C1",
+      "candidate": "S7-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S7-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:whale(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 42.794,
+        "score_max": 44.449,
+        "frames": [
+          44.449,
+          41.584,
+          42.349
+        ]
+      }
+    },
+    {
+      "base_cut": "S7-C2",
+      "candidate": "S7-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S7-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(1/3)",
+        "item_vlm:character_identity:whale(2/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 44.119,
+        "score_max": 46.997,
+        "frames": [
+          40.153,
+          46.997,
+          45.207
+        ]
+      }
+    },
+    {
+      "base_cut": "S8-C1",
+      "candidate": "S8-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S8-C1__s01.jpg",
+      "attention": [
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(2/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(1/3)",
+        "item_vlm:outfit:dragon(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 53.795,
+        "score_max": 55.288,
+        "frames": [
+          54.336,
+          51.761,
+          55.288
+        ]
+      }
+    },
+    {
+      "base_cut": "S8-C2",
+      "candidate": "S8-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S8-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "item_vlm:outfit:whale(0/3)",
+        "mech:composition_low"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 50.555,
+        "score_max": 50.898,
+        "frames": [
+          50.476,
+          50.291,
+          50.898
+        ]
+      }
+    },
+    {
+      "base_cut": "S9-C1",
+      "candidate": "S9-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S9-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(1/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:character_identity:dragon(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "item_vlm:outfit:dragon(1/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 41.153,
+        "score_max": 44.11,
+        "frames": [
+          44.11,
+          37.211,
+          42.137
+        ]
+      }
+    },
+    {
+      "base_cut": "S9-C2",
+      "candidate": "S9-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S9-C2__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(1/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "mech:blue_low_person_region:0.02105"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 54.688,
+        "score_max": 56.998,
+        "frames": [
+          51.727,
+          56.998,
+          55.339
+        ]
+      }
+    },
+    {
+      "base_cut": "S9-C3",
+      "candidate": "S9-C3__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S9-C3__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 54.346,
+        "score_max": 55.066,
+        "frames": [
+          53.996,
+          55.066,
+          53.977
+        ]
+      }
+    },
+    {
+      "base_cut": "S10-C1",
+      "candidate": "S10-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S10-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(2/3)",
+        "item_vlm:outfit:girl(2/3)",
+        "item_vlm:outfit:dragon(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 56.779,
+        "score_max": 58.081,
+        "frames": [
+          55.964,
+          58.081,
+          56.291
+        ]
+      }
+    },
+    {
+      "base_cut": "S10-C2",
+      "candidate": "S10-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S10-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(2/3)",
+        "item_vlm:ref_composition(2/3)",
+        "item_vlm:character_identity:girl(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 50.512,
+        "score_max": 51.654,
+        "frames": [
+          49.904,
+          51.654,
+          49.977
+        ]
+      }
+    },
+    {
+      "base_cut": "S10-C3",
+      "candidate": "S10-C3__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S10-C3__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:character_identity:dragon(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:dragon(0/3)",
+        "mech:composition_low"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 41.277,
+        "score_max": 41.984,
+        "frames": [
+          41.984,
+          40.782,
+          41.064
+        ]
+      }
+    },
+    {
+      "base_cut": "S11-C1",
+      "candidate": "S11-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S11-C1__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:boy(1/3)",
+        "item_vlm:outfit:boy(1/3)",
+        "item_vlm:outfit:dragon(2/3)",
+        "item_vlm:outfit:whale(2/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 52.046,
+        "score_max": 53.061,
+        "frames": [
+          52.169,
+          53.061,
+          50.909
+        ]
+      }
+    },
+    {
+      "base_cut": "S11-C2",
+      "candidate": "S11-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S11-C2__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:character_identity:whale(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "item_vlm:outfit:dragon(1/3)",
+        "item_vlm:outfit:whale(1/3)",
+        "mech:composition_low"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 55.998,
+        "score_max": 57.622,
+        "frames": [
+          57.622,
+          54.395,
+          55.976
+        ]
+      }
+    },
+    {
+      "base_cut": "S12-C1",
+      "candidate": "S12-C1__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S12-C1__s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(0/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(0/3)",
+        "item_vlm:hand_ownership(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 59.395,
+        "score_max": 60.235,
+        "frames": [
+          59.186,
+          60.235,
+          58.765
+        ]
+      }
+    },
+    {
+      "base_cut": "S12-C2",
+      "candidate": "S12-C2__s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S12-C2__s01.jpg",
+      "attention": [
+        "item_vlm:ref_composition(0/3)"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 51.84,
+        "score_max": 53.151,
+        "frames": [
+          53.151,
+          52.55,
+          49.82
+        ]
+      }
+    },
+    {
+      "base_cut": "S12-C3",
+      "candidate": "S12-C3__s02",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/human_review/S12-C3__s02.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/3)",
+        "item_vlm:ref_composition(0/3)",
+        "item_vlm:character_identity:girl(0/3)",
+        "item_vlm:character_identity:boy(2/3)",
+        "item_vlm:character_identity:dragon(1/3)",
+        "item_vlm:outfit:girl(0/3)",
+        "item_vlm:outfit:boy(2/3)",
+        "item_vlm:hand_ownership(0/3)",
+        "mech:identity_low:clip:dragon:0.5413"
+      ],
+      "sheet_vlm_verdict": "pass",
+      "artimuse": {
+        "score_mean": 46.654,
+        "score_max": 48.243,
+        "frames": [
+          47.763,
+          43.957,
+          48.243
+        ]
+      }
+    }
+  ]
+}

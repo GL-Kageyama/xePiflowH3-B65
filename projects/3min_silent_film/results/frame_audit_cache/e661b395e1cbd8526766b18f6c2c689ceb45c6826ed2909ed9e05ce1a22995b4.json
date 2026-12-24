@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale and dragon in the sky above a horizon with two children, while Image 2 shows only the whale in the sky without the dragon, children, or horizon.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.6,
+  "cached": false
+}

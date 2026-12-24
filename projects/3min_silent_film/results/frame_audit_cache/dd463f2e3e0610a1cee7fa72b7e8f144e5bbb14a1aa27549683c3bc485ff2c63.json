@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The whale is positioned in the upper right of both images, and the horizon line is similarly low, with the main subjects (whale, children, dragon) occupying the lower half of the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

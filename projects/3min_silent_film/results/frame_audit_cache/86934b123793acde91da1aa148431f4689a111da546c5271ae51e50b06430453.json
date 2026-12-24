@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "Both images show the same composition: two children standing on a grassy slope looking up at a large blue dragon in the sky, with the horizon line placed similarly.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": "S12-C2__v01_balanced_medium",
+  "video_sha256": "bdf9727b1ce629fe2ca5fc9a13c17cc5251801c7eb60d0a40da847e632acaf3d",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 22.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, children and dragon present, soft watercolor washes, no hard lines, pale background.",
+      "frame2: Whale visible, children and dragon present, soft watercolor washes, no hard lines, pale background.",
+      "frame3: Whale visible, children and dragon present, soft watercolor washes, no hard lines, pale background.",
+      "frame4: No content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide, medium view on soft white paper with minimal background, emphasizing the whale and children.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding edges and translucent whale.",
+      "All expected characters visible and consistent.",
+      "Fidelity to shot description and theme."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:17:57"
+}

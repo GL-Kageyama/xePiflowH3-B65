@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The boy is wearing a green T-shirt and blue shorts, not a blue T-shirt and beige shorts.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 65.7,
+  "cached": false
+}

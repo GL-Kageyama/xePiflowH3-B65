@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-4B-Instruct",
+  "answer": "no",
+  "detail": "The hands are adult-sized and lack yellow sleeves.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.4,
+  "cached": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "S12-C2__v05_over_shoulder",
+  "video_sha256": "dc2000bb0822b7049ed8f23b62f86a37986049608f9260d713d6faa187c26437",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 22.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Over-the-shoulder view, foreground character's back to camera, girl and boy with dragon visible in mid-ground, girl holding rainbow object, boy looking up, dragon with wings up.",
+      "frame2: Same composition as frame1, slightly more focused on the characters, no significant change in action or framing.",
+      "frame3: Same composition as frame1 and frame2, characters appear slightly more centered, girl smiling, boy looking at her, dragon still behind them with wings up."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Over-the-shoulder shot, medium view, characters and dragon visible with soft watercolor bleeding and minimal background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and consistent with reference designs.",
+      "Framing and composition match the over-the-shoulder shot description.",
+      "Natural motion implied through character positioning and slight variations."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:36:38"
+}

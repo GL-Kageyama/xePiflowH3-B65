@@ -23,6 +23,10 @@
 
 ## その他の案内
 
+- `docs/OBSERVATION_MODELS_ja.md` — **観測モデル台帳**（このマシンに導入済みのVLM・美学評価・埋め込み・検出器、および32B 4bit候補）
+- `docs/VLM_MODEL_VERIFICATION.md` — VLMモデル検証（Qwen3-VL 4B/8B/32B、ArtiMuse-8B、2層の検品層）
+- `docs/verification/MULTILAYER_INSPECTION_ja.md` — 多層検品（13.2〜13.5）の実装・実測メモ
+- `docs/verification/INSPECTION_METHOD_ja.md` — **検品方法の標準手順**（L0脚本コンテキスト〜L5人間ゲート、矛盾・仲裁ルール、ネガティブプロンプトの扱い）
 - `docs/assets/` — ドキュメント用画像（`pih3_gpu_comparison.png`、上流 B60 比較図）
 - ワークフローの分類・管理方針: [`../workflows/README.md`](../workflows/README.md)
 - スクリプト一覧: [`../scripts/README.md`](../scripts/README.md)

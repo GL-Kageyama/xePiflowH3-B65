@@ -1,0 +1,43 @@
+{
+  "id": "S10-C2__v02_focus",
+  "video_sha256": "3cefe2fcee495624f0834ff08af89f460792fff6b10160e8daa82025ce3356db",
+  "stage": "variant_all",
+  "review_wall_sec": 20.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: girl, boy, dragon visible; girl waves, boy waves, dragon's wings flutter; soft watercolor bleed, pale background, no ink lines.",
+      "frame2: girl, boy, dragon visible; same action; slightly different framing, dragon's wings more spread; consistent watercolor style.",
+      "frame3: girl, boy, dragon visible; girl waves, boy waves; dragon's wings flutter; consistent with previous frames; no ink lines, soft edges."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Medium view on hilltop, soft-focus watercolor sketch with characters waving and dragon's wings fluttering, background as blank white paper with faint wet washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with wet-on-wet bleeding and soft edges.",
+      "All expected characters visible and consistent with reference designs.",
+      "Natural motion and composition match the scripted action."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:50:54"
+}

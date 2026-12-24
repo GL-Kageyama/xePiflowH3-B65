@@ -1,0 +1,39 @@
+{
+  "id": "S1-C1__v05_detail",
+  "video_sha256": "d311f4429920cbdf40d5639baf6a3ae4443822834a56375d4fc3afbbdd20ab2f",
+  "stage": "variant_all",
+  "review_wall_sec": 18.9,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale's head partially visible emerging from water, background houses and two children in pale watercolor, soft bleeding edges, no ink lines.",
+      "frame2: Whale's head fully visible with rainbow wash, water splashing, children still visible, background houses and sky with soft cloud washes.",
+      "frame3: Whale's head fully visible, water splash more pronounced, children still visible, background houses and sky with soft cloud washes."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide watercolor view of a shallow puddle on a quiet summer town path, reflecting blue sky and towering white cumulonimbus clouds. A gigantic pale-rainbow whale rises from the puddle with a splash of sparkling water and rainbow-tinted droplets.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "whale",
+      "child",
+      "child"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:25:54"
+}

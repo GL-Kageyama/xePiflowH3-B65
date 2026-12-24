@@ -1,0 +1,1414 @@
+{
+  "stage": "ref_variants_stage1_final3",
+  "cut_count": 28,
+  "candidates_per_cut": 3,
+  "candidate_count": 84,
+  "adoption": "approved_human_stage1_confirmed",
+  "cuts": [
+    {
+      "id": "S1-C1__v9s03",
+      "base_cut": "S1-C1",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 9101,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S1-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S1-C1.spec.json",
+      "cond_name": "refvar9_S1-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S1-C1_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:whale",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 49.949,
+      "stage1_approved": true
+    },
+    {
+      "id": "S1-C1__v8s01",
+      "base_cut": "S1-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7101,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S1-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S1-C1.spec.json",
+      "cond_name": "refvar8_S1-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S1-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:whale",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 48.678,
+      "stage1_approved": false
+    },
+    {
+      "id": "S1-C1__v8s03",
+      "base_cut": "S1-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9101,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S1-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S1-C1.spec.json",
+      "cond_name": "refvar8_S1-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S1-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:whale",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 47.296,
+      "stage1_approved": false
+    },
+    {
+      "id": "S1-C2__v8s03",
+      "base_cut": "S1-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 9102,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S1-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S1-C2.spec.json",
+      "cond_name": "refvar8_S1-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S1-C2_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 38.52,
+      "stage1_approved": true
+    },
+    {
+      "id": "S1-C2__v8s02",
+      "base_cut": "S1-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8102,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S1-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S1-C2.spec.json",
+      "cond_name": "refvar8_S1-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S1-C2_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 38.371,
+      "stage1_approved": true
+    },
+    {
+      "id": "S1-C2__v8s01",
+      "base_cut": "S1-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7102,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S1-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S1-C2.spec.json",
+      "cond_name": "refvar8_S1-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S1-C2_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "extra_character"
+      ],
+      "artimuse_avg": 36.546,
+      "stage1_approved": true
+    },
+    {
+      "id": "S2-C1__v8s01",
+      "base_cut": "S2-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7103,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S2-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S2-C1.spec.json",
+      "cond_name": "refvar8_S2-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S2-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 53.902,
+      "stage1_approved": true
+    },
+    {
+      "id": "S2-C1__v9s01",
+      "base_cut": "S2-C1",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 7103,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S2-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S2-C1.spec.json",
+      "cond_name": "refvar9_S2-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S2-C1_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 51.31,
+      "stage1_approved": false
+    },
+    {
+      "id": "S2-C1__v8s02",
+      "base_cut": "S2-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 8103,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S2-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S2-C1.spec.json",
+      "cond_name": "refvar8_S2-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S2-C1_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 49.053,
+      "stage1_approved": false
+    },
+    {
+      "id": "S2-C2__v8s01",
+      "base_cut": "S2-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7104,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S2-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S2-C2.spec.json",
+      "cond_name": "refvar8_S2-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S2-C2_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 48.238,
+      "stage1_approved": true
+    },
+    {
+      "id": "S2-C2__v9s02",
+      "base_cut": "S2-C2",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 8104,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S2-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S2-C2.spec.json",
+      "cond_name": "refvar9_S2-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S2-C2_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 43.426,
+      "stage1_approved": false
+    },
+    {
+      "id": "S2-C2__v9s01",
+      "base_cut": "S2-C2",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 7104,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S2-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S2-C2.spec.json",
+      "cond_name": "refvar9_S2-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S2-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 43.267,
+      "stage1_approved": false
+    },
+    {
+      "id": "S3-C1__v8s01",
+      "base_cut": "S3-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7105,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S3-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S3-C1.spec.json",
+      "cond_name": "refvar8_S3-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S3-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.322,
+      "stage1_approved": true
+    },
+    {
+      "id": "S3-C1__v8s03",
+      "base_cut": "S3-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 9105,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S3-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S3-C1.spec.json",
+      "cond_name": "refvar8_S3-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S3-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 49.61,
+      "stage1_approved": false
+    },
+    {
+      "id": "S3-C1__v9s02",
+      "base_cut": "S3-C1",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 8105,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S3-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S3-C1.spec.json",
+      "cond_name": "refvar9_S3-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S3-C1_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 46.181,
+      "stage1_approved": false
+    },
+    {
+      "id": "S3-C2__v9s03",
+      "base_cut": "S3-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 9106,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S3-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S3-C2.spec.json",
+      "cond_name": "refvar9_S3-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S3-C2_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 44.78,
+      "stage1_approved": true
+    },
+    {
+      "id": "S3-C2__v9s01",
+      "base_cut": "S3-C2",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 7106,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S3-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S3-C2.spec.json",
+      "cond_name": "refvar9_S3-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S3-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 41.452,
+      "stage1_approved": true
+    },
+    {
+      "id": "S3-C2__v9s02",
+      "base_cut": "S3-C2",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 8106,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S3-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S3-C2.spec.json",
+      "cond_name": "refvar9_S3-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S3-C2_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 41.358,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C1__v8s03",
+      "base_cut": "S4-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 9107,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S4-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S4-C1.spec.json",
+      "cond_name": "refvar8_S4-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S4-C1_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 50.99,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C1__v8s02",
+      "base_cut": "S4-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8107,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S4-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S4-C1.spec.json",
+      "cond_name": "refvar8_S4-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S4-C1_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 47.754,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C1__v8s01",
+      "base_cut": "S4-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7107,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S4-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S4-C1.spec.json",
+      "cond_name": "refvar8_S4-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S4-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 46.377,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C2__v9s03",
+      "base_cut": "S4-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 9108,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S4-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S4-C2.spec.json",
+      "cond_name": "refvar9_S4-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S4-C2_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 42.55,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C2__v8s01",
+      "base_cut": "S4-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7108,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S4-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S4-C2.spec.json",
+      "cond_name": "refvar8_S4-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S4-C2_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 36.286,
+      "stage1_approved": true
+    },
+    {
+      "id": "S4-C2__v9s01",
+      "base_cut": "S4-C2",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 7108,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S4-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S4-C2.spec.json",
+      "cond_name": "refvar9_S4-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S4-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 42.138,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C1__v8s02",
+      "base_cut": "S5-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 8109,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C1.spec.json",
+      "cond_name": "refvar8_S5-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C1_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 44.058,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C1__v8s01",
+      "base_cut": "S5-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7109,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C1.spec.json",
+      "cond_name": "refvar8_S5-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C1_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 40.467,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C1__v8s03",
+      "base_cut": "S5-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9109,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C1.spec.json",
+      "cond_name": "refvar8_S5-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 47.628,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C2__v8s01",
+      "base_cut": "S5-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7110,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C2.spec.json",
+      "cond_name": "refvar8_S5-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C2_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 48.204,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C2__v8s02",
+      "base_cut": "S5-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8110,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C2.spec.json",
+      "cond_name": "refvar8_S5-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 50.433,
+      "stage1_approved": true
+    },
+    {
+      "id": "S5-C2__v8s03",
+      "base_cut": "S5-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9110,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S5-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S5-C2.spec.json",
+      "cond_name": "refvar8_S5-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S5-C2_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 48.105,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C1__v8s01",
+      "base_cut": "S6-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7111,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C1.spec.json",
+      "cond_name": "refvar8_S6-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C1_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 52.851,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C1__v8s02",
+      "base_cut": "S6-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8111,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C1.spec.json",
+      "cond_name": "refvar8_S6-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C1_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "outfit:dragon"
+      ],
+      "artimuse_avg": 55.179,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C1__v8s03",
+      "base_cut": "S6-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9111,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C1.spec.json",
+      "cond_name": "refvar8_S6-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 49.831,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C2__v8s01",
+      "base_cut": "S6-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7112,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C2.spec.json",
+      "cond_name": "refvar8_S6-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C2_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 48.319,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C2__v8s03",
+      "base_cut": "S6-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 9112,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C2.spec.json",
+      "cond_name": "refvar8_S6-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C2_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 43.845,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C2__v8s02",
+      "base_cut": "S6-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 8112,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C2.spec.json",
+      "cond_name": "refvar8_S6-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 45.061,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C3__v9s02",
+      "base_cut": "S6-C3",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 8113,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S6-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S6-C3.spec.json",
+      "cond_name": "refvar9_S6-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S6-C3_v9s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 57.761,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C3__v9s03",
+      "base_cut": "S6-C3",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 9113,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S6-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S6-C3.spec.json",
+      "cond_name": "refvar9_S6-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S6-C3_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 54.566,
+      "stage1_approved": true
+    },
+    {
+      "id": "S6-C3__v8s01",
+      "base_cut": "S6-C3",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7113,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S6-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S6-C3.spec.json",
+      "cond_name": "refvar8_S6-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S6-C3_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:whale",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 56.167,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C1__v9s03",
+      "base_cut": "S7-C1",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 9114,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S7-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S7-C1.spec.json",
+      "cond_name": "refvar9_S7-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S7-C1_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.276,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C1__v9s01",
+      "base_cut": "S7-C1",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 7114,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S7-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S7-C1.spec.json",
+      "cond_name": "refvar9_S7-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S7-C1_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 48.346,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C1__v8s01",
+      "base_cut": "S7-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7114,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S7-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S7-C1.spec.json",
+      "cond_name": "refvar8_S7-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S7-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 43.84,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C2__v9s03",
+      "base_cut": "S7-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 9115,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S7-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S7-C2.spec.json",
+      "cond_name": "refvar9_S7-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S7-C2_v9s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 45.394,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C2__v8s01",
+      "base_cut": "S7-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7115,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S7-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S7-C2.spec.json",
+      "cond_name": "refvar8_S7-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S7-C2_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 42.605,
+      "stage1_approved": true
+    },
+    {
+      "id": "S7-C2__v9s01",
+      "base_cut": "S7-C2",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 7115,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S7-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S7-C2.spec.json",
+      "cond_name": "refvar9_S7-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S7-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 41.851,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C1__v8s03",
+      "base_cut": "S8-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 9116,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S8-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S8-C1.spec.json",
+      "cond_name": "refvar8_S8-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S8-C1_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 56.578,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C1__v8s02",
+      "base_cut": "S8-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8116,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S8-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S8-C1.spec.json",
+      "cond_name": "refvar8_S8-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S8-C1_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 53.211,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C1__v8s01",
+      "base_cut": "S8-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7116,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S8-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S8-C1.spec.json",
+      "cond_name": "refvar8_S8-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S8-C1_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 51.666,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C2__v9s01",
+      "base_cut": "S8-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 7117,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S8-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S8-C2.spec.json",
+      "cond_name": "refvar9_S8-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S8-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 51.771,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C2__v8s02",
+      "base_cut": "S8-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8117,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S8-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S8-C2.spec.json",
+      "cond_name": "refvar8_S8-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S8-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.448,
+      "stage1_approved": true
+    },
+    {
+      "id": "S8-C2__v8s01",
+      "base_cut": "S8-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7117,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S8-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S8-C2.spec.json",
+      "cond_name": "refvar8_S8-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S8-C2_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.172,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C1__v8s01",
+      "base_cut": "S9-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7118,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C1.spec.json",
+      "cond_name": "refvar8_S9-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 50.746,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C1__v9s03",
+      "base_cut": "S9-C1",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 9118,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S9-C1.txt",
+      "spec_file": "prompts/ref_variants_v9/S9-C1.spec.json",
+      "cond_name": "refvar9_S9-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S9-C1_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:dragon",
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 48.436,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C1__v8s03",
+      "base_cut": "S9-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9118,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C1.spec.json",
+      "cond_name": "refvar8_S9-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:dragon",
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 48.079,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C2__v8s01",
+      "base_cut": "S9-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7119,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C2.spec.json",
+      "cond_name": "refvar8_S9-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C2_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 48.898,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C2__v8s02",
+      "base_cut": "S9-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8119,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C2.spec.json",
+      "cond_name": "refvar8_S9-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C2_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 44.874,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C2__v8s03",
+      "base_cut": "S9-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9119,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C2.spec.json",
+      "cond_name": "refvar8_S9-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C2_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:dragon",
+        "character_identity:girl",
+        "outfit:boy",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 42.763,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C3__v9s02",
+      "base_cut": "S9-C3",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 8120,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S9-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S9-C3.spec.json",
+      "cond_name": "refvar9_S9-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S9-C3_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 54.115,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C3__v9s03",
+      "base_cut": "S9-C3",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 9120,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S9-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S9-C3.spec.json",
+      "cond_name": "refvar9_S9-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S9-C3_v9s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 51.709,
+      "stage1_approved": true
+    },
+    {
+      "id": "S9-C3__v8s02",
+      "base_cut": "S9-C3",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 8120,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S9-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S9-C3.spec.json",
+      "cond_name": "refvar8_S9-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S9-C3_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.446,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C1__v8s02",
+      "base_cut": "S10-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 8121,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C1.spec.json",
+      "cond_name": "refvar8_S10-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C1_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 47.4,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C1__v8s03",
+      "base_cut": "S10-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 9121,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C1.spec.json",
+      "cond_name": "refvar8_S10-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C1_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.261,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C1__v8s01",
+      "base_cut": "S10-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 7121,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C1.spec.json",
+      "cond_name": "refvar8_S10-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C1_v8s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 46.771,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C2__v8s01",
+      "base_cut": "S10-C2",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 7122,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C2.spec.json",
+      "cond_name": "refvar8_S10-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C2_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 48.009,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C2__v8s02",
+      "base_cut": "S10-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8122,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C2.spec.json",
+      "cond_name": "refvar8_S10-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 47.42,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C2__v8s03",
+      "base_cut": "S10-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9122,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C2.spec.json",
+      "cond_name": "refvar8_S10-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C2_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "outfit:girl",
+        "role_binding",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 49.723,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C3__v8s02",
+      "base_cut": "S10-C3",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 8123,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S10-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S10-C3.spec.json",
+      "cond_name": "refvar8_S10-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S10-C3_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 48.783,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C3__v9s02",
+      "base_cut": "S10-C3",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 8123,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S10-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S10-C3.spec.json",
+      "cond_name": "refvar9_S10-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S10-C3_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 46.216,
+      "stage1_approved": true
+    },
+    {
+      "id": "S10-C3__v9s01",
+      "base_cut": "S10-C3",
+      "rank": 3,
+      "pool": "v9",
+      "seed": 7123,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S10-C3.txt",
+      "spec_file": "prompts/ref_variants_v9/S10-C3.spec.json",
+      "cond_name": "refvar9_S10-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S10-C3_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 43.053,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C1__v8s02",
+      "base_cut": "S11-C1",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 8124,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S11-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S11-C1.spec.json",
+      "cond_name": "refvar8_S11-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S11-C1_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 52.692,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C1__v8s01",
+      "base_cut": "S11-C1",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7124,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S11-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S11-C1.spec.json",
+      "cond_name": "refvar8_S11-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S11-C1_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 52.155,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C1__v8s03",
+      "base_cut": "S11-C1",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9124,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S11-C1.txt",
+      "spec_file": "prompts/ref_variants_v8/S11-C1.spec.json",
+      "cond_name": "refvar8_S11-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S11-C1_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 45.663,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C2__v9s01",
+      "base_cut": "S11-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 7125,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S11-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S11-C2.spec.json",
+      "cond_name": "refvar9_S11-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S11-C2_v9s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 50.078,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C2__v9s02",
+      "base_cut": "S11-C2",
+      "rank": 2,
+      "pool": "v9",
+      "seed": 8125,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S11-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S11-C2.spec.json",
+      "cond_name": "refvar9_S11-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S11-C2_v9s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:dragon",
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 45.506,
+      "stage1_approved": true
+    },
+    {
+      "id": "S11-C2__v8s02",
+      "base_cut": "S11-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 8125,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S11-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S11-C2.spec.json",
+      "cond_name": "refvar8_S11-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S11-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:dragon",
+        "character_identity:whale",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "artimuse_avg": 52.516,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C1__v2s01",
+      "base_cut": "S12-C1",
+      "rank": 1,
+      "pool": "v2",
+      "seed": 7126,
+      "source_tag": "v2",
+      "prompt_file": "prompts/ref_variants_v2/S12-C1.txt",
+      "spec_file": "prompts/ref_variants_v2/S12-C1.spec.json",
+      "cond_name": "refvar2_S12-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v2/S12-C1_v2s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 59.941,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C1__v10s01",
+      "base_cut": "S12-C1",
+      "rank": 2,
+      "pool": "v10",
+      "seed": 9126,
+      "source_tag": "v10",
+      "prompt_file": "prompts/ref_variants_v2/S12-C1.txt",
+      "spec_file": "prompts/ref_variants_v2/S12-C1.spec.json",
+      "cond_name": "refvar2_S12-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v10/S12-C1_v10s01_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl"
+      ],
+      "artimuse_avg": 59.009,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C1__v2s02",
+      "base_cut": "S12-C1",
+      "rank": 3,
+      "pool": "v2",
+      "seed": 8126,
+      "source_tag": "v2",
+      "prompt_file": "prompts/ref_variants_v2/S12-C1.txt",
+      "spec_file": "prompts/ref_variants_v2/S12-C1.spec.json",
+      "cond_name": "refvar2_S12-C1",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v2/S12-C1_v2s02_00001_.mp4",
+      "nonref_flags": [
+        "character_identity:girl",
+        "outfit:girl"
+      ],
+      "artimuse_avg": 58.754,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C2__v9s01",
+      "base_cut": "S12-C2",
+      "rank": 1,
+      "pool": "v9",
+      "seed": 7127,
+      "source_tag": "v9",
+      "prompt_file": "prompts/ref_variants_v9/S12-C2.txt",
+      "spec_file": "prompts/ref_variants_v9/S12-C2.spec.json",
+      "cond_name": "refvar9_S12-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v9/S12-C2_v9s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 51.501,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C2__v8s02",
+      "base_cut": "S12-C2",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 8127,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S12-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S12-C2.spec.json",
+      "cond_name": "refvar8_S12-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S12-C2_v8s02_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 53.451,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C2__v8s03",
+      "base_cut": "S12-C2",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9127,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S12-C2.txt",
+      "spec_file": "prompts/ref_variants_v8/S12-C2.spec.json",
+      "cond_name": "refvar8_S12-C2",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S12-C2_v8s03_00001_.mp4",
+      "nonref_flags": [
+        "script_fidelity"
+      ],
+      "artimuse_avg": 51.388,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C3__v8s02",
+      "base_cut": "S12-C3",
+      "rank": 1,
+      "pool": "v8",
+      "seed": 8128,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S12-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S12-C3.spec.json",
+      "cond_name": "refvar8_S12-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S12-C3_v8s02_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 54.237,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C3__v8s01",
+      "base_cut": "S12-C3",
+      "rank": 2,
+      "pool": "v8",
+      "seed": 7128,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S12-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S12-C3.spec.json",
+      "cond_name": "refvar8_S12-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S12-C3_v8s01_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 54.035,
+      "stage1_approved": true
+    },
+    {
+      "id": "S12-C3__v8s03",
+      "base_cut": "S12-C3",
+      "rank": 3,
+      "pool": "v8",
+      "seed": 9128,
+      "source_tag": "v8",
+      "prompt_file": "prompts/ref_variants_v8/S12-C3.txt",
+      "spec_file": "prompts/ref_variants_v8/S12-C3.spec.json",
+      "cond_name": "refvar8_S12-C3",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_ref_variants_v8/S12-C3_v8s03_00001_.mp4",
+      "nonref_flags": [],
+      "artimuse_avg": 53.322,
+      "stage1_approved": true
+    }
+  ],
+  "stage1_status": "confirmed",
+  "human_approval_required": false,
+  "approved_date": "2026-12-24 14:50:27",
+  "approved_cut_count": 28,
+  "approved_pattern_count": 76
+}

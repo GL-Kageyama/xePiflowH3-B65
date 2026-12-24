@@ -1,0 +1,1039 @@
+{
+  "stage": "ref_variants_v3",
+  "date": "2026-12-24 04:41:04",
+  "manifest": "results/ref_variants_v3_manifest.json",
+  "frames_per_cut": 3,
+  "models": {
+    "clip": null,
+    "dino": "facebook/dinov2-small",
+    "detectors": {
+      "person": "ok",
+      "face": "ok",
+      "hand": "ok"
+    }
+  },
+  "detector_errors": {},
+  "thresholds": {
+    "identity_low": {
+      "clip": 0.56,
+      "dino": 0.12
+    },
+    "yellow_low_person_region": 0.05,
+    "yellow_low_whole_frame": 0.004,
+    "blue_low_person_region": 0.03,
+    "blue_low_whole_frame": 0.02,
+    "person_extra_slack": 1,
+    "composition_layout_low": 0.0,
+    "composition_layout_soft": 0.1,
+    "composition_hist_soft": 0.55
+  },
+  "note": "Heuristic mechanical signals for human review; not a pass/fail gate.",
+  "count": 8,
+  "ok_count": 8,
+  "cuts": [
+    {
+      "id": "S12-C3__v3s01",
+      "base_cut": "S12-C3",
+      "seed": 7128,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S12-C3_v3s01_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s01/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s01/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s01/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.5791,
+        "color_hist_sim_best": 0.4075,
+        "edge_corr_best": 0.1713
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.3216,
+          "color_hist_sim": 0.4075,
+          "edge_corr": 0.1145
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.5032,
+          "color_hist_sim": 0.397,
+          "edge_corr": 0.1593
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.5791,
+          "color_hist_sim": 0.3779,
+          "edge_corr": 0.1713
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "girl": {
+              "cos_max": 0.5355,
+              "cos_mean": 0.5095,
+              "cos_best_frame": 2,
+              "nearest_other": "boy",
+              "margin_best_frame": -0.0501
+            },
+            "boy": {
+              "cos_max": 0.5856,
+              "cos_mean": 0.5623,
+              "cos_best_frame": 2,
+              "nearest_other": "girl",
+              "margin_best_frame": 0.0501
+            },
+            "dragon": {
+              "cos_max": 0.5,
+              "cos_mean": 0.4877,
+              "cos_best_frame": 1,
+              "nearest_other": "boy",
+              "margin_best_frame": -0.073
+            }
+          },
+          "other_character_cos_max": {
+            "whale": 0.3709
+          },
+          "cut_ref_cos_best": 0.3791,
+          "frame_nearest_char": [
+            "boy",
+            "boy",
+            "boy"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.07377,
+        "yellow_frac_mean": 0.06043,
+        "blue_frac_max": 0.16339,
+        "blue_frac_mean": 0.1585,
+        "ref_yellow_frac_max": 0.02874,
+        "ref_blue_frac_max": 0.06373
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.2736,
+        "blue_frac_max": 0.23573
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            3,
+            2,
+            3
+          ],
+          "max": 3
+        },
+        "face": {
+          "per_frame": [
+            2,
+            2,
+            2
+          ],
+          "max": 2
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S12-C3__v3s02",
+      "base_cut": "S12-C3",
+      "seed": 8128,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S12-C3_v3s02_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s02/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s02/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s02/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.283,
+        "color_hist_sim_best": 0.413,
+        "edge_corr_best": 0.2215
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.1955,
+          "color_hist_sim": 0.413,
+          "edge_corr": 0.1466
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.2588,
+          "color_hist_sim": 0.3949,
+          "edge_corr": 0.1823
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.283,
+          "color_hist_sim": 0.391,
+          "edge_corr": 0.2215
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "girl": {
+              "cos_max": 0.5048,
+              "cos_mean": 0.4932,
+              "cos_best_frame": 1,
+              "nearest_other": "boy",
+              "margin_best_frame": -0.0912
+            },
+            "boy": {
+              "cos_max": 0.596,
+              "cos_mean": 0.5743,
+              "cos_best_frame": 1,
+              "nearest_other": "girl",
+              "margin_best_frame": 0.0912
+            },
+            "dragon": {
+              "cos_max": 0.514,
+              "cos_mean": 0.4402,
+              "cos_best_frame": 0,
+              "nearest_other": "boy",
+              "margin_best_frame": -0.0424
+            }
+          },
+          "other_character_cos_max": {
+            "whale": 0.412
+          },
+          "cut_ref_cos_best": 0.3833,
+          "frame_nearest_char": [
+            "boy",
+            "boy",
+            "boy"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.07515,
+        "yellow_frac_mean": 0.07044,
+        "blue_frac_max": 0.14326,
+        "blue_frac_mean": 0.13632,
+        "ref_yellow_frac_max": 0.02874,
+        "ref_blue_frac_max": 0.06373
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.21139,
+        "blue_frac_max": 0.21099
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            3,
+            2,
+            2
+          ],
+          "max": 3
+        },
+        "face": {
+          "per_frame": [
+            2,
+            2,
+            2
+          ],
+          "max": 2
+        },
+        "hand": {
+          "per_frame": [
+            1,
+            0,
+            0
+          ],
+          "max": 1
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S6-C2__v3s01",
+      "base_cut": "S6-C2",
+      "seed": 7112,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S6-C2_v3s01_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s01/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s01/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s01/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.1847,
+        "color_hist_sim_best": 0.5536,
+        "edge_corr_best": 0.0816
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": -0.0186,
+          "color_hist_sim": 0.5431,
+          "edge_corr": 0.0043
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.0884,
+          "color_hist_sim": 0.5379,
+          "edge_corr": 0.0546
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.1847,
+          "color_hist_sim": 0.5536,
+          "edge_corr": 0.0816
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "dragon": {
+              "cos_max": 0.4536,
+              "cos_mean": 0.3957,
+              "cos_best_frame": 1,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.207
+            },
+            "whale": {
+              "cos_max": 0.7422,
+              "cos_mean": 0.6877,
+              "cos_best_frame": 0,
+              "nearest_other": "dragon",
+              "margin_best_frame": 0.4312
+            },
+            "girl": {
+              "cos_max": 0.2023,
+              "cos_mean": 0.1856,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.4578
+            },
+            "boy": {
+              "cos_max": 0.2992,
+              "cos_mean": 0.2808,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.3609
+            }
+          },
+          "other_character_cos_max": {},
+          "cut_ref_cos_best": 0.5665,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.0936,
+        "yellow_frac_mean": 0.08518,
+        "blue_frac_max": 0.32722,
+        "blue_frac_mean": 0.29774,
+        "ref_yellow_frac_max": 6e-05,
+        "ref_blue_frac_max": 0.12188
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.23682,
+        "blue_frac_max": 0.15144
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            1,
+            1,
+            1
+          ],
+          "max": 1
+        },
+        "face": {
+          "per_frame": [
+            2,
+            2,
+            2
+          ],
+          "max": 2
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S6-C2__v3s02",
+      "base_cut": "S6-C2",
+      "seed": 8112,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S6-C2_v3s02_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s02/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s02/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C2__v3s02/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.1623,
+        "color_hist_sim_best": 0.5694,
+        "edge_corr_best": 0.1417
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.0139,
+          "color_hist_sim": 0.5694,
+          "edge_corr": 0.0578
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.0921,
+          "color_hist_sim": 0.554,
+          "edge_corr": 0.0995
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.1623,
+          "color_hist_sim": 0.5583,
+          "edge_corr": 0.1417
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "dragon": {
+              "cos_max": 0.3333,
+              "cos_mean": 0.292,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.3406
+            },
+            "whale": {
+              "cos_max": 0.7234,
+              "cos_mean": 0.7022,
+              "cos_best_frame": 0,
+              "nearest_other": "boy",
+              "margin_best_frame": 0.4535
+            },
+            "girl": {
+              "cos_max": 0.1889,
+              "cos_mean": 0.1823,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.485
+            },
+            "boy": {
+              "cos_max": 0.294,
+              "cos_mean": 0.2857,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.3799
+            }
+          },
+          "other_character_cos_max": {},
+          "cut_ref_cos_best": 0.4892,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.04664,
+        "yellow_frac_mean": 0.0446,
+        "blue_frac_max": 0.31206,
+        "blue_frac_mean": 0.30845,
+        "ref_yellow_frac_max": 6e-05,
+        "ref_blue_frac_max": 0.12188
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.20024,
+        "blue_frac_max": 0.26669
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            1,
+            2,
+            1
+          ],
+          "max": 2
+        },
+        "face": {
+          "per_frame": [
+            2,
+            2,
+            1
+          ],
+          "max": 2
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S1-C1__v3s01",
+      "base_cut": "S1-C1",
+      "seed": 7101,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S1-C1_v3s01_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s01/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s01/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s01/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.3832,
+        "color_hist_sim_best": 0.6732,
+        "edge_corr_best": 0.0104
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.19,
+          "color_hist_sim": 0.6732,
+          "edge_corr": -0.0054
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.3464,
+          "color_hist_sim": 0.6716,
+          "edge_corr": 0.0104
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.3832,
+          "color_hist_sim": 0.6597,
+          "edge_corr": -0.0259
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "whale": {
+              "cos_max": 0.8247,
+              "cos_mean": 0.6596,
+              "cos_best_frame": 2,
+              "nearest_other": "boy",
+              "margin_best_frame": 0.5878
+            }
+          },
+          "other_character_cos_max": {
+            "girl": 0.1433,
+            "boy": 0.2369,
+            "dragon": 0.2202
+          },
+          "cut_ref_cos_best": 0.548,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.0531,
+        "yellow_frac_mean": 0.04694,
+        "blue_frac_max": 0.29405,
+        "blue_frac_mean": 0.27666,
+        "ref_yellow_frac_max": 0.00946,
+        "ref_blue_frac_max": 0.16534
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 0,
+        "yellow_frac_max": null,
+        "blue_frac_max": null
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        },
+        "face": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S1-C1__v3s02",
+      "base_cut": "S1-C1",
+      "seed": 8101,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S1-C1_v3s02_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s02/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s02/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S1-C1__v3s02/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.3953,
+        "color_hist_sim_best": 0.6092,
+        "edge_corr_best": 0.0299
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": -0.2342,
+          "color_hist_sim": 0.5749,
+          "edge_corr": -0.0169
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.2448,
+          "color_hist_sim": 0.5851,
+          "edge_corr": 0.0299
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.3953,
+          "color_hist_sim": 0.6092,
+          "edge_corr": 0.0023
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "whale": {
+              "cos_max": 0.9105,
+              "cos_mean": 0.6418,
+              "cos_best_frame": 2,
+              "nearest_other": "dragon",
+              "margin_best_frame": 0.6395
+            }
+          },
+          "other_character_cos_max": {
+            "girl": 0.1636,
+            "boy": 0.2232,
+            "dragon": 0.2764
+          },
+          "cut_ref_cos_best": 0.5818,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.11833,
+        "yellow_frac_mean": 0.09845,
+        "blue_frac_max": 0.31232,
+        "blue_frac_mean": 0.25389,
+        "ref_yellow_frac_max": 0.00946,
+        "ref_blue_frac_max": 0.16534
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 0,
+        "yellow_frac_max": null,
+        "blue_frac_max": null
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        },
+        "face": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S6-C1__v3s01",
+      "base_cut": "S6-C1",
+      "seed": 7111,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S6-C1_v3s01_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s01/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s01/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s01/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.3425,
+        "color_hist_sim_best": 0.4231,
+        "edge_corr_best": 0.1488
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.3425,
+          "color_hist_sim": 0.4038,
+          "edge_corr": 0.1296
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.289,
+          "color_hist_sim": 0.3991,
+          "edge_corr": 0.1255
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.2231,
+          "color_hist_sim": 0.4231,
+          "edge_corr": 0.1488
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "dragon": {
+              "cos_max": 0.5099,
+              "cos_mean": 0.4255,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.1702
+            },
+            "girl": {
+              "cos_max": 0.201,
+              "cos_mean": 0.1882,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.4791
+            },
+            "boy": {
+              "cos_max": 0.2656,
+              "cos_mean": 0.2481,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.4145
+            },
+            "whale": {
+              "cos_max": 0.7568,
+              "cos_mean": 0.7281,
+              "cos_best_frame": 1,
+              "nearest_other": "dragon",
+              "margin_best_frame": 0.3793
+            }
+          },
+          "other_character_cos_max": {},
+          "cut_ref_cos_best": 0.5325,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.04485,
+        "yellow_frac_mean": 0.04377,
+        "blue_frac_max": 0.15174,
+        "blue_frac_mean": 0.14311,
+        "ref_yellow_frac_max": 0.01514,
+        "ref_blue_frac_max": 0.06022
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.19776,
+        "blue_frac_max": 0.08467
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            3,
+            2,
+            2
+          ],
+          "max": 3
+        },
+        "face": {
+          "per_frame": [
+            1,
+            1,
+            1
+          ],
+          "max": 1
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    },
+    {
+      "id": "S6-C1__v3s02",
+      "base_cut": "S6-C1",
+      "seed": 8111,
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_ref_variants_v3/S6-C1_v3s02_00001_.mp4",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s02/f00_0.05.png"
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s02/f01_0.46.png"
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S6-C1__v3s02/f02_0.87.png"
+        }
+      ],
+      "composition": {
+        "layout_corr_best": 0.5917,
+        "color_hist_sim_best": 0.4997,
+        "edge_corr_best": 0.1875
+      },
+      "composition_per_frame": [
+        {
+          "frame": 0,
+          "layout_corr": 0.5917,
+          "color_hist_sim": 0.4865,
+          "edge_corr": 0.1875
+        },
+        {
+          "frame": 1,
+          "layout_corr": 0.4976,
+          "color_hist_sim": 0.4823,
+          "edge_corr": 0.1534
+        },
+        {
+          "frame": 2,
+          "layout_corr": 0.3773,
+          "color_hist_sim": 0.4997,
+          "edge_corr": 0.1443
+        }
+      ],
+      "embeddings": {
+        "dino": {
+          "character_identity": {
+            "dragon": {
+              "cos_max": 0.4812,
+              "cos_mean": 0.3842,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.1661
+            },
+            "girl": {
+              "cos_max": 0.2129,
+              "cos_mean": 0.1751,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.4344
+            },
+            "boy": {
+              "cos_max": 0.3082,
+              "cos_mean": 0.2811,
+              "cos_best_frame": 2,
+              "nearest_other": "whale",
+              "margin_best_frame": -0.3391
+            },
+            "whale": {
+              "cos_max": 0.6706,
+              "cos_mean": 0.6554,
+              "cos_best_frame": 0,
+              "nearest_other": "dragon",
+              "margin_best_frame": 0.3899
+            }
+          },
+          "other_character_cos_max": {},
+          "cut_ref_cos_best": 0.5098,
+          "frame_nearest_char": [
+            "whale",
+            "whale",
+            "whale"
+          ]
+        }
+      },
+      "outfit_color": {
+        "yellow_frac_max": 0.0553,
+        "yellow_frac_mean": 0.05476,
+        "blue_frac_max": 0.15678,
+        "blue_frac_mean": 0.15398,
+        "ref_yellow_frac_max": 0.01514,
+        "ref_blue_frac_max": 0.06022
+      },
+      "outfit_color_person_region": {
+        "frames_with_person_boxes": 3,
+        "yellow_frac_max": 0.28208,
+        "blue_frac_max": 0.21417
+      },
+      "detectors": {
+        "person": {
+          "per_frame": [
+            1,
+            1,
+            1
+          ],
+          "max": 1
+        },
+        "face": {
+          "per_frame": [
+            1,
+            1,
+            2
+          ],
+          "max": 2
+        },
+        "hand": {
+          "per_frame": [
+            0,
+            0,
+            0
+          ],
+          "max": 0
+        }
+      },
+      "flags": []
+    }
+  ]
+}

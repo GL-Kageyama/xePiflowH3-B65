@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The teal dragon flies above the whale in the sky, while the girl and boy run on the path below, with the whale towering over them.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 81.6,
+  "cached": false
+}

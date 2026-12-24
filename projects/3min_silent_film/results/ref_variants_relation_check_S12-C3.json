@@ -1,0 +1,106 @@
+{
+  "model": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "date": "2026-12-24 06:01:49",
+  "cuts": [
+    {
+      "cut": "S12-C3",
+      "version": "v1",
+      "id": "S12-C3__s02",
+      "frame": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants/frames/S12-C3__s02/f00_0.05.png",
+      "items": {
+        "role_binding": {
+          "answer": "no",
+          "ok": false,
+          "detail": "The foreground hand is not visibly attached to the girl in the red dress, and the girl behind the puddle wears a red dress, not a yellow one.",
+          "cached": false
+        },
+        "duplicate_character": {
+          "answer": "no",
+          "ok": true,
+          "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+          "cached": false
+        }
+      }
+    },
+    {
+      "cut": "S12-C3",
+      "version": "v2",
+      "id": "S12-C3__v2s02",
+      "frame": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v2/frames/S12-C3__v2s02/f00_0.05.png",
+      "items": {
+        "role_binding": {
+          "answer": "yes",
+          "ok": true,
+          "detail": "The foreground hand matches the visible yellow sleeve of the girl standing behind the puddle, and no other girl is visible in the frame.",
+          "cached": false
+        },
+        "duplicate_character": {
+          "answer": "no",
+          "ok": true,
+          "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+          "cached": false
+        }
+      }
+    },
+    {
+      "cut": "S12-C3",
+      "version": "v3",
+      "id": "S12-C3__v3s02",
+      "frame": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v3/frames/S12-C3__v3s02/f00_0.05.png",
+      "items": {
+        "role_binding": {
+          "answer": "yes",
+          "ok": true,
+          "detail": "The foreground hand matches the visible yellow sleeve of the girl standing behind the puddle, and no other girl is visible in the frame.",
+          "cached": false
+        },
+        "duplicate_character": {
+          "answer": "no",
+          "ok": true,
+          "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+          "cached": false
+        }
+      }
+    },
+    {
+      "cut": "S12-C3",
+      "version": "v4",
+      "id": "S12-C3__v4s02",
+      "frame": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v4/frames/S12-C3__v4s02/f00_0.05.png",
+      "items": {
+        "role_binding": {
+          "answer": "yes",
+          "ok": true,
+          "detail": "The foreground hand is small and matches the yellow sleeve visible on the girl standing behind the puddle, and only one girl is present in the frame.",
+          "cached": false
+        },
+        "duplicate_character": {
+          "answer": "no",
+          "ok": true,
+          "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+          "cached": false
+        }
+      }
+    },
+    {
+      "cut": "S12-C1",
+      "version": "v2",
+      "id": "S12-C1__v2s01",
+      "frame": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v2/frames/S12-C1__v2s01/f00_0.05.png",
+      "items": {
+        "role_binding": {
+          "answer": "yes",
+          "ok": true,
+          "detail": "The foreground hands are small child hands with visible yellow dress sleeves, matching the girl, and no second girl or adult hand appears.",
+          "cached": false
+        },
+        "duplicate_character": {
+          "answer": "no",
+          "ok": true,
+          "detail": "Only one girl, one boy, and one dragon are visible, with no duplicated characters.",
+          "cached": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1498 @@
+{
+  "date": "2026-12-24 14:50:27",
+  "stage": "stage1_ref_variants",
+  "adoption": "approved_human_stage1_confirmed",
+  "human_approval_required": false,
+  "note": "Loop candidates are proposals only. Stage 1 adoption is still pending; do not start Stage 2.",
+  "inspection_layers": "Qwen3-VL-8B item inspection (3 frames) + mech checks + ArtiMuse-8B score (4B screen for baseline only)",
+  "loop1": {
+    "name": "v2 character canon refs (c01/c02/c10/whale) + explicit outfit/hand/whale/beat prompts",
+    "matched_pairs": 6,
+    "flag_total_before": 33,
+    "flag_total_after": 12,
+    "flag_counts_before": {
+      "script_fidelity": 6,
+      "ref_composition": 4,
+      "character_identity:girl": 3,
+      "character_identity:boy": 4,
+      "outfit:girl": 3,
+      "outfit:boy": 3,
+      "hand_ownership": 2,
+      "character_identity:dragon": 2,
+      "character_identity:whale": 3,
+      "outfit:whale": 3
+    },
+    "flag_counts_after": {
+      "ref_composition": 6,
+      "hand_ownership": 1,
+      "character_identity:girl": 1,
+      "outfit:dragon": 1,
+      "script_fidelity": 1,
+      "character_identity:whale": 1,
+      "outfit:whale": 1
+    },
+    "nonref_total_before": 29,
+    "nonref_total_after": 6,
+    "improved": 5,
+    "worse": 1,
+    "rows": [
+      {
+        "cut": "S12-C1",
+        "seed": "s01",
+        "before": "S12-C1__s01",
+        "after": "S12-C1__v2s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:girl",
+          "character_identity:boy",
+          "outfit:girl",
+          "outfit:boy",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition"
+        ],
+        "before_n": 7,
+        "after_n": 1,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "0/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "0/3",
+          "outfit:boy": "0/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 59.395,
+        "artimuse_after": 58.754
+      },
+      {
+        "cut": "S12-C3",
+        "seed": "s02",
+        "before": "S12-C3__s02",
+        "after": "S12-C3__v2s02",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:girl",
+          "character_identity:boy",
+          "character_identity:dragon",
+          "outfit:girl",
+          "outfit:boy",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 8,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "2/3",
+          "character_identity:dragon": "1/3",
+          "outfit:girl": "0/3",
+          "outfit:boy": "2/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [
+          "identity_low:clip:dragon:0.5413"
+        ],
+        "after_mech_flags": [],
+        "artimuse_before": 46.654,
+        "artimuse_after": 48.875
+      },
+      {
+        "cut": "S6-C2",
+        "seed": "s01",
+        "before": "S6-C2__s01",
+        "after": "S6-C2__v2s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale",
+          "character_identity:girl",
+          "character_identity:boy",
+          "outfit:whale",
+          "outfit:girl",
+          "outfit:boy"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "before_n": 8,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "2/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "0/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "0/3",
+          "outfit:girl": "0/3",
+          "outfit:boy": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [
+          "identity_low:dino:girl:0.0701"
+        ],
+        "after_mech_flags": [],
+        "artimuse_before": 42.634,
+        "artimuse_after": 41.169
+      },
+      {
+        "cut": "S6-C1",
+        "seed": "s01",
+        "before": "S6-C1__s01",
+        "after": "S6-C1__v2s01",
+        "before_flags": [
+          "script_fidelity",
+          "character_identity:dragon",
+          "character_identity:boy",
+          "character_identity:whale",
+          "outfit:whale"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "outfit:dragon"
+        ],
+        "before_n": 5,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "3/3",
+          "character_identity:dragon": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "2/3",
+          "character_identity:whale": "0/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 59.838,
+        "artimuse_after": 48.592
+      },
+      {
+        "cut": "S1-C1",
+        "seed": "s01",
+        "before": "S1-C1__s01",
+        "after": "S1-C1__v2s01",
+        "before_flags": [
+          "script_fidelity"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale",
+          "outfit:whale"
+        ],
+        "before_n": 1,
+        "after_n": 4,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "2/3",
+          "outfit:whale": "2/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 38.195,
+        "artimuse_after": 43.541
+      },
+      {
+        "cut": "S1-C2",
+        "seed": "s01",
+        "before": "S1-C2__s01",
+        "after": "S1-C2__v2s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale",
+          "outfit:whale"
+        ],
+        "after_flags": [
+          "ref_composition"
+        ],
+        "before_n": 4,
+        "after_n": 1,
+        "before_summary": {
+          "script_fidelity": "2/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "0/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 46.952,
+        "artimuse_after": 49.386
+      }
+    ],
+    "v2_all_candidates": {
+      "count": 12,
+      "flag_total": 27,
+      "flag_counts": {
+        "ref_composition": 12,
+        "character_identity:girl": 3,
+        "outfit:girl": 1,
+        "script_fidelity": 3,
+        "hand_ownership": 2,
+        "outfit:dragon": 2,
+        "character_identity:whale": 2,
+        "outfit:whale": 1,
+        "extra_character": 1
+      },
+      "clean": 0
+    }
+  },
+  "loop2": {
+    "name": "v3 targeted prompt/ref tweaks (S12-C3 hand, S6-C2 hair, S1-C1 whale/clouds, S6-C1 dragon wings)",
+    "matched_pairs": 8,
+    "flag_total_before": 20,
+    "flag_total_after": 17,
+    "flag_counts_before": {
+      "script_fidelity": 3,
+      "ref_composition": 8,
+      "hand_ownership": 2,
+      "character_identity:girl": 2,
+      "character_identity:whale": 2,
+      "outfit:whale": 1,
+      "outfit:dragon": 2
+    },
+    "flag_counts_after": {
+      "ref_composition": 8,
+      "hand_ownership": 2,
+      "character_identity:whale": 3,
+      "character_identity:girl": 2,
+      "script_fidelity": 2
+    },
+    "nonref_total_before": 12,
+    "nonref_total_after": 9,
+    "improved": 4,
+    "equal": 3,
+    "worse": 1,
+    "rows": [
+      {
+        "cut": "S12-C3",
+        "seed": "s01",
+        "before": "S12-C3__v2s01",
+        "after": "S12-C3__v3s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 3,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "2/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "1/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "1/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [
+          "identity_low:clip:dragon:0.5253",
+          "person_count_high:4>2+1"
+        ],
+        "after_mech_flags": [],
+        "artimuse_before": 48.875,
+        "artimuse_after": 48.819
+      },
+      {
+        "cut": "S12-C3",
+        "seed": "s02",
+        "before": "S12-C3__v2s02",
+        "after": "S12-C3__v3s02",
+        "before_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 2,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 48.875,
+        "artimuse_after": 48.819
+      },
+      {
+        "cut": "S6-C2",
+        "seed": "s01",
+        "before": "S6-C2__v2s01",
+        "after": "S6-C2__v3s01",
+        "before_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "character_identity:whale",
+          "character_identity:girl"
+        ],
+        "before_n": 2,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "2/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 41.169,
+        "artimuse_after": 45.22
+      },
+      {
+        "cut": "S6-C2",
+        "seed": "s02",
+        "before": "S6-C2__v2s02",
+        "after": "S6-C2__v3s02",
+        "before_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "before_n": 2,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 41.169,
+        "artimuse_after": 45.22
+      },
+      {
+        "cut": "S1-C1",
+        "seed": "s01",
+        "before": "S1-C1__v2s01",
+        "after": "S1-C1__v3s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale",
+          "outfit:whale"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "before_n": 4,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "2/3",
+          "outfit:whale": "2/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 43.541,
+        "artimuse_after": 39.19
+      },
+      {
+        "cut": "S1-C1",
+        "seed": "s02",
+        "before": "S1-C1__v2s02",
+        "after": "S1-C1__v3s02",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "before_n": 3,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 43.541,
+        "artimuse_after": 39.19
+      },
+      {
+        "cut": "S6-C1",
+        "seed": "s01",
+        "before": "S6-C1__v2s01",
+        "after": "S6-C1__v3s01",
+        "before_flags": [
+          "ref_composition",
+          "outfit:dragon"
+        ],
+        "after_flags": [
+          "ref_composition"
+        ],
+        "before_n": 2,
+        "after_n": 1,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:dragon": "2/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 48.592,
+        "artimuse_after": 48.83
+      },
+      {
+        "cut": "S6-C1",
+        "seed": "s02",
+        "before": "S6-C1__v2s02",
+        "after": "S6-C1__v3s02",
+        "before_flags": [
+          "ref_composition",
+          "outfit:dragon"
+        ],
+        "after_flags": [
+          "ref_composition"
+        ],
+        "before_n": 2,
+        "after_n": 1,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:dragon": "1/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:whale": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 48.592,
+        "artimuse_after": 48.83
+      }
+    ],
+    "v3_all_candidates": {
+      "count": 8,
+      "flag_total": 17,
+      "flag_counts": {
+        "ref_composition": 8,
+        "hand_ownership": 2,
+        "character_identity:whale": 3,
+        "character_identity:girl": 2,
+        "script_fidelity": 2
+      },
+      "clean": 0
+    }
+  },
+  "residual_issues": [
+    "S12-C3 RESOLVED in v5s01: hand_ownership 3/3, role_binding 3/3, duplicate_character clean, script/identity/outfit/extra all pass; only ref_composition remains (informational). v5s02 hand_ownership still no (hand reads adult; no visible yellow sleeve).",
+    "S6-C2: 8B hair judgment (shoulder-length/wavy) persists; visual/ArtiMuse improved (48.07 in v4) -> human visual decision.",
+    "S1-C1: 8B script/whale identity flags persist; v4 visual/ArtiMuse slightly improved but v1 (8B flag1, ArtiMuse 43.5) remains proposed.",
+    "ref_composition vs cut ref fails on all v2-v5 candidates (informational; script+canon refs prioritized).",
+    "Loop4 (v5) shows the inspection method works: OTS composition with continuous own arm/sleeve made 8B relation + hand questions consistent (yes/yes/clean) in v5s01. Stop automatic loops; human review for S12-C3 v5s01 (and other cuts).",
+    "v6 (loop5) INVALID/RETRACTED: arm_ref = approved v5s01 composed frame caused all seeds to copy the same composition (violates independent-assets policy). Never use a generated/composed frame as an R2V reference; 8B arm_connection=yes did not catch the composition lock.",
+    "S12-C3 v7 (loop6, independent assets only + free composition): all 3 seeds have continuous own arm and hand (hand_ownership 3/3, arm_connection 3/3), role_binding 3/3, duplicate clean, script 3/3, outfit 3/3, extra clean. Remaining: ref_composition (informational, 3/3) and character_identity:girl no on 2/3 frames of s01/s02/s03 (partial crop at left edge; 8B cites ribbon/shoes/hair) -> human visual check. ArtiMuse s01 49.30 / s02 50.76 / s03 54.49.",
+    "S12-C3 candidates for human gate: v7s01..v7s03 (independent composition, arm connected) and v5s01 (previous valid candidate, only ref_composition flag, ArtiMuse 52.21). Prefer choosing between v7 candidates for free composition; keep v5s01 as backup.",
+    "All-cuts loop (v8/v9/v10): final 3 patterns per cut (28x3=84) selected in results/ref_variants_stage1_final3_manifest.json; review qa/STAGE1_ALL_CUTS_LOOP_REVIEW.md. Adoption still pending human approval; Stage 2 not started.",
+    "Residual: S1-C1 whale still blue/purple and leap/whole-body VLM flags on all candidates -> consider I2V/FL2VA/ControlNet or human selection. S2-C1/S2-C2 reflection interpretation, S3-C1 stop/look-up, S4-C2/S9-C3/S10-C3 tiny-char identity, S8-C2 hand stops vs touches tail, S11-C2 distant whale+particle, some girl hair/partial-crop identity."
+  ],
+  "loop3": {
+    "name": "v4 detail crops (girl_head/girl_hands), clean STYLE (removed hardcoded Picture 1 PRIMARY), whale-first refs for S1-C1",
+    "matched_pairs": 6,
+    "flag_total_before": 15,
+    "flag_total_after": 16,
+    "flag_counts_before": {
+      "ref_composition": 6,
+      "hand_ownership": 2,
+      "character_identity:whale": 3,
+      "character_identity:girl": 2,
+      "script_fidelity": 2
+    },
+    "flag_counts_after": {
+      "ref_composition": 6,
+      "hand_ownership": 2,
+      "script_fidelity": 3,
+      "character_identity:whale": 3,
+      "character_identity:girl": 2
+    },
+    "nonref_total_before": 9,
+    "nonref_total_after": 10,
+    "improved": 0,
+    "equal": 5,
+    "worse": 1,
+    "artimuse_before": {
+      "S12-C3": 48.819,
+      "S6-C2": 45.22,
+      "S1-C1": 39.19
+    },
+    "artimuse_after": {
+      "S12-C3": 48.236,
+      "S6-C2": 48.066,
+      "S1-C1": 40.462
+    },
+    "rows": [
+      {
+        "cut": "S12-C3",
+        "seed": "s01",
+        "before": "S12-C3__v3s01",
+        "after": "S12-C3__v4s01",
+        "before_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 2,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "1/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "1/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 48.819,
+        "artimuse_after": 48.236
+      },
+      {
+        "cut": "S12-C3",
+        "seed": "s02",
+        "before": "S12-C3__v3s02",
+        "after": "S12-C3__v4s02",
+        "before_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 2,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "2/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 48.819,
+        "artimuse_after": 48.236
+      },
+      {
+        "cut": "S6-C2",
+        "seed": "s01",
+        "before": "S6-C2__v3s01",
+        "after": "S6-C2__v4s01",
+        "before_flags": [
+          "ref_composition",
+          "character_identity:whale",
+          "character_identity:girl"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "character_identity:whale",
+          "character_identity:girl"
+        ],
+        "before_n": 3,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "2/3",
+          "character_identity:girl": "0/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "2/3",
+          "character_identity:girl": "1/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 45.22,
+        "artimuse_after": 48.066
+      },
+      {
+        "cut": "S6-C2",
+        "seed": "s02",
+        "before": "S6-C2__v3s02",
+        "after": "S6-C2__v4s02",
+        "before_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "character_identity:girl"
+        ],
+        "before_n": 2,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "1/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:whale": "3/3",
+          "character_identity:girl": "2/3",
+          "character_identity:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:whale": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 45.22,
+        "artimuse_after": 48.066
+      },
+      {
+        "cut": "S1-C1",
+        "seed": "s01",
+        "before": "S1-C1__v3s01",
+        "after": "S1-C1__v4s01",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "before_n": 3,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "2/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 39.19,
+        "artimuse_after": 40.462
+      },
+      {
+        "cut": "S1-C1",
+        "seed": "s02",
+        "before": "S1-C1__v3s02",
+        "after": "S1-C1__v4s02",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "after_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "character_identity:whale"
+        ],
+        "before_n": 3,
+        "after_n": 3,
+        "before_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "1/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "0/3",
+          "ref_composition": "0/3",
+          "character_identity:whale": "2/3",
+          "outfit:whale": "3/3",
+          "extra_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [],
+        "artimuse_before": 39.19,
+        "artimuse_after": 40.462
+      }
+    ],
+    "v4_all_candidates": {
+      "count": 6,
+      "flag_total": 16,
+      "flag_counts": {
+        "ref_composition": 6,
+        "hand_ownership": 2,
+        "script_fidelity": 3,
+        "character_identity:whale": 3,
+        "character_identity:girl": 2
+      },
+      "clean": 0
+    }
+  },
+  "loop4": {
+    "name": "v5 S12-C3 over-the-shoulder composition + continuous own arm/sleeve + small child hand + same-girl only (no second girl)",
+    "matched_pairs": 2,
+    "flag_total_before": 5,
+    "flag_total_after": 3,
+    "flag_counts_before": {
+      "ref_composition": 2,
+      "hand_ownership": 2,
+      "script_fidelity": 1
+    },
+    "flag_counts_after": {
+      "ref_composition": 2,
+      "hand_ownership": 1
+    },
+    "nonref_total_before": 3,
+    "nonref_total_after": 1,
+    "improved": 2,
+    "equal": 0,
+    "worse": 0,
+    "artimuse_before": 48.236,
+    "artimuse_after": 52.208,
+    "rows": [
+      {
+        "cut": "S12-C3",
+        "seed": "s01",
+        "before": "S12-C3__v4s01",
+        "after": "S12-C3__v5s01",
+        "before_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition"
+        ],
+        "before_n": 2,
+        "after_n": 1,
+        "before_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "1/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "3/3",
+          "extra_character": "0/3",
+          "role_binding": "3/3",
+          "duplicate_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [
+          "composition_low"
+        ],
+        "artimuse_before": 48.236,
+        "artimuse_after": 52.208
+      },
+      {
+        "cut": "S12-C3",
+        "seed": "s02",
+        "before": "S12-C3__v4s02",
+        "after": "S12-C3__v5s02",
+        "before_flags": [
+          "script_fidelity",
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "after_flags": [
+          "ref_composition",
+          "hand_ownership"
+        ],
+        "before_n": 3,
+        "after_n": 2,
+        "before_summary": {
+          "script_fidelity": "2/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3"
+        },
+        "after_summary": {
+          "script_fidelity": "3/3",
+          "ref_composition": "0/3",
+          "character_identity:girl": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "hand_ownership": "0/3",
+          "extra_character": "0/3",
+          "role_binding": "3/3",
+          "duplicate_character": "0/3"
+        },
+        "before_mech_flags": [],
+        "after_mech_flags": [
+          "composition_low"
+        ],
+        "artimuse_before": 48.236,
+        "artimuse_after": 52.208
+      }
+    ],
+    "v5_all_candidates": {
+      "count": 2,
+      "flag_total": 3,
+      "flag_counts": {
+        "ref_composition": 2,
+        "hand_ownership": 1
+      },
+      "clean": 0
+    }
+  },
+  "loop5": {
+    "name": "v6 S12-C3 arm_ref = approved v5s01 frame (composed reference)",
+    "status": "invalid_retracted",
+    "valid": false,
+    "reason": "The reference film_r2v/loop6/S12-C3_v5s01_arm_continuity.png is a COMPOSED frame. All 3 seeds copied the v5s01 layout, so per-cut composition freedom was lost. Policy: reference assets stay independent design sheets; never use a generated/composed frame as an R2V reference.",
+    "reference_set": [
+      "arm_ref(film_r2v/loop6/S12-C3_v5s01_arm_continuity.png)",
+      "prop1_rainbow_drop",
+      "c01_girl",
+      "c02_boy",
+      "c10_dragon",
+      "girl_small_hands"
+    ],
+    "candidates": [
+      {
+        "id": "S12-C3__v6s01",
+        "seed": 7128,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 49.547,
+        "artimuse_frames": [
+          48.69,
+          52.82,
+          47.13
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      },
+      {
+        "id": "S12-C3__v6s02",
+        "seed": 8128,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 52.137,
+        "artimuse_frames": [
+          52.16,
+          54.25,
+          50.01
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      },
+      {
+        "id": "S12-C3__v6s03",
+        "seed": 9128,
+        "flags": [
+          "ref_composition",
+          "script_fidelity"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "3/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "2/3"
+        },
+        "artimuse_avg": 47.755,
+        "artimuse_frames": [
+          47.67,
+          51.96,
+          43.64
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      }
+    ],
+    "v6_all_candidates": {
+      "count": 3,
+      "flag_total": 6,
+      "flag_counts": {
+        "ref_composition": 3,
+        "script_fidelity": 3
+      },
+      "clean": 0
+    },
+    "note": "8B hand_ownership/arm_connection passed 3/3 but did not catch the composition lock. v6 outputs kept as invalid evidence (film_ref_variants_v6, loop5 workflows); replaced by loop6 (v7)."
+  },
+  "loop6": {
+    "name": "v7 S12-C3 independent design assets only (prop1 + c01/c02/c10 + girl_small_hands), no composed frame ref; free composition + explicit continuous-arm geometry",
+    "status": "candidates_for_human_review",
+    "valid": true,
+    "reference_set": [
+      "prop1_rainbow_drop",
+      "c01_girl",
+      "c02_boy",
+      "c10_dragon",
+      "girl_small_hands"
+    ],
+    "seeds": [
+      0,
+      1000,
+      2000
+    ],
+    "cond_name": "refvar7_S12-C3",
+    "candidates": [
+      {
+        "id": "S12-C3__v7s01",
+        "seed": 7128,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 49.296,
+        "artimuse_frames": [
+          49.58,
+          48.01,
+          50.3
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      },
+      {
+        "id": "S12-C3__v7s02",
+        "seed": 8128,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 50.76,
+        "artimuse_frames": [
+          52.04,
+          50.63,
+          49.6
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      },
+      {
+        "id": "S12-C3__v7s03",
+        "seed": 9128,
+        "flags": [
+          "character_identity:girl",
+          "ref_composition"
+        ],
+        "yes_counts": {
+          "arm_connection": "3/3",
+          "character_identity:boy": "3/3",
+          "character_identity:dragon": "3/3",
+          "character_identity:girl": "1/3",
+          "hand_ownership": "3/3",
+          "outfit:boy": "3/3",
+          "outfit:dragon": "3/3",
+          "outfit:girl": "3/3",
+          "role_binding": "3/3",
+          "script_fidelity": "3/3"
+        },
+        "artimuse_avg": 54.49,
+        "artimuse_frames": [
+          55.68,
+          52.69,
+          55.1
+        ],
+        "mech_flags": [
+          "composition_low"
+        ]
+      }
+    ],
+    "v7_all_candidates": {
+      "count": 3,
+      "flag_total": 6,
+      "flag_counts": {
+        "character_identity:girl": 3,
+        "ref_composition": 3
+      },
+      "clean": 0
+    },
+    "note": "Independent assets only; each seed composed its own layout (not copied from v5). All 3: script_fidelity 3/3, hand_ownership 3/3, arm_connection 3/3, role_binding 3/3, duplicate clean, outfit 3/3, extra clean. Remaining candidate flags: ref_composition (informational) and character_identity:girl (no on 2/3 frames: early frames of the partly cropped girl at the left edge; 8B cites headband vs ribbon, shoes/socks not visible or shoulder-length hair). Human visual check required for same-girl look."
+  },
+  "loop7": {
+    "name": "v8 all 28 cuts: independent assets + free composition (3 seeds/cut = 84)",
+    "pool_stats": {
+      "count": 84,
+      "clean_nonref": 22,
+      "nonref_flag_counts": {
+        "arm_connection": 2,
+        "character_identity:boy": 7,
+        "character_identity:dragon": 7,
+        "character_identity:girl": 32,
+        "character_identity:whale": 14,
+        "extra_character": 1,
+        "hand_ownership": 3,
+        "outfit:boy": 4,
+        "outfit:dragon": 7,
+        "outfit:girl": 5,
+        "outfit:whale": 4,
+        "role_binding": 4,
+        "script_fidelity": 45
+      }
+    },
+    "inspected": "8B frame checklist v3 (84 cand) + mech (dino/detectors) + ArtiMuse",
+    "summary": "results/ref_variants_v8_summary.json",
+    "note": "All 28 cuts composed from independent design sheets only (characters/detail crops/empty backgrounds/props); no composed cut frames. clean_nonref 22/84; main remaining flags: script_fidelity 45, character_identity:girl 32, whale 14, etc."
+  },
+  "loop8": {
+    "name": "v9 targeted fixes for 16 cuts with no clean v8 candidate (3 seeds/cut = 48)",
+    "pool_stats": {
+      "count": 48,
+      "clean_nonref": 3,
+      "nonref_flag_counts": {
+        "character_identity:boy": 1,
+        "character_identity:dragon": 6,
+        "character_identity:girl": 20,
+        "character_identity:whale": 5,
+        "hand_ownership": 3,
+        "outfit:boy": 2,
+        "outfit:dragon": 8,
+        "outfit:girl": 3,
+        "outfit:whale": 2,
+        "script_fidelity": 38
+      }
+    },
+    "cuts": [
+      "S1-C1",
+      "S2-C1",
+      "S2-C2",
+      "S3-C1",
+      "S3-C2",
+      "S4-C2",
+      "S6-C3",
+      "S7-C1",
+      "S7-C2",
+      "S8-C2",
+      "S9-C1",
+      "S9-C3",
+      "S10-C3",
+      "S11-C2",
+      "S12-C1",
+      "S12-C2"
+    ],
+    "inspected": "8B frame checklist v3 (48 cand) + mech + ArtiMuse",
+    "summary": "results/ref_variants_v9_summary.json",
+    "note": "Positive-only color wording (removed 'never dark-blue/orange'), explicit script/camera/relation wording, S12-C1 standalone hand+drop assets. clean_nonref 3/48 (S6-C3 v9s02, S7-C2 v9s03, S12-C2 v9s01). S3-C2 script mostly fixed; S12-C1 hand still hard."
+  },
+  "loop9": {
+    "name": "v10 S12-C1 extra seeds with clean v2 independent hand/drop recipe + v2 S12-C1 v3 recheck",
+    "pool_stats": {
+      "count": 3,
+      "clean_nonref": 0,
+      "nonref_flag_counts": {
+        "arm_connection": 2,
+        "character_identity:girl": 1,
+        "hand_ownership": 2,
+        "role_binding": 2,
+        "script_fidelity": 2
+      }
+    },
+    "v2_recheck": {
+      "count": 2,
+      "clean_nonref": 1,
+      "nonref_flag_counts": {
+        "character_identity:girl": 1,
+        "outfit:girl": 1
+      }
+    },
+    "summary": "results/ref_variants_v10_summary.json",
+    "note": "v2 S12-C1 (ref_01 standalone child-hand+drop, ref_02 drop, canonical characters) rechecked with checklist v3: v2s01 clean, v2s02 identity/outfit only; v10s01 has only girl identity and ArtiMuse 59.0. Hand/arm/role pass."
+  },
+  "stage1_final3": {
+    "selection": "results/ref_variants_stage1_final3.json",
+    "manifest": "results/ref_variants_stage1_final3_manifest.json",
+    "review": "qa/STAGE1_ALL_CUTS_LOOP_REVIEW.md",
+    "cut_count": 28,
+    "candidate_count": 84,
+    "note": "Best 3 patterns per cut ranked by non-ref flag count then ArtiMuse; adoption pending human approval."
+  },
+  "stage1_status": "confirmed",
+  "approved_date": "2026-12-24 14:50:27",
+  "approval_note": "User approved clean/almost-clean and human-check categories (24 cuts, all 3 patterns) and the rank-1 recommendation for the 4 residual cuts (S1-C1 v9s03, S2-C1 v8s01, S2-C2 v8s01, S3-C1 v8s01). Stage 1 confirmed; Stage 2 not started."
+}

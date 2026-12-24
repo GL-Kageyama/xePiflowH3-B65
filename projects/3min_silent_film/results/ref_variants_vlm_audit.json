@@ -1,0 +1,3422 @@
+{
+  "stage": "ref_variants",
+  "date": "2026-12-23 14:21:40",
+  "rubric": "probe_v6",
+  "cuts": [
+    {
+      "id": "S1-C1__s01",
+      "video_sha256": "1ec41d2315c938a59d67649ad168f972510183bf607d916a92cdb77f132c4b25",
+      "stage": "ref_variants",
+      "review_wall_sec": 16.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle watercolor view of a shallow puddle with a giant whale leaping from it, set against a summer town backdrop with soft, bleeding washes and visible paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:54:22"
+    },
+    {
+      "id": "S1-C1__s02",
+      "video_sha256": "a78c5daa36577fe8dba45c2955ed1e00dee0272de059e0f1f63828083bc5ed46",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle watercolor view of a puddle with a giant whale leaping upward, following a smooth upward camera tilt.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:54:35"
+    },
+    {
+      "id": "S1-C1__s03",
+      "video_sha256": "89e7f666b65255225f9676e6c75840d8534ef5212c80429b591050dc7cff92f3",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle watercolor view of a puddle with a rising whale, following the motion with a smooth upward tilt.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:54:48"
+    },
+    {
+      "id": "S1-C2__s01",
+      "video_sha256": "ee661f48d63ea4d371954ad3adcc102ac35347d3a6a35a8b7f5b20ba14919ca6",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-profile close-up with gentle pan toward the sky, capturing the girl's upward gaze and the whale's reflection.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:55:01"
+    },
+    {
+      "id": "S1-C2__s02",
+      "video_sha256": "f6d9cf22976c3c01fbe02acd507c69392aff1a8ea63cd7aaf3047a0e4174702e",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-profile close-up with gentle pan toward the sky, capturing the girl's upward gaze and the whale's flight.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:55:14"
+    },
+    {
+      "id": "S1-C2__s03",
+      "video_sha256": "a961a534793613970c3f8da9fe3e33e8b8b3f4caac152876116d8a40f0d659ff",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-profile close-up with gentle pan toward the sky, capturing the girl's upward gaze and the whale's reflection.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:55:27"
+    },
+    {
+      "id": "S2-C1__s01",
+      "video_sha256": "c605653b91dd3c6fe857a16c2c64d2f53bff68bcbdcb7e52089b2c9c8f14e4b3",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot across a shallow puddle with a hovering whale, capturing the girl's crouched reach.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:55:40"
+    },
+    {
+      "id": "S2-C1__s02",
+      "video_sha256": "1c49416893fd120190a42fb7a93e3cf03820e49f112b404d8ee86bdc9888392d",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot across a shallow puddle reflecting a sky and a hovering whale, with a girl crouching at the edge.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:55:53"
+    },
+    {
+      "id": "S2-C1__s03",
+      "video_sha256": "18bea3d0e2ae28778c51cca2a55ea5dd4edd36301ee53421ccc103496682cc0d",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot across a shallow puddle reflecting a sky and a pale-rainbow whale, with a girl crouching at the edge.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:56:06"
+    },
+    {
+      "id": "S2-C2__s01",
+      "video_sha256": "36309edcd7f2c86cb0a81307110afbcad611129f4b6dc55231c55a0583fcce1a",
+      "stage": "ref_variants",
+      "review_wall_sec": 15.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle close-up on puddle reflection, panning toward girl's eyes.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:38:04"
+    },
+    {
+      "id": "S2-C2__s02",
+      "video_sha256": "0cdcca64b24cc83dfd752a129252d0909124e0ad34d21c70328605681ac4f8c9",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot focusing on the water surface reflection and the girl's gaze.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:38:17"
+    },
+    {
+      "id": "S2-C2__s03",
+      "video_sha256": "ff6ed793e1bb0e99f3115348bc98ea501dcf22b1d5c325439629911f0cead47e",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on puddle reflection with gentle pan toward girl's eyes.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:38:29"
+    },
+    {
+      "id": "S3-C1__s01",
+      "video_sha256": "885d07452195a93a20cc566e007b826ba3435777782e4c740f834f8101d77800",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking medium two-shot, loose wet watercolor style with white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:57:06"
+    },
+    {
+      "id": "S3-C1__s02",
+      "video_sha256": "f16969448b42840beedcd5b8c69d45858b2c20f8e27988a6958829aef397c8f7",
+      "stage": "ref_variants",
+      "review_wall_sec": 11.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking medium two-shot with soft watercolor bleeding and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:57:18"
+    },
+    {
+      "id": "S3-C1__s03",
+      "video_sha256": "39cb2ce9393ab0c25fde65ccd237046f5c0bbb38414228681f61afe4d3cf72cc",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking medium two-shot, loose wet watercolor style with white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:57:30"
+    },
+    {
+      "id": "S3-C2__s01",
+      "video_sha256": "aa32b917ea68270c2ccea01f8a286a837ca0bcb49e08187b0b913fbb027b6523",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide shot, low-angle perspective from the children's viewpoint, following the whale's movement.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:57:42"
+    },
+    {
+      "id": "S3-C2__s02",
+      "video_sha256": "cddb6d6550cd5d35a55058d439e0af2d381b471ef81edd1c025c4769a0b14461",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide shot, low-angle, following the whale's movement from the children's perspective.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:57:55"
+    },
+    {
+      "id": "S3-C2__s03",
+      "video_sha256": "7636018ae473830f0a56f20bc7bdef57ae76b1f8514345400bcbf1e66029c043",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide shot, low-angle, following the whale's movement with a gentle camera pan.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:58:07"
+    },
+    {
+      "id": "S4-C1__s01",
+      "video_sha256": "b83d1835c8b22885ab683844d0f05bc4b1dfd5594addd7c2dac295c61445bc95",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking view, loose wet watercolor, pale summer palette, whale overhead",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:58:19"
+    },
+    {
+      "id": "S4-C1__s02",
+      "video_sha256": "6a7e48712b17b2d9d84bd547720dafe7f1bcc36a025b440bfa229c1c2115954b",
+      "stage": "ref_variants",
+      "review_wall_sec": 11.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking view, loose wet watercolor, pale summer palette, whale overhead",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:58:31"
+    },
+    {
+      "id": "S4-C1__s03",
+      "video_sha256": "573de36a9da8f79fa3e998f71031f4158d56ef73d53171e47c86fb13305cf3d1",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side-tracking view, loose wet watercolor, pale summer palette, whale overhead",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:58:43"
+    },
+    {
+      "id": "S4-C2__s01",
+      "video_sha256": "ec29bdd7e963ae5b17d71e981338118e6aa71af3517cb4bd336b31bc0d8d094d",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle wide shot emphasizing the whale's scale against clouds, with children below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:58:55"
+    },
+    {
+      "id": "S4-C2__s02",
+      "video_sha256": "aef75d325c6b1b9db70e1d91c5250e959450658f670aa6dc837417e0aea8c5ff",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle wide shot emphasizing the whale's scale against clouds, with children running below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "boy",
+          "girl"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:59:07"
+    },
+    {
+      "id": "S4-C2__s03",
+      "video_sha256": "b68e4f174a2793d3b8be92e71c630f85c08b442aaa33e9ea7bb3bf59370ebfe9",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle wide shot, emphasizing the whale's scale against towering clouds, with children running below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 12:59:20"
+    },
+    {
+      "id": "S5-C1__s01",
+      "video_sha256": "4a45a14b17f177ad683441d8923cc8e8240b56aa94981d6dcf8e928c0ae018d7",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low tracking shot from behind children ascending a grassy hill, with a giant pale-rainbow whale visible in the sky above.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:38:42"
+    },
+    {
+      "id": "S5-C1__s02",
+      "video_sha256": "c8098062fa5f90f01de0bf870d1b5d3847ebd68e30e14bdc33b7276707c1b9de",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low tracking shot from behind children ascending a grassy hill, with a giant pale-rainbow whale gliding overhead in the bright sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:38:56"
+    },
+    {
+      "id": "S5-C1__s03",
+      "video_sha256": "087b15ad367d495f162b0ad8c81f626d686fdb96801be8eaf221754591a4cc36",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low tracking shot from behind the children as they climb a grassy hill, with the whale visible in the bright sky above.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:39:09"
+    },
+    {
+      "id": "S5-C2__s01",
+      "video_sha256": "028134df5cac037f6fa60c4d0a78698cde6ac56dccff7a48bf8cd73584393a9b",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium-wide shot, low-angle perspective, capturing children gazing upward at a giant whale in the sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:00:15"
+    },
+    {
+      "id": "S5-C2__s02",
+      "video_sha256": "66dbb8f5413160b100bb7dae48ba98b773a40865f37560eab95c342c2b576957",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium-wide shot, low-angle perspective, whale dominates upper frame, children in foreground.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:00:28"
+    },
+    {
+      "id": "S5-C2__s03",
+      "video_sha256": "2692f6d7ed954794921f1fcfa7ce7c3dc3eea5f0cfd677d396653a77f802238f",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium-wide shot, low-angle perspective, children in foreground looking up at whale in sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:00:41"
+    },
+    {
+      "id": "S6-C1__s01",
+      "video_sha256": "d287481eba8bf306ddb1663d5e587f744e8c6d93ff22c02b7ee33998925016bc",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, low-angle, from rock to dragon, girl and boy, soft watercolor washes",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:00:55"
+    },
+    {
+      "id": "S6-C1__s02",
+      "video_sha256": "bbe091496ac3b7660247fec6c024584876aacab0a09e1427d12a70165765c5d2",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, low-angle, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:01:08"
+    },
+    {
+      "id": "S6-C1__s03",
+      "video_sha256": "435f93ca6c72c43a08a8af4c645f992de2eb60c3362aaaae4b76add4ea44cb22",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, low-angle, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:01:22"
+    },
+    {
+      "id": "S6-C2__s01",
+      "video_sha256": "1f6f60fec18ae20768addead7330cbbc4b450ce9d7242149ab9649de9dc1de95",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Aerial side-by-side tracking shot with loose watercolor bleeding and soft edges.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:01:34"
+    },
+    {
+      "id": "S6-C2__s02",
+      "video_sha256": "7ebd6a1a387e4505b7c210581ffff5cf8b37ecd9fefe25d2a7053406e0449262",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Aerial side-by-side tracking shot, wide framing showing the scale contrast between the dragon and whale against the hill path below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:01:48"
+    },
+    {
+      "id": "S6-C2__s03",
+      "video_sha256": "059a49c5e6cc9c5778f460cd17141674b2babad6d47c4372a7e2a791ecc28ed5",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Aerial side-by-side tracking shot with soft watercolor bleeding and natural motion.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:02:01"
+    },
+    {
+      "id": "S6-C3__s01",
+      "video_sha256": "0b560fcf6c0b2f16dab4f9a5304b361e4523882b43713110e256a8022a7fb3c9",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:39:22"
+    },
+    {
+      "id": "S6-C3__s02",
+      "video_sha256": "3f27e3760b1578b0d7771d5f483b21f688a295a60d6c4355a232436b6a0b80c3",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, loose watercolor composition with whale tail in background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:39:35"
+    },
+    {
+      "id": "S6-C3__s03",
+      "video_sha256": "a38c1605e86523260efbb54f219cb27d696a632bc1255206ab61ebf10a1eb660",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "girl",
+          "boy",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:39:49"
+    },
+    {
+      "id": "S7-C1__s01",
+      "video_sha256": "6c04a2e27b0d8d3b04824aebb358b51a4e371ba7ab8e9b1783ca7155490ac442",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side view, panning across a cloud, with characters on a grassy hill below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:02:57"
+    },
+    {
+      "id": "S7-C1__s02",
+      "video_sha256": "30cc64f4a8f312b2d9bf94d562062a9fef0c6f8ee27989e11bafb95d9d2222b9",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side view, panning across the cloud, with characters on a grassy hill below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:03:09"
+    },
+    {
+      "id": "S7-C1__s03",
+      "video_sha256": "1a4983ad2087015a8d1bea931c65545ce0db71b68ca3d39bc4489583aa705263",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Side view, panning across the cloud, with children on a grassy hill below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:03:22"
+    },
+    {
+      "id": "S7-C2__s01",
+      "video_sha256": "63088e38f79627c6f17bc2449d2147abc146349d9714611c9af7b0e5d6bcad4e",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, upward-tilted shot capturing a magical sky event from a hillside vantage point.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:03:35"
+    },
+    {
+      "id": "S7-C2__s02",
+      "video_sha256": "1b67cff3c54c65394b1ec4251c06a6dc1467d100b0dfd9db17a9ca0a84dc8053",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, upward-tilted shot capturing a magical sky event with children on a hill.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:03:48"
+    },
+    {
+      "id": "S7-C2__s03",
+      "video_sha256": "d22401a33ac618550bb0ec2c0dded98406d1fc5a37ec43fa79f99bc2820ee9e2",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, upward-tilted shot capturing a magical sky scene with children on a hill.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "dragon",
+          "whale",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:04:01"
+    },
+    {
+      "id": "S8-C1__s01",
+      "video_sha256": "90ab55a410b06d64779efcc4a86c903582784e05ad327bdcc4996b94af5781a6",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, fixed shot from behind the children on a grassy hilltop, looking up at a giant whale in the sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:04:14"
+    },
+    {
+      "id": "S8-C1__s02",
+      "video_sha256": "2030e954af7d39d4be4eaad4173b34cfd155b2e523f3cf985f5d1aea01b6bcc7",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, fixed shot from behind the characters, emphasizing the vast sky and the whale.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:04:27"
+    },
+    {
+      "id": "S8-C1__s03",
+      "video_sha256": "359506744728fe0de5f3b3791fd9ba6deca7a2c1e5393746b63ef77d114d4001",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.6,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, fixed shot from behind the characters, emphasizing the vast sky and the whale.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:04:39"
+    },
+    {
+      "id": "S8-C2__s01",
+      "video_sha256": "a1a8d4adc1e01e4831fb20c4166b11c89a3d47b8de6fa000cc52453979403729",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on girl's hand reaching skyward, with boy and dragon in mid-shot, whale tail visible above.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:04:52"
+    },
+    {
+      "id": "S8-C2__s02",
+      "video_sha256": "1cc3e13514157a867dce88535c3f32cfc853fbb0e3d7ec69142a78bc73d04f27",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on girl's hand reaching upward, with boy and dragon in mid-shot, whale tail visible above.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:05:05"
+    },
+    {
+      "id": "S8-C2__s03",
+      "video_sha256": "00d25f51674ac28b492391c56e506f3b248fc3388aa505753c03ea848641d310",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up hand reaching upward, with boy and dragon in mid-shot, whale tail visible above.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:05:18"
+    },
+    {
+      "id": "S9-C1__s01",
+      "video_sha256": "88704fbe650834666d602c2e516be223cb9085bd3af052530cc490ce60738da1",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle tilt-up shot, wide framing, soft watercolor washes with visible paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:05:31"
+    },
+    {
+      "id": "S9-C1__s02",
+      "video_sha256": "133556b5d20717158db403dfa1529639dd48fe445d7ac8a75e99aa356f4cea28",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle tilt-up shot, wide framing, soft watercolor washes with visible paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:05:44"
+    },
+    {
+      "id": "S9-C1__s03",
+      "video_sha256": "510e6766166d9b9e5600d47d14380cec70a4b6690ab8cb743ff2fbbefea7bd6b",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle tilt-up shot, wide composition, soft watercolor bleeding",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:05:56"
+    },
+    {
+      "id": "S9-C2__s01",
+      "video_sha256": "66b4869894c7b861e9cef5f27d8786d85ca2612f9565ad99d559caeedc4b1f2b",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, side-tracking shot with soft watercolor bleeding and white paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "dragon",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:06:09"
+    },
+    {
+      "id": "S9-C2__s02",
+      "video_sha256": "ea1f67e22b08ee04a576f9a55494dc4c9d400a9ec4712f433c0e573dd2d1d742",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, side-tracking shot with gentle camera pull-back, emphasizing scale and soft watercolor atmosphere.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "dragon",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:06:22"
+    },
+    {
+      "id": "S9-C2__s03",
+      "video_sha256": "49c165f1db9b8ab5f3fe7a6c24e5b4ccbcd5d2784751f944dcd6e73eaaf0dce9",
+      "stage": "ref_variants",
+      "review_wall_sec": 15.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: Whale arcs across sky with rainbow trail; no characters visible.",
+          "frame2: Whale continues arc; girl and dragon visible from behind; no boy.",
+          "frame3: Whale and dragon visible; girl and boy visible on hillside."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 4,
+        "interpretation_summary": "Wide shot, side-tracking camera following whale's arc, revealing characters on hillside.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "dragon",
+          "girl",
+          "boy"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass",
+        "normalization": "visible_characters contains all expected, presence raised to 4"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:06:37"
+    },
+    {
+      "id": "S9-C3__s01",
+      "video_sha256": "53711fccddd8a409ddef215226fafb7e2a0cab8bba504310891008754cfc180b",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle shot with soft watercolor bleeding and white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:06:50"
+    },
+    {
+      "id": "S9-C3__s02",
+      "video_sha256": "87127e67ded90f2eb3bbb230422f09eaacab0d4482415a4a83383237f7d2ecba",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle shot with soft watercolor bleeding and white paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:07:03"
+    },
+    {
+      "id": "S9-C3__s03",
+      "video_sha256": "5327ba83d147ec61d03ed2cbc59401a394f1b70b6c293ef2d50087c2ebab4091",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, high-angle shot with soft watercolor bleeding and white paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:07:16"
+    },
+    {
+      "id": "S10-C1__s01",
+      "video_sha256": "a20bb91ae3411888b3af1c67f0ba9c9312ba06ce1d2d955b2888beab8308a5d6",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Telephoto medium shot, centered on the sky, with whale and hilltop characters below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:07:30"
+    },
+    {
+      "id": "S10-C1__s02",
+      "video_sha256": "cba6e861a636bdda4558d39810e0243f26682451f65a29cf03947e001323cf87",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Telephoto medium shot, centered on the sky, with whale and hilltop characters below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:07:43"
+    },
+    {
+      "id": "S10-C1__s03",
+      "video_sha256": "a1fb70e36683077c44f4ce83c10ca3a560f063373ede66bdbdcdef3d8bdd2539",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Telephoto medium shot, centered on the sky, with whale and hilltop characters below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:07:56"
+    },
+    {
+      "id": "S10-C2__s01",
+      "video_sha256": "dc08756ac471077b3a6e9cc732ccaabf84f6fc9074df5750362e7e4462884cf9",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium side-view shot with gentle push-in, capturing children and dragon on a hilltop under a soft watercolor sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:08:09"
+    },
+    {
+      "id": "S10-C2__s02",
+      "video_sha256": "6d457f9f27c4ff102d52a44e968b8383b84d1a2ca6df6f3f021602ad2385956a",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium view, side push-in, loose wet watercolor style with visible paper texture and soft bleeding.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:08:21"
+    },
+    {
+      "id": "S10-C2__s03",
+      "video_sha256": "e2019e69292a7aa818a58befa294ef60c0520995530da89484fa4efbd869a473",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium side-view shot with gentle push-in, capturing children and dragon on a hilltop under a soft watercolor sky.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:08:35"
+    },
+    {
+      "id": "S10-C3__s01",
+      "video_sha256": "d8f9f5133ddad2da71da843520ecd2cc9eadbe723eebb55cdcb7a7ad95240422",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up of whale's head, panning upward toward sky with children and dragon on hill below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:08:48"
+    },
+    {
+      "id": "S10-C3__s02",
+      "video_sha256": "7207d4a15c275532927b407595c73d1d67910366aea06d38e9154779ec7e1393",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up, low-angle shot of the whale's head, panning upward toward the sky with children and dragon on a hill below.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:09:01"
+    },
+    {
+      "id": "S10-C3__s03",
+      "video_sha256": "2b455d87e7f169d324f1181bb7d36d811ee778cf559e0e12f0265847c54d0322",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up pan from whale's eye toward sky, low-angle view of children and dragon on hill.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "whale",
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:09:14"
+    },
+    {
+      "id": "S11-C1__s01",
+      "video_sha256": "c223db992002a5eaa5488ba32e43ebe7476cac57ea0582da02acd98bdbe83779",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, static shot with soft watercolor bleeding and minimal white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:09:27"
+    },
+    {
+      "id": "S11-C1__s02",
+      "video_sha256": "5a661e4f44020dbc7e46fde8af3cbdbb0e212a7bfa70cea437c4ac6302deca23",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, static shot on a grassy hilltop with soft watercolor bleeding and minimal white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:09:40"
+    },
+    {
+      "id": "S11-C1__s03",
+      "video_sha256": "f0630a2b06182aaa1f2577590de316e3db263adb812d77d02935b95b9284f484",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, static shot on a grassy hilltop with soft watercolor bleeding and minimal white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:09:54"
+    },
+    {
+      "id": "S11-C1__s04",
+      "video_sha256": "af41bd097738b3afdbdfe7f45c223279fd89e9d6c56dfb161668aeb2658bda07",
+      "stage": "ref_variants",
+      "review_wall_sec": 15.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 4,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, static shot with soft watercolor bleeding and minimal white paper breathing room.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 14:21:27"
+    },
+    {
+      "id": "S11-C2__s01",
+      "video_sha256": "14c05470da3e5f6ce3b5354bdb2ccb54bda79f4e5256f5eb0f8311b46097818b",
+      "stage": "ref_variants",
+      "review_wall_sec": 14.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, low-angle shot from hilltop, tilting down to characters' hands, capturing a summer sky with distant whale glow and drifting rainbow particle.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:40:03"
+    },
+    {
+      "id": "S11-C2__s02",
+      "video_sha256": "2f499d5e3d1cbbaf1d651e7ef85dc837572d12639806db3c400bfe06e955be11",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle, wide shot from sky to hilltop, following the girl's hands as camera tilts down.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:40:16"
+    },
+    {
+      "id": "S11-C2__s03",
+      "video_sha256": "0c33e735d8962720d33b75dba9fb635d90ec18451dfd162efc368a2a1227b203",
+      "stage": "ref_variants",
+      "review_wall_sec": 14.1,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide, low-angle shot from hilltop, tilting down to characters' hands, capturing a summer sky with distant whale glow and drifting rainbow particle.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon",
+          "whale"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:40:31"
+    },
+    {
+      "id": "S12-C1__s01",
+      "video_sha256": "712da496c5d8b265e12e412d8b99674db52d421722e4f216c3c794a8a2206b22",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on open palms holding a teardrop-shaped rainbow water drop, with boy and dragon in soft focus beside them.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "boy",
+          "girl",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:10:53"
+    },
+    {
+      "id": "S12-C1__s02",
+      "video_sha256": "d9f5d592a86d1641f7a42a488d7953b5a3f34b34af618a7037106343a1da4771",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on open palms holding a teardrop-shaped rainbow water drop, with girl, boy, and dragon in soft watercolor composition.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:11:06"
+    },
+    {
+      "id": "S12-C1__s03",
+      "video_sha256": "1572538f2177849327eca96bf7b070ece8b6bb8ed0fccd2a0932012696fd7b91",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.9,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Close-up on open palms holding a teardrop-shaped rainbow water drop, with girl, boy, and dragon in soft watercolor composition.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:11:19"
+    },
+    {
+      "id": "S12-C2__s01",
+      "video_sha256": "fd2576101a1f387a62427d25adfa34391523c81d329580ff162a47b1cdf5deb0",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.5,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, girl centered, boy and dragon to her right, sky and grass in background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:11:32"
+    },
+    {
+      "id": "S12-C2__s02",
+      "video_sha256": "f607befeac13efff3bffb2075fc75bf7ac54854f17f688ccfec7c483450ad9c1",
+      "stage": "ref_variants",
+      "review_wall_sec": 16.3,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1: girl holds rainbow water drop, boy looks up, dragon behind them, all visible.",
+          "frame2: girl holds rainbow water drop, boy looks up, dragon behind them, all visible.",
+          "frame3: girl holds rainbow water drop, boy looks up, dragon behind them, all visible."
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, girl centered, boy and dragon in background, soft watercolor washes and paper texture.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:11:48"
+    },
+    {
+      "id": "S12-C2__s03",
+      "video_sha256": "fa9726dc17b8c33ac6f503f6fa2806b16a5fdda76e4f2199d69d1ff508108326",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.8,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Medium shot, girl centered, boy and dragon in background, soft watercolor sky and grass.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:12:01"
+    },
+    {
+      "id": "S12-C3__s01",
+      "video_sha256": "91f93f9567d77d224a5e6280fd42911b5b5f00bc509012077d7eb10ae582a951",
+      "stage": "ref_variants",
+      "review_wall_sec": 12.7,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 4,
+        "asset_vibe_match": 4,
+        "watercolor_consistency": 4,
+        "character_consistency": 4,
+        "character_presence": 5,
+        "composition_match": 4,
+        "script_alignment": 4,
+        "motion_appeal": 3,
+        "within_shot_consistency": 4,
+        "content_validity": 4,
+        "interpretation_summary": "Low-angle close-up with foreground palm and drop, wide shot of characters and puddle in background.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:12:13"
+    },
+    {
+      "id": "S12-C3__s02",
+      "video_sha256": "fcdd240af53d06c61d05f10e2b5bc8048d123fc5932e928cf1a780f40fc7c644",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.2,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide shot, low-angle perspective, foreground palm holding water drop, background characters on hilltop with puddle reflection.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:12:27"
+    },
+    {
+      "id": "S12-C3__s03",
+      "video_sha256": "24867c2292903d400c2d0ad558402c252341b00705e0a2efe591dc9a9ef283cc",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.0,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Low-angle close-up with foreground palm and drop, shallow depth of field, background characters on hilltop.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 13:12:40"
+    },
+    {
+      "id": "S12-C3__s04",
+      "video_sha256": "99c6ebc7c2735d8eaf425179265d6884252b8a86fef4d4e240d1538d707b79dc",
+      "stage": "ref_variants",
+      "review_wall_sec": 13.4,
+      "vlm": {
+        "caption": "",
+        "frame_notes": [
+          "frame1",
+          "frame2",
+          "frame3"
+        ],
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5,
+        "script_alignment": 5,
+        "motion_appeal": 5,
+        "within_shot_consistency": 5,
+        "content_validity": 5,
+        "interpretation_summary": "Wide shot, low-angle perspective, foreground palm with water drop, background characters on grassy hill with puddle reflection.",
+        "artifact_check": "ok",
+        "extra_people": false,
+        "visible_characters": [
+          "girl",
+          "boy",
+          "dragon"
+        ],
+        "missing_expected_characters": [],
+        "unexpected_characters": [],
+        "issues": [],
+        "strengths": [],
+        "verdict": "pass"
+      },
+      "vlm_raw": null,
+      "reviewed_at": "2026-12-23 14:21:40"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "S3-C1__v01_script",
+  "video_sha256": "43ed6e046440232fda8dbcae0af17b970964ec9626b6bc5f7ef82131512f7bbc",
+  "stage": "variant_all",
+  "review_wall_sec": 16.6,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl standing side-by-side, looking up; soft watercolor washes, blurred edges, pale background.",
+      "frame2: boy and girl standing side-by-side, looking up; soft watercolor washes, blurred edges, pale background.",
+      "frame3: boy and girl standing side-by-side, looking up; soft watercolor washes, blurred edges, pale background."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 5,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Side-tracking medium two-shot on white paper with soft watercolor washes.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:30:23"
+}

@@ -1,0 +1,142 @@
+{
+  "stage": "ref_variants_v5",
+  "date": "2026-12-24 06:41:22",
+  "rubric": "frame_q_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "model_role": "final_review_candidate",
+  "note": "4B results are screening only; final approval needs a 7B/8B+ model, multi-model consensus and human visual review.",
+  "manifest": "results/ref_variants_v5_manifest.json",
+  "frames_per_cut": 3,
+  "questions": [
+    "arm_connection"
+  ],
+  "count": 2,
+  "ok_count": 2,
+  "cuts": [
+    {
+      "id": "S12-C3__v5s01",
+      "base_cut": "S12-C3",
+      "seed": 7128,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f00_0.05.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve and wrist are visibly connected to her hand holding the object, forming one continuous limb.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f01_0.46.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve, wrist, and arm are visibly continuous from her shoulder down to the hand holding the object.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s01/f02_0.87.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve and arm are visibly continuous from her shoulder down to the hand holding the object.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "arm_connection": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        }
+      },
+      "flags": [],
+      "wall": 15.9
+    },
+    {
+      "id": "S12-C3__v5s02",
+      "base_cut": "S12-C3",
+      "seed": 8128,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.046,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f00_0.05.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve and wrist are visibly connected to her arm leading to the hand holding the object, showing a continuous limb.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 0.458,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f01_0.46.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve and wrist are visibly connected to her arm leading to the hand holding the object.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 0.871,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/ref_variants_v5/frames/S12-C3__v5s02/f02_0.87.png",
+          "items": {
+            "arm_connection": {
+              "answer": "yes",
+              "detail": "The girl's yellow sleeve and wrist are visibly connected to her arm leading to the hand holding the object.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "arm_connection": {
+          "yes": 3,
+          "no": 0,
+          "total": 3,
+          "ok": true
+        }
+      },
+      "flags": [],
+      "wall": 6.8
+    }
+  ]
+}

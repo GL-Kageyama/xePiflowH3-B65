@@ -1,0 +1,39 @@
+{
+  "id": "S12-C3__s01",
+  "video_sha256": "91f93f9567d77d224a5e6280fd42911b5b5f00bc509012077d7eb10ae582a951",
+  "stage": "ref_variants",
+  "review_wall_sec": 12.7,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 4,
+    "asset_vibe_match": 4,
+    "watercolor_consistency": 4,
+    "character_consistency": 4,
+    "character_presence": 5,
+    "composition_match": 4,
+    "script_alignment": 4,
+    "motion_appeal": 3,
+    "within_shot_consistency": 4,
+    "content_validity": 4,
+    "interpretation_summary": "Low-angle close-up with foreground palm and drop, wide shot of characters and puddle in background.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:12:13"
+}

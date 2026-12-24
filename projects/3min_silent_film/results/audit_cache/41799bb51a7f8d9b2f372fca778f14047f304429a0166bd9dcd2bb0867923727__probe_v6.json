@@ -1,0 +1,47 @@
+{
+  "id": "S6-C3__s03",
+  "video_sha256": "41799bb51a7f8d9b2f372fca778f14047f304429a0166bd9dcd2bb0867923727",
+  "stage": "ref_variants",
+  "review_wall_sec": 18.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1",
+      "frame2",
+      "frame3"
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 3,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 3,
+    "interpretation_summary": "Medium shot, loose watercolor composition with soft bleeding edges and white paper breathing room.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "dragon",
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [
+      "whale"
+    ],
+    "unexpected_characters": [],
+    "issues": [
+      "The whale is not visible in any frame. The shot description requires the whale's tail to be visible in the background, but it is absent. This is a critical omission for the scene's narrative."
+    ],
+    "strengths": [
+      "Excellent watercolor style with soft bleeding, paper texture, and muted palette.",
+      "Characters are well-rendered with correct poses and outfits.",
+      "Motion is subtle and natural, matching the gentle breeze and breathing."
+    ],
+    "verdict": "fail"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 13:02:44"
+}

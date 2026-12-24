@@ -1,0 +1,45 @@
+{
+  "id": "S12-C2__v03_intimate_close",
+  "video_sha256": "139ba47ad2efa0777c7a51ad3aa34c5850165115ae0c59641862ebdf20fad621",
+  "stage": "variant_s12c2",
+  "review_wall_sec": 19.3,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: Whale visible, girl and boy with dragon, all characters present with soft watercolor bleed.",
+      "frame2: Whale visible, girl and boy with dragon, all characters present with soft watercolor bleed.",
+      "frame3: Whale visible, girl and boy with dragon, all characters present with soft watercolor bleed.",
+      "frame4: No content."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Intimate medium-close, white-paper minimal, soft bleeding watercolor washes with translucent whale.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy",
+      "dragon",
+      "whale"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with bleeding edges and translucent whale.",
+      "All expected characters visible and consistent.",
+      "Framing and motion appeal match the shot description."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 07:18:30"
+}

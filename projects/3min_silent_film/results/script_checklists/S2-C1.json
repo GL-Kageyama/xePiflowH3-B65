@@ -1,0 +1,79 @@
+{
+  "cut": "S2-C1",
+  "version": "script_checklist_v3",
+  "scene": 2,
+  "frames": 209,
+  "sec": "8.71",
+  "action_ja": "少女がしゃがみ、水面へ手を伸ばして寸前で止める。クジラがわずかに速度を落とす（約2秒）",
+  "camera_ja": "水面越しローアングル、固定気味",
+  "notes_ja": "BG1。c01/whale。S8-C2へ反復",
+  "action_en": "Low-angle view across a shallow puddle reflecting blue sky and a hovering pale-rainbow whale. The girl crouches at the water's edge and reaches one hand toward the surface.",
+  "camera_en": "Low angle over the water surface, nearly fixed, holding about two seconds on the stopped hand.",
+  "focus_en": "the girl's hovering hand and the whale reflection beneath it",
+  "wide_en": "the waterside path, large puddle and hovering whale reflection",
+  "alt_en": "from behind and beside the crouching girl looking at the reflection",
+  "detail_en": "the hovering hand and water surface in the foreground, whale reflection beyond",
+  "expected_characters": [
+    "girl",
+    "whale"
+  ],
+  "allowed_characters": [
+    "girl",
+    "boy",
+    "dragon",
+    "whale"
+  ],
+  "required_elements": [
+    "girl: brown bob, yellow hair ribbon, yellow dress",
+    "gigantic pale-rainbow whale (any visible part: body, tail, fin or eye counts)",
+    "shallow puddle reflecting the blue summer sky"
+  ],
+  "drop_motif": false,
+  "puddle_motif": true,
+  "outfit_rules": {
+    "girl": "a plain yellow dress with a white collar and a yellow hair ribbon, short brown bob",
+    "whale": "a gigantic rounded pale-rainbow whale (soft translucent watercolor wash, single tail fluke, pectoral fins, small calm eye)"
+  },
+  "hand_check": true,
+  "extra_check": true,
+  "relations": {
+    "role_binding": "Image 1 is one frame of S2-C1. The hand reaching toward the puddle must be the SAME crouching girl's own small child hand (yellow sleeve). Exactly ONE girl is present. Answer yes only if the hand is a small child hand belonging to that one girl, with no extra/adult hand.",
+    "arm_connection": "Look at the hand holding the object in the foreground. Is the character's OWN arm visibly continuous within this frame from their body/shoulder and sleeve down to that hand (same yellow sleeve, connected wrist, one continuous limb), rather than a detached hand or arm entering from the frame edge or belonging to someone off-screen? Answer no if the hand appears detached/separate from the character's body.",
+    "duplicate_character": "Count the distinct characters in image 1. Is the same character duplicated as two separate figures — for example a foreground girl's hand/arm plus a separate background girl, or two separate girls when only one girl is expected, or two separate boys when only one boy is expected? Answer yes if such a duplication/extra same-character figure appears, otherwise no."
+  },
+  "refs": [
+    "cuts/S2-C1/ref_01.png",
+    "cuts/S2-C1/ref_02.png"
+  ],
+  "prompt_file": "prompts/ref_variants/S2-C1.txt",
+  "vlm_questions": {
+    "script_fidelity": "Does this single frame read as the shot: Low-angle view across a shallow puddle reflecting blue sky and a hovering pale-rainbow whale. The girl crouches at the water's edge and reaches one hand toward the surface.?",
+    "ref_composition": "Image 1 is the generated frame; Image 2 is the cut reference image (a loose composition reference). Does image 1 follow the main layout/composition of image 2 (same placement of the main elements, horizon and big shapes), allowing free watercolor reinterpretation?",
+    "character_identity": {
+      "girl": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a 10-year-old girl with a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks and brown shoes visible in image 1 and consistent with image 2? The character may appear small or distant; ignore details too small to see in this frame and judge the main design and colors. Ignore details too small to see in this frame.",
+      "whale": "Image 1 is the generated frame; Image 2 is the canonical character reference. Is a gigantic gentle whale with a rounded pale-rainbow iridescent body, a single tail fluke, two pectoral fins and a small calm eye visible in image 1 and consistent with image 2? Any visible part of the whale (body, tail, fin or eye) counts as visible, and the whale may appear distant or small; judge the main design and colors. Ignore details too small to see in this frame."
+    },
+    "outfit": {
+      "girl": "Is the girl in this frame wearing a yellow dress and a yellow hair ribbon (short brown bob)? Ignore details too small to see in this frame.",
+      "whale": "Is the whale in this frame (any visible part: body, tail, fin or eye) rendered as a soft translucent pale-rainbow watercolor, not a solid glossy gradient?"
+    },
+    "hand_ownership": "The visible hand must be the girl's small child hand reaching toward the puddle; no adult hand and no extra hand.",
+    "extra_character": "Allowed characters in this film are ONLY: girl, boy, small teal dragon, gigantic pale-rainbow whale. Expected in this cut: girl, whale. Are ANY other characters visible in this frame (extra people, adults, extra children, animals, townsfolk, bystanders, background figures)? Answer yes if any extra character appears, otherwise no.",
+    "role_binding": "Image 1 is one frame of S2-C1. The hand reaching toward the puddle must be the SAME crouching girl's own small child hand (yellow sleeve). Exactly ONE girl is present. Answer yes only if the hand is a small child hand belonging to that one girl, with no extra/adult hand.",
+    "duplicate_character": "Count the distinct characters in image 1. Is the same character duplicated as two separate figures — for example a foreground girl's hand/arm plus a separate background girl, or two separate girls when only one girl is expected, or two separate boys when only one boy is expected? Answer yes if such a duplication/extra same-character figure appears, otherwise no.",
+    "arm_connection": "Look at the hand holding the object in the foreground. Is the character's OWN arm visibly continuous within this frame from their body/shoulder and sleeve down to that hand (same yellow sleeve, connected wrist, one continuous limb), rather than a detached hand or arm entering from the frame edge or belonging to someone off-screen? Answer no if the hand appears detached/separate from the character's body."
+  },
+  "mech_expectations": {
+    "characters": [
+      "girl",
+      "whale"
+    ],
+    "expected_person_count": 1,
+    "yellow_expected": true,
+    "blue_expected": false,
+    "composition_refs": [
+      "cuts/S2-C1/ref_01.png",
+      "cuts/S2-C1/ref_02.png"
+    ]
+  }
+}

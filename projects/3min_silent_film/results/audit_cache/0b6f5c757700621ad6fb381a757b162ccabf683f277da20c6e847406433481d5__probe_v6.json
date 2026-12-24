@@ -1,0 +1,42 @@
+{
+  "id": "S3-C1__v03_wide",
+  "video_sha256": "0b6f5c757700621ad6fb381a757b162ccabf683f277da20c6e847406433481d5",
+  "stage": "variant_all",
+  "review_wall_sec": 18.4,
+  "vlm": {
+    "caption": "",
+    "frame_notes": [
+      "frame1: boy and girl walking, soft watercolor washes, pale background, no hard lines or details.",
+      "frame2: boy and girl walking, slightly more defined but still soft, background remains minimal.",
+      "frame3: boy and girl standing, looking up, same watercolor style, no background detail."
+    ],
+    "style_match": 5,
+    "asset_vibe_match": 5,
+    "watercolor_consistency": 5,
+    "character_consistency": 5,
+    "character_presence": 5,
+    "composition_match": 5,
+    "script_alignment": 5,
+    "motion_appeal": 4,
+    "within_shot_consistency": 5,
+    "content_validity": 5,
+    "interpretation_summary": "Wide environmental shot on white watercolor paper with soft, bleeding washes and minimal background detail.",
+    "artifact_check": "ok",
+    "extra_people": false,
+    "visible_characters": [
+      "girl",
+      "boy"
+    ],
+    "missing_expected_characters": [],
+    "unexpected_characters": [],
+    "issues": [],
+    "strengths": [
+      "Perfect watercolor style with soft bleeding and white paper texture.",
+      "Characters match reference designs and are visible in all frames.",
+      "Action and gaze are readable and consistent with the script."
+    ],
+    "verdict": "pass"
+  },
+  "vlm_raw": null,
+  "reviewed_at": "2026-12-23 09:31:01"
+}
