@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl is not wearing a yellow dress or a yellow hair ribbon; her hair is dark and appears to be tied back.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

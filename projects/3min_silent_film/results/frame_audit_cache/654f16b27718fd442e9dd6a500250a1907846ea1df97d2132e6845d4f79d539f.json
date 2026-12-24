@@ -1,0 +1,11 @@
+{
+  "qid": "girl_design",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl has short brown bob haircut, a yellow hair ribbon, and is wearing a yellow dress.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 62.5,
+  "cached": false
+}

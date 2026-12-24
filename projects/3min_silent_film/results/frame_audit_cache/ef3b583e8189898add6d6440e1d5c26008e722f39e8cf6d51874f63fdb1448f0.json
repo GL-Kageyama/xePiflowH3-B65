@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale is not pale-rainbow; it is blue with a single visible eye, and it is not gliding overhead but appears to be partially obscured by the tree and laundry line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

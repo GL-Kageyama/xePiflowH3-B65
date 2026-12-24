@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The whale dominates the frame with a pale rainbow hue, towering over two small children running below, against a backdrop of white cumulonimbus clouds.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.5,
+  "cached": false
+}

@@ -1,0 +1,134 @@
+{
+  "stage": "stage3_wave1",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 00:53:28",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S1-C2__s3s01",
+      "base_cut": "S1-C2",
+      "seed": 7601,
+      "items": {
+        "whale_and_profile": {
+          "answer": "yes",
+          "detail": "The girl is shown in side profile with a short brown bob, yellow ribbon, and yellow dress, and a pale-rainbow watercolor whale is visible in the bright sky with a translucent rainbow-washed body.",
+          "ok": true,
+          "cached": false,
+          "wall": 109.5,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S2-C2__s3s01",
+      "base_cut": "S2-C2",
+      "seed": 7602,
+      "items": {
+        "reflection_beat": {
+          "answer": "yes",
+          "detail": "The water surface clearly reflects the blue sky and white clouds, and the whale's tail is visible as part of that reflection, creating a seamless blend between the whale and its mirrored image.",
+          "ok": true,
+          "cached": false,
+          "wall": 95.3,
+          "frame_idx": 1,
+          "t": 1.033
+        },
+        "girl_looks_up": {
+          "answer": "yes",
+          "detail": "The girl is standing upright with her head tilted upward, gazing toward the sky or upper area, not looking down into the water.",
+          "ok": true,
+          "cached": false,
+          "wall": 75.9,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S3-C1__s3s02",
+      "base_cut": "S3-C1",
+      "seed": 8603,
+      "items": {
+        "two_shot_look_up": {
+          "answer": "no",
+          "detail": "The boy is looking forward, not up at the sky, and the girl is looking slightly to the side, not upward, so they are not both looking up.",
+          "ok": false,
+          "cached": false,
+          "wall": 87.9,
+          "frame_idx": 2,
+          "t": 1.963
+        },
+        "girl_design": {
+          "answer": "yes",
+          "detail": "The girl has a short brown bob, a yellow hair ribbon, and a yellow dress with a white collar, matching the described design.",
+          "ok": true,
+          "cached": false,
+          "wall": 76.0,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S4-C1__s3s03",
+      "base_cut": "S4-C1",
+      "seed": 9604,
+      "items": {
+        "running_side_by_side": {
+          "answer": "no",
+          "detail": "the girl in a yellow dress and the boy in a blue T-shirt are running side by side along the path, but there is no visible whale overhead—only a blue, disc-shaped object resembling a UFO or a large umbrella.",
+          "ok": false,
+          "cached": false,
+          "wall": 112.7,
+          "frame_idx": 2,
+          "t": 3.309
+        },
+        "whale_color": {
+          "answer": "yes",
+          "detail": "The whale exhibits soft, dissolved edges with pale pastel tones and faint rainbow tints, characteristic of a translucent watercolor style, rather than a solid glossy blue gradient.",
+          "ok": true,
+          "cached": false,
+          "wall": 89.5,
+          "frame_idx": 3,
+          "t": 4.79
+        },
+        "girl_design": {
+          "answer": "yes",
+          "detail": "The girl has short brown bob haircut, a yellow hair ribbon, and is wearing a yellow dress.",
+          "ok": true,
+          "cached": false,
+          "wall": 62.5,
+          "frame_idx": 3,
+          "t": 4.79
+        }
+      }
+    },
+    {
+      "id": "S4-C2__s3s02",
+      "base_cut": "S4-C2",
+      "seed": 8605,
+      "items": {
+        "low_angle_beat": {
+          "answer": "yes",
+          "detail": "The frame shows a gigantic pale-rainbow whale against towering white cumulonimbus clouds in a bright sky, with two tiny children visible far below on the path.",
+          "ok": true,
+          "cached": false,
+          "wall": 89.5,
+          "frame_idx": 1,
+          "t": 1.033
+        },
+        "children_running": {
+          "answer": "no",
+          "detail": "the two children are present but appear to be standing still in water, not running along a path.",
+          "ok": false,
+          "cached": false,
+          "wall": 62.4,
+          "frame_idx": 1,
+          "t": 1.033
+        }
+      }
+    }
+  ],
+  "wall": 923.8
+}

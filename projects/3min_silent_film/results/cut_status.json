@@ -1,6 +1,6 @@
 {
-  "stage": "stage2_pilot",
-  "date": "2026-12-24 22:40:29",
+  "stage": "stage3_wave1",
+  "date": "2026-12-25 04:00:24",
   "cuts": [
     {
       "id": "S1-C1",
@@ -92,7 +92,29 @@
         "character_consistency": 5,
         "character_presence": 5,
         "composition_match": 5
-      }
+      },
+      "stage3_wave1": {
+        "verdict": "approved",
+        "candidate": "S1-C2__s3s01",
+        "loop": "stage3_wave1",
+        "seed": 7601,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/03_wave1/approved/S1-C2_7601_s3s01.mp4",
+        "sha256": "85dd66b1c5b54eda573504a9ff62cb41f8c19d37208f353c35c4049854bf6fb7",
+        "frames": 124,
+        "artimuse_mean": 41.47,
+        "nonref_flags": [
+          "character_identity:whale"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "arbitration_32b": {
+          "whale_and_profile": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 3 Wave 1 approved -> S1-C2__s3s01"
+      ]
     },
     {
       "id": "S2-C1",
@@ -182,7 +204,32 @@
         "character_consistency": 4,
         "character_presence": 4,
         "composition_match": 3
-      }
+      },
+      "stage3_wave1": {
+        "verdict": "approved",
+        "candidate": "S2-C2__s3s01",
+        "loop": "stage3_wave1",
+        "seed": 7602,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/03_wave1/approved/S2-C2_7602_s3s01.mp4",
+        "sha256": "1b18f95882683c7be8d21ec5348320ac8fc19ce35379b02a08c615e83074d609",
+        "frames": 124,
+        "artimuse_mean": 47.55,
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "arbitration_32b": {
+          "reflection_beat": "yes",
+          "girl_looks_up": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 3 Wave 1 approved -> S2-C2__s3s01"
+      ]
     },
     {
       "id": "S3-C1",
@@ -207,7 +254,30 @@
         "character_consistency": 5,
         "character_presence": 3,
         "composition_match": 5
-      }
+      },
+      "stage3_wave1": {
+        "verdict": "approved",
+        "candidate": "S3-C1__s3v2s02",
+        "loop": "stage3_wave1_v2",
+        "seed": 8801,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/03_wave1/approved/S3-C1_8801_s3v2s02.mp4",
+        "sha256": "33f45fd89ec6befaa303839c775112a24b666eda2098a48cbf80880c25973205",
+        "frames": 124,
+        "artimuse_mean": 41.39,
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "arbitration_32b": {
+          "two_shot_look_up": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 3 Wave 1 approved -> S3-C1__s3v2s02"
+      ]
     },
     {
       "id": "S3-C2",
@@ -306,7 +376,32 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 4
-      }
+      },
+      "stage3_wave1": {
+        "verdict": "approved",
+        "candidate": "S4-C1__s3v2s02",
+        "loop": "stage3_wave1_v2",
+        "seed": 8802,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/03_wave1/approved/S4-C1_8802_s3v2s02.mp4",
+        "sha256": "44cf9712eaba4564a77d2b04773e72d0715336319cd9e8add2f7705f1fd2d5a7",
+        "frames": 209,
+        "artimuse_mean": 53.75,
+        "nonref_flags": [
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "arbitration_32b": {
+          "running_side_by_side": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 3 Wave 1 approved -> S4-C1__s3v2s02"
+      ]
     },
     {
       "id": "S4-C2",
@@ -333,7 +428,32 @@
         "character_consistency": 5,
         "character_presence": 3,
         "composition_match": 5
-      }
+      },
+      "stage3_wave1": {
+        "verdict": "approved",
+        "candidate": "S4-C2__s3v2s02",
+        "loop": "stage3_wave1_v2",
+        "seed": 8803,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/03_wave1/approved/S4-C2_8803_s3v2s02.mp4",
+        "sha256": "a564c179ab8fdb5454c1ca16f9b04adfcdb4dedc5b236716f39fde8db41aa594",
+        "frames": 124,
+        "artimuse_mean": 40.39,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "arbitration_32b": {
+          "low_angle_beat": "yes",
+          "children_running": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 3 Wave 1 approved -> S4-C2__s3v2s02"
+      ]
     },
     {
       "id": "S5-C1",

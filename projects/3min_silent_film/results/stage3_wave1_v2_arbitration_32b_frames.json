@@ -1,0 +1,66 @@
+{
+  "stage": "stage3_wave1_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 02:18:09",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S3-C1__s3v2s02",
+      "base_cut": "S3-C1",
+      "seed": 8801,
+      "items": {
+        "two_shot_look_up": {
+          "answer": "yes",
+          "detail": "The girl and boy are standing side by side on the waterside path, both with their heads tilted upward, looking at the sky.",
+          "ok": true,
+          "cached": false,
+          "wall": 78.6,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S4-C1__s3v2s02",
+      "base_cut": "S4-C1",
+      "seed": 8802,
+      "items": {
+        "running_side_by_side": {
+          "answer": "yes",
+          "detail": "The girl in a yellow dress and the boy in a blue T-shirt are running side by side along a path beside a fence and water, with a large pale-rainbow whale clearly visible gliding overhead in the sky.",
+          "ok": true,
+          "cached": false,
+          "wall": 110.8,
+          "frame_idx": 3,
+          "t": 4.79
+        }
+      }
+    },
+    {
+      "id": "S4-C2__s3v2s02",
+      "base_cut": "S4-C2",
+      "seed": 8803,
+      "items": {
+        "low_angle_beat": {
+          "answer": "yes",
+          "detail": "The image shows a gigantic pale-rainbow whale soaring in front of towering white cumulonimbus clouds under a bright sky, with two tiny children standing on a path below.",
+          "ok": true,
+          "cached": false,
+          "wall": 93.5,
+          "frame_idx": 1,
+          "t": 1.033
+        },
+        "children_running": {
+          "answer": "yes",
+          "detail": "Two small children, a girl in a yellow dress and a boy in a blue T-shirt, are shown with legs in motion, running along a dry path at the bottom of the frame.",
+          "ok": true,
+          "cached": false,
+          "wall": 97.3,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    }
+  ],
+  "wall": 442.4
+}

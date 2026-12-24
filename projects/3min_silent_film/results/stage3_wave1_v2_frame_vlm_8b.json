@@ -1,0 +1,4183 @@
+{
+  "stage": "stage3_wave1_v2",
+  "date": "2026-12-25 02:13:06",
+  "rubric": "frame_q_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "model_role": "final_review_candidate",
+  "note": "4B results are screening only; final approval needs a 7B/8B+ model, multi-model consensus and human visual review.",
+  "manifest": "results/stage3_wave1_v2_manifest.json",
+  "frames_per_cut": 6,
+  "questions": [
+    "script_fidelity",
+    "ref_composition",
+    "character_identity",
+    "outfit",
+    "hand_ownership",
+    "extra_character",
+    "role_binding",
+    "duplicate_character",
+    "arm_connection"
+  ],
+  "count": 9,
+  "ok_count": 9,
+  "cuts": [
+    {
+      "id": "S3-C1__s3v2s01",
+      "base_cut": "S3-C1",
+      "seed": 7801,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a girl standing alone by a riverbank with houses in the background, while Image 2 shows two children walking down a street lined with buildings, indicating different main layouts and compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with white collar, white socks, and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows only a girl in a yellow dress, with no boy visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and a partial view of the boy are visible; no other characters or animals appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "A boy in a blue T-shirt is running beside a girl in a yellow dress, both looking upward toward the sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children on a riverbank with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and white socks, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue shirt and beige shorts, is visible behind the girl in image 1, matching the canonical design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is looking upward toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children by a river with houses on the far bank, while Image 2 shows them walking down a street with buildings on both sides.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in image 1 and matches the main design and colors of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is actively moving toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children standing by a river with houses on the far bank, while Image 2 shows them walking down a street lined with buildings, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and is looking upward, matching the main design and colors of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and there is no visible water or street, only houses and sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children against a background of houses and sky, while Image 2 shows them walking down a street with buildings on both sides, indicating different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt, is visible in image 1 and matches the main design and color scheme of the canonical reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s01/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No water or waterside elements are visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children against a sky with clouds and distant houses, while Image 2 shows them walking down a street with buildings on both sides and a church tower in the background.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow, but her hair is not a short brown bob and her dress lacks a visible white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt, is visible in image 1 and matches the main design and color scheme of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is wearing a blue T-shirt and beige shorts, with short black hair visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 1,
+          "no": 5,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy",
+        "outfit:boy"
+      ],
+      "wall": 141.7
+    },
+    {
+      "id": "S3-C1__s3v2s02",
+      "base_cut": "S3-C1",
+      "seed": 8801,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is running past the girl, not stopping beside her, and neither is looking up toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children on a path with a wooden fence and a single house in the background, while Image 2 shows them in a street with multiple buildings and a church tower, differing in background composition and horizon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with white collar, white socks, and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is running, not stopped, and neither character is looking up toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children running along a lakeside path with a wooden fence, while Image 2 shows them standing in a European-style town street with buildings on both sides.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has brown hair, but it is not a short bob; it is shoulder-length and appears to be in a ponytail or tied back, not matching the bob hairstyle in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in image 1 and matches the main design and colors of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is not running; he is standing still, and the setting is a waterside with houses in the background, not a town street.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children by a lake with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and is standing in a pose consistent with the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and they are beside a body of water, not on a town street.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children by a river with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and a similar facial expression to the reference, matching the main design and colors.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is on a town street.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children standing by a river with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and a similar facial expression to the reference, matching the main design and colors.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is wearing a blue T-shirt and beige shorts, with short black hair visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s02/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is on a town street.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children standing by a river with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow hair ribbon, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and is looking upward, matching the main design and colors of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is wearing a blue T-shirt and beige shorts, with short black hair visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl"
+      ],
+      "wall": 101.3
+    },
+    {
+      "id": "S3-C1__s3v2s03",
+      "base_cut": "S3-C1",
+      "seed": 9801,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is not running; he is standing still beside the girl.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the girl and boy by a river with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow hair ribbon, a yellow dress with a white collar, white socks, and brown shoes, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows a boy partially hidden behind a tree, but he is wearing a blue shirt and beige shorts, not the blue T-shirt and sneakers specified in the question.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy on the left is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows a girl walking alone by a river with houses in the background, while Image 2 shows two children walking down a street with buildings on both sides, indicating different main layouts and compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows only a girl in a yellow dress, with no boy visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and both are looking at each other, not upward toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children by a river with houses in the background, while Image 2 shows them walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible; no other characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is actively moving toward the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children near water with a house in the background, while Image 2 shows them walking down a street with buildings on both sides.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt, is visible in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is near water.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children in the foreground with a house in the background, while Image 2 shows them walking down a street with buildings on both sides and a church tower in the distance.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow, but her hair is not a short brown bob and her dress lacks a white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and a similar facial expression to the reference, matching the main design and colors.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visibly wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S3-C1__s3v2s03/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The boy is standing still, not running, and neither character is near water.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children in the foreground with a house in the background, while Image 2 shows them walking down a street with buildings on both sides, so the main layout and horizon are different.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, and is looking upward, matching the main design and colors of the canonical character in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is wearing a blue T-shirt and beige shorts, with short black hair visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy",
+        "outfit:boy"
+      ],
+      "wall": 98.1
+    },
+    {
+      "id": "S4-C1__s3v2s01",
+      "base_cut": "S4-C1",
+      "seed": 7802,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the background shows houses and trees, not a waterside town street with a whale gliding overhead.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows children running on a street with houses and a tree, while Image 2 shows children walking down a narrow alleyway between buildings, with different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running and a house, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is blue and white, not pale-rainbow, and is not gliding overhead but appears to be in the sky behind the houses.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children running on a street with a house and a whale in the background, while Image 2 shows them walking hand-in-hand down a narrow alleyway with buildings on both sides.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is only partially visible as a small, distant shape behind the houses, lacking the detailed, iridescent rainbow coloring and specific anatomical features shown in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is rendered with a solid glossy gradient, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the background shows houses and a tree, not a waterside town street with a whale gliding overhead.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children running on a street with a large tree and houses in the background, while Image 2 shows them walking hand-in-hand down a narrow alleyway between buildings, with a completely different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible running in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running and a tree, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on through a street with houses and poles behind them, and a large whale with rainbow coloring glides overhead under a sunlit sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, and brown shoes is visible running in image 1, matching the main design and colors in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a single visible tail fluke is clearly visible in the sky above the children in image 1, matching the main design and color scheme of the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on through a street with houses and poles behind them, and a large whale with rainbow coloring glides overhead.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow on her head, but her hair is not a short brown bob as in image 2; it appears longer and wavier.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, and a small eye is clearly visible in the sky above the children in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s01/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street with houses, poles, and tree shade visible behind them, while a large whale with rainbow coloring glides overhead.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a single visible tail fluke is clearly visible in the sky above the children in image 1, matching the main design and color scheme of the reference image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 136.4
+    },
+    {
+      "id": "S4-C1__s3v2s02",
+      "base_cut": "S4-C1",
+      "seed": 8802,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the setting is a residential street with houses and trees, not a waterside town.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows children running on a street with houses and a large tree, while Image 2 shows children walking hand-in-hand down a narrow alleyway between buildings, with a completely different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running and a tree, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not visible in the frame; only houses, trees, and laundry lines are behind the running children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows children running on a street with houses and laundry lines, while Image 2 shows them walking hand-in-hand down a narrow alleyway between buildings.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, and yellow dress is visible in image 1, matching the main design and colors in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale is not visible in image 1; only a small, distant, and indistinct blue shape is seen in the sky above the houses, which does not match the detailed, iridescent whale in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is rendered as a solid glossy gradient, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on through a street with houses and poles behind them, and a large whale with rainbow hues glides overhead.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying over houses and a utility pole, while Image 2 shows children walking down a narrow street with buildings on both sides, indicating different main layouts and horizons.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible running in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a single visible eye is clearly visible in the sky above the children in image 1, matching the main design and color scheme of the reference image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street with houses and poles behind them, and a large whale with rainbow coloring glides overhead under a sunlit sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, which is not present in Image 2, and the children are running on a road with a fence and river, not walking down a narrow street.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress is visible running in image 1, matching the main design and colors in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a single visible tail fluke is clearly visible in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is clearly visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street with houses and poles behind them, and a large pale-rainbow whale glides overhead under a sunlit sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single visible tail fluke, and a small calm eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible pale-rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s02/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street beside water, with houses, poles, and tree shade visible behind them, and a large whale with rainbow coloring glides overhead.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with no whale.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow in her hair, but her hair is not a short brown bob; it appears longer and wavier.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, and a visible eye is clearly depicted in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 138.8
+    },
+    {
+      "id": "S4-C1__s3v2s03",
+      "base_cut": "S4-C1",
+      "seed": 9802,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the background shows houses and trees, not a waterside town street with a whale gliding overhead.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows children running in a street with a house and pole in the background, while Image 2 shows children walking down a narrow alley between buildings, with a completely different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow in her hair, but her hair is not a short brown bob and her dress lacks a visible white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running in a residential street, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the setting is a street with houses and a tree, not a waterside town with a whale gliding overhead.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children running on a street with a large tree and clothesline, while Image 2 shows them walking hand-in-hand down a narrow alley between buildings, with a completely different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, and brown shoes is visible running in image 1, matching the main design and colors in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt, beige shorts, and sneakers, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running and a tree with laundry, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame, and the setting appears to be a residential street with houses and laundry lines, not a waterside town.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows children running on a street with houses and a rainbow in the background, while Image 2 shows children walking down a narrow alley between buildings, with different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children running and a house with laundry, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is not visible in the frame at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on through a street with houses and poles behind them, and a large whale with rainbow hues glides overhead.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children running on a street with a house and a whale in the background, while Image 2 shows them walking down a narrow alley between buildings with no whale or house in the background.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow in her hair, but her hair is not a short brown bob; it appears longer and wavy.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a single tail fluke is visible in the sky behind the children, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl and boy are visible, with no other characters or animals present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street with houses, poles, and trees visible behind them, while a large whale with rainbow hues glides overhead under a bright sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying overhead, while Image 2 shows the children walking down a street with buildings on both sides, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow in her hair, but her dress is yellow with a white collar, and she is wearing white socks and brown shoes, which matches the reference, but she is not visible in image 1.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a calm eye is clearly visible in the sky above the children in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C1__s3v2s03/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The boy and girl are running side-on along a street with houses, poles, and trees visible behind them, while a large whale with rainbow coloring glides overhead under a bright sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying in the sky above the children, while Image 2 shows the children walking down a street with buildings on both sides, making the horizon and main layout completely different.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 136.2
+    },
+    {
+      "id": "S4-C2__s3v2s01",
+      "base_cut": "S4-C2",
+      "seed": 7803,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No children are visible in the frame; only a whale and clouds are shown.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale arcing upward from the bottom left, while Image 2 shows the whale in mid-air with a more horizontal orientation and different cloud placement.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow iridescent body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale, not a girl.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale, not a boy, and contains no human characters at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the whale is visible, no other characters appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The children are not running; they are standing still and looking up at the whale.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above clouds with a girl and boy at the bottom, while Image 2 shows the whale flying through clouds with no visible characters at the bottom.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale-rainbow iridescent body, a single tail fluke, two pectoral fins, and a small calm eye is clearly visible in image 1, matching the main design and color scheme of the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "Image 1 shows only a whale and two small heads at the bottom, not the girl from image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale and two small figures from behind, but neither matches the boy's specific design from image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is visible from behind and appears to be wearing a dark-colored outfit with a yellow bow, but her dress color and hair style are not clearly discernible as a yellow dress and short brown bob.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy's clothing is not visible in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the whale, girl, and boy are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale dominates the sky, children are small and below, clouds are white and towering.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children, while Image 2 shows the whale flying diagonally across the sky with no children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, two pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is not visible; only the boy is visible in the foreground.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "The boy in image 1 is not visible; only the girl and the whale are present.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues and translucent layers, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not crossing in front of cumulonimbus clouds; it is flying above them, and the children are standing still, not running.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above two children on a grassy hill, while Image 2 shows the whale flying alone through clouds with no ground or characters visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, two pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is seen from behind and is not wearing a yellow hair ribbon or a yellow dress with a white collar as shown in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1, seen from behind with short black hair, a blue shirt, and beige shorts, matches the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale is large and pale with rainbow hues, positioned above towering white clouds, while two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale floating above the children and clouds, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is seen from behind and is too small to be a 10-year-old, and her hair is not a short brown bob with a yellow ribbon as in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1, seen from behind running, matches the blue T-shirt, beige shorts, and sneakers from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucency and rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s01/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale is large and pale with rainbow hues, positioned above towering white clouds, while two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above ground with children running below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, visible pectoral fins, a tail fluke, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is too small to be a 10-year-old, and her dress lacks a white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue shirt and beige shorts, is visible in the lower center of image 1, consistent with the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:girl": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:boy": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy",
+        "outfit:girl",
+        "outfit:boy"
+      ],
+      "wall": 132.3
+    },
+    {
+      "id": "S4-C2__s3v2s02",
+      "base_cut": "S4-C2",
+      "seed": 8803,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not pale-rainbow but has a blue-purple gradient, and the children are standing still, not running.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale above the water with the children on the shore, while Image 2 shows the whale flying through clouds with no visible shore or children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow iridescent body, tail fluke, and pectoral fins is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is not visible; only the boy is present in the foreground.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "The boy in image 1 is too small to be a 10-year-old and is not wearing a blue T-shirt or beige shorts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucency and rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale dominates the frame with a pale rainbow hue, towering white cumulonimbus clouds fill the sky behind it, and two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the ground with two children below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, two pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is wearing a yellow dress with a white collar, but her hair is not styled in a short brown bob with a yellow ribbon as in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A small boy with short black hair, wearing a blue shirt and beige shorts, is visible in the lower right of image 1, matching the character design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale dominates the frame with a pale rainbow hue, towering cumulonimbus clouds fill the sky behind it, and two small children are visible running far below on a path.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above ground with children below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, two pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow and yellow dress, but her hair is not a short brown bob and her shoes are not visible to confirm they are brown.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue shirt and beige shorts, is visible in the lower right of image 1, matching the character design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale is large and pale-rainbow colored, positioned above towering white clouds, while two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above ground with two children below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, visible pectoral fins, a tail fluke, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is wearing a yellow dress with a white collar, but her hair is not styled in a short brown bob with a yellow ribbon as in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in the lower right of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale is large and pale with rainbow hues, positioned above towering white clouds, while two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying low over a ground-level scene with two children, while Image 2 depicts the whale soaring high in the sky with no ground or characters visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a calm eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow on her head, but her hair is not a short brown bob as in image 2; it appears longer and wavier.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible running in image 1, matching the main design and colors from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues and translucent layers, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s02/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The clouds are white cumulus, not towering cumulonimbus, and the whale is not crossing in front of them but appears to be flying above the children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale low in the sky with children on the ground, while Image 2 shows the whale soaring high above clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow on her head, but her hair is not a short brown bob as in image 2; it appears longer and wavier.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue shirt, and beige shorts, matching the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:girl": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy"
+      ],
+      "wall": 139.9
+    },
+    {
+      "id": "S4-C2__s3v2s03",
+      "base_cut": "S4-C2",
+      "seed": 9803,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No children are visible in the frame; only the whale and clouds are present.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale arcing upward from the bottom left, while Image 2 shows the whale flying horizontally across the center, with different cloud formations and horizon placement.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow iridescent body, tail fluke, and pectoral fins is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale, not a girl.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale, not a boy, and contains no human characters at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucency and rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy is not visible in the image.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the whale is visible, no other characters appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The children are not running; they are standing still at the bottom of the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the horizon with two small figures below, while Image 2 shows the whale flying through clouds with no figures visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale-rainbow iridescent body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "Image 1 shows only the top of two small heads at the bottom, not a full view of a girl with the described yellow dress and ribbon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "no",
+              "detail": "Image 1 shows a large whale and two small figures at the bottom, but neither figure matches the boy's specific design from image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "no",
+              "detail": "The girl is not wearing a yellow dress; she is wearing a dark-colored outfit.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "no",
+              "detail": "The boy's clothing colors and style are not visible in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "A gigantic whale with pale rainbow coloring dominates the sky, towering over two small children running below, with white cumulonimbus clouds visible behind it.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the ground with two children below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale-rainbow iridescent body, visible tail fluke, pectoral fins, and a small calm eye is clearly depicted in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is wearing a blue dress, not a yellow one with a white collar as in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A small boy with short black hair, wearing a blue shirt and beige shorts, is visible in the lower right of image 1, matching the character design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no extra characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale dominates the frame with a pale rainbow gradient, towering over the children who run below, with large white cumulonimbus clouds visible behind it.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above ground with children below, while Image 2 shows the whale flying through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a single tail fluke, pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 is too small to be a 10-year-old, and her dress lacks a white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The whale is large and pale with rainbow hues, positioned above towering white clouds, while two small children run on a path far below.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying over a ground-level path with two children running, while Image 2 depicts the whale soaring through clouds with no ground or children visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a calm eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow on her head, but her hair is not a short brown bob as in image 2; it appears longer and wavier.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues and translucent layers, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/frames/S4-C2__s3v2s03/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The clouds are white and fluffy, not towering cumulonimbus, and the whale is not crossing in front of them but appears to be flying over the children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale low in the sky with children on the ground, while Image 2 shows the whale soaring high above clouds with no ground elements.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, a visible tail fluke, pectoral fins, and a calm eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow, but her hair is not a short brown bob and her dress lacks a visible white collar.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and blue sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:girl": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:boy": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:boy",
+        "outfit:girl",
+        "outfit:boy"
+      ],
+      "wall": 131.7
+    }
+  ]
+}

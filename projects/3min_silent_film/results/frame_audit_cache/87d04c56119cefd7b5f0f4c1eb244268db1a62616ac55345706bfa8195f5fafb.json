@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the girl from behind looking at a whale in the sky over water, while Image 2 shows the girl facing the whale in a more frontal, dreamlike composition with no horizon line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

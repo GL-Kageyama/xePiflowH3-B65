@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy is running, not stopped, and neither character is looking up toward the sky.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.8,
+  "cached": false
+}

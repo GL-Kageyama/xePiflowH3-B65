@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is small, flying in the sky, and lacks the rounded pale-rainbow iridescent body and detailed fins shown in the reference image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.3,
+  "cached": false
+}

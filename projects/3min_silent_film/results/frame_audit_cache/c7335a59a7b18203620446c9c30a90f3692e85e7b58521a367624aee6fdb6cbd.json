@@ -1,0 +1,11 @@
+{
+  "qid": "whale_color",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The whale exhibits soft, dissolved edges with pale pastel tones and faint rainbow tints, characteristic of a translucent watercolor style, rather than a solid glossy blue gradient.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 89.5,
+  "cached": false
+}

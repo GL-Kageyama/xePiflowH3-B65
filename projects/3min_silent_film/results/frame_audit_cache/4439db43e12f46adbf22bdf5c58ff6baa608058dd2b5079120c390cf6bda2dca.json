@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the boy running toward the girl near a tree and fence by water, while Image 2 shows them walking together down a street lined with buildings, with different horizon and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-25 02:17:24",
+  "stage": "stage3_wave1_v2",
+  "proposal_only": true,
+  "human_approval_required": true,
+  "note": "Ranking from Tier0 + 8B 1Q flags + consistency + mech + ArtiMuse (tie-break). L4 (32B) arbitration and the human gate decide adoption.",
+  "cut_count": 3,
+  "cuts": [
+    {
+      "id": "S3-C1",
+      "selected_candidate": "S3-C1__s3v2s02",
+      "selected_seed": 8801,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -41.39
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 41.39,
+      "runners_up": [
+        "S3-C1__s3v2s01",
+        "S3-C1__s3v2s03"
+      ]
+    },
+    {
+      "id": "S4-C1",
+      "selected_candidate": "S4-C1__s3v2s02",
+      "selected_seed": 8802,
+      "rank_key": [
+        0,
+        4,
+        0,
+        0,
+        -53.75
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 53.75,
+      "runners_up": [
+        "S4-C1__s3v2s01",
+        "S4-C1__s3v2s03"
+      ]
+    },
+    {
+      "id": "S4-C2",
+      "selected_candidate": "S4-C2__s3v2s02",
+      "selected_seed": 8803,
+      "rank_key": [
+        0,
+        3,
+        0,
+        0,
+        -40.39
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 40.39,
+      "runners_up": [
+        "S4-C2__s3v2s03",
+        "S4-C2__s3v2s01"
+      ]
+    }
+  ]
+}

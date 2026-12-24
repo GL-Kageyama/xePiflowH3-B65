@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the whale flying above two children on a grassy hill, while Image 2 shows the whale flying alone through clouds with no ground or characters visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

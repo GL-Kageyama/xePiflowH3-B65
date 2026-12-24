@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children against a soft, abstract watercolor background, while Image 2 shows them walking down a detailed street with clear buildings and a horizon line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

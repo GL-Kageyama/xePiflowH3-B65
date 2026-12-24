@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows only a whale and two small figures in the water, with no visible girl matching the described yellow dress and hair ribbon.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.6,
+  "cached": false
+}

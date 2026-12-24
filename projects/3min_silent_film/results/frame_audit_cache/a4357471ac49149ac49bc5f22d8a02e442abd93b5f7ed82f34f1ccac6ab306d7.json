@@ -1,0 +1,11 @@
+{
+  "qid": "low_angle_beat",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The image shows a gigantic pale-rainbow whale soaring in front of towering white cumulonimbus clouds under a bright sky, with two tiny children standing on a path below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 93.5,
+  "cached": false
+}

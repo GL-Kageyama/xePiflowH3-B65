@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows children running on a street with a large tree and a UFO in the background, while Image 2 shows children walking down a narrow alley between buildings, with different horizon and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

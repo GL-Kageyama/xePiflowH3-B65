@@ -1,0 +1,11 @@
+{
+  "qid": "two_shot_look_up",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl and boy are standing side by side on the waterside path, both with their heads tilted upward, looking at the sky.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 78.6,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "whale_and_profile",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl is shown in side profile with a short brown bob, yellow ribbon, and yellow dress, and a pale-rainbow watercolor whale is visible in the bright sky with a translucent rainbow-washed body.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 109.5,
+  "cached": false
+}

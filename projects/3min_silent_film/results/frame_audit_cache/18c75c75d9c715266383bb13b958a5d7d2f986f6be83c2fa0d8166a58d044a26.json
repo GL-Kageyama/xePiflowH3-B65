@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the girl in the foreground looking down near a path and water, while Image 2 shows the girl in profile looking up at the whale against a sky background, with different horizon placement and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

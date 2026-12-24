@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl in image 1 has brown hair, but it is not a short bob; it is shoulder-length and appears to be in a ponytail or tied back, not matching the bob hairstyle in image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

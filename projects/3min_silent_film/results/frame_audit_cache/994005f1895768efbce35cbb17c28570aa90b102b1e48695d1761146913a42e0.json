@@ -1,0 +1,11 @@
+{
+  "qid": "running_side_by_side",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl in a yellow dress and the boy in a blue T-shirt are running side by side along a path beside a fence and water, with a large pale-rainbow whale clearly visible gliding overhead in the sky.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 110.8,
+  "cached": false
+}

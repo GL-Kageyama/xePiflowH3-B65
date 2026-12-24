@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl has a short brown bob and a yellow ribbon in her hair, and her visible clothing is yellow.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.0,
+  "cached": false
+}

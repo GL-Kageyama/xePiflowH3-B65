@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl is shown in side profile with a short brown bob, yellow ribbon, and yellow dress, standing beside a waterside path, while a tiny pale-rainbow whale flies in the upper left sky with its light reflected near her face.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

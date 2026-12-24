@@ -1,0 +1,11 @@
+{
+  "qid": "low_angle_beat",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The frame shows a gigantic pale-rainbow whale against towering white cumulonimbus clouds in a bright sky, with two tiny children visible far below on the path.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 89.5,
+  "cached": false
+}

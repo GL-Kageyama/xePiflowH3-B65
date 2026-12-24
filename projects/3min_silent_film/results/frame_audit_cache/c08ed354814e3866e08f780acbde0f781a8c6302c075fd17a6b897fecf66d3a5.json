@@ -1,0 +1,11 @@
+{
+  "qid": "two_shot_look_up",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The boy is looking forward, not up at the sky, and the girl is looking slightly to the side, not upward, so they are not both looking up.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 87.9,
+  "cached": false
+}

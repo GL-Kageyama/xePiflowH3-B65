@@ -1,0 +1,11 @@
+{
+  "qid": "girl_looks_up",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl is standing upright with her head tilted upward, gazing toward the sky or upper area, not looking down into the water.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 75.9,
+  "cached": false
+}

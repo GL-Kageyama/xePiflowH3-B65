@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale is not pale-rainbow but has a blue body with a rainbow stripe, and the clouds are not towering white cumulonimbus but soft, colorful watercolor clouds.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

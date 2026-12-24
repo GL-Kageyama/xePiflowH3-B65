@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the girl on the left looking up at a whale in the sky above a lake and distant houses, while Image 2 shows the girl on the right facing a whale that is closer and more centrally positioned against a soft sky background, with no ground or horizon line.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.4,
+  "cached": false
+}

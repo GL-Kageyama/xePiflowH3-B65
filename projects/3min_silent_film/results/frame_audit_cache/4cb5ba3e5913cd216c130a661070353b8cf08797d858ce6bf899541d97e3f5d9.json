@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl is visible from behind and appears to be wearing a dark-colored outfit with a yellow bow, but her dress color and hair style are not clearly discernible as a yellow dress and short brown bob.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

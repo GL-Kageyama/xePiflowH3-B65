@@ -1,0 +1,79 @@
+{
+  "stage": "stage3_wave1_v2",
+  "date": "2026-12-25 02:17:25",
+  "count": 3,
+  "sheets": [
+    {
+      "base_cut": "S3-C1",
+      "candidate": "S3-C1__s3v2s02",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/human_review/S3-C1__s3v2s02.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(5/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 41.395,
+        "score_max": 43.27,
+        "frames": [
+          43.27,
+          41.335,
+          38.28,
+          42.961,
+          39.394,
+          43.128
+        ]
+      }
+    },
+    {
+      "base_cut": "S4-C1",
+      "candidate": "S4-C1__s3v2s02",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/human_review/S4-C1__s3v2s02.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(4/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(5/6)",
+        "item_vlm:character_identity:whale(4/6)",
+        "item_vlm:outfit:whale(4/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 53.747,
+        "score_max": 55.772,
+        "frames": [
+          53.341,
+          55.772,
+          51.428,
+          55.692,
+          54.907,
+          51.344
+        ]
+      }
+    },
+    {
+      "base_cut": "S4-C2",
+      "candidate": "S4-C2__s3v2s02",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage3_wave1_v2/human_review/S4-C2__s3v2s02.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(4/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(0/6)",
+        "item_vlm:character_identity:boy(5/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 40.391,
+        "score_max": 42.277,
+        "frames": [
+          41.806,
+          40.136,
+          39.681,
+          41.737,
+          36.708,
+          42.277
+        ]
+      }
+    }
+  ]
+}

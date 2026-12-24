@@ -1,0 +1,468 @@
+{
+  "stage": "03_wave1",
+  "stage_tag": "stage3_wave1",
+  "status": "pending_human_approval",
+  "loops": {
+    "loop1": {
+      "stage": "stage3_wave1",
+      "candidates": 15
+    },
+    "loop2": {
+      "stage": "stage3_wave1_v2",
+      "candidates": 9
+    }
+  },
+  "gate": "5/5 arbitration yes; human approval pending",
+  "count": 5,
+  "cuts": [
+    {
+      "cut": "S1-C2",
+      "loop": "stage3_wave1",
+      "candidate": "S1-C2__s3s01",
+      "seed": 7601,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "prompt_file": "prompts/cuts_s3/S1-C2.txt",
+      "spec_file": "prompts/cuts_s3/S1-C2.spec.json",
+      "cond_name": "s3w1_S1-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s3w1_S1-C2.pt",
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s3w1/S1-C2_s3s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s3w1/S1-C2_s3s01_00001_.mp4",
+      "sha256": "85dd66b1c5b54eda573504a9ff62cb41f8c19d37208f353c35c4049854bf6fb7",
+      "size_mb": 2.39,
+      "workflow_api": "workflows/07_3min_silent_film/s3_wave1/api/S1-C2__s3s01.json",
+      "source_candidate": "S1-C2__v8s03",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:whale"
+        ],
+        "consistency": [],
+        "artimuse_avg": 41.47,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:whale": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "whale_and_profile": {
+            "answer": "yes",
+            "detail": "The girl is shown in side profile with a short brown bob, yellow ribbon, and yellow dress, and a pale-rainbow watercolor whale is visible in the bright sky with a translucent rainbow-washed body.",
+            "frame_idx": 2,
+            "t": 1.963
+          }
+        }
+      },
+      "human_approval": "pending"
+    },
+    {
+      "cut": "S2-C2",
+      "loop": "stage3_wave1",
+      "candidate": "S2-C2__s3s01",
+      "seed": 7602,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "prompt_file": "prompts/cuts_s3/S2-C2.txt",
+      "spec_file": "prompts/cuts_s3/S2-C2.spec.json",
+      "cond_name": "s3w1_S2-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s3w1_S2-C2.pt",
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s3w1/S2-C2_s3s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s3w1/S2-C2_s3s01_00001_.mp4",
+      "sha256": "1b18f95882683c7be8d21ec5348320ac8fc19ce35379b02a08c615e83074d609",
+      "size_mb": 2.508,
+      "workflow_api": "workflows/07_3min_silent_film/s3_wave1/api/S2-C2__s3s01.json",
+      "source_candidate": "S2-C2__v8s01",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 47.55,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:whale": {
+            "yes": 1,
+            "no": 5,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "reflection_beat": {
+            "answer": "yes",
+            "detail": "The water surface clearly reflects the blue sky and white clouds, and the whale's tail is visible as part of that reflection, creating a seamless blend between the whale and its mirrored image.",
+            "frame_idx": 1,
+            "t": 1.033
+          },
+          "girl_looks_up": {
+            "answer": "yes",
+            "detail": "The girl is standing upright with her head tilted upward, gazing toward the sky or upper area, not looking down into the water.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        }
+      },
+      "human_approval": "pending"
+    },
+    {
+      "cut": "S3-C1",
+      "loop": "stage3_wave1_v2",
+      "candidate": "S3-C1__s3v2s02",
+      "seed": 8801,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "prompt_file": "prompts/cuts_s3_v2/S3-C1.txt",
+      "spec_file": "prompts/cuts_s3_v2/S3-C1.spec.json",
+      "cond_name": "s3w1v2_S3-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s3w1v2_S3-C1.pt",
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s3w1_v2/S3-C1_s3v2s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s3w1_v2/S3-C1_s3v2s02_00001_.mp4",
+      "sha256": "33f45fd89ec6befaa303839c775112a24b666eda2098a48cbf80880c25973205",
+      "size_mb": 2.564,
+      "workflow_api": "workflows/07_3min_silent_film/s3_wave1_v2/api/S3-C1__s3v2s02.json",
+      "source_candidate": "S3-C1__v8s01",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 41.39,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "two_shot_look_up": {
+            "answer": "yes",
+            "detail": "The girl and boy are standing side by side on the waterside path, both with their heads tilted upward, looking at the sky.",
+            "frame_idx": 2,
+            "t": 1.963
+          }
+        }
+      },
+      "human_approval": "pending"
+    },
+    {
+      "cut": "S4-C1",
+      "loop": "stage3_wave1_v2",
+      "candidate": "S4-C1__s3v2s02",
+      "seed": 8802,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "prompt_file": "prompts/cuts_s3_v2/S4-C1.txt",
+      "spec_file": "prompts/cuts_s3_v2/S4-C1.spec.json",
+      "cond_name": "s3w1v2_S4-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s3w1v2_S4-C1.pt",
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s3w1_v2/S4-C1_s3v2s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s3w1_v2/S4-C1_s3v2s02_00001_.mp4",
+      "sha256": "44cf9712eaba4564a77d2b04773e72d0715336319cd9e8add2f7705f1fd2d5a7",
+      "size_mb": 5.498,
+      "workflow_api": "workflows/07_3min_silent_film/s3_wave1_v2/api/S4-C1__s3v2s02.json",
+      "source_candidate": "S4-C1__v8s03",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 53.75,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:whale": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "running_side_by_side": {
+            "answer": "yes",
+            "detail": "The girl in a yellow dress and the boy in a blue T-shirt are running side by side along a path beside a fence and water, with a large pale-rainbow whale clearly visible gliding overhead in the sky.",
+            "frame_idx": 3,
+            "t": 4.79
+          }
+        }
+      },
+      "human_approval": "pending"
+    },
+    {
+      "cut": "S4-C2",
+      "loop": "stage3_wave1_v2",
+      "candidate": "S4-C2__s3v2s02",
+      "seed": 8803,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "prompt_file": "prompts/cuts_s3_v2/S4-C2.txt",
+      "spec_file": "prompts/cuts_s3_v2/S4-C2.spec.json",
+      "cond_name": "s3w1v2_S4-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s3w1v2_S4-C2.pt",
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s3w1_v2/S4-C2_s3v2s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s3w1_v2/S4-C2_s3v2s02_00001_.mp4",
+      "sha256": "a564c179ab8fdb5454c1ca16f9b04adfcdb4dedc5b236716f39fde8db41aa594",
+      "size_mb": 1.891,
+      "workflow_api": "workflows/07_3min_silent_film/s3_wave1_v2/api/S4-C2__s3v2s02.json",
+      "source_candidate": "S4-C2__v9s03",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 40.39,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "low_angle_beat": {
+            "answer": "yes",
+            "detail": "The image shows a gigantic pale-rainbow whale soaring in front of towering white cumulonimbus clouds under a bright sky, with two tiny children standing on a path below.",
+            "frame_idx": 1,
+            "t": 1.033
+          },
+          "children_running": {
+            "answer": "yes",
+            "detail": "Two small children, a girl in a yellow dress and a boy in a blue T-shirt, are shown with legs in motion, running along a dry path at the bottom of the frame.",
+            "frame_idx": 2,
+            "t": 1.963
+          }
+        }
+      },
+      "human_approval": "pending"
+    }
+  ]
+}

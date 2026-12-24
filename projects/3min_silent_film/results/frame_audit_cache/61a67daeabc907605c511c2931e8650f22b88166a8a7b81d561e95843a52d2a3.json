@@ -1,0 +1,11 @@
+{
+  "qid": "running_side_by_side",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "the girl in a yellow dress and the boy in a blue T-shirt are running side by side along the path, but there is no visible whale overhead—only a blue, disc-shaped object resembling a UFO or a large umbrella.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 112.7,
+  "cached": false
+}
