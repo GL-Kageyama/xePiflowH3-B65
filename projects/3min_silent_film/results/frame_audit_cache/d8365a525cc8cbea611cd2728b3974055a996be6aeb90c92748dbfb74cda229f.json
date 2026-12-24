@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy's shirt is not clearly blue and his shorts are not clearly beige.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

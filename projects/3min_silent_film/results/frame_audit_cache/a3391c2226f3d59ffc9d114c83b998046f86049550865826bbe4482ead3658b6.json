@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a hand holding a teardrop-shaped object in the foreground with a boy and dragon reflected in water, while Image 2 shows two hands holding a spherical bubble against a sky background with no water or reflection.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

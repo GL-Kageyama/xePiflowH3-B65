@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The foreground hand matches the visible yellow sleeve and is consistent with the same girl standing behind the puddle, with no other girl present.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.4,
+  "cached": false
+}

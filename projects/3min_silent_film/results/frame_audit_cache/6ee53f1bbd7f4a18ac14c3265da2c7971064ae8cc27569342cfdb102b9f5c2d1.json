@@ -1,0 +1,11 @@
+{
+  "qid": "hands_ownership",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "Image 1 shows the girl and boy standing with the dragon, but no hands holding a rainbow drop are visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 70.6,
+  "cached": false
+}

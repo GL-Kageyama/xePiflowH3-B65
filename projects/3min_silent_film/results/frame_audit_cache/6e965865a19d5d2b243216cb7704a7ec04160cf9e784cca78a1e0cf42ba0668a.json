@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl's hands are small and visible under her yellow sleeves, holding the drop.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

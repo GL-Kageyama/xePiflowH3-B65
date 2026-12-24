@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale-shaped water splash in a pond surrounded by fences and trees, while Image 2 depicts a full whale leaping in an urban alley with a rainbow, showing completely different main elements and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

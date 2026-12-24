@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The hand reaching toward the puddle is clearly a small child's hand, matching the girl's size and proportions.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

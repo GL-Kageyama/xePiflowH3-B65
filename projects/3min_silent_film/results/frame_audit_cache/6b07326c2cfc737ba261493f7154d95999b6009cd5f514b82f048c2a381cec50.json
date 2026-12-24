@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale as the central subject against a sky and ocean background, while Image 2 shows two children in an alleyway, making their compositions fundamentally different in subject and layout.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

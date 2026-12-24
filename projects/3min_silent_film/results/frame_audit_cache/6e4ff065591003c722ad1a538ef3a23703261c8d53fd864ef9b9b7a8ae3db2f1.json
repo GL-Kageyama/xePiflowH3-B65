@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl in image 1 has a short brown bob, a yellow bow, and a yellow dress with a white collar, matching the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

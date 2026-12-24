@@ -1,0 +1,11 @@
+{
+  "qid": "main_beat",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The frame shows a large whale leaping upward with its body arcing into the sky, rendered in soft watercolor tones with visible splash effects and a dynamic pose suggesting motion out of water.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 99.4,
+  "cached": false
+}

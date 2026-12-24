@@ -1,0 +1,91 @@
+{
+  "stage": "stage2_pilot",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-24 21:57:37",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S1-C1__s2s02",
+      "base_cut": "S1-C1",
+      "seed": 8501,
+      "items": {
+        "whale_color": {
+          "answer": "yes",
+          "detail": "The whale displays soft, translucent pale pastel tones with faint rainbow tints and dissolved edges, particularly visible in its body and fins.",
+          "ok": true,
+          "cached": false,
+          "wall": 80.0,
+          "frame_idx": 4,
+          "t": 6.531
+        },
+        "main_beat": {
+          "answer": "yes",
+          "detail": "The frame shows a large whale leaping upward with its body arcing into the sky, rendered in soft watercolor tones with visible splash effects and a dynamic pose suggesting motion out of water.",
+          "ok": true,
+          "cached": false,
+          "wall": 99.4,
+          "frame_idx": 4,
+          "t": 6.531
+        }
+      }
+    },
+    {
+      "id": "S6-C1__s2s02",
+      "base_cut": "S6-C1",
+      "seed": 8504,
+      "items": {
+        "four_characters": {
+          "answer": "yes",
+          "detail": "The girl in yellow dress with yellow ribbon, the boy in blue T-shirt, the small teal dragon with pale wings, and the gigantic pale-rainbow whale are all visible and correctly depicted with no extra people.",
+          "ok": true,
+          "cached": false,
+          "wall": 109.2,
+          "frame_idx": 2,
+          "t": 3.309
+        }
+      }
+    },
+    {
+      "id": "S12-C1__s2s02",
+      "base_cut": "S12-C1",
+      "seed": 8505,
+      "items": {
+        "drop_beat": {
+          "answer": "no",
+          "detail": "The girl's open palms are empty; there is no visible teardrop-shaped rainbow-tinted water drop.",
+          "ok": false,
+          "cached": false,
+          "wall": 69.6,
+          "frame_idx": 1,
+          "t": 1.742
+        },
+        "hands_ownership": {
+          "answer": "yes",
+          "detail": "The hands holding the rainbow drop are small, child-sized, with yellow dress sleeves, consistent with the girl's appearance.",
+          "ok": true,
+          "cached": false,
+          "wall": 71.7,
+          "frame_idx": 4,
+          "t": 6.531
+        }
+      }
+    },
+    {
+      "id": "S12-C3__s2s01",
+      "base_cut": "S12-C3",
+      "seed": 7506,
+      "items": {
+        "hand_and_identity": {
+          "answer": "yes",
+          "detail": "The foreground hand holding the rainbow drop is connected to a single arm with a yellow dress sleeve, belonging to one girl, with the boy and dragon visible across the puddle in the background.",
+          "ok": true,
+          "cached": false,
+          "wall": 99.2,
+          "frame_idx": 1,
+          "t": 1.033
+        }
+      }
+    }
+  ],
+  "wall": 594.1
+}

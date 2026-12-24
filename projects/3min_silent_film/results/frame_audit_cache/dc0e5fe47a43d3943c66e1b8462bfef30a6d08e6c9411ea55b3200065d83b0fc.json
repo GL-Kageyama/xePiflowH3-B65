@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl is crouched at the water's edge with one hand extended toward the puddle, which reflects a pale-rainbow whale and blue sky from a low-angle perspective.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

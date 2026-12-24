@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-24 21:05:32",
+  "stage": "stage2_pilot",
+  "proposal_only": false,
+  "human_approval_required": false,
+  "note": "Ranking from Tier0 + 8B 1Q flags + consistency + mech + ArtiMuse (tie-break). L4 (32B) arbitration and the human gate decide adoption.",
+  "cut_count": 6,
+  "cuts": [
+    {
+      "id": "S1-C1",
+      "selected_candidate": "S1-C1__s2s02",
+      "selected_seed": 8501,
+      "rank_key": [
+        0,
+        3,
+        0,
+        0,
+        -49.82
+      ],
+      "nonref_flags": [
+        "character_identity:whale",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 49.82,
+      "runners_up": [
+        "S1-C1__s2s01",
+        "S1-C1__s2s03"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_8501_s2s02.mp4",
+      "approved_sha256": "47170b8194b41819b738681b25b9b05fc1c0e7d6fe5a753d4d1d9d0bf8527be2"
+    },
+    {
+      "id": "S2-C1",
+      "selected_candidate": "S2-C1__s2s01",
+      "selected_seed": 7502,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -55.89
+      ],
+      "nonref_flags": [
+        "character_identity:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 55.89,
+      "runners_up": [
+        "S2-C1__s2s02",
+        "S2-C1__s2s03"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7502_s2s01.mp4",
+      "approved_sha256": "b3044f55fcbd5231e59ade5c666f70c2a2ecc77bd556534e1a35ed2d594dabdc"
+    },
+    {
+      "id": "S3-C2",
+      "selected_candidate": "S3-C2__s2s01",
+      "selected_seed": 7503,
+      "rank_key": [
+        0,
+        10,
+        2,
+        0,
+        -45.7
+      ],
+      "nonref_flags": [
+        "arm_connection",
+        "character_identity:boy",
+        "character_identity:girl",
+        "character_identity:whale",
+        "hand_ownership",
+        "outfit:boy",
+        "outfit:girl",
+        "outfit:whale",
+        "role_binding",
+        "script_fidelity"
+      ],
+      "consistency": [
+        "role_binding=no",
+        "arm_connection=no"
+      ],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 45.7,
+      "runners_up": [
+        "S3-C2__s2s03",
+        "S3-C2__s2s02"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7503_s2s01.mp4",
+      "approved_sha256": "e3cee149bb2c70106f80412bf7cbb9b1bec7f0b85490793bb09636df6daecf89"
+    },
+    {
+      "id": "S6-C1",
+      "selected_candidate": "S6-C1__s2s02",
+      "selected_seed": 8504,
+      "rank_key": [
+        0,
+        7,
+        0,
+        0,
+        -51.77
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:boy",
+        "outfit:dragon",
+        "outfit:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 51.77,
+      "runners_up": [
+        "S6-C1__s2s01",
+        "S6-C1__s2s03"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_8504_s2s02.mp4",
+      "approved_sha256": "e23ca1c5b7050bc25b4db3a2707de3155ce4ee670017c45b343f63ae8032e256"
+    },
+    {
+      "id": "S12-C1",
+      "selected_candidate": "S12-C1__s2s02",
+      "selected_seed": 8505,
+      "rank_key": [
+        0,
+        7,
+        1,
+        0,
+        -50.79
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:girl",
+        "hand_ownership",
+        "outfit:boy",
+        "outfit:dragon",
+        "outfit:girl",
+        "script_fidelity"
+      ],
+      "consistency": [
+        "hand_ownership=no/role_binding=yes"
+      ],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 50.79,
+      "runners_up": [
+        "S12-C1__s2s01",
+        "S12-C1__s2s03"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_8505_s2s02.mp4",
+      "approved_sha256": "910131ae3908b71960fc2554d28ed6aa33b112d6b10a931133859ac5984b1183"
+    },
+    {
+      "id": "S12-C3",
+      "selected_candidate": "S12-C3__s2s01",
+      "selected_seed": 7506,
+      "rank_key": [
+        0,
+        4,
+        0,
+        0,
+        -53.48
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:girl",
+        "outfit:boy",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 53.48,
+      "runners_up": [
+        "S12-C3__s2s03",
+        "S12-C3__s2s02"
+      ],
+      "approved": true,
+      "approved_file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7506_s2s01.mp4",
+      "approved_sha256": "ab8848baa739d44c11f07c8a097c70884099cba51e132365aa6de98f634725de"
+    }
+  ],
+  "approved": true,
+  "approved_at": "2026-12-24",
+  "approved_by": "human gate (user) 2026-12-24"
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the whale emerging vertically from water near a wooden fence and houses, while Image 2 shows the whale leaping horizontally across a street with buildings on both sides and a rainbow, indicating different main layouts and horizon placements.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.1,
+  "cached": false
+}

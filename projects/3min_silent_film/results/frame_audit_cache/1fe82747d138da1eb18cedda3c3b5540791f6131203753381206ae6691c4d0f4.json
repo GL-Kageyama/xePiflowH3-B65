@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A small, iridescent whale with a rounded body, visible tail fluke, pectoral fins, and a calm eye is clearly visible in image 1, matching the main design and color palette of the canonical reference in image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

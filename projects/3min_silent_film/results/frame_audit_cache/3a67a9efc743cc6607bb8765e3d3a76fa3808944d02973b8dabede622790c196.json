@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl is crouched at the water's edge reaching toward the puddle, which reflects the blue sky and a hovering pale-rainbow whale.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

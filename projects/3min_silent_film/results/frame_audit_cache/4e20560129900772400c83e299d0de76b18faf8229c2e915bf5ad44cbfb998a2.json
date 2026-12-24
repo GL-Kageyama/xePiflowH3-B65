@@ -1,0 +1,11 @@
+{
+  "qid": "acting_progression",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "Frame #1 shows only the dragon and whale, with no girl or boy present, so the shot does not begin with all required characters as described.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 84.7,
+  "cached": false
+}

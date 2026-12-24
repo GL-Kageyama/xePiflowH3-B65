@@ -1,0 +1,11 @@
+{
+  "qid": "four_characters",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl in yellow dress with yellow ribbon, the boy in blue T-shirt, the small teal dragon with pale wings, and the gigantic pale-rainbow whale are all visible and correctly depicted with no extra people.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 109.2,
+  "cached": false
+}

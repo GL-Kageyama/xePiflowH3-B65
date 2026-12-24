@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The foreground hand is an adult-sized hand, not a small child's hand, and there is no visible yellow sleeve attached to it.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.4,
+  "cached": false
+}

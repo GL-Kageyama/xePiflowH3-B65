@@ -1,0 +1,11 @@
+{
+  "qid": "pointing_hand",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "In image #2, the boy's small hand is connected to his body and blue T-shirt sleeve, and there is exactly one boy and one girl in the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 92.5,
+  "cached": false
+}

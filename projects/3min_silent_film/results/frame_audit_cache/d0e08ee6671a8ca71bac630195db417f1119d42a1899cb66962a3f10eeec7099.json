@@ -1,0 +1,11 @@
+{
+  "qid": "duplicate_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only one whale is visible in the image, and no duplicated characters are present.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.9,
+  "cached": false
+}

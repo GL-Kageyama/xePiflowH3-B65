@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a girl crouching by a pond with a whale in the background, while Image 2 shows the girl standing in a narrow alleyway with buildings on both sides, indicating different main layouts and horizons.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

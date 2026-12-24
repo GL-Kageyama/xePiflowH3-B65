@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A small child's hand is visible pointing upward, consistent with a boy's hand in the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

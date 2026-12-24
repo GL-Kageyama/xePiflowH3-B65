@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The foreground hands are small child hands with visible yellow dress sleeves, matching the girl's attire, and no second girl or adult hand is visible.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "acting_progression",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "Frame 1 shows only a static puddle reflecting sky and clouds, with no whale or splash visible, contradicting the described action of a whale rising from the puddle.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 101.2,
+  "cached": false
+}

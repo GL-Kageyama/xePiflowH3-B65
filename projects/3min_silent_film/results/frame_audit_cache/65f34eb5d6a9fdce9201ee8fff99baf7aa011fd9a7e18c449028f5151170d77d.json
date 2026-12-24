@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The palm holding the drop is small and has a yellow sleeve, consistent with a child's hand, while the girl, boy, and dragon are positioned behind in the background.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

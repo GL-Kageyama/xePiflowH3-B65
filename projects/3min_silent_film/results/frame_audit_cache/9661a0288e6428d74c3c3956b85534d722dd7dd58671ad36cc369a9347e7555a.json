@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A large whale with a pale, rainbow-iridescent body and a single tail fluke is visible in the background of image 1, matching the main design and color scheme of the reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

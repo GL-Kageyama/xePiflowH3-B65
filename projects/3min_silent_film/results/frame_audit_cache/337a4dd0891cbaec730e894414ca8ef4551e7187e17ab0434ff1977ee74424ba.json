@@ -1,0 +1,11 @@
+{
+  "qid": "acting_progression",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "Frame #1 shows a wide shot of the girl, boy, and dragon on a hilltop, not a close-up of the girl's palms holding the water drop as described in the shot.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 102.5,
+  "cached": false
+}

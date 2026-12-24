@@ -1,0 +1,11 @@
+{
+  "qid": "arm_connection",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The hand is not visibly connected to a continuous arm or sleeve from the shoulder; it appears detached.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

@@ -1,0 +1,1603 @@
+{
+  "stage": "stage2_pilot",
+  "date": "2026-12-24 21:06:54",
+  "layers": {
+    "metrics": true,
+    "mech": true,
+    "screen_vlm_4b": false,
+    "item_vlm_8b": true,
+    "sheet_vlm": false,
+    "artimuse": true
+  },
+  "two_layers": {
+    "item_inspection": "Qwen3-VL-8B-Instruct (per-frame 1Q) + mechanical checks",
+    "aesthetic_inspection": "ArtiMuse-8B (0-100 score + 8 attributes)",
+    "screening_only": "Qwen3-VL-4B-Instruct (sheet + per-frame screening)"
+  },
+  "frame_vlm_model": null,
+  "item_vlm_model": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "item_vlm_fallback_to_4b": false,
+  "artimuse_model": "/home/kage/models/ArtiMuse-8B",
+  "note": "'attention' lists signals for human review; it is not an automatic fail.",
+  "count": 18,
+  "attention_count": 18,
+  "candidates": [
+    {
+      "id": "S1-C1__s2s01",
+      "base_cut": "S1-C1",
+      "seed": 7501,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(0/6)",
+          "ref_composition(0/6)",
+          "character_identity:whale(2/6)",
+          "outfit:whale(5/6)"
+        ],
+        "items": {
+          "script_fidelity": "0/6",
+          "ref_composition": "0/6",
+          "character_identity": "2/6",
+          "outfit": "5/6",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.3704,
+          "color_hist_sim_best": 0.581,
+          "edge_corr_best": 0.0956
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.08456,
+          "yellow_frac_mean": 0.05693,
+          "blue_frac_max": 0.35236,
+          "blue_frac_mean": 0.23017,
+          "ref_yellow_frac_max": 0.00946,
+          "ref_blue_frac_max": 0.16534
+        },
+        "identity_cos_max": {
+          "whale": {
+            "clip": 0.8244,
+            "dino": 0.683
+          }
+        },
+        "detector_max": {
+          "person": 0,
+          "face": 0,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(2/6)",
+        "item_vlm:outfit:whale(5/6)"
+      ],
+      "artimuse": {
+        "score_mean": 47.572,
+        "score_max": 54.196,
+        "frames": [
+          50.648,
+          52.633,
+          54.196,
+          49.88,
+          45.498,
+          32.58
+        ]
+      }
+    },
+    {
+      "id": "S1-C1__s2s02",
+      "base_cut": "S1-C1",
+      "seed": 8501,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(0/6)",
+          "ref_composition(0/6)",
+          "character_identity:whale(2/6)",
+          "outfit:whale(3/6)"
+        ],
+        "items": {
+          "script_fidelity": "0/6",
+          "ref_composition": "0/6",
+          "character_identity": "2/6",
+          "outfit": "3/6",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.3099,
+          "color_hist_sim_best": 0.6215,
+          "edge_corr_best": 0.0696
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.06447,
+          "yellow_frac_mean": 0.04876,
+          "blue_frac_max": 0.63684,
+          "blue_frac_mean": 0.31708,
+          "ref_yellow_frac_max": 0.00946,
+          "ref_blue_frac_max": 0.16534
+        },
+        "identity_cos_max": {
+          "whale": {
+            "clip": 0.8403,
+            "dino": 0.7276
+          }
+        },
+        "detector_max": {
+          "person": 0,
+          "face": 0,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(2/6)",
+        "item_vlm:outfit:whale(3/6)"
+      ],
+      "artimuse": {
+        "score_mean": 49.825,
+        "score_max": 56.049,
+        "frames": [
+          54.278,
+          56.049,
+          55.307,
+          50.578,
+          42.024,
+          40.711
+        ]
+      }
+    },
+    {
+      "id": "S1-C1__s2s03",
+      "base_cut": "S1-C1",
+      "seed": 9501,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(0/6)",
+          "ref_composition(0/6)",
+          "character_identity:whale(2/6)",
+          "outfit:whale(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "0/6",
+          "ref_composition": "0/6",
+          "character_identity": "2/6",
+          "outfit": "4/6",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.1781,
+          "color_hist_sim_best": 0.6186,
+          "edge_corr_best": 0.0663
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.1093,
+          "yellow_frac_mean": 0.04706,
+          "blue_frac_max": 0.23065,
+          "blue_frac_mean": 0.18655,
+          "ref_yellow_frac_max": 0.00946,
+          "ref_blue_frac_max": 0.16534
+        },
+        "identity_cos_max": {
+          "whale": {
+            "clip": 0.8487,
+            "dino": 0.7275
+          }
+        },
+        "detector_max": {
+          "person": 0,
+          "face": 0,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(2/6)",
+        "item_vlm:outfit:whale(4/6)"
+      ],
+      "artimuse": {
+        "score_mean": 46.085,
+        "score_max": 52.38,
+        "frames": [
+          46.922,
+          52.38,
+          50.493,
+          46.087,
+          41.589,
+          39.038
+        ]
+      }
+    },
+    {
+      "id": "S2-C1__s2s01",
+      "base_cut": "S2-C1",
+      "seed": 7502,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(5/6)",
+          "ref_composition(0/6)",
+          "character_identity:whale(5/6)"
+        ],
+        "items": {
+          "script_fidelity": "5/6",
+          "ref_composition": "0/6",
+          "character_identity": "11/12",
+          "outfit": "12/12",
+          "hand_ownership": "6/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "6/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.185,
+          "color_hist_sim_best": 0.587,
+          "edge_corr_best": 0.1479
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.07998,
+          "yellow_frac_mean": 0.07544,
+          "blue_frac_max": 0.29009,
+          "blue_frac_mean": 0.24925,
+          "ref_yellow_frac_max": 0.10378,
+          "ref_blue_frac_max": 0.09058
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8455,
+            "dino": 0.5032
+          },
+          "whale": {
+            "clip": 0.736,
+            "dino": 0.573
+          }
+        },
+        "detector_max": {
+          "person": 1,
+          "face": 1,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(5/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(5/6)"
+      ],
+      "artimuse": {
+        "score_mean": 55.89,
+        "score_max": 58.729,
+        "frames": [
+          55.27,
+          58.729,
+          57.243,
+          55.988,
+          55.811,
+          52.297
+        ]
+      }
+    },
+    {
+      "id": "S2-C1__s2s02",
+      "base_cut": "S2-C1",
+      "seed": 8502,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(5/6)",
+          "ref_composition(0/6)",
+          "character_identity:whale(2/6)"
+        ],
+        "items": {
+          "script_fidelity": "5/6",
+          "ref_composition": "0/6",
+          "character_identity": "8/12",
+          "outfit": "12/12",
+          "hand_ownership": "6/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "6/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.2644,
+          "color_hist_sim_best": 0.5886,
+          "edge_corr_best": 0.0908
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.1051,
+          "yellow_frac_mean": 0.09507,
+          "blue_frac_max": 0.1766,
+          "blue_frac_mean": 0.16918,
+          "ref_yellow_frac_max": 0.10378,
+          "ref_blue_frac_max": 0.09058
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8269,
+            "dino": 0.3755
+          },
+          "whale": {
+            "clip": 0.7531,
+            "dino": 0.5765
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 1,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(5/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(2/6)"
+      ],
+      "artimuse": {
+        "score_mean": 54.144,
+        "score_max": 56.88,
+        "frames": [
+          52.273,
+          54.388,
+          55.348,
+          55.317,
+          56.88,
+          50.658
+        ]
+      }
+    },
+    {
+      "id": "S2-C1__s2s03",
+      "base_cut": "S2-C1",
+      "seed": 9502,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(5/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(5/6)",
+          "outfit:girl(5/6)"
+        ],
+        "items": {
+          "script_fidelity": "5/6",
+          "ref_composition": "0/6",
+          "character_identity": "11/12",
+          "outfit": "11/12",
+          "hand_ownership": "6/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "6/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [
+          "composition_low"
+        ],
+        "composition": {
+          "layout_corr_best": 0.0782,
+          "color_hist_sim_best": 0.5497,
+          "edge_corr_best": 0.0923
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.14493,
+          "yellow_frac_mean": 0.13491,
+          "blue_frac_max": 0.27236,
+          "blue_frac_mean": 0.21048,
+          "ref_yellow_frac_max": 0.10378,
+          "ref_blue_frac_max": 0.09058
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8129,
+            "dino": 0.2756
+          },
+          "whale": {
+            "clip": 0.7909,
+            "dino": 0.6536
+          }
+        },
+        "detector_max": {
+          "person": 1,
+          "face": 1,
+          "hand": 2
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(5/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(5/6)",
+        "item_vlm:outfit:girl(5/6)",
+        "mech:composition_low"
+      ],
+      "artimuse": {
+        "score_mean": 53.918,
+        "score_max": 58.221,
+        "frames": [
+          51.949,
+          54.422,
+          53.902,
+          51.997,
+          58.221,
+          53.019
+        ]
+      }
+    },
+    {
+      "id": "S3-C2__s2s01",
+      "base_cut": "S3-C2",
+      "seed": 7503,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(0/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(3/6)",
+          "character_identity:boy(3/6)",
+          "character_identity:whale(3/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(3/6)",
+          "outfit:whale(4/6)",
+          "hand_ownership(4/6)",
+          "role_binding(4/6)",
+          "arm_connection(3/6)"
+        ],
+        "items": {
+          "script_fidelity": "0/6",
+          "ref_composition": "0/6",
+          "character_identity": "9/18",
+          "outfit": "10/18",
+          "hand_ownership": "4/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "4/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "3/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.1745,
+          "color_hist_sim_best": 0.7187,
+          "edge_corr_best": 0.0465
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.16625,
+          "yellow_frac_mean": 0.09729,
+          "blue_frac_max": 0.36877,
+          "blue_frac_mean": 0.26388,
+          "ref_yellow_frac_max": 0.18399,
+          "ref_blue_frac_max": 0.07782
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.796,
+            "dino": 0.5061
+          },
+          "boy": {
+            "clip": 0.8101,
+            "dino": 0.6267
+          },
+          "whale": {
+            "clip": 0.9483,
+            "dino": 0.957
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no",
+        "arm_connection=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(3/6)",
+        "item_vlm:character_identity:boy(3/6)",
+        "item_vlm:character_identity:whale(3/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(3/6)",
+        "item_vlm:outfit:whale(4/6)",
+        "item_vlm:hand_ownership(4/6)",
+        "item_vlm:role_binding(4/6)",
+        "item_vlm:arm_connection(3/6)",
+        "vlm_consistency:role_binding=no",
+        "vlm_consistency:arm_connection=no"
+      ],
+      "artimuse": {
+        "score_mean": 45.704,
+        "score_max": 47.67,
+        "frames": [
+          46.685,
+          44.436,
+          47.67,
+          46.322,
+          47.363,
+          41.748
+        ]
+      }
+    },
+    {
+      "id": "S3-C2__s2s02",
+      "base_cut": "S3-C2",
+      "seed": 8503,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(1/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(3/6)",
+          "character_identity:boy(3/6)",
+          "character_identity:whale(3/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(3/6)",
+          "outfit:whale(4/6)",
+          "hand_ownership(4/6)",
+          "role_binding(4/6)",
+          "arm_connection(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "1/6",
+          "ref_composition": "0/6",
+          "character_identity": "9/18",
+          "outfit": "10/18",
+          "hand_ownership": "4/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "4/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "4/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.1452,
+          "color_hist_sim_best": 0.7358,
+          "edge_corr_best": 0.1171
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.1628,
+          "yellow_frac_mean": 0.11327,
+          "blue_frac_max": 0.34211,
+          "blue_frac_mean": 0.25555,
+          "ref_yellow_frac_max": 0.18399,
+          "ref_blue_frac_max": 0.07782
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8385,
+            "dino": 0.5236
+          },
+          "boy": {
+            "clip": 0.7741,
+            "dino": 0.5648
+          },
+          "whale": {
+            "clip": 0.9445,
+            "dino": 0.9462
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no",
+        "arm_connection=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(1/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(3/6)",
+        "item_vlm:character_identity:boy(3/6)",
+        "item_vlm:character_identity:whale(3/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(3/6)",
+        "item_vlm:outfit:whale(4/6)",
+        "item_vlm:hand_ownership(4/6)",
+        "item_vlm:role_binding(4/6)",
+        "item_vlm:arm_connection(4/6)",
+        "vlm_consistency:role_binding=no",
+        "vlm_consistency:arm_connection=no"
+      ],
+      "artimuse": {
+        "score_mean": 43.594,
+        "score_max": 52.473,
+        "frames": [
+          37.781,
+          40.123,
+          45.969,
+          41.629,
+          52.473,
+          43.589
+        ]
+      }
+    },
+    {
+      "id": "S3-C2__s2s03",
+      "base_cut": "S3-C2",
+      "seed": 9503,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(1/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(2/6)",
+          "character_identity:boy(3/6)",
+          "character_identity:whale(3/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(3/6)",
+          "outfit:whale(4/6)",
+          "hand_ownership(3/6)",
+          "role_binding(2/6)",
+          "arm_connection(2/6)"
+        ],
+        "items": {
+          "script_fidelity": "1/6",
+          "ref_composition": "0/6",
+          "character_identity": "8/18",
+          "outfit": "10/18",
+          "hand_ownership": "3/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "2/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "2/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.0027,
+          "color_hist_sim_best": 0.7114,
+          "edge_corr_best": 0.0598
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.12309,
+          "yellow_frac_mean": 0.08965,
+          "blue_frac_max": 0.33806,
+          "blue_frac_mean": 0.25148,
+          "ref_yellow_frac_max": 0.18399,
+          "ref_blue_frac_max": 0.07782
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8374,
+            "dino": 0.6157
+          },
+          "boy": {
+            "clip": 0.774,
+            "dino": 0.6
+          },
+          "whale": {
+            "clip": 0.9237,
+            "dino": 0.9205
+          }
+        },
+        "detector_max": {
+          "person": 3,
+          "face": 2,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no",
+        "arm_connection=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(1/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(2/6)",
+        "item_vlm:character_identity:boy(3/6)",
+        "item_vlm:character_identity:whale(3/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(3/6)",
+        "item_vlm:outfit:whale(4/6)",
+        "item_vlm:hand_ownership(3/6)",
+        "item_vlm:role_binding(2/6)",
+        "item_vlm:arm_connection(2/6)",
+        "vlm_consistency:role_binding=no",
+        "vlm_consistency:arm_connection=no"
+      ],
+      "artimuse": {
+        "score_mean": 45.381,
+        "score_max": 48.891,
+        "frames": [
+          48.891,
+          42.891,
+          46.04,
+          44.62,
+          47.772,
+          42.07
+        ]
+      }
+    },
+    {
+      "id": "S6-C1__s2s01",
+      "base_cut": "S6-C1",
+      "seed": 7504,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(4/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(5/6)",
+          "character_identity:boy(4/6)",
+          "character_identity:whale(4/6)",
+          "outfit:dragon(5/6)",
+          "outfit:girl(5/6)",
+          "outfit:boy(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "4/6",
+          "ref_composition": "0/6",
+          "character_identity": "19/24",
+          "outfit": "20/24",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.42,
+          "color_hist_sim_best": 0.4715,
+          "edge_corr_best": 0.1746
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.13706,
+          "yellow_frac_mean": 0.10147,
+          "blue_frac_max": 0.27737,
+          "blue_frac_mean": 0.22779,
+          "ref_yellow_frac_max": 0.01514,
+          "ref_blue_frac_max": 0.06022
+        },
+        "identity_cos_max": {
+          "dragon": {
+            "clip": 0.698,
+            "dino": 0.4274
+          },
+          "girl": {
+            "clip": 0.8005,
+            "dino": 0.4926
+          },
+          "boy": {
+            "clip": 0.7937,
+            "dino": 0.5668
+          },
+          "whale": {
+            "clip": 0.794,
+            "dino": 0.7423
+          }
+        },
+        "detector_max": {
+          "person": 1,
+          "face": 2,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(4/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(5/6)",
+        "item_vlm:character_identity:boy(4/6)",
+        "item_vlm:character_identity:whale(4/6)",
+        "item_vlm:outfit:dragon(5/6)",
+        "item_vlm:outfit:girl(5/6)",
+        "item_vlm:outfit:boy(4/6)"
+      ],
+      "artimuse": {
+        "score_mean": 51.563,
+        "score_max": 57.56,
+        "frames": [
+          50.538,
+          46.043,
+          52.113,
+          49.469,
+          57.56,
+          53.655
+        ]
+      }
+    },
+    {
+      "id": "S6-C1__s2s02",
+      "base_cut": "S6-C1",
+      "seed": 8504,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(3/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(5/6)",
+          "character_identity:boy(4/6)",
+          "character_identity:whale(4/6)",
+          "outfit:dragon(3/6)",
+          "outfit:girl(5/6)",
+          "outfit:boy(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "3/6",
+          "ref_composition": "0/6",
+          "character_identity": "19/24",
+          "outfit": "18/24",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.3429,
+          "color_hist_sim_best": 0.4627,
+          "edge_corr_best": 0.1582
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.12196,
+          "yellow_frac_mean": 0.10023,
+          "blue_frac_max": 0.32678,
+          "blue_frac_mean": 0.23729,
+          "ref_yellow_frac_max": 0.01514,
+          "ref_blue_frac_max": 0.06022
+        },
+        "identity_cos_max": {
+          "dragon": {
+            "clip": 0.7261,
+            "dino": 0.5223
+          },
+          "girl": {
+            "clip": 0.8148,
+            "dino": 0.5029
+          },
+          "boy": {
+            "clip": 0.7875,
+            "dino": 0.6004
+          },
+          "whale": {
+            "clip": 0.8286,
+            "dino": 0.9132
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(3/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(5/6)",
+        "item_vlm:character_identity:boy(4/6)",
+        "item_vlm:character_identity:whale(4/6)",
+        "item_vlm:outfit:dragon(3/6)",
+        "item_vlm:outfit:girl(5/6)",
+        "item_vlm:outfit:boy(4/6)"
+      ],
+      "artimuse": {
+        "score_mean": 51.771,
+        "score_max": 57.696,
+        "frames": [
+          52.036,
+          50.263,
+          52.078,
+          45.05,
+          57.696,
+          53.501
+        ]
+      }
+    },
+    {
+      "id": "S6-C1__s2s03",
+      "base_cut": "S6-C1",
+      "seed": 9504,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(0/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(4/6)",
+          "character_identity:boy(3/6)",
+          "character_identity:whale(4/6)",
+          "outfit:dragon(4/6)",
+          "outfit:girl(5/6)",
+          "outfit:boy(4/6)",
+          "outfit:whale(5/6)"
+        ],
+        "items": {
+          "script_fidelity": "0/6",
+          "ref_composition": "0/6",
+          "character_identity": "17/24",
+          "outfit": "18/24",
+          "extra_character": "6/6 clean"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.2041,
+          "color_hist_sim_best": 0.4615,
+          "edge_corr_best": 0.0893
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.14741,
+          "yellow_frac_mean": 0.10669,
+          "blue_frac_max": 0.31542,
+          "blue_frac_mean": 0.22325,
+          "ref_yellow_frac_max": 0.01514,
+          "ref_blue_frac_max": 0.06022
+        },
+        "identity_cos_max": {
+          "dragon": {
+            "clip": 0.7411,
+            "dino": 0.4912
+          },
+          "girl": {
+            "clip": 0.8127,
+            "dino": 0.7721
+          },
+          "boy": {
+            "clip": 0.761,
+            "dino": 0.7927
+          },
+          "whale": {
+            "clip": 0.8523,
+            "dino": 0.9278
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 0
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(4/6)",
+        "item_vlm:character_identity:boy(3/6)",
+        "item_vlm:character_identity:whale(4/6)",
+        "item_vlm:outfit:dragon(4/6)",
+        "item_vlm:outfit:girl(5/6)",
+        "item_vlm:outfit:boy(4/6)",
+        "item_vlm:outfit:whale(5/6)"
+      ],
+      "artimuse": {
+        "score_mean": 49.514,
+        "score_max": 54.141,
+        "frames": [
+          53.015,
+          46.365,
+          47.226,
+          42.441,
+          53.897,
+          54.141
+        ]
+      }
+    },
+    {
+      "id": "S12-C1__s2s01",
+      "base_cut": "S12-C1",
+      "seed": 7505,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(1/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(2/6)",
+          "character_identity:boy(4/6)",
+          "character_identity:dragon(5/6)",
+          "outfit:girl(2/6)",
+          "outfit:boy(4/6)",
+          "outfit:dragon(4/6)",
+          "hand_ownership(2/6)",
+          "role_binding(3/6)"
+        ],
+        "items": {
+          "script_fidelity": "1/6",
+          "ref_composition": "0/6",
+          "character_identity": "11/18",
+          "outfit": "10/18",
+          "hand_ownership": "2/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "3/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.5675,
+          "color_hist_sim_best": 0.5028,
+          "edge_corr_best": 0.1843
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.27945,
+          "yellow_frac_mean": 0.15219,
+          "blue_frac_max": 0.24256,
+          "blue_frac_mean": 0.12868,
+          "ref_yellow_frac_max": 0.01801,
+          "ref_blue_frac_max": 0.15826
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.7678,
+            "dino": 0.5904
+          },
+          "boy": {
+            "clip": 0.8223,
+            "dino": 0.6755
+          },
+          "dragon": {
+            "clip": 0.6222,
+            "dino": 0.511
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(1/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(2/6)",
+        "item_vlm:character_identity:boy(4/6)",
+        "item_vlm:character_identity:dragon(5/6)",
+        "item_vlm:outfit:girl(2/6)",
+        "item_vlm:outfit:boy(4/6)",
+        "item_vlm:outfit:dragon(4/6)",
+        "item_vlm:hand_ownership(2/6)",
+        "item_vlm:role_binding(3/6)",
+        "vlm_consistency:role_binding=no"
+      ],
+      "artimuse": {
+        "score_mean": 53.147,
+        "score_max": 56.516,
+        "frames": [
+          49.849,
+          50.485,
+          56.516,
+          54.409,
+          52.949,
+          54.672
+        ]
+      }
+    },
+    {
+      "id": "S12-C1__s2s02",
+      "base_cut": "S12-C1",
+      "seed": 8505,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(1/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(3/6)",
+          "character_identity:boy(5/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(5/6)",
+          "outfit:dragon(5/6)",
+          "hand_ownership(3/6)"
+        ],
+        "items": {
+          "script_fidelity": "1/6",
+          "ref_composition": "0/6",
+          "character_identity": "14/18",
+          "outfit": "13/18",
+          "hand_ownership": "3/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "6/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.626,
+          "color_hist_sim_best": 0.4799,
+          "edge_corr_best": 0.2825
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.21841,
+          "yellow_frac_mean": 0.12548,
+          "blue_frac_max": 0.2241,
+          "blue_frac_mean": 0.18038,
+          "ref_yellow_frac_max": 0.01801,
+          "ref_blue_frac_max": 0.15826
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.7935,
+            "dino": 0.546
+          },
+          "boy": {
+            "clip": 0.8127,
+            "dino": 0.6576
+          },
+          "dragon": {
+            "clip": 0.6056,
+            "dino": 0.6585
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 3,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [
+        "hand_ownership=no/role_binding=yes"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(1/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(3/6)",
+        "item_vlm:character_identity:boy(5/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(5/6)",
+        "item_vlm:outfit:dragon(5/6)",
+        "item_vlm:hand_ownership(3/6)",
+        "vlm_consistency:hand_ownership=no/role_binding=yes"
+      ],
+      "artimuse": {
+        "score_mean": 50.788,
+        "score_max": 55.141,
+        "frames": [
+          45.199,
+          46.56,
+          55.141,
+          53.943,
+          53.519,
+          50.369
+        ]
+      }
+    },
+    {
+      "id": "S12-C1__s2s03",
+      "base_cut": "S12-C1",
+      "seed": 9505,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(1/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(3/6)",
+          "character_identity:boy(5/6)",
+          "character_identity:dragon(5/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(4/6)",
+          "outfit:dragon(5/6)",
+          "hand_ownership(2/6)",
+          "role_binding(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "1/6",
+          "ref_composition": "0/6",
+          "character_identity": "13/18",
+          "outfit": "12/18",
+          "hand_ownership": "2/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "4/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.6326,
+          "color_hist_sim_best": 0.4808,
+          "edge_corr_best": 0.2033
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.27624,
+          "yellow_frac_mean": 0.14047,
+          "blue_frac_max": 0.28759,
+          "blue_frac_mean": 0.21105,
+          "ref_yellow_frac_max": 0.01801,
+          "ref_blue_frac_max": 0.15826
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.7874,
+            "dino": 0.5831
+          },
+          "boy": {
+            "clip": 0.8178,
+            "dino": 0.6576
+          },
+          "dragon": {
+            "clip": 0.6047,
+            "dino": 0.5353
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 2
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(1/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(3/6)",
+        "item_vlm:character_identity:boy(5/6)",
+        "item_vlm:character_identity:dragon(5/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(4/6)",
+        "item_vlm:outfit:dragon(5/6)",
+        "item_vlm:hand_ownership(2/6)",
+        "item_vlm:role_binding(4/6)",
+        "vlm_consistency:role_binding=no"
+      ],
+      "artimuse": {
+        "score_mean": 50.729,
+        "score_max": 54.232,
+        "frames": [
+          46.991,
+          50.146,
+          54.232,
+          50.472,
+          52.235,
+          50.3
+        ]
+      }
+    },
+    {
+      "id": "S12-C3__s2s01",
+      "base_cut": "S12-C3",
+      "seed": 7506,
+      "selected": true,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(4/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(4/6)",
+          "character_identity:boy(5/6)",
+          "outfit:boy(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "4/6",
+          "ref_composition": "0/6",
+          "character_identity": "15/18",
+          "outfit": "16/18",
+          "hand_ownership": "6/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "6/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [],
+        "composition": {
+          "layout_corr_best": 0.2598,
+          "color_hist_sim_best": 0.396,
+          "edge_corr_best": 0.0113
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.09526,
+          "yellow_frac_mean": 0.07759,
+          "blue_frac_max": 0.24205,
+          "blue_frac_mean": 0.17193,
+          "ref_yellow_frac_max": 0.02874,
+          "ref_blue_frac_max": 0.06373
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.8167,
+            "dino": 0.5595
+          },
+          "boy": {
+            "clip": 0.6924,
+            "dino": 0.5438
+          },
+          "dragon": {
+            "clip": 0.6563,
+            "dino": 0.4839
+          }
+        },
+        "detector_max": {
+          "person": 3,
+          "face": 1,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [],
+      "attention": [
+        "item_vlm:script_fidelity(4/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(4/6)",
+        "item_vlm:character_identity:boy(5/6)",
+        "item_vlm:outfit:boy(4/6)"
+      ],
+      "artimuse": {
+        "score_mean": 53.476,
+        "score_max": 55.676,
+        "frames": [
+          53.046,
+          54.509,
+          55.676,
+          53.275,
+          52.913,
+          51.438
+        ]
+      }
+    },
+    {
+      "id": "S12-C3__s2s02",
+      "base_cut": "S12-C3",
+      "seed": 8506,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "script_fidelity(2/6)",
+          "ref_composition(0/6)",
+          "character_identity:girl(2/6)",
+          "outfit:girl(4/6)",
+          "outfit:boy(5/6)",
+          "hand_ownership(4/6)",
+          "role_binding(4/6)"
+        ],
+        "items": {
+          "script_fidelity": "2/6",
+          "ref_composition": "0/6",
+          "character_identity": "14/18",
+          "outfit": "15/18",
+          "hand_ownership": "4/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "4/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [
+          "composition_low"
+        ],
+        "composition": {
+          "layout_corr_best": 0.0769,
+          "color_hist_sim_best": 0.4386,
+          "edge_corr_best": 0.1635
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.0921,
+          "yellow_frac_mean": 0.0842,
+          "blue_frac_max": 0.1752,
+          "blue_frac_mean": 0.15709,
+          "ref_yellow_frac_max": 0.02874,
+          "ref_blue_frac_max": 0.06373
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.7762,
+            "dino": 0.4272
+          },
+          "boy": {
+            "clip": 0.7355,
+            "dino": 0.5411
+          },
+          "dragon": {
+            "clip": 0.6214,
+            "dino": 0.5572
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 2,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no"
+      ],
+      "attention": [
+        "item_vlm:script_fidelity(2/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(2/6)",
+        "item_vlm:outfit:girl(4/6)",
+        "item_vlm:outfit:boy(5/6)",
+        "item_vlm:hand_ownership(4/6)",
+        "item_vlm:role_binding(4/6)",
+        "vlm_consistency:role_binding=no",
+        "mech:composition_low"
+      ],
+      "artimuse": {
+        "score_mean": 51.197,
+        "score_max": 52.095,
+        "frames": [
+          52.095,
+          51.391,
+          51.759,
+          48.742,
+          52.009,
+          51.189
+        ]
+      }
+    },
+    {
+      "id": "S12-C3__s2s03",
+      "base_cut": "S12-C3",
+      "seed": 9506,
+      "selected": false,
+      "tier0_ok": true,
+      "sheet_vlm": null,
+      "item_vlm": {
+        "flags": [
+          "ref_composition(0/6)",
+          "character_identity:girl(1/6)",
+          "character_identity:boy(5/6)",
+          "outfit:girl(3/6)",
+          "outfit:boy(4/6)",
+          "hand_ownership(4/6)",
+          "role_binding(3/6)"
+        ],
+        "items": {
+          "script_fidelity": "6/6",
+          "ref_composition": "0/6",
+          "character_identity": "12/18",
+          "outfit": "13/18",
+          "hand_ownership": "4/6",
+          "extra_character": "6/6 clean",
+          "role_binding": "3/6",
+          "duplicate_character": "0/6",
+          "arm_connection": "6/6"
+        }
+      },
+      "screen_vlm": {},
+      "mech": {
+        "flags": [
+          "composition_low"
+        ],
+        "composition": {
+          "layout_corr_best": 0.0267,
+          "color_hist_sim_best": 0.438,
+          "edge_corr_best": 0.1336
+        },
+        "outfit_color": {
+          "yellow_frac_max": 0.12987,
+          "yellow_frac_mean": 0.09135,
+          "blue_frac_max": 0.23616,
+          "blue_frac_mean": 0.20098,
+          "ref_yellow_frac_max": 0.02874,
+          "ref_blue_frac_max": 0.06373
+        },
+        "identity_cos_max": {
+          "girl": {
+            "clip": 0.7331,
+            "dino": 0.378
+          },
+          "boy": {
+            "clip": 0.737,
+            "dino": 0.4868
+          },
+          "dragon": {
+            "clip": 0.6439,
+            "dino": 0.5131
+          }
+        },
+        "detector_max": {
+          "person": 2,
+          "face": 1,
+          "hand": 1
+        }
+      },
+      "vlm_consistency": [
+        "role_binding=no"
+      ],
+      "attention": [
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(1/6)",
+        "item_vlm:character_identity:boy(5/6)",
+        "item_vlm:outfit:girl(3/6)",
+        "item_vlm:outfit:boy(4/6)",
+        "item_vlm:hand_ownership(4/6)",
+        "item_vlm:role_binding(3/6)",
+        "vlm_consistency:role_binding=no",
+        "mech:composition_low"
+      ],
+      "artimuse": {
+        "score_mean": 54.986,
+        "score_max": 58.954,
+        "frames": [
+          56.683,
+          58.954,
+          52.685,
+          53.948,
+          55.109,
+          52.539
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The foreground shows a girl's open palm holding a clear rainbow-tinted water drop, with a puddle reflecting the sky and the girl, boy, and teal dragon standing behind it on a grassy hill.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

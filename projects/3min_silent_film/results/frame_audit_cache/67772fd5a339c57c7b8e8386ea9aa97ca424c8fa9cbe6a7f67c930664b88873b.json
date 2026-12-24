@@ -1,0 +1,11 @@
+{
+  "qid": "acting_progression",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The 6 frames show a consistent progression where the girl holds a rainbow-tinted water drop in her palm, with the boy and dragon standing still behind a reflective puddle; the camera remains static, and the action focuses on the girl's hand and the reflection, matching the described shot.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 143.1,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the girl crouching by a pond with a whale reflected in the water, while Image 2 shows the girl standing in a narrow alleyway, so the main layout and horizon are completely different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.4,
+  "cached": false
+}

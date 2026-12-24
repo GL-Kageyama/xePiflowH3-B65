@@ -1,0 +1,11 @@
+{
+  "qid": "duplicate_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only one boy, one dragon, and one girl's hand are visible, with no duplicated characters.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

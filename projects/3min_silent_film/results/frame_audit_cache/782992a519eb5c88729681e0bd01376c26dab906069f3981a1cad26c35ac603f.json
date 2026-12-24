@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a hand holding a teardrop-shaped object against a background with a person's torso, while Image 2 shows a hand holding a spherical object against a sky-and-cloud background, differing in both subject and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

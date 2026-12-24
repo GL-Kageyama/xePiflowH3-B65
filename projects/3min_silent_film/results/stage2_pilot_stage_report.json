@@ -1,0 +1,690 @@
+{
+  "stage": "02_pilot",
+  "stage_tag": "stage2_pilot",
+  "approved_at": "2026-12-24",
+  "approved_by": "human gate (user) 2026-12-24: 6 human_review sheets OK",
+  "gate": "6/6 approved",
+  "human_approval": "2026-12-24",
+  "selection": "results/stage2_pilot_selection.json",
+  "inspection_summary": "qa/STAGE2_PILOT_INSPECTION.md",
+  "inspection_layers": {
+    "tier0": "18/18 OK",
+    "mech": "18/18 (composition_low x3)",
+    "vlm_8b_frame_1q": "18/18, 6 frames",
+    "artimuse": "reference only",
+    "arbitration_32b": "single full-res frames (montage rejected)"
+  },
+  "archive": {
+    "old_pilot_20261223": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/superseded/dec23_old_pilot"
+  },
+  "note": "Old 2026-12-23 reference pilot archived. Stage-2 approved candidates are from the 2026-12-24 R2V full-length run (18 candidates, 6 cuts x 3 seeds).",
+  "count": 6,
+  "cuts": [
+    {
+      "cut": "S1-C1",
+      "candidate": "S1-C1__s2s02",
+      "variant": "s2s02",
+      "seed": 8501,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S1-C1_s2s02_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_8501_s2s02.mp4",
+      "sha256": "47170b8194b41819b738681b25b9b05fc1c0e7d6fe5a753d4d1d9d0bf8527be2",
+      "size_mb": 3.596,
+      "prompt_file": "prompts/cuts_s2/S1-C1.txt",
+      "spec_file": "prompts/cuts_s2/S1-C1.spec.json",
+      "cond_name": "s2pilot_S1-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S1-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S1-C1__s2s02.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 49.82,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "whale_color": {
+            "answer": "yes",
+            "detail": "The whale displays soft, translucent pale pastel tones with faint rainbow tints and dissolved edges, particularly visible in its body and fins.",
+            "frame_idx": 4,
+            "t": 6.531
+          },
+          "main_beat": {
+            "answer": "yes",
+            "detail": "The frame shows a large whale leaping upward with its body arcing into the sky, rendered in soft watercolor tones with visible splash effects and a dynamic pose suggesting motion out of water.",
+            "frame_idx": 4,
+            "t": 6.531
+          }
+        }
+      },
+      "human_approval": "2026-12-24"
+    },
+    {
+      "cut": "S2-C1",
+      "candidate": "S2-C1__s2s01",
+      "variant": "s2s01",
+      "seed": 7502,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S2-C1_s2s01_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7502_s2s01.mp4",
+      "sha256": "b3044f55fcbd5231e59ade5c666f70c2a2ecc77bd556534e1a35ed2d594dabdc",
+      "size_mb": 3.146,
+      "prompt_file": "prompts/cuts_s2/S2-C1.txt",
+      "spec_file": "prompts/cuts_s2/S2-C1.spec.json",
+      "cond_name": "s2pilot_S2-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S2-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S2-C1__s2s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "character_identity:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 55.89,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:whale": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "hand_ownership": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "role_binding": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "duplicate_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "arm_connection": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {}
+      },
+      "human_approval": "2026-12-24"
+    },
+    {
+      "cut": "S3-C2",
+      "candidate": "S3-C2__s2s01",
+      "variant": "s2s01",
+      "seed": 7503,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S3-C2_s2s01_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7503_s2s01.mp4",
+      "sha256": "e3cee149bb2c70106f80412bf7cbb9b1bec7f0b85490793bb09636df6daecf89",
+      "size_mb": 2.579,
+      "prompt_file": "prompts/cuts_s2/S3-C2.txt",
+      "spec_file": "prompts/cuts_s2/S3-C2.spec.json",
+      "cond_name": "s2pilot_S3-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S3-C2.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S3-C2__s2s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "arm_connection",
+          "character_identity:boy",
+          "character_identity:girl",
+          "character_identity:whale",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:girl",
+          "outfit:whale",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "consistency": [
+          "role_binding=no",
+          "arm_connection=no"
+        ],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 45.7,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "hand_ownership": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "role_binding": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "duplicate_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "arm_connection": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          }
+        },
+        "arbitration_32b": {}
+      },
+      "human_approval": "2026-12-24"
+    },
+    {
+      "cut": "S6-C1",
+      "candidate": "S6-C1__s2s02",
+      "variant": "s2s02",
+      "seed": 8504,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S6-C1_s2s02_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_8504_s2s02.mp4",
+      "sha256": "e23ca1c5b7050bc25b4db3a2707de3155ce4ee670017c45b343f63ae8032e256",
+      "size_mb": 4.068,
+      "prompt_file": "prompts/cuts_s2/S6-C1.txt",
+      "spec_file": "prompts/cuts_s2/S6-C1.spec.json",
+      "cond_name": "s2pilot_S6-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S6-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S6-C1__s2s02.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 51.77,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "four_characters": {
+            "answer": "yes",
+            "detail": "The girl in yellow dress with yellow ribbon, the boy in blue T-shirt, the small teal dragon with pale wings, and the gigantic pale-rainbow whale are all visible and correctly depicted with no extra people.",
+            "frame_idx": 2,
+            "t": 3.309
+          }
+        }
+      },
+      "human_approval": "2026-12-24"
+    },
+    {
+      "cut": "S12-C1",
+      "candidate": "S12-C1__s2s02",
+      "variant": "s2s02",
+      "seed": 8505,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S12-C1_s2s02_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_8505_s2s02.mp4",
+      "sha256": "910131ae3908b71960fc2554d28ed6aa33b112d6b10a931133859ac5984b1183",
+      "size_mb": 3.735,
+      "prompt_file": "prompts/cuts_s2/S12-C1.txt",
+      "spec_file": "prompts/cuts_s2/S12-C1.spec.json",
+      "cond_name": "s2pilot_S12-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S12-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S12-C1__s2s02.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [
+          "hand_ownership=no/role_binding=yes"
+        ],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 50.79,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 1,
+            "no": 5,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "hand_ownership": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "role_binding": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "duplicate_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "arm_connection": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "drop_beat": {
+            "answer": "no",
+            "detail": "The girl's open palms are empty; there is no visible teardrop-shaped rainbow-tinted water drop.",
+            "frame_idx": 1,
+            "t": 1.742
+          },
+          "hands_ownership": {
+            "answer": "yes",
+            "detail": "The hands holding the rainbow drop are small, child-sized, with yellow dress sleeves, consistent with the girl's appearance.",
+            "frame_idx": 4,
+            "t": 6.531
+          }
+        }
+      },
+      "human_approval": "2026-12-24"
+    },
+    {
+      "cut": "S12-C3",
+      "candidate": "S12-C3__s2s01",
+      "variant": "s2s01",
+      "seed": 7506,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "output": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/film_s2pilot/S12-C3_s2s01_00001_.mp4",
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7506_s2s01.mp4",
+      "sha256": "ab8848baa739d44c11f07c8a097c70884099cba51e132365aa6de98f634725de",
+      "size_mb": 2.478,
+      "prompt_file": "prompts/cuts_s2/S12-C3.txt",
+      "spec_file": "prompts/cuts_s2/S12-C3.spec.json",
+      "cond_name": "s2pilot_S12-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s2pilot_S12-C3.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s2_pilot/api/S12-C3__s2s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "outfit:boy",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_composition_flag": true,
+        "artimuse_mean": 53.48,
+        "vlm8_yes_counts": {
+          "script_fidelity": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "hand_ownership": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "role_binding": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "duplicate_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "arm_connection": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "hand_and_identity": {
+            "answer": "yes",
+            "detail": "The foreground hand holding the rainbow drop is connected to a single arm with a yellow dress sleeve, belonging to one girl, with the boy and dragon visible across the puddle in the background.",
+            "frame_idx": 1,
+            "t": 1.033
+          }
+        }
+      },
+      "human_approval": "2026-12-24"
+    }
+  ]
+}

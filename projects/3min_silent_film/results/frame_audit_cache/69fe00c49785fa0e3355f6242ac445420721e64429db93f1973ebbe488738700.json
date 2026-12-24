@@ -1,0 +1,11 @@
+{
+  "qid": "duplicate_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only one distinct character (the girl) is visible, with her hand in the foreground and her face partially visible in the background, not duplicated as separate figures.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

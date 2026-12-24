@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a small green dragon peeking from behind a rock in the foreground, while Image 2 shows two children standing on a grassy hill looking up at a large dragon in the sky, with completely different foreground and background compositions.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

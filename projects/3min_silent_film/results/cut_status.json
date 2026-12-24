@@ -1,6 +1,6 @@
 {
-  "stage": "probe",
-  "date": "2026-12-23 01:18:43",
+  "stage": "stage2_pilot",
+  "date": "2026-12-24 22:40:29",
   "cuts": [
     {
       "id": "S1-C1",
@@ -19,6 +19,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 5,
+        "composition_match": 5
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S1-C1__s2s02"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 5,
@@ -32,15 +48,26 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_7201_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 5,
-        "composition_match": 5
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S1-C1__s2s02",
+        "seed": 8501,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S1-C1_8501_s2s02.mp4",
+        "sha256": "47170b8194b41819b738681b25b9b05fc1c0e7d6fe5a753d4d1d9d0bf8527be2",
+        "nonref_flags": [
+          "character_identity:whale",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "artimuse_mean": 49.82,
+        "arbitration_32b": {
+          "whale_color": "yes",
+          "main_beat": "yes"
+        },
+        "human_approval": "2026-12-24"
+      }
     },
     {
       "id": "S1-C2",
@@ -84,6 +111,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S2-C1__s2s01"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 5,
@@ -97,15 +140,22 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7202_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 4,
-        "composition_match": 5
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S2-C1__s2s01",
+        "seed": 7502,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S2-C1_7502_s2s01.mp4",
+        "sha256": "b3044f55fcbd5231e59ade5c666f70c2a2ecc77bd556534e1a35ed2d594dabdc",
+        "nonref_flags": [
+          "character_identity:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "artimuse_mean": 55.89,
+        "arbitration_32b": {},
+        "human_approval": "2026-12-24"
+      }
     },
     {
       "id": "S2-C2",
@@ -176,6 +226,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S3-C2__s2s01"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 5,
@@ -189,15 +255,33 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7203_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 4,
-        "composition_match": 5
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S3-C2__s2s01",
+        "seed": 7503,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S3-C2_7503_s2s01.mp4",
+        "sha256": "e3cee149bb2c70106f80412bf7cbb9b1bec7f0b85490793bb09636df6daecf89",
+        "nonref_flags": [
+          "arm_connection",
+          "character_identity:boy",
+          "character_identity:girl",
+          "character_identity:whale",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:girl",
+          "outfit:whale",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "consistency": [
+          "role_binding=no",
+          "arm_connection=no"
+        ],
+        "mech_flags": [],
+        "artimuse_mean": 45.7,
+        "arbitration_32b": {},
+        "human_approval": "2026-12-24"
+      }
     },
     {
       "id": "S4-C1",
@@ -322,6 +406,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 4
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S6-C1__s2s02"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 5,
@@ -335,15 +435,29 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_7204_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 4,
-        "composition_match": 4
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S6-C1__s2s02",
+        "seed": 8504,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S6-C1_8504_s2s02.mp4",
+        "sha256": "e23ca1c5b7050bc25b4db3a2707de3155ce4ee670017c45b343f63ae8032e256",
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "artimuse_mean": 51.77,
+        "arbitration_32b": {
+          "four_characters": "yes"
+        },
+        "human_approval": "2026-12-24"
+      }
     },
     {
       "id": "S6-C2",
@@ -718,6 +832,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S12-C1__s2s02"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 5,
@@ -731,15 +861,32 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_7205_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 4,
-        "composition_match": 5
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S12-C1__s2s02",
+        "seed": 8505,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C1_8505_s2s02.mp4",
+        "sha256": "910131ae3908b71960fc2554d28ed6aa33b112d6b10a931133859ac5984b1183",
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "hand_ownership",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [
+          "hand_ownership=no/role_binding=yes"
+        ],
+        "mech_flags": [],
+        "artimuse_mean": 50.79,
+        "arbitration_32b": {
+          "drop_beat": "no",
+          "hands_ownership": "yes"
+        },
+        "human_approval": "2026-12-24"
+      }
     },
     {
       "id": "S12-C2",
@@ -783,6 +930,22 @@
         "rejected": null
       },
       "full": {
+        "verdict": "superseded",
+        "note": "2026-12-23 old pilot (reference only). See stage2_pilot for the approved version.",
+        "approved": null
+      },
+      "scores": {
+        "style_match": 5,
+        "asset_vibe_match": 5,
+        "watercolor_consistency": 5,
+        "character_consistency": 5,
+        "character_presence": 4,
+        "composition_match": 5
+      },
+      "notes": [
+        "2026-12-24: Stage 2 (02_pilot) approved -> S12-C3__s2s01"
+      ],
+      "full_superseded_20261223": {
         "verdict": "pass",
         "scores": {
           "style_match": 4,
@@ -796,15 +959,26 @@
         "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7206_v1.mp4",
         "rejected": null
       },
-      "scores": {
-        "style_match": 5,
-        "asset_vibe_match": 5,
-        "watercolor_consistency": 5,
-        "character_consistency": 5,
-        "character_presence": 4,
-        "composition_match": 5
-      },
-      "notes": []
+      "stage2_pilot": {
+        "verdict": "approved",
+        "candidate": "S12-C3__s2s01",
+        "seed": 7506,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/02_pilot/approved/S12-C3_7506_s2s01.mp4",
+        "sha256": "ab8848baa739d44c11f07c8a097c70884099cba51e132365aa6de98f634725de",
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "outfit:boy",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "artimuse_mean": 53.48,
+        "arbitration_32b": {
+          "hand_and_identity": "yes"
+        },
+        "human_approval": "2026-12-24"
+      }
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "qid": "hand_and_identity",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The foreground hand holding the rainbow drop is connected to the girl's arm in the yellow dress, forming one continuous figure, with the boy and dragon visible across the puddle in the background.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 100.3,
+  "cached": false
+}

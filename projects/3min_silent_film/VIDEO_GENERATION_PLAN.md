@@ -51,6 +51,7 @@
 > 進捗メモ（2026-12-24 Loop4=v5、S12-C3）: over-the-shoulder構図＋同一人物の腕接続＋小さな子どもの手を明示。同一シード8Bフラグ5→3、**v5s01はhand_ownership/role_binding/duplicate/script/identity/outfitすべてpass（残りref_compositionのみ）**、ArtiMuse 48.24→52.21。文脈問題解消を確認。
 > 進捗メモ（2026-12-24 Loop5=v6 不採用 / Loop6=v7）: v6はv5s01完成フレームを `arm_ref` に追加したが、**複合フレーム参照のため3シードすべてが同じ構図をコピー**し自由構図が失われた → **無効撤回**（生成済みフレーム/複合画像を参照に使わない原則を再確認）。v7は**独立素材のみ**（prop1 + c01/c02/c10 + girl_small_hands）＋自由構図＋腕の連続性をプロンプトで幾何学的に明示。3/3生成、全候補で `hand_ownership 3/3`・`arm_connection 3/3`・`role_binding 3/3`・`duplicate clean`・`script 3/3`・`outfit 3/3`、残りは `ref_composition`（参考）と部分クロップの `character_identity:girl`（2/3フレーム）。ArtiMuse **v7s01 49.30 / v7s02 50.76 / v7s03 54.49**（v5s01 52.21）。比較シート `S12-C3_v1_v2_v3_v4_v5_v6_v7.jpg` / `S12-C3_v7_candidates.jpg`、無効v6 `S12-C3_v6_candidates_INVALID.jpg`。**採用可否は保留（v7候補群＋v5s01を人間ゲートへ）**。
 > 進捗メモ（2026-12-24 Loop7=v8 / Loop8=v9 / Loop9=v10 全カット3パターン）: **v8**=全28カット×3シード=84本を独立素材のみ＋自由構図で生成・検品（8B v3＋mech＋ArtiMuse、clean_nonref 22/84）。**v9**=クリーン0の16カットを修正（否定色語廃止、脚本/関係/構図の具体化、S12-C1に独立手＋しずく参照）→48本（clean 3/48: S6-C3 v9s02、S7-C2 v9s03、S12-C2 v9s01）。**v10**=S12-C1をv2独立手参照レシピでv3再検証＋追加3シード（v2s01 clean、v10s01は少女identityのみ・ArtiMuse 59.0）。**全カット上位3パターン84本を選定**（`results/ref_variants_stage1_final3_manifest.json`）。レビュー `qa/STAGE1_ALL_CUTS_LOOP_REVIEW.md`、集計 `results/ref_variants_stage1_loop_report.json`（loop7〜9）。残課題: S1-C1クジラ色/跳躍、S2-C1/C2反射解釈、S3-C1停止見上げ、S4-C2/S9-C3/S10-C3遠景identity、S8-C2手、S11-C2遠景クジラ＋粒。**Stage 1 確定（2026-12-24 人間承認済み）**: 24カットは3パターンすべて、残り4カット（S1-C1/S2-C1/S2-C2/S3-C1）は推奨1のみ承認（承認パターン76本、`results/ref_variants_stage1_approved_manifest.json`）。**Stage 2は未着手**。
+> 進捗メモ（2026-12-24 Stage 2 生成・検品）: **Stage 2 パイロット6カット×3シード=18本の生成完了**（全success、124f≒142〜156s/209f≒244〜461s、`results/stage2_pilot_generate_results.jsonl`）。検品は Tier0 18/18 OK・L2 mech 18/18（`composition_low` 3件のみ）・L1 Qwen3-VL-8B 1問1答 6フレーム×18本（3057秒）・L3 ArtiMuse（参考）・ランキング/比較シート6枚・人間ゲートシート6枚・L4 32B（モンタージュ→**単一フレームに修正して再実行**、6問594秒）まで完了。推奨候補: S1-C1 `s2s02` / S2-C1 `s2s01` / S3-C2 `s2s01` / S6-C1 `s2s02` / S12-C1 `s2s02` / S12-C3 `s2s01`（`results/stage2_pilot_selection.json`、承認前）。**方法の知見**: 8Bフレーム1問1答は「そのフレームに写っていない」ことによる欠落アーティファクトが多く（S3-C2は23フラグ中19）、`script_fidelity` は1フレームでは判定不能のためカット単位にすべき。32B は 6フレームモンタージュだとタイル#1のみ見る傾向があるため**原寸単一フレーム×少数問**に限定（`results/stage2_pilot_arbitration_32b_frames.json`）。S12-C1 はしずく生成のタイミングが遅い（f1で手のひらが空）・手のサイズは8B=大人/32B=子どもで不一致（要目視）。詳細 `qa/STAGE2_PILOT_INSPECTION.md`。**Stage 2 確定（2026-12-24 人間承認済み）**: 推奨6候補を `$XEPI_ROOT/verify_film/stages/02_pilot/approved/` に保存（旧2026-12-23パイロットは `02_pilot/superseded/dec23_old_pilot/` へ退避）、`results/cut_status.json` と `results/stage2_pilot_stage_report.json` に記録。**Stage 3以降は未着手**。格子状アーティファクトの調査は `docs/verification/H3_VAE_GRID_NOTE_ja.md`（VAE構造由来、**ワークフロー回避不可・後処理で低減**、下記 6.7）。
 
 ## 4. Stage 0: 生成前の基盤固定
 
@@ -382,6 +383,15 @@ S9-C1, S9-C2, S9-C3, S10-C1, S10-C2, S10-C3, S11-C1, S11-C2, S12-C2（Scene 9–
 - 確認項目: キャラ衣装・髪型・色、クジラの大きさと虹色、ドラゴンの色・翼、背景の季節/時間、水彩調、動きの方向
 - 境界の違和感が大きい場合、前後どちらかのカットを再検討する
 
+### 6.7 既知の画質特性：VAE 格子（2026-12-24 調査）
+
+- H3 出力には 16px 周期（および倍数 32px）の格子状アーティファクトが乗る（境界差分 +9〜15%）。
+  **動画 VAE の構造由来**（16×空間圧縮＋ViT3D decoder patch=16、17フレーム時間チャンク）で、
+  int8 / fp16 VAE・Sol-H3-VAE のいずれでも同じ。H.264 は主因ではない（`docs/verification/H3_VAE_GRID_NOTE_ja.md`）。
+- **ワークフローでの回避は不可。低減するなら後処理**: 軽い平滑化（`gblur≈0.4` / `hqdn3d` 弱め）、
+  2倍アップスケール→ダウンスケール、高ビットレート書き出し。
+- Stage 6 の最終編集で、必要に応じて上記の後処理を適用し、適用前後を比較して採用する。検証は `scripts/test_vae_grid.py` 系の周期指標を再利用する。
+
 ## 7. 成功プロンプトの流用・共通使用
 
 - 共通部品は `prompts/shared/` に置き、カット本文は差分だけにする。
@@ -458,6 +468,7 @@ stages/
 | 検証画像のGit混入 | `qa/.gitignore` を維持し、`qa/` の画像はローカルのみ |
 | LFSプッシュ不可（公開フォーク） | 動画LFSコミットは別途整理。非フォーク化・新規リポジトリ化などを検討 |
 | XPU Engine reset / Device lost（Stage 2で発生） | 直後に再実行しない。生成プロセスとH3を停止して10分以上待つか、清浄再起動（必要時 `XF_IGNORE_RECENT=1`）してから再開。209fの連続生成を避け、必要なら1カットごとにH3を再起動する |
+| 格子状の画質劣化（VAE格子） | **ワークフローでの回避は不可**（VAE構造由来・fp16/Sol-VAEでも同じ）。**低減するなら後処理**: 軽い平滑化（`gblur≈0.4` / `hqdn3d` 弱め）、2倍アップスケール→ダウンスケール、高ビットレート書き出し。詳細 `docs/verification/H3_VAE_GRID_NOTE_ja.md`（6.7） |
 
 ## 11. 次のアクション
 

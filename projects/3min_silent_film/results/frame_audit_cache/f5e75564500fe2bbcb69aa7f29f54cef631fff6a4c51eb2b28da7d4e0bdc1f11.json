@@ -1,0 +1,11 @@
+{
+  "qid": "acting_progression",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The 6 frames show the girl crouching at the puddle's edge, gradually reaching her hand toward the water's surface, with the whale's reflection becoming more prominent, matching the described low-angle shot and action progression.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 121.5,
+  "cached": false
+}

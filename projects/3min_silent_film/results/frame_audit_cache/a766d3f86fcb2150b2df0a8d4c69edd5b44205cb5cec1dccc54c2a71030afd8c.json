@@ -1,0 +1,11 @@
+{
+  "qid": "whale_and_girl",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl has a short brown bob, yellow hair ribbon, and yellow dress, and the whale is a gigantic pale-rainbow watercolor whale, both consistent with the design.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 99.4,
+  "cached": false
+}

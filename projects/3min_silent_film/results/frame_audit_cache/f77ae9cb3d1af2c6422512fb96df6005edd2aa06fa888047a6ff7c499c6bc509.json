@@ -1,0 +1,11 @@
+{
+  "qid": "hands_ownership",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The hands holding the rainbow drop are small, child-sized, with yellow dress sleeves, consistent with the girl's appearance.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 71.7,
+  "cached": false
+}
