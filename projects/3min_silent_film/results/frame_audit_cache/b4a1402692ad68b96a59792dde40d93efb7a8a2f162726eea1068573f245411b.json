@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a small, distant whale with a blue and white coloration, lacking the pale-rainbow iridescent body and distinct tail fluke, pectoral fins, and eye visible in the reference image 2.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.2,
+  "cached": false
+}

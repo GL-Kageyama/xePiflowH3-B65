@@ -1,0 +1,162 @@
+{
+  "stage": "stage5_wave3",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 13:20:03",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S9-C1__s5s01",
+      "base_cut": "S9-C1",
+      "seed": 8001,
+      "items": {
+        "whale_rising": {
+          "answer": "yes",
+          "detail": "The whale is depicted with a pale rainbow body and tail parting the clouds, rising into the sky, while the girl, boy, and small teal dragon stand on a hilltop below, watching.",
+          "ok": true,
+          "cached": false,
+          "wall": 105.9,
+          "frame_idx": 2,
+          "t": 3.309
+        }
+      }
+    },
+    {
+      "id": "S9-C2__s5s03",
+      "base_cut": "S9-C2",
+      "seed": 10002,
+      "items": {
+        "arc_and_trail": {
+          "answer": "no",
+          "detail": "The whale is depicted as a large, static figure in the sky with no visible arc, rainbow trail, or droplets of light; the dragon is to the left and not trailing behind the whale, and the children are shown at eye level, not tiny on a distant hill.",
+          "ok": false,
+          "cached": false,
+          "wall": 134.8,
+          "frame_idx": 2,
+          "t": 3.309
+        }
+      }
+    },
+    {
+      "id": "S9-C3__s5s02",
+      "base_cut": "S9-C3",
+      "seed": 9003,
+      "items": {
+        "whale_small_distant": {
+          "answer": "no",
+          "detail": "The whale is large and close, dominating the sky, not small and distant, and the children and dragon are on the ground with no visible hilltop below.",
+          "ok": false,
+          "cached": false,
+          "wall": 87.4,
+          "frame_idx": 2,
+          "t": 3.309
+        }
+      }
+    },
+    {
+      "id": "S10-C1__s5s02",
+      "base_cut": "S10-C1",
+      "seed": 9004,
+      "items": {
+        "waving_kids": {
+          "answer": "yes",
+          "detail": "The girl is raising her right hand and waving, the boy is waving with his right arm raised, and the small teal dragon has its wings lifted upward, all positioned on a grassy hill below the sky where the rainbow whale floats.",
+          "ok": true,
+          "cached": false,
+          "wall": 117.1,
+          "frame_idx": 2,
+          "t": 3.309
+        }
+      }
+    },
+    {
+      "id": "S10-C2__s5s02",
+      "base_cut": "S10-C2",
+      "seed": 9005,
+      "items": {
+        "waving_no_whale": {
+          "answer": "no",
+          "detail": "the whale body is visible in the frame, breaching the water behind the dragon.",
+          "ok": false,
+          "cached": false,
+          "wall": 57.8,
+          "frame_idx": 1,
+          "t": 1.033
+        }
+      }
+    },
+    {
+      "id": "S10-C3__s5s01",
+      "base_cut": "S10-C3",
+      "seed": 8006,
+      "items": {
+        "whale_head_closeup": {
+          "answer": "yes",
+          "detail": "The whale's head is shown in close-up, with its calm eye and face filling most of the frame.",
+          "ok": true,
+          "cached": false,
+          "wall": 67.7,
+          "frame_idx": 1,
+          "t": 1.033
+        },
+        "whale_turns_and_three": {
+          "answer": "yes",
+          "detail": "The whale is arched upward with its head facing the sky, and the girl, boy, and dragon are clearly visible standing on the hilltop below.",
+          "ok": true,
+          "cached": false,
+          "wall": 85.6,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S11-C1__s5s01",
+      "base_cut": "S11-C1",
+      "seed": 8007,
+      "items": {
+        "sendoff_wide": {
+          "answer": "no",
+          "detail": "The whale is large and close in the sky, not small in the distance, and the dragon's wings are not folded but raised.",
+          "ok": false,
+          "cached": false,
+          "wall": 77.6,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S11-C2__s5s01",
+      "base_cut": "S11-C2",
+      "seed": 8008,
+      "items": {
+        "particle_falling": {
+          "answer": "no",
+          "detail": "The whale is vividly colored and clearly visible in the sky, not faint or distant, and there is no visible falling light particle drifting below the clouds.",
+          "ok": false,
+          "cached": false,
+          "wall": 85.5,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S12-C2__s5s01",
+      "base_cut": "S12-C2",
+      "seed": 8009,
+      "items": {
+        "both_look_up_smile": {
+          "answer": "no",
+          "detail": "the girl is looking down at the egg in her hands, not up at the sky, while the boy is looking at the girl, not up at the sky.",
+          "ok": false,
+          "cached": false,
+          "wall": 89.4,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    }
+  ],
+  "wall": 969.7
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-25 19:43:27",
+  "stage": "stage5_wave3_v3",
+  "proposal_only": true,
+  "human_approval_required": true,
+  "note": "Ranking from Tier0 + 8B 1Q flags + consistency + mech + ArtiMuse (tie-break). L4 (32B) arbitration and the human gate decide adoption.",
+  "cut_count": 2,
+  "cuts": [
+    {
+      "id": "S9-C3",
+      "selected_candidate": "S9-C3__s5v3s01",
+      "selected_seed": 8003,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -51.75
+      ],
+      "nonref_flags": [
+        "outfit:dragon",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 51.75,
+      "runners_up": [
+        "S9-C3__s5v3s02",
+        "S9-C3__s5v3s03"
+      ]
+    },
+    {
+      "id": "S11-C1",
+      "selected_candidate": "S11-C1__s5v3s02",
+      "selected_seed": 9007,
+      "rank_key": [
+        0,
+        3,
+        0,
+        0,
+        -47.47
+      ],
+      "nonref_flags": [
+        "character_identity:whale",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 47.47,
+      "runners_up": [
+        "S11-C1__s5v3s01",
+        "S11-C1__s5v3s03"
+      ]
+    }
+  ]
+}

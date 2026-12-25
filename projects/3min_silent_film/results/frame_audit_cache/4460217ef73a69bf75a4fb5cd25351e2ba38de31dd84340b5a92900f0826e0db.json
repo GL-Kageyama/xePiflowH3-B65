@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale, a girl, and a boy, but no dragon is visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.6,
+  "cached": false
+}

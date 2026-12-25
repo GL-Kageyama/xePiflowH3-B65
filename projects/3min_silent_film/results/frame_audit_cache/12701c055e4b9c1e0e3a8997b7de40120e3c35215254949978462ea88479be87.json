@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale in the sky and a lighthouse on the horizon, while Image 2 has no whale or lighthouse, showing only the children and a soft sky.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.6,
+  "cached": false
+}

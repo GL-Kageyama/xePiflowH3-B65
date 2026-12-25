@@ -1,0 +1,560 @@
+{
+  "stage": "stage5_wave3",
+  "policy_version": "ref_policy_v1",
+  "rules": {
+    "gmin": 0.5,
+    "emin": 0.5,
+    "lmin": 0.75,
+    "gstrong": 0.85
+  },
+  "count": 27,
+  "flagged_count": 0,
+  "cuts": [
+    {
+      "id": "S9-C1__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.179,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.179,
+        "l": 0.508,
+        "e": 0.029,
+        "frame": "f04"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C1__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.183,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.183,
+        "l": 0.359,
+        "e": 0.117,
+        "frame": "f00"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C1__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.143,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.143,
+        "l": 0.289,
+        "e": 0.083,
+        "frame": "f00"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C2__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.189,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.189,
+        "l": 0.365,
+        "e": 0.098,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c10_dragon_watercolor.png",
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C2__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.2,
+        "ref": "characters/c02_boy_watercolor.png",
+        "g": 0.2,
+        "l": 0.483,
+        "e": 0.206,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c10_dragon_watercolor.png",
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C2__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.27,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.27,
+        "l": 0.549,
+        "e": 0.127,
+        "frame": "f03"
+      },
+      "no_replica_refs": [
+        "characters/c10_dragon_watercolor.png",
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C3__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.122,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.122,
+        "l": 0.332,
+        "e": 0.053,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C3__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.089,
+        "ref": "loop3/girl_head_bob.png",
+        "g": 0.089,
+        "l": 0.107,
+        "e": 0.191,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S9-C3__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.125,
+        "ref": "characters/c02_boy_watercolor.png",
+        "g": 0.125,
+        "l": 0.195,
+        "e": 0.04,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C1__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.103,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.103,
+        "l": 0.264,
+        "e": -0.004,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C1__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.134,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.134,
+        "l": 0.126,
+        "e": 0.1,
+        "frame": "f03"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C1__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.174,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.174,
+        "l": 0.332,
+        "e": 0.037,
+        "frame": "f04"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C2__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.177,
+        "ref": "loop3/girl_small_hands.png",
+        "g": 0.177,
+        "l": 0.37,
+        "e": 0.044,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    },
+    {
+      "id": "S10-C2__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.2,
+        "ref": "loop3/girl_small_hands.png",
+        "g": 0.2,
+        "l": 0.528,
+        "e": 0.032,
+        "frame": "f05"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    },
+    {
+      "id": "S10-C2__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.139,
+        "ref": "loop3/girl_small_hands.png",
+        "g": 0.139,
+        "l": 0.378,
+        "e": 0.01,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    },
+    {
+      "id": "S10-C3__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.171,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.171,
+        "l": 0.368,
+        "e": 0.099,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C3__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.229,
+        "ref": "characters/c02_boy_watercolor.png",
+        "g": 0.229,
+        "l": 0.59,
+        "e": 0.103,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S10-C3__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.187,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.187,
+        "l": 0.528,
+        "e": 0.1,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C1__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.028,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.028,
+        "l": 0.004,
+        "e": -0.017,
+        "frame": "f01"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C1__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.006,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.006,
+        "l": -0.258,
+        "e": 0.014,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C1__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.014,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.014,
+        "l": 0.144,
+        "e": 0.013,
+        "frame": "f00"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C2__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.078,
+        "ref": "loop3/girl_head_bob.png",
+        "g": 0.078,
+        "l": 0.301,
+        "e": 0.102,
+        "frame": "f04"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C2__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.166,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.166,
+        "l": 0.147,
+        "e": 0.045,
+        "frame": "f05"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S11-C2__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.079,
+        "ref": "characters/c10_dragon_watercolor.png",
+        "g": 0.079,
+        "l": 0.02,
+        "e": 0.033,
+        "frame": "f05"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png"
+      ]
+    },
+    {
+      "id": "S12-C2__s5s01",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.319,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.319,
+        "l": 0.567,
+        "e": -0.007,
+        "frame": "f02"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    },
+    {
+      "id": "S12-C2__s5s02",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.365,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.365,
+        "l": 0.631,
+        "e": 0.039,
+        "frame": "f03"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    },
+    {
+      "id": "S12-C2__s5s03",
+      "ok": true,
+      "flags": [],
+      "details": [],
+      "best": {
+        "score": 0.352,
+        "ref": "characters/c01_girl_watercolor.png",
+        "g": 0.352,
+        "l": 0.636,
+        "e": 0.041,
+        "frame": "f03"
+      },
+      "no_replica_refs": [
+        "characters/c01_girl_watercolor.png",
+        "characters/c02_boy_watercolor.png",
+        "characters/c10_dragon_watercolor.png",
+        "loop3/girl_head_bob.png",
+        "loop3/girl_small_hands.png"
+      ]
+    }
+  ]
+}

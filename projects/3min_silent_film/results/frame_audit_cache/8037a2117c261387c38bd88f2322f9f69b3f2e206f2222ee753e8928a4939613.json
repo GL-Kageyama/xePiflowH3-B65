@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows only a partial view of a girl with brown hair and a yellow dress, but her hair is not styled as a short bob, and she is not wearing a yellow ribbon or white collar as in the reference image.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

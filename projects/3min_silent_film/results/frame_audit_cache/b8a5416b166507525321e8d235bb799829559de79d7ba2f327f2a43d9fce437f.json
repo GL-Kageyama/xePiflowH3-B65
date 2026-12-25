@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The girl in the yellow dress and the boy in the blue shirt are both visible, and their hands are shown waving without any extra or adult hands.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

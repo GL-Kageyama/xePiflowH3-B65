@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The visible creature is a whale with rainbow coloring, not a dragon with teal/mint-green and pale-cyan wings.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

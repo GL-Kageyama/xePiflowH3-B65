@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The waving hand belongs to the boy in the blue shirt, and the girl in the yellow sleeve is visible beside him, matching the expected characters.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

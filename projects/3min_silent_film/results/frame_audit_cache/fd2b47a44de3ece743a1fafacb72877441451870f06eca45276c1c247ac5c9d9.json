@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 has the whale in the sky with a rainbow, while Image 2 shows the whale flying over a landscape with hills and a rainbow in the sky, indicating different horizon placement and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

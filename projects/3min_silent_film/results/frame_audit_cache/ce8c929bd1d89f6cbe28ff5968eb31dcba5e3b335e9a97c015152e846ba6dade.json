@@ -1,0 +1,11 @@
+{
+  "qid": "whale_small_distant",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is large and close to the clouds, not small and distant, and the hill below is visible with the children and dragon on it.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 84.2,
+  "cached": false
+}

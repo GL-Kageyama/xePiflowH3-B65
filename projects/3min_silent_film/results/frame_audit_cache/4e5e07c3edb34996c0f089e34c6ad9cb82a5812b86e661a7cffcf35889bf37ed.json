@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale is not distant or growing smaller; it dominates the upper right and appears close, not far away.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.1,
+  "cached": false
+}

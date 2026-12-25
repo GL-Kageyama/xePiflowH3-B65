@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows only the back of a child's head and shoulders, with no visible blue T-shirt, beige shorts, or sneakers consistent with the reference.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

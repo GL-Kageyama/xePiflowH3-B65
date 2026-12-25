@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl is not waving softly; she is holding the boy's hand, and the boy is waving broadly, but the dragon's wings are not fluttering in the wind.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

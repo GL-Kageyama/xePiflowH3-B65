@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale leaping vertically against a sky background, while Image 2 shows a whale swimming horizontally near the water surface, indicating different main layouts and orientations.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

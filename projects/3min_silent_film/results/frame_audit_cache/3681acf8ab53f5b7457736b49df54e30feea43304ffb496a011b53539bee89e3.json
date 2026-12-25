@@ -1,0 +1,11 @@
+{
+  "qid": "extra_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only the girl, boy, dragon, and whale are visible, matching the allowed characters.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.0,
+  "cached": false
+}

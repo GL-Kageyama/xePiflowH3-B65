@@ -1,0 +1,11 @@
+{
+  "qid": "sendoff_wide_late",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The girl's hand is not raised, the boy's hand is not half-lowered, and the dragon's wings are not folded; the whale is visible but not described as small and far in the distance.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 107.2,
+  "cached": false
+}

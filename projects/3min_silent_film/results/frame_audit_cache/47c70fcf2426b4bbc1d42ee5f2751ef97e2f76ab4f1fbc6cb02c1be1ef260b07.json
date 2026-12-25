@@ -1,0 +1,11 @@
+{
+  "qid": "whale_small_distant",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is large and close, dominating the sky, not small and distant, and the children and dragon are on the ground with no visible hilltop below.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 87.4,
+  "cached": false
+}

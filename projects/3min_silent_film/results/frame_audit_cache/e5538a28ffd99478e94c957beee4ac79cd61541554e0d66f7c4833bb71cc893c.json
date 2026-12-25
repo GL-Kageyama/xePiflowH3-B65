@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale as the central subject, while Image 2 has no main subject and is dominated by clouds and a rainbow, making their compositions fundamentally different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

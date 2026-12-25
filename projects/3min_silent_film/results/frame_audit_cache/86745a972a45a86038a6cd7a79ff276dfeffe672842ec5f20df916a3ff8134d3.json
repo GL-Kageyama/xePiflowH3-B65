@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The dragon is airborne among clouds, not landing on grass, and the whale is not small in the distance but prominent above the clouds.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.5,
+  "cached": false
+}

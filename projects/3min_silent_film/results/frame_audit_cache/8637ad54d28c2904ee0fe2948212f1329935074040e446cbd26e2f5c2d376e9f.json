@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the boy and dragon in the foreground with a whale partially visible, while Image 2 shows the boy and girl standing together on a grassy hill with a clear horizon, making the compositions fundamentally different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

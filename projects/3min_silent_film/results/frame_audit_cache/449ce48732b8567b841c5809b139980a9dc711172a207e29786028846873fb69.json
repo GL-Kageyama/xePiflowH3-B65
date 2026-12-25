@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The boy's shirt color is not visible in this frame.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.6,
+  "cached": false
+}

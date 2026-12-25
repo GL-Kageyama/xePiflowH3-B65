@@ -1,0 +1,11 @@
+{
+  "qid": "particle_falling",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is vividly colored and clearly visible in the sky, not faint or distant, and there is no visible falling light particle drifting below the clouds.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 85.5,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl's hair is brown and appears to be shoulder-length, not a short bob, and no yellow dress or yellow ribbon is visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.5,
+  "cached": false
+}

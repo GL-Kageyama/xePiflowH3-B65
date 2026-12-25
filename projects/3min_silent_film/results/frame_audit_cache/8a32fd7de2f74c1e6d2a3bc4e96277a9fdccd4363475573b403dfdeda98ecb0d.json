@@ -1,0 +1,11 @@
+{
+  "qid": "whale_head_closeup",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The whale's head is shown in close-up, with its calm eye and face filling most of the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 67.7,
+  "cached": false
+}

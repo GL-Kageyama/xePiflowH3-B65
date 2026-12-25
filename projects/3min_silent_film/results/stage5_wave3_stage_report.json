@@ -1,0 +1,1146 @@
+{
+  "stage": "05_wave3",
+  "stage_tag": "stage5_wave3",
+  "approved_at": "2026-12-26",
+  "approved_by": "human gate (user)",
+  "gate": "9/9 approved",
+  "human_approval": "2026-12-26",
+  "selection": "results/stage5_wave3_final_selection.json",
+  "inspection_summary": "qa/STAGE5_WAVE3_INSPECTION.md",
+  "loops": {
+    "loop1": {
+      "stage": "stage5_wave3",
+      "candidates": 27
+    },
+    "loop2": {
+      "stage": "stage5_wave3_v2",
+      "cuts": [
+        "S9-C3",
+        "S10-C2",
+        "S11-C1",
+        "S11-C2"
+      ],
+      "candidates": 12
+    },
+    "loop3": {
+      "stage": "stage5_wave3_v3",
+      "cuts": [
+        "S9-C3",
+        "S11-C1"
+      ],
+      "candidates": 6
+    }
+  },
+  "note": "Loop2 fixed S10-C2 (no whale body, both waving) and S11-C2 (falling light particle, faint whale late). Loop3 dropped the whale_main reference for the distant-whale shots (S9-C3, S11-C1), renumbered <Picture N>, and fixed the tiny far-away whale and poses. Final selection mixes loop1 (5), loop2 (2) and loop3 (2).",
+  "count": 9,
+  "cuts": [
+    {
+      "cut": "S9-C1",
+      "candidate": "S9-C1__s5s01",
+      "loop": "stage5_wave3",
+      "seed": 8001,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S9-C1_8001_s5s01.mp4",
+      "sha256": "2942f203059f277da904dcb97e97f2c2afa4eb24f7396753dfff3c2c1e4ffed9",
+      "size_mb": 2.828,
+      "prompt_file": "prompts/cuts_s5/S9-C1.txt",
+      "spec_file": "prompts/cuts_s5/S9-C1.spec.json",
+      "cond_name": "s5w3_S9-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3_S9-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3/api/S9-C1__s5s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 51.07,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "whale_rising": {
+            "answer": "yes",
+            "detail": "The whale is depicted with a pale rainbow body and tail parting the clouds, rising into the sky, while the girl, boy, and small teal dragon stand on a hilltop below, watching.",
+            "frame_idx": 2,
+            "t": 3.309
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.179,
+            "ref": "characters/c01_girl_watercolor.png",
+            "g": 0.179,
+            "l": 0.508,
+            "e": 0.029,
+            "frame": "f04"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S9-C2",
+      "candidate": "S9-C2__s5s03",
+      "loop": "stage5_wave3",
+      "seed": 10002,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S9-C2_10002_s5s03.mp4",
+      "sha256": "6f2e91ef942a16dd4c678403544a714c34ac5f846839e0101c707c66e61e01b6",
+      "size_mb": 3.897,
+      "prompt_file": "prompts/cuts_s5/S9-C2.txt",
+      "spec_file": "prompts/cuts_s5/S9-C2.spec.json",
+      "cond_name": "s5w3_S9-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3_S9-C2.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3/api/S9-C2__s5s03.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 48.13,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:dragon": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:dragon": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "arc_and_trail": {
+            "answer": "no",
+            "detail": "The whale is depicted as a large, static figure in the sky with no visible arc, rainbow trail, or droplets of light; the dragon is to the left and not trailing behind the whale, and the children are shown at eye level, not tiny on a distant hill.",
+            "frame_idx": 2,
+            "t": 3.309
+          },
+          "arc_and_trail_late": {
+            "answer": "yes",
+            "detail": "The whale is shown in a long arc with a rainbow trail and light droplets, the teal dragon is below it, and the children are tiny on the hill below.",
+            "frame_idx": 4,
+            "t": 6.531
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.27,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.27,
+            "l": 0.549,
+            "e": 0.127,
+            "frame": "f03"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S9-C3",
+      "candidate": "S9-C3__s5v3s01",
+      "loop": "stage5_wave3_v3",
+      "seed": 8003,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S9-C3_8003_s5v3s01.mp4",
+      "sha256": "db58a45673dda7b28491b63e918af4936eb20b98e1fadc6390fde6494af96894",
+      "size_mb": 2.972,
+      "prompt_file": "prompts/cuts_s5_v3/S9-C3.txt",
+      "spec_file": "prompts/cuts_s5_v3/S9-C3.spec.json",
+      "cond_name": "s5w3v3_S9-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3v3_S9-C3.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3_v3/api/S9-C3__s5v3s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 51.75,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:dragon": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "whale_small_distant": {
+            "answer": "yes",
+            "detail": "The pale-rainbow whale is depicted small and high among the distant clouds, while the two children and the dragon are positioned as tiny figures on the hilltop below.",
+            "frame_idx": 2,
+            "t": 3.309
+          },
+          "whale_small_distant_late": {
+            "answer": "yes",
+            "detail": "The pale-rainbow whale appears small and distant among the clouds, with the two children and the dragon clearly smaller in scale on the hilltop below.",
+            "frame_idx": 4,
+            "t": 6.531
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.151,
+            "ref": "loop3/girl_head_bob.png",
+            "g": 0.151,
+            "l": 0.331,
+            "e": 0.154,
+            "frame": "f04"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S10-C1",
+      "candidate": "S10-C1__s5s02",
+      "loop": "stage5_wave3",
+      "seed": 9004,
+      "frames": 209,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S10-C1_9004_s5s02.mp4",
+      "sha256": "0354c521302b38bc8012b7b2bb30368216286edd879ac2ead24fb57c277cb5a6",
+      "size_mb": 3.102,
+      "prompt_file": "prompts/cuts_s5/S10-C1.txt",
+      "spec_file": "prompts/cuts_s5/S10-C1.spec.json",
+      "cond_name": "s5w3_S10-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3_S10-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3/api/S10-C1__s5s02.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 46.67,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 5,
+            "no": 1,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "waving_kids": {
+            "answer": "yes",
+            "detail": "The girl is raising her right hand and waving, the boy is waving with his right arm raised, and the small teal dragon has its wings lifted upward, all positioned on a grassy hill below the sky where the rainbow whale floats.",
+            "frame_idx": 2,
+            "t": 3.309
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.134,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.134,
+            "l": 0.126,
+            "e": 0.1,
+            "frame": "f03"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S10-C2",
+      "candidate": "S10-C2__s5v2s01",
+      "loop": "stage5_wave3_v2",
+      "seed": 8005,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S10-C2_8005_s5v2s01.mp4",
+      "sha256": "2d545763f317489dd54e7701fe67138b79a347a0d682d7d4516d1ac03ff59180",
+      "size_mb": 2.556,
+      "prompt_file": "prompts/cuts_s5_v2/S10-C2.txt",
+      "spec_file": "prompts/cuts_s5_v2/S10-C2.spec.json",
+      "cond_name": "s5w3v2_S10-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3v2_S10-C2.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3_v2/api/S10-C2__s5v2s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "outfit:dragon",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 51.39,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 1,
+            "no": 5,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:dragon": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "hand_ownership": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "role_binding": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "duplicate_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          },
+          "arm_connection": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "waving_no_whale": {
+            "answer": "yes",
+            "detail": "The girl is waving with her small hand and the boy is waving with his arm, the small teal dragon is beside them on the hilltop, and no whale body is visible in the frame.",
+            "frame_idx": 2,
+            "t": 1.963
+          },
+          "waving_no_whale_late": {
+            "answer": "yes",
+            "detail": "The girl is waving with her small hand and the boy is waving with his arm, the small teal dragon is beside them on the hilltop, and no whale body is visible in the frame.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.258,
+            "ref": "loop3/girl_small_hands.png",
+            "g": 0.258,
+            "l": 0.45,
+            "e": 0.102,
+            "frame": "f04"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S10-C3",
+      "candidate": "S10-C3__s5s01",
+      "loop": "stage5_wave3",
+      "seed": 8006,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S10-C3_8006_s5s01.mp4",
+      "sha256": "c4e40226670d8c26a42a2ffc0d1afc817623e164cda0c3e9692df2352390a2f6",
+      "size_mb": 2.016,
+      "prompt_file": "prompts/cuts_s5/S10-C3.txt",
+      "spec_file": "prompts/cuts_s5/S10-C3.spec.json",
+      "cond_name": "s5w3_S10-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3_S10-C3.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3/api/S10-C3__s5s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:dragon",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 42.31,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 4,
+            "no": 2,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "whale_head_closeup": {
+            "answer": "yes",
+            "detail": "The whale's head is shown in close-up, with its calm eye and face filling most of the frame.",
+            "frame_idx": 1,
+            "t": 1.033
+          },
+          "whale_turns_and_three": {
+            "answer": "yes",
+            "detail": "The whale is arched upward with its head facing the sky, and the girl, boy, and dragon are clearly visible standing on the hilltop below.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.171,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.171,
+            "l": 0.368,
+            "e": 0.099,
+            "frame": "f02"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S11-C1",
+      "candidate": "S11-C1__s5v3s01",
+      "loop": "stage5_wave3_v3",
+      "seed": 8007,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S11-C1_8007_s5v3s01.mp4",
+      "sha256": "3d95261e3a79971adc0789d73a4aaebddabd62ad376a85002b8c900928d7dbd0",
+      "size_mb": 1.633,
+      "prompt_file": "prompts/cuts_s5_v3/S11-C1.txt",
+      "spec_file": "prompts/cuts_s5_v3/S11-C1.spec.json",
+      "cond_name": "s5w3v3_S11-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3v3_S11-C1.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3_v3/api/S11-C1__s5v3s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [],
+        "consistency": [],
+        "artimuse_avg": 47.19,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "sendoff_wide": {
+            "answer": "no",
+            "detail": "The whale is large and close in the sky, not small and far in the distance, and the dragon is not resting with folded wings but is sitting upright with wings partially spread.",
+            "frame_idx": 2,
+            "t": 1.963
+          },
+          "sendoff_wide_late": {
+            "answer": "yes",
+            "detail": "The girl has her hand raised near her face, the boy stands with his hand slightly lowered, the teal dragon rests with wings folded, and the whale is small and visible in the distant sky.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.0,
+            "ref": null,
+            "g": 0.0,
+            "l": 0.0,
+            "e": 0.0,
+            "frame": null
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S11-C2",
+      "candidate": "S11-C2__s5v2s01",
+      "loop": "stage5_wave3_v2",
+      "seed": 8008,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S11-C2_8008_s5v2s01.mp4",
+      "sha256": "f28d662aa4681758d2299da18338de5a0f54b4ffa7f59ce70d2c40f488bc1272",
+      "size_mb": 2.109,
+      "prompt_file": "prompts/cuts_s5_v2/S11-C2.txt",
+      "spec_file": "prompts/cuts_s5_v2/S11-C2.spec.json",
+      "cond_name": "s5w3v2_S11-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3v2_S11-C2.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3_v2/api/S11-C2__s5v2s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [],
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:dragon",
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:boy",
+          "outfit:dragon",
+          "outfit:girl",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 44.2,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:boy": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:dragon": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:whale": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:girl": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:boy": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:dragon": {
+            "yes": 2,
+            "no": 4,
+            "total": 6,
+            "ok": false
+          },
+          "outfit:whale": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "particle_falling": {
+            "answer": "no",
+            "detail": "The whale is clearly visible with vibrant colors and distinct form, not faint or distant; the falling light particle is visible but not described as pale rainbow-tinted, and the whale is not merely a pale rainbow glow.",
+            "frame_idx": 2,
+            "t": 1.963
+          },
+          "particle_falling_late": {
+            "answer": "yes",
+            "detail": "A faint pale rainbow glow is visible in the sky, and a single small pale rainbow-tinted light particle is drifting down below the clouds.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.202,
+            "ref": "loop3/girl_head_bob.png",
+            "g": 0.202,
+            "l": 0.338,
+            "e": 0.071,
+            "frame": "f04"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    },
+    {
+      "cut": "S12-C2",
+      "candidate": "S12-C2__s5s01",
+      "loop": "stage5_wave3",
+      "seed": 8009,
+      "frames": 124,
+      "width": 864,
+      "height": 480,
+      "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/05_wave3/approved/S12-C2_8009_s5s01.mp4",
+      "sha256": "e709c3263325d0db18d32570996a7d38cf08dfcbcb10b53f174d6d18523de827",
+      "size_mb": 2.201,
+      "prompt_file": "prompts/cuts_s5/S12-C2.txt",
+      "spec_file": "prompts/cuts_s5/S12-C2.spec.json",
+      "cond_name": "s5w3_S12-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s5w3_S12-C2.pt",
+      "workflow_api": "workflows/07_3min_silent_film/s5_wave3/api/S12-C2__s5s01.json",
+      "inspection": {
+        "tier0_ok": true,
+        "mech_flags": [
+          "identity_low:clip:dragon:0.5514"
+        ],
+        "nonref_flags": [
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "artimuse_avg": 51.59,
+        "vlm8_summary": {
+          "script_fidelity": {
+            "yes": 3,
+            "no": 3,
+            "total": 6,
+            "ok": false
+          },
+          "ref_composition": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": false
+          },
+          "character_identity:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "character_identity:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:girl": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:boy": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "outfit:dragon": {
+            "yes": 6,
+            "no": 0,
+            "total": 6,
+            "ok": true
+          },
+          "extra_character": {
+            "yes": 0,
+            "no": 6,
+            "total": 6,
+            "ok": true
+          }
+        },
+        "arbitration_32b": {
+          "both_look_up_smile": {
+            "answer": "no",
+            "detail": "the girl is looking down at the egg in her hands, not up at the sky, while the boy is looking at the girl, not up at the sky.",
+            "frame_idx": 2,
+            "t": 1.963
+          },
+          "both_look_up_smile_late": {
+            "answer": "yes",
+            "detail": "The girl is looking upward with a soft smile while holding a rainbow-colored drop, and the boy beside her is also looking up at the sky with a relaxed smile, with the small teal dragon standing nearby.",
+            "frame_idx": 4,
+            "t": 3.875
+          }
+        },
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.319,
+            "ref": "characters/c01_girl_watercolor.png",
+            "g": 0.319,
+            "l": 0.567,
+            "e": -0.007,
+            "frame": "f02"
+          }
+        }
+      },
+      "human_approval": "2026-12-26"
+    }
+  ]
+}

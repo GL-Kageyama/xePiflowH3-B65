@@ -1,0 +1,11 @@
+{
+  "qid": "arc_and_trail",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is depicted as a large, static figure in the sky with no visible arc, rainbow trail, or droplets of light; the dragon is to the left and not trailing behind the whale, and the children are shown at eye level, not tiny on a distant hill.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 134.8,
+  "cached": false
+}

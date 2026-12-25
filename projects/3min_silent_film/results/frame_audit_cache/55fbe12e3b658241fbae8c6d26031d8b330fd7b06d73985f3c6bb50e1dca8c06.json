@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is only partially visible as a large, dark blue shape at the top right, lacking the pale-rainbow iridescent body, single tail fluke, or small calm eye described in the reference.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.1,
+  "cached": false
+}

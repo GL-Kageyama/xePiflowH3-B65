@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The whale dominates the sky, its body arcing with rainbow hues, and the girl, boy, and teal dragon are visible waving from the hilltop below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.0,
+  "cached": false
+}

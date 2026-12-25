@@ -1,0 +1,73 @@
+{
+  "stage": "stage5_wave3",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 13:41:45",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S9-C2__s5s03",
+      "base_cut": "S9-C2",
+      "seed": 10002,
+      "items": {
+        "arc_and_trail_late": {
+          "answer": "yes",
+          "detail": "The whale is shown in a long arc with a rainbow trail and light droplets, the teal dragon is below it, and the children are tiny on the hill below.",
+          "ok": true,
+          "cached": false,
+          "wall": 93.8,
+          "frame_idx": 4,
+          "t": 6.531
+        }
+      }
+    },
+    {
+      "id": "S10-C2__s5s02",
+      "base_cut": "S10-C2",
+      "seed": 9005,
+      "items": {
+        "waving_no_whale_late": {
+          "answer": "no",
+          "detail": "The boy is waving, but the girl is not waving, and a whale body is clearly visible in the frame.",
+          "ok": false,
+          "cached": false,
+          "wall": 69.7,
+          "frame_idx": 3,
+          "t": 2.842
+        }
+      }
+    },
+    {
+      "id": "S11-C1__s5s01",
+      "base_cut": "S11-C1",
+      "seed": 8007,
+      "items": {
+        "sendoff_wide_late": {
+          "answer": "no",
+          "detail": "The girl's hand is not raised, the boy's hand is not half-lowered, the dragon's wings are not folded, and the whale is large and close in the sky, not small and distant.",
+          "ok": false,
+          "cached": false,
+          "wall": 107.3,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S12-C2__s5s01",
+      "base_cut": "S12-C2",
+      "seed": 8009,
+      "items": {
+        "both_look_up_smile_late": {
+          "answer": "yes",
+          "detail": "The girl is looking upward with a soft smile while holding a rainbow-colored drop, and the boy beside her is also looking up at the sky with a relaxed smile, with the small teal dragon standing nearby.",
+          "ok": true,
+          "cached": false,
+          "wall": 105.4,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    }
+  ],
+  "wall": 394.9
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children and dragon on a beach with a lighthouse in the background, while Image 2 shows them on a grassy hill with no lighthouse or beach.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

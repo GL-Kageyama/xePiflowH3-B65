@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a boy and dragon in the foreground with a lighthouse in the midground, while Image 2 shows two children standing on a grassy hill with no lighthouse or dragon.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

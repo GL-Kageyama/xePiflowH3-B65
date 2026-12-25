@@ -1,0 +1,11 @@
+{
+  "qid": "waving_kids",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl is raising her right hand and waving, the boy is waving with his right arm raised, and the small teal dragon has its wings lifted upward, all positioned on a grassy hill below the sky where the rainbow whale floats.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 117.1,
+  "cached": false
+}

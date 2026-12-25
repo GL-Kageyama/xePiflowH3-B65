@@ -1,0 +1,3562 @@
+{
+  "stage": "stage5_wave3_v3",
+  "date": "2026-12-25 19:41:15",
+  "rubric": "frame_q_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "model_role": "final_review_candidate",
+  "note": "4B results are screening only; final approval needs a 7B/8B+ model, multi-model consensus and human visual review.",
+  "manifest": "results/stage5_wave3_v3_manifest.json",
+  "frames_per_cut": 6,
+  "questions": [
+    "script_fidelity",
+    "ref_composition",
+    "character_identity",
+    "outfit",
+    "hand_ownership",
+    "extra_character",
+    "role_binding",
+    "duplicate_character",
+    "arm_connection"
+  ],
+  "count": 6,
+  "ok_count": 6,
+  "cuts": [
+    {
+      "id": "S9-C3__s5v3s01",
+      "base_cut": "S9-C3",
+      "seed": 8003,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The teal dragon is not landing on the grass; it is airborne and positioned to the right of the whale, not near the children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and a dragon on the right, while Image 2 shows the whale alone in the sky with no children or dragon, and a different horizon line.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is wearing white socks and brown shoes, matching the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green wings and a compact body is visible in the upper right of image 1, matching the color and general design of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible on the right has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently visible mid-air, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high in the sky above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and visible tail fluke is visible in the sky of image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is standing next to the boy, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, teal dragon, and whale are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently visible mid-air, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high in the sky above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky of image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly rendered in teal/mint-green and pale-cyan tones.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently visible and large in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible transparency and pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is clearly visible and large against the sky, and the teal dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, and pectoral fins is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucent rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, teal dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s01/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but appears large and close, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children and dragon, while Image 2 shows the whale swimming low through clouds, with a completely different horizon and composition.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow iridescent body and visible tail fluke is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible translucency and pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "outfit:dragon"
+      ],
+      "wall": 223.1
+    },
+    {
+      "id": "S9-C3__s5v3s02",
+      "base_cut": "S9-C3",
+      "seed": 9003,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The teal dragon is not visible in the frame; only the whale and the two children are present.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children, while Image 2 shows the whale swimming low in the sky with clouds below, reversing the main compositional relationship.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "no",
+              "detail": "The girl in image 1 has a yellow bow on her head, but her hair is not a short brown bob as described in the question.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and blue sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "no",
+              "detail": "The creature in image 1 is a whale with a rainbow-colored back, not a small teal dragon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, lacking solid glossy gradients.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the sky has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and the teal dragon-whale are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently visible, and the dragon is not landing on the grass but flying near the children.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows two children and a dragon on the ground looking up, while Image 2 shows only the whale in the sky with no ground elements or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky of image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, teal dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds; it is large and centrally positioned, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow iridescent body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible in image 1, matching the canonical character design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible transparency and pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow hair ribbon, with a short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with large, pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance but appears large and close to the viewer, and the dragon is already on the grass, not in the process of landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in the sky of image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is standing next to the boy and dragon.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1, seen from behind, matches the blue T-shirt, beige shorts, and black hair of the reference image.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes of pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently featured mid-air, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children, while Image 2 shows the whale swimming low in the sky with clouds below, reversing the main compositional relationship.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in the sky of image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes of pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s02/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is large and prominently featured in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high in the sky above the children, while Image 2 shows the whale swimming low in the clouds near the horizon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, and pectoral fins is clearly depicted in the sky of image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but has no visible wings in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:girl": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:whale": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:girl",
+        "character_identity:dragon",
+        "outfit:dragon"
+      ],
+      "wall": 169.2
+    },
+    {
+      "id": "S9-C3__s5v3s03",
+      "base_cut": "S9-C3",
+      "seed": 10003,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.435,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f00_0.44.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The dragon is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high in the sky above the children, while Image 2 shows the whale as the central focus against a sky with clouds below, with no children present.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A rainbow-colored whale is visible in the sky in image 1, matching the main design and iridescent coloration of the whale in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1 and matches the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "no",
+              "detail": "Image 1 shows a whale, a girl, and a boy, but no dragon is visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible transparency and pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "There is no dragon visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and whale are visible; no dragon or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.742,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f01_1.74.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not visible in the frame, and the teal dragon is flying, not landing on the grass.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows two children on the ground looking up at a flying dragon, while Image 2 shows a whale floating in the sky, so the main subjects and their placement are completely different.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows a green dragon, not a whale, and no whale is visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green wings and compact body is visible flying in the sky in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is not visible in the frame at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is clearly visible wearing a yellow dress and a yellow bow in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly rendered in teal/mint-green and pale-cyan tones.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 3.309,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f02_3.31.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is large and prominently featured in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and dragon, while Image 2 shows the whale as the sole subject against a sky background, with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and visible tail fluke is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with large, pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 4.79,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f03_4.79.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is clearly visible and large in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying high above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, and pectoral fins is clearly depicted in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes of pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are visibly teal/mint-green with pale-cyan highlights, matching the description.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 6.531,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f04_6.53.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is prominently visible and large in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and a single tail fluke is visible in the sky above the children in image 1.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a yellow dress, yellow bow, and brown hair is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, lacking solid glossy gradients.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "no",
+              "detail": "The dragon is teal/mint-green but its wings are not visible in this frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible, with no extra characters present.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 8.099,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S9-C3__s5v3s03/f05_8.10.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not small in the distance above the clouds but is clearly visible and large in the sky, and the dragon is already on the grass, not landing.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the whale flying above the children and dragon, while Image 2 shows the whale as the central focus against a sky background with no ground or characters.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and a single tail fluke is visible in the sky in image 1, matching the main design and color scheme of the reference image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are visibly teal/mint-green with pale-cyan highlights, matching the description.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:whale": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:whale": {
+          "yes": 5,
+          "no": 1,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:whale",
+        "character_identity:dragon",
+        "outfit:whale",
+        "outfit:dragon"
+      ],
+      "wall": 166.8
+    },
+    {
+      "id": "S11-C1__s5v3s01",
+      "base_cut": "S11-C1",
+      "seed": 8007,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not distant or growing smaller; it dominates the upper right and appears close, not far away.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the characters and whale in the foreground with a beach and ocean, while Image 2 shows the characters from behind looking up at a sky-dominated composition with no ocean or whale.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress with a white collar is visible in image 1, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is only partially visible as a small, distant silhouette at the top right, lacking the detailed body, tail, fins, or eye shown in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is clearly visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly mint-green and its wings are pale-cyan, visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is rendered with solid glossy gradients, not soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not growing smaller; it dominates the sky and appears large relative to the children, not distant or shrinking.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale in the sky and a dragon on the ground, while Image 2 shows only the boy and girl looking up at a sky with no whale or dragon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress is visible in image 1, matching the key design elements from image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale rainbow iridescent body, visible tail fluke, pectoral fins, and a calm eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale's body shows a solid glossy gradient, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and the large rainbow whale is in the distant sky, appearing to grow smaller as it flies away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying in the sky, which is not present in Image 2, and the horizon line and main shapes are significantly different.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, and white socks is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1, seen from behind wearing a blue shirt and beige shorts, matches the color scheme and general attire of the boy in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a rainbow-colored body, a single tail fluke, and a visible eye is clearly depicted in the sky of image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and a large rainbow whale is in the distant sky, appearing to shrink as it flies away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a grassy shore facing a whale in the sky, while Image 2 shows the children on a grassy hill facing a soft sky with no whale or dragon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow dress, and yellow bow is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in the foreground of image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A small, distant whale with a pale-rainbow iridescent body and a single tail fluke is visible in the sky in image 1, matching the main design and color scheme of the canonical reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes of pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, teal dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, looking up at a pale-rainbow whale flying in the distant sky, appearing smaller due to perspective.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon at the seaside with a whale in the sky, while Image 2 shows them on a grassy hill with no water or whale, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is small and distant, appearing as a tiny silhouette against the clouds, not a gigantic creature with a visible pale-rainbow iridescent body or detailed fins.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, lacking solid glossy gradients.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s01/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not gigantic or pale-rainbow; it is small and blue, and the characters are not on a hilltop but on a grassy beach.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with ocean and sky, while Image 2 shows them on a grassy hill with a soft sky background, differing in setting and horizon placement.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows a small, rainbow-colored bird flying in the sky, not a whale.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is rendered as a solid glossy gradient, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 172.7
+    },
+    {
+      "id": "S11-C1__s5v3s02",
+      "base_cut": "S11-C1",
+      "seed": 9007,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not distant or growing smaller; it dominates the upper frame, appearing close and large, not small in the sky.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the characters and whale in the foreground with a distant lighthouse, while Image 2 shows the characters from behind looking up at a sky-dominated composition with no horizon or lighthouse.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "The girl in image 1 has a short brown bob, a yellow bow, a yellow dress with a white collar, and is standing next to the boy, matching the reference design.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is only partially visible as a large, dark blue shape at the top right, lacking the pale-rainbow iridescent body, single tail fluke, or small calm eye described in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale's body shows solid glossy gradients, not soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not growing smaller; it dominates the sky and appears large relative to the children, not distant or shrinking.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying in the sky above the children and dragon, while Image 2 shows the children from behind looking up at a sky with no whale or dragon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with short brown hair, a yellow bow, and a yellow dress is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body, visible pectoral fins, and a single tail fluke is clearly depicted in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and the large pale-rainbow whale is in the distant sky, appearing to grow smaller as it moves away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a whale in the sky, while Image 2 shows the children from behind on a grassy hill with no whale or beach.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale-rainbow iridescent body, a single tail fluke, two pectoral fins, and a small eye is clearly visible in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, looking at a large whale in the distant sky.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a whale in the sky, while Image 2 shows the children on a grassy hill with no whale or beach, indicating different main layouts.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a pale-rainbow iridescent body and a single tail fluke is visible in the sky in image 1, matching the main design and color scheme of the reference image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and a pale-rainbow whale is in the distant sky, appearing smaller due to perspective.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a whale in the distance, while Image 2 shows them on a grassy hill with no water or whale, indicating different horizons and compositions.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible on the left side of image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is small and distant, with a simple blue-gray body and no visible iridescence or rainbow colors, unlike the vibrant, iridescent whale in image 2.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with pale-cyan highlights in the wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s02/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame; only the girl, boy, and dragon are present.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a visible horizon and ocean, while Image 2 shows them on a grassy hill with no water or horizon line.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows two children and a small dragon on a beach, with no whale visible at all.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with pale-cyan highlights in the wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "No whale is visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and small teal dragon are visible; no whale or other characters appear.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 3,
+          "no": 3,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 173.3
+    },
+    {
+      "id": "S11-C1__s5v3s03",
+      "base_cut": "S11-C1",
+      "seed": 10007,
+      "model_id": "/home/kage/models/Qwen3-VL-8B-Instruct",
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f00_0.26.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on the grassy hilltop, and the large whale is in the distant sky, appearing to grow smaller as it moves away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale in the sky and a dragon on the ground, while Image 2 shows only the two children from behind against a sky, with no whale or dragon visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale, rainbow-iridescent body and a visible eye is clearly depicted in the sky above the children in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale's skin shows a solid glossy gradient, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f01_1.03.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and the large whale with a pale rainbow pattern is in the distant sky, appearing to grow smaller as it moves away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 features a whale flying in the sky and a dragon on the ground, while Image 2 shows only the two children from behind looking up, with no whale or dragon visible.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and pale-cyan wings is visible in image 1, matching the main design and colors of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A large whale with a pale rainbow iridescent body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body is clearly teal/mint-green and its wings are large and pale-cyan.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with visible rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f02_1.96.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and the large whale with a pale rainbow pattern is in the distant sky, appearing to grow smaller as it moves away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a grassy shore facing a whale in the sky, while Image 2 shows the children from behind looking up at a soft sky with no whale or dragon.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body, visible tail fluke, pectoral fins, and a small eye is clearly depicted in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visibly wearing a yellow dress and a yellow ribbon in her short brown bob hairstyle.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon is visibly teal/mint-green with large, pale-cyan wings in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, translucent watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, teal dragon, and whale are visible in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f03_2.84.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "yes",
+              "detail": "The girl, boy, and teal dragon are visible on a grassy hilltop, and a large whale with a pale rainbow pattern is in the distant sky, appearing to grow smaller as it moves away.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a whale in the sky, while Image 2 shows the children on a grassy hill with no water or whale, indicating different main layouts and horizons.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "yes",
+              "detail": "A whale with a rainbow-colored body and visible tail fluke is visible in the sky in image 1, matching the main design and color scheme of the reference in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon visible in the frame has a teal/mint-green body and large pale-cyan wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f04_3.88.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not gigantic or pale-rainbow; it's small and gray, and the dragon is not small teal but a larger, more detailed teal creature.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a grassy shore facing a beach and ocean with a whale in the distance, while Image 2 shows the children on a grassy hill facing a soft, abstract sky with no ocean or whale.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress with white collar, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "The whale in image 1 is small and distant, with a simple blue-gray coloration, lacking the pale-rainbow iridescent body and specific features like a single tail fluke and small calm eye described in the reference.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with pale-cyan highlights in the wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "yes",
+              "detail": "The whale's body shows soft, blended watercolor washes with pale rainbow hues, not a solid glossy gradient.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, small teal dragon, and gigantic pale-rainbow whale are visible.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        },
+        {
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/frames/S11-C1__s5v3s03/f05_4.81.png",
+          "items": {
+            "script_fidelity": {
+              "answer": "no",
+              "detail": "The whale is not visible in the frame.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "ref_composition": {
+              "answer": "no",
+              "detail": "Image 1 shows the children and dragon on a beach with a visible ocean and distant land, while Image 2 shows them on a grassy hill with no water or horizon line.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:girl": {
+              "answer": "yes",
+              "detail": "A girl with a short brown bob, yellow hair ribbon, yellow dress, white socks, and brown shoes is visible in image 1, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:boy": {
+              "answer": "yes",
+              "detail": "The boy in image 1 has short black hair, a blue T-shirt, beige shorts, and sneakers, matching the canonical design in image 2.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:dragon": {
+              "answer": "yes",
+              "detail": "A small teal dragon with mint-green scales and large pale-cyan wings is visible in image 1, matching the main design and colors of the reference.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "character_identity:whale": {
+              "answer": "no",
+              "detail": "Image 1 shows a small, distant whale in the distance, but it is not the large, pale-rainbow iridescent whale with a rounded body and distinct fins as described in the question.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:girl": {
+              "answer": "yes",
+              "detail": "The girl is visible wearing a yellow dress and a yellow bow in her short brown bob hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:boy": {
+              "answer": "yes",
+              "detail": "The boy is visible wearing a blue T-shirt and beige shorts with short black hair.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:dragon": {
+              "answer": "yes",
+              "detail": "The dragon's body and wings are clearly visible as teal/mint-green with pale-cyan highlights in the wings.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            },
+            "outfit:whale": {
+              "answer": "no",
+              "detail": "The whale is rendered as a solid dark silhouette, not a soft translucent pale-rainbow watercolor.",
+              "ok": false,
+              "cached": false,
+              "parse_error": false
+            },
+            "extra_character": {
+              "answer": "no",
+              "detail": "Only the girl, boy, and teal dragon are visible; no extra characters or animals appear in the frame.",
+              "ok": true,
+              "cached": false,
+              "parse_error": false
+            }
+          }
+        }
+      ],
+      "summary": {
+        "script_fidelity": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "ref_composition": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": false
+        },
+        "character_identity:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "character_identity:whale": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "outfit:girl": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:boy": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:dragon": {
+          "yes": 6,
+          "no": 0,
+          "total": 6,
+          "ok": true
+        },
+        "outfit:whale": {
+          "yes": 4,
+          "no": 2,
+          "total": 6,
+          "ok": false
+        },
+        "extra_character": {
+          "yes": 0,
+          "no": 6,
+          "total": 6,
+          "ok": true
+        }
+      },
+      "flags": [
+        "script_fidelity",
+        "ref_composition",
+        "character_identity:whale",
+        "outfit:whale"
+      ],
+      "wall": 182.4
+    }
+  ]
+}

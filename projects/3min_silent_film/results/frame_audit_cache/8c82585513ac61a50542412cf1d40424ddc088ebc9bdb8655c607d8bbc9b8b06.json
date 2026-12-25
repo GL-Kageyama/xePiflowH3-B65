@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A boy with short black hair, wearing a blue T-shirt, beige shorts, and blue sneakers is visible in image 1, matching the canonical design in image 2.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

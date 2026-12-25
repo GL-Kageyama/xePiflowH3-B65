@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is a small, airborne, rainbow-colored dolphin-like creature, not a gigantic whale with a rounded body, single tail fluke, and pectoral fins as described.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

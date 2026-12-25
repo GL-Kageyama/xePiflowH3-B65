@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale flying in the sky above the children, while Image 2 has no whale and the children are looking up at a sky with no large animal, indicating different main elements and composition.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

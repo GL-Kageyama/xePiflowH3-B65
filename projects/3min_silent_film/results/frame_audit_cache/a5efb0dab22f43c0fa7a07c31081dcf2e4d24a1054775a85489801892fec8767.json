@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a beach scene with a lighthouse and ocean in the background, while Image 2 shows a grassy hill with distant mountains, indicating different horizon lines and background compositions.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.7,
+  "cached": false
+}

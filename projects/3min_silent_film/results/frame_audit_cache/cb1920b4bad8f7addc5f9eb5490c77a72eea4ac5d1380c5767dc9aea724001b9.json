@@ -1,0 +1,11 @@
+{
+  "qid": "arc_and_trail_late",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The whale is shown in a long arc with a rainbow trail and light droplets, the teal dragon is below it, and the children are tiny on the hill below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 93.8,
+  "cached": false
+}

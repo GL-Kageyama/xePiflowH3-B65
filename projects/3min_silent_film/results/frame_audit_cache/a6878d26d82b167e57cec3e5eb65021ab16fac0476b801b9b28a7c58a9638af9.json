@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale in image 1 is only a faint, distant silhouette, not a fully visible or detailed creature with the specific pale-rainbow iridescent body, tail fluke, pectoral fins, or eye described.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.2,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "whale_rising",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The whale is depicted with a pale rainbow body and tail parting the clouds, rising into the sky, while the girl, boy, and small teal dragon stand on a hilltop below, watching.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 105.9,
+  "cached": false
+}

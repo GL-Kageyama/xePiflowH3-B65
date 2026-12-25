@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The creature in the sky is a whale, not a dragon, and it is blue with rainbow coloring, not teal/mint-green with pale-cyan wings.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.8,
+  "cached": false
+}

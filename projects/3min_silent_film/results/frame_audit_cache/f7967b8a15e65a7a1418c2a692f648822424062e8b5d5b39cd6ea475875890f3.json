@@ -1,0 +1,11 @@
+{
+  "qid": "particle_falling_late",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "A faint pale rainbow glow is visible in the sky, and a single small pale rainbow-tinted light particle is drifting down below the clouds.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 81.5,
+  "cached": false
+}

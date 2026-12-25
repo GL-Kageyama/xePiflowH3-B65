@@ -1,0 +1,11 @@
+{
+  "qid": "particle_falling",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "The whale is clearly visible with vibrant colors and distinct form, not faint or distant; the falling light particle is visible but not described as pale rainbow-tinted, and the whale is not merely a pale rainbow glow.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 111.1,
+  "cached": false
+}

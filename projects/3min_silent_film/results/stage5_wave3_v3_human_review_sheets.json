@@ -1,0 +1,54 @@
+{
+  "stage": "stage5_wave3_v3",
+  "date": "2026-12-26 05:11:57",
+  "count": 2,
+  "sheets": [
+    {
+      "base_cut": "S9-C3",
+      "candidate": "S9-C3__s5v3s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/human_review/S9-C3__s5v3s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(0/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:outfit:dragon(3/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 51.748,
+        "score_max": 55.951,
+        "frames": [
+          46.551,
+          55.951,
+          52.808,
+          48.895,
+          51.747,
+          54.535
+        ]
+      }
+    },
+    {
+      "base_cut": "S11-C1",
+      "candidate": "S11-C1__s5v3s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage5_wave3_v3/human_review/S11-C1__s5v3s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(3/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:whale(3/6)",
+        "item_vlm:outfit:whale(3/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 47.19,
+        "score_max": 52.28,
+        "frames": [
+          52.28,
+          49.329,
+          44.936,
+          45.808,
+          46.07,
+          44.715
+        ]
+      }
+    }
+  ]
+}

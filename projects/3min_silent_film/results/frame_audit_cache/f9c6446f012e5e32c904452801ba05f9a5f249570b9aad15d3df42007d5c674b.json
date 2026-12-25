@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The waving hand belongs to the boy in the blue sleeve, and the girl in the yellow sleeve is not waving, matching the requirement of exactly one girl and one boy present with no extra or adult hands.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.4,
+  "cached": false
+}

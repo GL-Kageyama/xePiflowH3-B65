@@ -1,0 +1,11 @@
+{
+  "qid": "whale_small_distant_late",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The pale-rainbow whale appears small and distant among the clouds, with the two children and the dragon clearly smaller in scale on the hilltop below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 85.4,
+  "cached": false
+}

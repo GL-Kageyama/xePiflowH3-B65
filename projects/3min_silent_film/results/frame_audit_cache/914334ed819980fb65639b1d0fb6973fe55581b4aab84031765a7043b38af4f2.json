@@ -1,0 +1,11 @@
+{
+  "qid": "waving_no_whale",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "the whale body is visible in the frame, breaching the water behind the dragon.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 57.8,
+  "cached": false
+}

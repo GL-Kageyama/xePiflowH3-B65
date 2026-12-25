@@ -1,0 +1,59 @@
+{
+  "stage": "stage5_wave3_v3",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 19:44:06",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S9-C3__s5v3s01",
+      "base_cut": "S9-C3",
+      "seed": 8003,
+      "items": {
+        "whale_small_distant": {
+          "answer": "yes",
+          "detail": "The pale-rainbow whale is depicted small and high among the distant clouds, while the two children and the dragon are positioned as tiny figures on the hilltop below.",
+          "ok": true,
+          "cached": false,
+          "wall": 93.8,
+          "frame_idx": 2,
+          "t": 3.309
+        },
+        "whale_small_distant_late": {
+          "answer": "yes",
+          "detail": "The pale-rainbow whale appears small and distant among the clouds, with the two children and the dragon clearly smaller in scale on the hilltop below.",
+          "ok": true,
+          "cached": false,
+          "wall": 85.4,
+          "frame_idx": 4,
+          "t": 6.531
+        }
+      }
+    },
+    {
+      "id": "S11-C1__s5v3s02",
+      "base_cut": "S11-C1",
+      "seed": 9007,
+      "items": {
+        "sendoff_wide": {
+          "answer": "no",
+          "detail": "The girl has her hands clasped near her chest, not raised; the boy's hand is not half-lowered but at his side; the dragon is standing with wings slightly spread, not folded; and the whale is large and close in the sky, not small and distant.",
+          "ok": false,
+          "cached": false,
+          "wall": 134.9,
+          "frame_idx": 2,
+          "t": 1.963
+        },
+        "sendoff_wide_late": {
+          "answer": "yes",
+          "detail": "The girl stands with her hand raised near her chest, the boy pauses with his hand slightly lowered, the teal dragon rests with folded wings, and the whale appears small and distant in the sky above the horizon.",
+          "ok": true,
+          "cached": false,
+          "wall": 107.4,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    }
+  ],
+  "wall": 481.9
+}

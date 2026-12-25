@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The dragon is mint-green but has no visible wings in this frame.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 1.8,
+  "cached": false
+}

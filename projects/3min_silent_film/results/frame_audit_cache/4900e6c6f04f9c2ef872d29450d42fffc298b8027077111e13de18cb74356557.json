@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale is not small in the distance above clouds; it is large and central, and no girl, boy, or dragon are visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.1,
+  "cached": false
+}

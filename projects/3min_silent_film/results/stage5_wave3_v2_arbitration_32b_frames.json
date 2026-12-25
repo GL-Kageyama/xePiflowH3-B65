@@ -1,0 +1,100 @@
+{
+  "stage": "stage5_wave3_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 18:01:38",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S9-C3__s5v2s03",
+      "base_cut": "S9-C3",
+      "seed": 10003,
+      "items": {
+        "whale_small_distant": {
+          "answer": "no",
+          "detail": "The whale is large and close to the clouds, not small and distant, and the hill below is visible with the children and dragon on it.",
+          "ok": false,
+          "cached": false,
+          "wall": 84.2,
+          "frame_idx": 3,
+          "t": 4.79
+        }
+      }
+    },
+    {
+      "id": "S10-C2__s5v2s01",
+      "base_cut": "S10-C2",
+      "seed": 8005,
+      "items": {
+        "waving_no_whale": {
+          "answer": "yes",
+          "detail": "The girl is waving with her small hand and the boy is waving with his arm, the small teal dragon is beside them on the hilltop, and no whale body is visible in the frame.",
+          "ok": true,
+          "cached": false,
+          "wall": 101.2,
+          "frame_idx": 2,
+          "t": 1.963
+        },
+        "waving_no_whale_late": {
+          "answer": "yes",
+          "detail": "The girl is waving with her small hand and the boy is waving with his arm, the small teal dragon is beside them on the hilltop, and no whale body is visible in the frame.",
+          "ok": true,
+          "cached": false,
+          "wall": 101.2,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S11-C1__s5v2s01",
+      "base_cut": "S11-C1",
+      "seed": 8007,
+      "items": {
+        "sendoff_wide": {
+          "answer": "no",
+          "detail": "The whale is large and prominently visible in the sky, not small and far in the distance.",
+          "ok": false,
+          "cached": false,
+          "wall": 61.8,
+          "frame_idx": 2,
+          "t": 1.963
+        },
+        "sendoff_wide_late": {
+          "answer": "no",
+          "detail": "The girl's hand is not raised, the boy's hand is not half-lowered, and the dragon's wings are not folded; the whale is visible but not described as small and far in the distance.",
+          "ok": false,
+          "cached": false,
+          "wall": 107.2,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S11-C2__s5v2s01",
+      "base_cut": "S11-C2",
+      "seed": 8008,
+      "items": {
+        "particle_falling": {
+          "answer": "no",
+          "detail": "The whale is clearly visible with vibrant colors and distinct form, not faint or distant; the falling light particle is visible but not described as pale rainbow-tinted, and the whale is not merely a pale rainbow glow.",
+          "ok": false,
+          "cached": false,
+          "wall": 111.1,
+          "frame_idx": 2,
+          "t": 1.963
+        },
+        "particle_falling_late": {
+          "answer": "yes",
+          "detail": "A faint pale rainbow glow is visible in the sky, and a single small pale rainbow-tinted light particle is drifting down below the clouds.",
+          "ok": true,
+          "cached": false,
+          "wall": 81.5,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    }
+  ],
+  "wall": 708.3
+}

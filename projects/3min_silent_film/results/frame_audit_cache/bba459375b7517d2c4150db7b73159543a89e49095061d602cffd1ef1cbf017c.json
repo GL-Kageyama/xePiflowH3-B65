@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children and dragon on a grassy shore facing a beach and ocean with a whale in the distance, while Image 2 shows the children on a grassy hill facing a soft, abstract sky with no ocean or whale.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.3,
+  "cached": false
+}

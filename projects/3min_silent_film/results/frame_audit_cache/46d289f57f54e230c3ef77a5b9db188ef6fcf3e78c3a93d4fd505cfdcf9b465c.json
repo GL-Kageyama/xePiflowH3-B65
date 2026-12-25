@@ -1,0 +1,11 @@
+{
+  "qid": "both_look_up_smile",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "no",
+  "detail": "the girl is looking down at the egg in her hands, not up at the sky, while the boy is looking at the girl, not up at the sky.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 89.4,
+  "cached": false
+}

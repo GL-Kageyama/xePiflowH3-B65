@@ -1,0 +1,11 @@
+{
+  "qid": "whale_turns_and_three",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The whale is arched upward with its head facing the sky, and the girl, boy, and dragon are clearly visible standing on the hilltop below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 85.6,
+  "cached": false
+}

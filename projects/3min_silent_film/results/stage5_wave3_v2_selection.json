@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-25 18:00:11",
+  "stage": "stage5_wave3_v2",
+  "proposal_only": true,
+  "human_approval_required": true,
+  "note": "Ranking from Tier0 + 8B 1Q flags + consistency + mech + ArtiMuse (tie-break). L4 (32B) arbitration and the human gate decide adoption.",
+  "cut_count": 4,
+  "cuts": [
+    {
+      "id": "S9-C3",
+      "selected_candidate": "S9-C3__s5v2s03",
+      "selected_seed": 10003,
+      "rank_key": [
+        0,
+        7,
+        0,
+        0,
+        -47.05
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:dragon",
+        "character_identity:girl",
+        "outfit:boy",
+        "outfit:dragon",
+        "outfit:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 47.05,
+      "runners_up": [
+        "S9-C3__s5v2s02",
+        "S9-C3__s5v2s01"
+      ]
+    },
+    {
+      "id": "S10-C2",
+      "selected_candidate": "S10-C2__s5v2s01",
+      "selected_seed": 8005,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -51.39
+      ],
+      "nonref_flags": [
+        "outfit:dragon",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 51.39,
+      "runners_up": [
+        "S10-C2__s5v2s02",
+        "S10-C2__s5v2s03"
+      ]
+    },
+    {
+      "id": "S11-C1",
+      "selected_candidate": "S11-C1__s5v2s01",
+      "selected_seed": 8007,
+      "rank_key": [
+        0,
+        1,
+        0,
+        0,
+        -51.49
+      ],
+      "nonref_flags": [
+        "character_identity:whale"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 51.49,
+      "runners_up": [
+        "S11-C1__s5v2s02",
+        "S11-C1__s5v2s03"
+      ]
+    },
+    {
+      "id": "S11-C2",
+      "selected_candidate": "S11-C2__s5v2s01",
+      "selected_seed": 8008,
+      "rank_key": [
+        0,
+        9,
+        0,
+        0,
+        -44.2
+      ],
+      "nonref_flags": [
+        "character_identity:boy",
+        "character_identity:dragon",
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:boy",
+        "outfit:dragon",
+        "outfit:girl",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 44.2,
+      "runners_up": [
+        "S11-C2__s5v2s03",
+        "S11-C2__s5v2s02"
+      ]
+    }
+  ]
+}
