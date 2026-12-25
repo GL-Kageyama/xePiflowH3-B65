@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The girl is wearing a yellow dress but her hair is dark and appears to be in a ponytail, not a short brown bob with a ribbon.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.7,
+  "cached": false
+}

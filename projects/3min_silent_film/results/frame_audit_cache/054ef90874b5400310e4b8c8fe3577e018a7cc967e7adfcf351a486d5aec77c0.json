@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "No dragon, boy, or girl is visible in the frame; only a whale and clouds are present.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

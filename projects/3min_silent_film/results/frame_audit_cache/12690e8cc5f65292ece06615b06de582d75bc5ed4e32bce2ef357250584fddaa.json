@@ -1,0 +1,11 @@
+{
+  "qid": "hand_ownership",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The raised hand is large and lacks a yellow sleeve, appearing adult-sized rather than a small child's hand.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.3,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows the children on a path near a tree with a distant shoreline, while Image 2 shows them running freely in an open field with distant mountains, differing in composition and horizon placement.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

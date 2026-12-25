@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The dragon is airborne and not landing, and no whale or grassy hill is visible.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.2,
+  "cached": false
+}

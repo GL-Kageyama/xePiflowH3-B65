@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "A boy with short black hair, wearing a blue T-shirt and beige shorts, is visible from behind running on a path in image 1, matching the main design and colors of the canonical reference.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.5,
+  "cached": false
+}

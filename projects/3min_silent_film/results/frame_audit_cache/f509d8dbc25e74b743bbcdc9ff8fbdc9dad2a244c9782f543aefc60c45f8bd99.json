@@ -1,0 +1,11 @@
+{
+  "qid": "duplicate_character",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Only one boy, one dragon, and one pair of hands (implied to be from one person) are visible, matching the expected characters without duplication.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.1,
+  "cached": false
+}

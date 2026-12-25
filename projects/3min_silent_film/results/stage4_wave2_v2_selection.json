@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25 09:07:34",
+  "stage": "stage4_wave2_v2",
+  "proposal_only": true,
+  "human_approval_required": true,
+  "note": "Ranking from Tier0 + 8B 1Q flags + consistency + mech + ArtiMuse (tie-break). L4 (32B) arbitration and the human gate decide adoption.",
+  "cut_count": 1,
+  "cuts": [
+    {
+      "id": "S5-C1",
+      "selected_candidate": "S5-C1__s4v2s01",
+      "selected_seed": 7901,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -43.9
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "mech_flags": [],
+      "ref_flags": [
+        "ref_composition"
+      ],
+      "artimuse_avg": 43.9,
+      "runners_up": [
+        "S5-C1__s4v2s03",
+        "S5-C1__s4v2s02"
+      ]
+    }
+  ]
+}

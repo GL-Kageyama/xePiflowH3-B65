@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a whale breaching from the ocean with a dragon on a cloud, while Image 2 shows a dragon flying alone in the sky, so the main elements and horizon are not aligned.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.2,
+  "cached": false
+}

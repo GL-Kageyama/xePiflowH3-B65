@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "The whale is not gliding overhead but appears to be floating or flying in the sky, and there is no visible distant town or water below.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 5.2,
+  "cached": false
+}

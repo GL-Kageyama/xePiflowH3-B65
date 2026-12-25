@@ -1,0 +1,11 @@
+{
+  "qid": "dragon_beside_whale",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The small teal dragon is flying beside the gigantic pale-rainbow whale in the sky with wings flapping, and the two children are visible running as small figures on the hill path below.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 99.5,
+  "cached": false
+}

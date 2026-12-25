@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a boy and dragon on a grassy shore with a whale in the background, while Image 2 is a single hand reaching into a sky, so the main elements and horizon are completely different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.1,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows two children on a grassy shore looking at a flying dragon over water, while Image 2 shows a whale flying through clouds with a rainbow, so the main subjects and composition are completely different.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 4.0,
+  "cached": false
+}

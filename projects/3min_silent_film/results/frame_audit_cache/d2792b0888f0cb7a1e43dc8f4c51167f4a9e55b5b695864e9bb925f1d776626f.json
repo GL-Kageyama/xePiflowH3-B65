@@ -1,0 +1,11 @@
+{
+  "qid": "script_fidelity",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "No boy or girl is visible in the frame, and the whale is not blocked by a cumulonimbus cloud.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.5,
+  "cached": false
+}

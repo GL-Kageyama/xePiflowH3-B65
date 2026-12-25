@@ -1,0 +1,11 @@
+{
+  "qid": "role_binding",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The raised hand is small, child-sized, and attached to the girl in the yellow sleeve on the left side of the frame.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.5,
+  "cached": false
+}

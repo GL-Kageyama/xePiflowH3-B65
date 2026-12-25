@@ -1,0 +1,11 @@
+{
+  "qid": "outfit:dragon",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The dragon's body and wings are visibly teal/mint-green with a pale-cyan hue, matching the description.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.4,
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "qid": "arm_connection",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The yellow sleeve and continuous arm are visible from shoulder to hand, connected at the wrist.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.0,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "stage": "stage4_wave2_v2",
+  "date": "2026-12-25 09:07:34",
+  "count": 1,
+  "sheets": [
+    {
+      "base_cut": "S5-C1",
+      "candidate": "S5-C1__s4v2s01",
+      "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/human_review/S5-C1__s4v2s01.jpg",
+      "attention": [
+        "item_vlm:script_fidelity(3/6)",
+        "item_vlm:ref_composition(0/6)",
+        "item_vlm:character_identity:girl(1/6)"
+      ],
+      "sheet_vlm_verdict": "-",
+      "artimuse": {
+        "score_mean": 43.903,
+        "score_max": 46.492,
+        "frames": [
+          35.966,
+          45.889,
+          46.482,
+          46.492,
+          43.823,
+          44.767
+        ]
+      }
+    }
+  ]
+}

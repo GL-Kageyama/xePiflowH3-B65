@@ -1,0 +1,11 @@
+{
+  "qid": "hill_climb_whale",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl in a yellow dress with a yellow ribbon and the boy in a blue T-shirt are seen from behind on a grassy hill path, and the whale is visible in the sky as a soft pastel rainbow watercolor.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 117.5,
+  "cached": false
+}

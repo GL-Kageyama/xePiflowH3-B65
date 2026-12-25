@@ -1,0 +1,215 @@
+{
+  "stage": "stage4_wave2_v2",
+  "date": "2026-12-25 09:07:32",
+  "rubric": "artimuse_score_v1",
+  "model_id": "/home/kage/models/ArtiMuse-8B",
+  "model_key": "ArtiMuse-8B",
+  "device": "xpu",
+  "score_scale": "0-100 (101 aesthetic tokens aa..ey softmax expectation)",
+  "preprocess": "resize",
+  "aspects": [],
+  "attributes_on": "first",
+  "load_wall": 35.9,
+  "count": 3,
+  "ok_count": 3,
+  "cuts": [
+    {
+      "id": "S5-C1__s4v2s01",
+      "base_cut": "S5-C1",
+      "seed": 7901,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "eea78811bd8d5862773f5c4925fa3e454a527e41e0fdacc388e83eca0388c03d",
+          "score": 35.966,
+          "wall": 1.8,
+          "cached": false,
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f00_0.26.png"
+        },
+        {
+          "frame_sha256": "785d890c0b0e3e228b0300f13feb476910891c58859315ab966c404319095c4d",
+          "score": 45.889,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f01_1.03.png"
+        },
+        {
+          "frame_sha256": "cc56dc00775ce5023eb104621640b743775af282ca2fc83eb49b40effede6b5d",
+          "score": 46.482,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f02_1.96.png"
+        },
+        {
+          "frame_sha256": "6866d62b6cc449a43c528f0e3f2f2be3d34b78469ddb7675f04a6f51e156d9c2",
+          "score": 46.492,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f03_2.84.png"
+        },
+        {
+          "frame_sha256": "caac6053af2b239af3f3541fe62a9ea0c197bb550a92c0e43662da4299da3514",
+          "score": 43.823,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f04_3.88.png"
+        },
+        {
+          "frame_sha256": "d9139c035d4289ec364fe88adbd0556566079b13bbaf12ef8aca785936cfc1a6",
+          "score": 44.767,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s01/f05_4.81.png"
+        }
+      ],
+      "score_mean": 43.903,
+      "score_max": 46.492,
+      "wall": 2.9
+    },
+    {
+      "id": "S5-C1__s4v2s02",
+      "base_cut": "S5-C1",
+      "seed": 8901,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "7017058e2e6077fcd3ae2e00e9a1548f755c10530d01918b3d7015dfbc0d9d2e",
+          "score": 46.083,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f00_0.26.png"
+        },
+        {
+          "frame_sha256": "74012936252c1105bd778d957842fd85b4a58781c0fd9afbafe8579aa3d4f22e",
+          "score": 42.167,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f01_1.03.png"
+        },
+        {
+          "frame_sha256": "35ec8b69c9b9cc8d767f859fc65fea484579dd30d6064003a8041d12b511cc02",
+          "score": 42.106,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f02_1.96.png"
+        },
+        {
+          "frame_sha256": "c25f68b80d423d7e1300af75f31f1827af4a930ef2361c5500ab29d8ca820fa5",
+          "score": 49.314,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f03_2.84.png"
+        },
+        {
+          "frame_sha256": "a6b8f5746a89743d7fbef85a29b291813a214d7655257ce50567ae84997b9f46",
+          "score": 44.808,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f04_3.88.png"
+        },
+        {
+          "frame_sha256": "35232079258274408538cf6d96aef232b87befa54a7761f9f743fbb05c1c854c",
+          "score": 46.416,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s02/f05_4.81.png"
+        }
+      ],
+      "score_mean": 45.149,
+      "score_max": 49.314,
+      "wall": 1.3
+    },
+    {
+      "id": "S5-C1__s4v2s03",
+      "base_cut": "S5-C1",
+      "seed": 9901,
+      "ok": true,
+      "errors": [],
+      "frames": [
+        {
+          "frame_sha256": "1cb74cf5b6301966495e7d6a1808e327018c4bbc83a6cfb17a1cd80544d62d07",
+          "score": 45.731,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 0,
+          "t": 0.258,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f00_0.26.png"
+        },
+        {
+          "frame_sha256": "220ee7f085bd2d265da06ea574a935e5ab8067afac012ceb76d5ca494da02637",
+          "score": 47.861,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 1,
+          "t": 1.033,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f01_1.03.png"
+        },
+        {
+          "frame_sha256": "abba5faeb71a55068c57954399924508d8c898dea8087b7327f52fb4019900a5",
+          "score": 48.367,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 2,
+          "t": 1.963,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f02_1.96.png"
+        },
+        {
+          "frame_sha256": "bc508e6e99d5419462bc40398591862a85c729f155b1ed5ce05a3d2927dada63",
+          "score": 45.552,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 3,
+          "t": 2.842,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f03_2.84.png"
+        },
+        {
+          "frame_sha256": "2e24cc9878859b0af5733afb760108c2d0e86bd947a9ae8b61d594d48e74bda4",
+          "score": 45.672,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 4,
+          "t": 3.875,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f04_3.88.png"
+        },
+        {
+          "frame_sha256": "cfd25b5a7b1dcd8612cc48b4a6af275a8dbf0eb0a75979d4e0f8a0d06a59a25e",
+          "score": 47.793,
+          "wall": 0.2,
+          "cached": false,
+          "idx": 5,
+          "t": 4.805,
+          "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/stage4_wave2_v2/frames/S5-C1__s4v2s03/f05_4.81.png"
+        }
+      ],
+      "score_mean": 46.829,
+      "score_max": 48.367,
+      "wall": 1.3
+    }
+  ]
+}

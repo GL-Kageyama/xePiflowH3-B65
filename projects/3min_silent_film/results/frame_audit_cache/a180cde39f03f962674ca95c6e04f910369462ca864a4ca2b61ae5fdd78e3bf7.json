@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:whale",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a boy, a dragon, and hands in the foreground, with no whale visible at all.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 2.9,
+  "cached": false
+}

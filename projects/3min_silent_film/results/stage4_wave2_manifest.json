@@ -1,0 +1,1627 @@
+{
+  "project": "3min_silent_film",
+  "loop": "stage4_wave2_stage1_approved_refs",
+  "generation_mode": "R2V_ref2va_turbo4step_stage4_wave2",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "lora": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+  "lora_strength": 1.0,
+  "steps": 4,
+  "sampler": "res_multistep",
+  "scheduler": "simple",
+  "reference_policy": "Stage-1 approved rank-1 independent-asset prompts/refs + full-shot action beats; free composition; no composed cut refs",
+  "cuts": [
+    {
+      "id": "S5-C1__s4s01",
+      "base_cut": "S5-C1",
+      "scene": 5,
+      "frames": 124,
+      "seed": 7901,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C1.txt",
+      "spec_file": "prompts/cuts_s4/S5-C1.spec.json",
+      "cond_name": "s4w2_S5-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C1__v8s02",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S5-C1_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C1_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C1_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S5-C1__s4s02",
+      "base_cut": "S5-C1",
+      "scene": 5,
+      "frames": 124,
+      "seed": 8901,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C1.txt",
+      "spec_file": "prompts/cuts_s4/S5-C1.spec.json",
+      "cond_name": "s4w2_S5-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C1__v8s02",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S5-C1_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C1_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C1_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S5-C1__s4s03",
+      "base_cut": "S5-C1",
+      "scene": 5,
+      "frames": 124,
+      "seed": 9901,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C1.txt",
+      "spec_file": "prompts/cuts_s4/S5-C1.spec.json",
+      "cond_name": "s4w2_S5-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C1__v8s02",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S5-C1_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C1_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C1_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S5-C2__s4s01",
+      "base_cut": "S5-C2",
+      "scene": 5,
+      "frames": 124,
+      "seed": 7902,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C2.txt",
+      "spec_file": "prompts/cuts_s4/S5-C2.spec.json",
+      "cond_name": "s4w2_S5-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C2__v8s01",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S5-C2_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C2_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C2_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S5-C2__s4s02",
+      "base_cut": "S5-C2",
+      "scene": 5,
+      "frames": 124,
+      "seed": 8902,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C2.txt",
+      "spec_file": "prompts/cuts_s4/S5-C2.spec.json",
+      "cond_name": "s4w2_S5-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C2__v8s01",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S5-C2_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C2_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C2_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S5-C2__s4s03",
+      "base_cut": "S5-C2",
+      "scene": 5,
+      "frames": 124,
+      "seed": 9902,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S5-C2.txt",
+      "spec_file": "prompts/cuts_s4/S5-C2.spec.json",
+      "cond_name": "s4w2_S5-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S5-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 5,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S5-C2__v8s01",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S5-C2_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S5-C2_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S5-C2_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S6-C2__s4s01",
+      "base_cut": "S6-C2",
+      "scene": 6,
+      "frames": 124,
+      "seed": 7903,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C2.txt",
+      "spec_file": "prompts/cuts_s4/S6-C2.spec.json",
+      "cond_name": "s4w2_S6-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S6-C2__v8s01",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S6-C2_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C2_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C2_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S6-C2__s4s02",
+      "base_cut": "S6-C2",
+      "scene": 6,
+      "frames": 124,
+      "seed": 8903,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C2.txt",
+      "spec_file": "prompts/cuts_s4/S6-C2.spec.json",
+      "cond_name": "s4w2_S6-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S6-C2__v8s01",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S6-C2_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C2_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C2_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S6-C2__s4s03",
+      "base_cut": "S6-C2",
+      "scene": 6,
+      "frames": 124,
+      "seed": 9903,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C2.txt",
+      "spec_file": "prompts/cuts_s4/S6-C2.spec.json",
+      "cond_name": "s4w2_S6-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S6-C2__v8s01",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S6-C2_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C2_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C2_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S6-C3__s4s01",
+      "base_cut": "S6-C3",
+      "scene": 6,
+      "frames": 124,
+      "seed": 7904,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C3.txt",
+      "spec_file": "prompts/cuts_s4/S6-C3.spec.json",
+      "cond_name": "s4w2_S6-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C3.pt",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S6-C3__v9s02",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S6-C3_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C3_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C3_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S6-C3__s4s02",
+      "base_cut": "S6-C3",
+      "scene": 6,
+      "frames": 124,
+      "seed": 8904,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C3.txt",
+      "spec_file": "prompts/cuts_s4/S6-C3.spec.json",
+      "cond_name": "s4w2_S6-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C3.pt",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S6-C3__v9s02",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S6-C3_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C3_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C3_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S6-C3__s4s03",
+      "base_cut": "S6-C3",
+      "scene": 6,
+      "frames": 124,
+      "seed": 9904,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S6-C3.txt",
+      "spec_file": "prompts/cuts_s4/S6-C3.spec.json",
+      "cond_name": "s4w2_S6-C3",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S6-C3.pt",
+      "expected_chars": [
+        "dragon",
+        "girl",
+        "boy",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S6-C3__v9s02",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S6-C3_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S6-C3_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S6-C3_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S7-C1__s4s01",
+      "base_cut": "S7-C1",
+      "scene": 7,
+      "frames": 209,
+      "seed": 7905,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C1.txt",
+      "spec_file": "prompts/cuts_s4/S7-C1.spec.json",
+      "cond_name": "s4w2_S7-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C1.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C1__v9s03",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S7-C1_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C1_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C1_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S7-C1__s4s02",
+      "base_cut": "S7-C1",
+      "scene": 7,
+      "frames": 209,
+      "seed": 8905,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C1.txt",
+      "spec_file": "prompts/cuts_s4/S7-C1.spec.json",
+      "cond_name": "s4w2_S7-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C1.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C1__v9s03",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S7-C1_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C1_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C1_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S7-C1__s4s03",
+      "base_cut": "S7-C1",
+      "scene": 7,
+      "frames": 209,
+      "seed": 9905,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C1.txt",
+      "spec_file": "prompts/cuts_s4/S7-C1.spec.json",
+      "cond_name": "s4w2_S7-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C1.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C1__v9s03",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S7-C1_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C1_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C1_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S7-C2__s4s01",
+      "base_cut": "S7-C2",
+      "scene": 7,
+      "frames": 124,
+      "seed": 7906,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C2.txt",
+      "spec_file": "prompts/cuts_s4/S7-C2.spec.json",
+      "cond_name": "s4w2_S7-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C2__v9s03",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S7-C2_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C2_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C2_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S7-C2__s4s02",
+      "base_cut": "S7-C2",
+      "scene": 7,
+      "frames": 124,
+      "seed": 8906,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C2.txt",
+      "spec_file": "prompts/cuts_s4/S7-C2.spec.json",
+      "cond_name": "s4w2_S7-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C2__v9s03",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S7-C2_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C2_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C2_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S7-C2__s4s03",
+      "base_cut": "S7-C2",
+      "scene": 7,
+      "frames": 124,
+      "seed": 9906,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S7-C2.txt",
+      "spec_file": "prompts/cuts_s4/S7-C2.spec.json",
+      "cond_name": "s4w2_S7-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S7-C2.pt",
+      "expected_chars": [
+        "dragon",
+        "whale",
+        "girl",
+        "boy"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S7-C2__v9s03",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S7-C2_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S7-C2_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S7-C2_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S8-C1__s4s01",
+      "base_cut": "S8-C1",
+      "scene": 8,
+      "frames": 124,
+      "seed": 7907,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C1.txt",
+      "spec_file": "prompts/cuts_s4/S8-C1.spec.json",
+      "cond_name": "s4w2_S8-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S8-C1__v8s03",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S8-C1_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C1_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C1_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S8-C1__s4s02",
+      "base_cut": "S8-C1",
+      "scene": 8,
+      "frames": 124,
+      "seed": 8907,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C1.txt",
+      "spec_file": "prompts/cuts_s4/S8-C1.spec.json",
+      "cond_name": "s4w2_S8-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S8-C1__v8s03",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S8-C1_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C1_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C1_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S8-C1__s4s03",
+      "base_cut": "S8-C1",
+      "scene": 8,
+      "frames": 124,
+      "seed": 9907,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C1.txt",
+      "spec_file": "prompts/cuts_s4/S8-C1.spec.json",
+      "cond_name": "s4w2_S8-C1",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C1.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v8",
+      "source_candidate": "S8-C1__v8s03",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S8-C1_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C1_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C1_s4s03_00001_.mp4"
+    },
+    {
+      "id": "S8-C2__s4s01",
+      "base_cut": "S8-C2",
+      "scene": 8,
+      "frames": 124,
+      "seed": 7908,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C2.txt",
+      "spec_file": "prompts/cuts_s4/S8-C2.spec.json",
+      "cond_name": "s4w2_S8-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "character",
+          "rel": "loop3/girl_small_hands.png",
+          "char": "girl_hands"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 8,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S8-C2__v9s01",
+      "candidate": 1,
+      "variant": "s4s01",
+      "output_prefix": "pih3/film_s4w2/S8-C2_s4s01",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C2_s4s01_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C2_s4s01_00001_.mp4"
+    },
+    {
+      "id": "S8-C2__s4s02",
+      "base_cut": "S8-C2",
+      "scene": 8,
+      "frames": 124,
+      "seed": 8908,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C2.txt",
+      "spec_file": "prompts/cuts_s4/S8-C2.spec.json",
+      "cond_name": "s4w2_S8-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "character",
+          "rel": "loop3/girl_small_hands.png",
+          "char": "girl_hands"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 8,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S8-C2__v9s01",
+      "candidate": 2,
+      "variant": "s4s02",
+      "output_prefix": "pih3/film_s4w2/S8-C2_s4s02",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C2_s4s02_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C2_s4s02_00001_.mp4"
+    },
+    {
+      "id": "S8-C2__s4s03",
+      "base_cut": "S8-C2",
+      "scene": 8,
+      "frames": 124,
+      "seed": 9908,
+      "width": 864,
+      "height": 480,
+      "fps": 24,
+      "prompt_file": "prompts/cuts_s4/S8-C2.txt",
+      "spec_file": "prompts/cuts_s4/S8-C2.spec.json",
+      "cond_name": "s4w2_S8-C2",
+      "cond_cache": "$XEPI_ROOT/cond_r2v/s4w2_S8-C2.pt",
+      "expected_chars": [
+        "girl",
+        "boy",
+        "dragon",
+        "whale"
+      ],
+      "pictures": [
+        {
+          "picture": 1,
+          "kind": "character",
+          "rel": "characters/c01_girl_watercolor.png",
+          "char": "girl"
+        },
+        {
+          "picture": 2,
+          "kind": "character",
+          "rel": "characters/c02_boy_watercolor.png",
+          "char": "boy"
+        },
+        {
+          "picture": 3,
+          "kind": "character",
+          "rel": "characters/c10_dragon_watercolor.png",
+          "char": "dragon"
+        },
+        {
+          "picture": 4,
+          "kind": "character",
+          "rel": "characters/whale_main.png",
+          "char": "whale"
+        },
+        {
+          "picture": 5,
+          "kind": "character",
+          "rel": "loop3/girl_head_bob.png",
+          "char": "girl_head"
+        },
+        {
+          "picture": 6,
+          "kind": "character",
+          "rel": "loop3/girl_small_hands.png",
+          "char": "girl_hands"
+        },
+        {
+          "picture": 7,
+          "kind": "background",
+          "rel": "backgrounds/bg2_hilltop.png",
+          "char": "bg2"
+        },
+        {
+          "picture": 8,
+          "kind": "background",
+          "rel": "backgrounds/bg3_sky_cumulonimbus.png",
+          "char": "bg3"
+        }
+      ],
+      "source_tag": "v9",
+      "source_candidate": "S8-C2__v9s01",
+      "candidate": 3,
+      "variant": "s4s03",
+      "output_prefix": "pih3/film_s4w2/S8-C2_s4s03",
+      "output": "$XEPI_ROOT/ComfyUI/output/pih3/film_s4w2/S8-C2_s4s03_00001_.mp4",
+      "hdd_output_rel": "ComfyUI/output/pih3/film_s4w2/S8-C2_s4s03_00001_.mp4"
+    }
+  ],
+  "stage": "stage4_wave2",
+  "base_cut_count": 8,
+  "candidates_per_cut": 3,
+  "cut_count": 24,
+  "frames_total": 3231
+}

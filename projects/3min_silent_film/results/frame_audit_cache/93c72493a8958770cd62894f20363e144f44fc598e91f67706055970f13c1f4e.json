@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:boy",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "yes",
+  "detail": "The boy in image 1, seen from behind, matches the blue T-shirt and beige shorts from image 2, and his short black hair is visible.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.2,
+  "cached": false
+}

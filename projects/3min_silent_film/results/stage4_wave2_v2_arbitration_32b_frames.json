@@ -1,0 +1,34 @@
+{
+  "stage": "stage4_wave2_v2",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 09:07:56",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S5-C1__s4v2s01",
+      "base_cut": "S5-C1",
+      "seed": 7901,
+      "items": {
+        "hill_climb_whale": {
+          "answer": "yes",
+          "detail": "The girl in a yellow dress with a yellow ribbon and the boy in a blue T-shirt are seen from behind on a grassy hill path, and the whale is visible in the sky as a soft pastel rainbow watercolor.",
+          "ok": true,
+          "cached": false,
+          "wall": 117.5,
+          "frame_idx": 3,
+          "t": 2.842
+        },
+        "no_design_sheet_replica": {
+          "answer": "yes",
+          "detail": "Both children are shown from behind, walking up a grassy path in a wide landscape, with no front-facing figure or white-paper portrait background visible.",
+          "ok": true,
+          "cached": false,
+          "wall": 83.5,
+          "frame_idx": 0,
+          "t": 0.258
+        }
+      }
+    }
+  ],
+  "wall": 262.4
+}

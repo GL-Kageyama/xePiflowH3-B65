@@ -1,0 +1,11 @@
+{
+  "qid": "character_identity:girl",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 shows a girl with a short brown bob and yellow hair ribbon, but she is wearing a yellow dress with a white collar, white socks, and brown shoes, which are not visible in the frame.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

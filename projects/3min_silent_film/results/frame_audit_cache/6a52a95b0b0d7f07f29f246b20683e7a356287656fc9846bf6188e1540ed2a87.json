@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a whale leaping from the ocean against a sky, while Image 2 shows the children walking on a grassy hill under clouds, with completely different main elements and horizon placement.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.8,
+  "cached": false
+}

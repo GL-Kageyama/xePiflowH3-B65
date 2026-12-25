@@ -1,0 +1,129 @@
+{
+  "stage": "stage4_wave2_v2",
+  "count": 3,
+  "candidates": [
+    {
+      "base_cut": "S5-C1",
+      "id": "S5-C1__s4v2s01",
+      "tier0_ok": true,
+      "tier0_errors": [],
+      "flags": [
+        "character_identity:girl",
+        "ref_composition",
+        "script_fidelity"
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "yes_counts": {
+        "character_identity:boy": "6/6",
+        "character_identity:girl": "1/6",
+        "character_identity:whale": "6/6",
+        "extra_character": "0/6",
+        "outfit:boy": "6/6",
+        "outfit:girl": "6/6",
+        "outfit:whale": "6/6",
+        "ref_composition": "0/6",
+        "script_fidelity": "3/6"
+      },
+      "mech_flags": [],
+      "artimuse_avg": 43.9,
+      "rank_key": [
+        0,
+        2,
+        0,
+        0,
+        -43.9
+      ],
+      "seed": 7901,
+      "rank": 1
+    },
+    {
+      "base_cut": "S5-C1",
+      "id": "S5-C1__s4v2s03",
+      "tier0_ok": true,
+      "tier0_errors": [],
+      "flags": [
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale",
+        "ref_composition",
+        "script_fidelity"
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "yes_counts": {
+        "character_identity:boy": "6/6",
+        "character_identity:girl": "2/6",
+        "character_identity:whale": "4/6",
+        "extra_character": "0/6",
+        "outfit:boy": "6/6",
+        "outfit:girl": "6/6",
+        "outfit:whale": "4/6",
+        "ref_composition": "0/6",
+        "script_fidelity": "4/6"
+      },
+      "mech_flags": [],
+      "artimuse_avg": 46.83,
+      "rank_key": [
+        0,
+        4,
+        0,
+        0,
+        -46.83
+      ],
+      "seed": 9901,
+      "rank": 2
+    },
+    {
+      "base_cut": "S5-C1",
+      "id": "S5-C1__s4v2s02",
+      "tier0_ok": true,
+      "tier0_errors": [],
+      "flags": [
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale",
+        "ref_composition",
+        "script_fidelity"
+      ],
+      "nonref_flags": [
+        "character_identity:girl",
+        "character_identity:whale",
+        "outfit:whale",
+        "ref_replica:c01_girl_watercolor.png",
+        "script_fidelity"
+      ],
+      "consistency": [],
+      "yes_counts": {
+        "character_identity:boy": "6/6",
+        "character_identity:girl": "4/6",
+        "character_identity:whale": "3/6",
+        "extra_character": "0/6",
+        "outfit:boy": "6/6",
+        "outfit:girl": "6/6",
+        "outfit:whale": "4/6",
+        "ref_composition": "0/6",
+        "script_fidelity": "2/6"
+      },
+      "mech_flags": [],
+      "artimuse_avg": 45.15,
+      "rank_key": [
+        0,
+        5,
+        0,
+        0,
+        -45.15
+      ],
+      "seed": 8901,
+      "rank": 3
+    }
+  ]
+}

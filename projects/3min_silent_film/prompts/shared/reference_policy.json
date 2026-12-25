@@ -1,0 +1,25 @@
+{
+  "version": "ref_policy_v1",
+  "date": "2026-12-25",
+  "note": "R2V参照の使い分け。no_replica=そのまま出してはNG（設定シートの絵・ポーズを画面にコピーしない。同一性のためだけに使う）。anchor_ok=ほとんどそのままを出してOK（背景・クジラ・小物のアンカー）。check_ref_replica.py が no_replica 参照の複製を検出し、ref_replica:* フラグを付ける（検品でリテイク必須＝不合格扱い）。",
+  "reference_policy": {
+    "characters/c01_girl_watercolor.png": "no_replica",
+    "characters/c02_boy_watercolor.png": "no_replica",
+    "characters/c10_dragon_watercolor.png": "no_replica",
+    "loop3/girl_head_bob.png": "no_replica",
+    "loop3/girl_small_hands.png": "no_replica",
+    "characters/whale_main.png": "anchor_ok",
+    "backgrounds/bg1_waterside_puddle.png": "anchor_ok",
+    "backgrounds/bg2_hilltop.png": "anchor_ok",
+    "backgrounds/bg3_sky_cumulonimbus.png": "anchor_ok",
+    "props/prop1_rainbow_drop.png": "anchor_ok"
+  },
+  "retake_rule": "no_replica 参照の複製（フレームが参照画像をほぼそのまま再現）を検出した候補は、他の検品項目がすべて合格でも不合格（リテイク必須）。",
+  "thresholds": {
+    "gray_corr_min": 0.50,
+    "edge_corr_min": 0.50,
+    "layout_corr_min": 0.75,
+    "gray_corr_strong": 0.85,
+    "rule": "(gray>=0.50 and edge>=0.50) or (layout>=0.75 and edge>=0.50) or gray>=0.85"
+  }
+}

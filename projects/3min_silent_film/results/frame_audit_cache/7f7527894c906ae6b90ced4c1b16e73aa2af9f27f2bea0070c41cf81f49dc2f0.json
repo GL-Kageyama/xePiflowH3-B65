@@ -1,0 +1,11 @@
+{
+  "qid": "cloud_push",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The small teal dragon is shown with its nose and wings pressed against the cloud, appearing to push it, while the whale in the water has a pale-rainbow watercolor gradient, not solid blue.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 105.4,
+  "cached": false
+}

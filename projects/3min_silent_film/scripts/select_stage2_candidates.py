@@ -72,7 +72,8 @@ def consistency(r: dict) -> list[str]:
     return out
 
 
-def evaluate(cid: str, vrec: dict, metric: dict, mech: dict, art: dict) -> dict:
+def evaluate(cid: str, vrec: dict, metric: dict, mech: dict, art: dict,
+             replica_flags: list[str] | None = None) -> dict:
     flags, counts = set(), {}
     for fr in vrec.get("frames", []):
         for qid, it in fr["items"].items():
@@ -83,7 +84,7 @@ def evaluate(cid: str, vrec: dict, metric: dict, mech: dict, art: dict) -> dict:
                 counts[qid][ans] += 1
             if ans != expected_answer(qid):
                 flags.add(qid)
-    nonref = sorted(f for f in flags if f != "ref_composition")
+    nonref = sorted(set(f for f in flags if f != "ref_composition") | set(replica_flags or []))
     cons = consistency(vrec)
     af = (art or {}).get("frames") or []
     art_avg = round(sum(f.get("score", 0) for f in af) / len(af), 2) if af else None
@@ -164,11 +165,14 @@ def main() -> None:
     mech = {c["id"]: c for c in (load(PROJECT / f"results/{STAGE}_mech_checks.json", {}) or {}).get("cuts", [])}
     vlm = {c["id"]: c for c in (load(PROJECT / f"results/{STAGE}_frame_vlm_8b.json", {}) or {}).get("cuts", [])}
     art = {c["id"]: c for c in (load(PROJECT / f"results/{STAGE}_artimuse.json", {}) or {}).get("cuts", [])}
+    replica = {c["id"]: c for c in (load(PROJECT / f"results/{STAGE}_ref_replica.json", {}) or {}).get("cuts", [])}
 
     groups: dict[str, list[dict]] = {}
     for cid, cut in by_id.items():
         base = cut.get("base_cut") or cid
-        ev = evaluate(cid, vlm.get(cid, {}), metrics.get(cid, {}), mech.get(cid, {}), art.get(cid, {}))
+        rep_flags = (replica.get(cid) or {}).get("flags") or []
+        ev = evaluate(cid, vlm.get(cid, {}), metrics.get(cid, {}), mech.get(cid, {}),
+                      art.get(cid, {}), replica_flags=rep_flags)
         ev["seed"] = cut.get("seed")
         groups.setdefault(base, []).append(ev)
 

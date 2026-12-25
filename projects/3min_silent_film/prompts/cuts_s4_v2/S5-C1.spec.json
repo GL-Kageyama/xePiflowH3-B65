@@ -1,0 +1,16 @@
+{
+  "prompt_file": "prompts/cuts_s4_v2/S5-C1.txt",
+  "width": 864,
+  "height": 480,
+  "length": 124,
+  "ref_image_size": "match",
+  "images": [
+    "film_r2v/characters/c01_girl_watercolor.png",
+    "film_r2v/characters/c02_boy_watercolor.png",
+    "film_r2v/characters/whale_main.png",
+    "film_r2v/loop3/girl_head_bob.png",
+    "film_r2v/backgrounds/bg2_hilltop.png"
+  ],
+  "name": "s4w2v2_S5-C1",
+  "guides": []
+}

@@ -1,6 +1,6 @@
 {
-  "stage": "stage3_wave1",
-  "date": "2026-12-25 04:00:24",
+  "stage": "stage4_wave2",
+  "date": "2026-12-25 10:01:07",
   "cuts": [
     {
       "id": "S1-C1",
@@ -480,7 +480,43 @@
         "character_consistency": 5,
         "character_presence": 3,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S5-C1__s4v2s01",
+        "loop": "stage4_wave2_v2",
+        "seed": 7901,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S5-C1_7901_s4v2s01.mp4",
+        "sha256": "87576891d2bdf5021928fa0482b23eea15e8aa06c5a8e9d03d8dd3a138d067af",
+        "frames": 124,
+        "artimuse_mean": 43.9,
+        "nonref_flags": [
+          "character_identity:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.009,
+            "ref": "characters/c01_girl_watercolor.png",
+            "g": 0.009,
+            "l": -0.011,
+            "e": 0.044,
+            "frame": "f00"
+          }
+        },
+        "arbitration_32b": {
+          "hill_climb_whale": "yes",
+          "no_design_sheet_replica": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S5-C1__s4v2s01"
+      ]
     },
     {
       "id": "S5-C2",
@@ -507,7 +543,41 @@
         "character_consistency": 5,
         "character_presence": 3,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S5-C2__s4s03",
+        "loop": "stage4_wave2",
+        "seed": 9902,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S5-C2_9902_s4s03.mp4",
+        "sha256": "52872bc7e0428d4a0f8bc5fa726e727c1e69ea434bccf6932d24ae0d28696464",
+        "frames": 124,
+        "artimuse_mean": 50.18,
+        "nonref_flags": [
+          "character_identity:girl"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.123,
+            "ref": "characters/c01_girl_watercolor.png",
+            "g": 0.123,
+            "l": 0.483,
+            "e": 0.096,
+            "frame": "f05"
+          }
+        },
+        "arbitration_32b": {
+          "breath_pause": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S5-C2__s4s03"
+      ]
     },
     {
       "id": "S6-C1",
@@ -602,7 +672,45 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S6-C2__s4s03",
+        "loop": "stage4_wave2",
+        "seed": 9903,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S6-C2_9903_s4s03.mp4",
+        "sha256": "4dfe6af50109e66d08b0d8f453cc460d9bb2797222a968c24bc5ee63783acbd2",
+        "frames": 124,
+        "artimuse_mean": 44.85,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.129,
+            "ref": "loop3/girl_head_bob.png",
+            "g": 0.129,
+            "l": 0.201,
+            "e": 0.227,
+            "frame": "f04"
+          }
+        },
+        "arbitration_32b": {
+          "dragon_beside_whale": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S6-C2__s4s03"
+      ]
     },
     {
       "id": "S6-C3",
@@ -627,7 +735,42 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S6-C3__s4s01",
+        "loop": "stage4_wave2",
+        "seed": 7904,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S6-C3_7904_s4s01.mp4",
+        "sha256": "abda36b7584072de4fa91c39ddb21edb5bac515d3216b1b1d6e024fcda699730",
+        "frames": 124,
+        "artimuse_mean": 51.35,
+        "nonref_flags": [
+          "character_identity:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.188,
+            "ref": "characters/c01_girl_watercolor.png",
+            "g": 0.188,
+            "l": 0.425,
+            "e": 0.131,
+            "frame": "f05"
+          }
+        },
+        "arbitration_32b": {
+          "dragon_joins_pair": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S6-C3__s4s01"
+      ]
     },
     {
       "id": "S7-C1",
@@ -652,7 +795,45 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S7-C1__s4s01",
+        "loop": "stage4_wave2",
+        "seed": 7905,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S7-C1_7905_s4s01.mp4",
+        "sha256": "7cf629e7ced14fa92ee82e75b4f44a6d3b4382d1e56e166ea8821b80429dd4b8",
+        "frames": 209,
+        "artimuse_mean": 44.57,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "outfit:boy",
+          "outfit:girl",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.172,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.172,
+            "l": 0.348,
+            "e": 0.122,
+            "frame": "f01"
+          }
+        },
+        "arbitration_32b": {
+          "cloud_push": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S7-C1__s4s01"
+      ]
     },
     {
       "id": "S7-C2",
@@ -677,7 +858,47 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S7-C2__s4s01",
+        "loop": "stage4_wave2",
+        "seed": 7906,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S7-C2_7906_s4s01.mp4",
+        "sha256": "f1e38ab5d1a3ffadfcbbb41b11ac8913e30924dc54c2ded10ccde75da3470d1f",
+        "frames": 124,
+        "artimuse_mean": 45.87,
+        "nonref_flags": [
+          "character_identity:boy",
+          "character_identity:girl",
+          "character_identity:whale",
+          "outfit:boy",
+          "outfit:girl",
+          "outfit:whale",
+          "script_fidelity"
+        ],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.162,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.162,
+            "l": 0.147,
+            "e": 0.206,
+            "frame": "f00"
+          }
+        },
+        "arbitration_32b": {
+          "light_gap": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S7-C2__s4s01"
+      ]
     },
     {
       "id": "S8-C1",
@@ -702,7 +923,39 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 5
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S8-C1__s4s01",
+        "loop": "stage4_wave2",
+        "seed": 7907,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S8-C1_7907_s4s01.mp4",
+        "sha256": "fd819651f3bca4c9573457607c8df2686351cc9c9a1f8094ecbe7c8217817d41",
+        "frames": 124,
+        "artimuse_mean": 54.28,
+        "nonref_flags": [],
+        "consistency": [],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.28,
+            "ref": "characters/c10_dragon_watercolor.png",
+            "g": 0.28,
+            "l": 0.565,
+            "e": 0.164,
+            "frame": "f05"
+          }
+        },
+        "arbitration_32b": {
+          "hilltop_wide": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S8-C1__s4s01"
+      ]
     },
     {
       "id": "S8-C2",
@@ -727,7 +980,52 @@
         "character_consistency": 5,
         "character_presence": 4,
         "composition_match": 4
-      }
+      },
+      "stage4_wave2": {
+        "verdict": "approved",
+        "candidate": "S8-C2__s4s01",
+        "loop": "stage4_wave2",
+        "seed": 7908,
+        "approved": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/04_wave2/approved/S8-C2_7908_s4s01.mp4",
+        "sha256": "60c43bd6a20b71d7d90eb943392d22f993f560b102c5651057858d718000e19c",
+        "frames": 124,
+        "artimuse_mean": 51.64,
+        "nonref_flags": [
+          "arm_connection",
+          "character_identity:girl",
+          "character_identity:whale",
+          "hand_ownership",
+          "outfit:girl",
+          "outfit:whale",
+          "role_binding",
+          "script_fidelity"
+        ],
+        "consistency": [
+          "role_binding=no",
+          "arm_connection=no"
+        ],
+        "mech_flags": [],
+        "ref_replica": {
+          "ok": true,
+          "flags": [],
+          "best": {
+            "score": 0.367,
+            "ref": "characters/c02_boy_watercolor.png",
+            "g": 0.367,
+            "l": 0.454,
+            "e": 0.166,
+            "frame": "f00"
+          }
+        },
+        "arbitration_32b": {
+          "hand_reach_stop": "yes",
+          "hand_ownership": "yes"
+        },
+        "human_approval": "2026-12-25"
+      },
+      "notes": [
+        "2026-12-25: Stage 4 Wave 2 approved -> S8-C2__s4s01"
+      ]
     },
     {
       "id": "S9-C1",

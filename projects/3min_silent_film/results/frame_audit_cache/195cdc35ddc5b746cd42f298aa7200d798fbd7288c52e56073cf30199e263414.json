@@ -1,0 +1,11 @@
+{
+  "qid": "hilltop_wide",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "The girl in yellow dress with yellow ribbon, the boy in blue T-shirt, the small teal dragon, and the gigantic pale-rainbow whale are all visible from behind on the hilltop, with grass and ribbon appearing to move in the wind.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 123.2,
+  "cached": false
+}

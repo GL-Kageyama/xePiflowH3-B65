@@ -1,0 +1,11 @@
+{
+  "qid": "ref_composition",
+  "model_key": "Qwen3-VL-8B-Instruct",
+  "answer": "no",
+  "detail": "Image 1 features a girl, boy, dragon, and whale in a horizontal composition with a clear horizon, while Image 2 is a vertical composition focused solely on a hand reaching upward against a sky background.",
+  "ok": false,
+  "parse_error": false,
+  "raw": null,
+  "wall": 3.9,
+  "cached": false
+}

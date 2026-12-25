@@ -1,0 +1,11 @@
+{
+  "qid": "no_design_sheet_replica",
+  "model_key": "Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "answer": "yes",
+  "detail": "Both children are shown from behind, walking up a grassy path in a wide landscape, with no front-facing figure or white-paper portrait background visible.",
+  "ok": true,
+  "parse_error": false,
+  "raw": null,
+  "wall": 83.5,
+  "cached": false
+}

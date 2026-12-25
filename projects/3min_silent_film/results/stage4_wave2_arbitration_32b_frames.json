@@ -1,0 +1,146 @@
+{
+  "stage": "stage4_wave2",
+  "model_id": "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32",
+  "date": "2026-12-25 06:48:47",
+  "mode": "single full-res frames (montage rejected)",
+  "candidates": [
+    {
+      "id": "S5-C1__s4s01",
+      "base_cut": "S5-C1",
+      "seed": 7901,
+      "items": {
+        "hill_climb_whale": {
+          "answer": "yes",
+          "detail": "The girl in a yellow dress with a yellow ribbon and the boy in a blue T-shirt are seen from behind on a grassy hill path, and the gigantic pale-rainbow whale is clearly visible in the sky as a soft pastel rainbow watercolor.",
+          "ok": true,
+          "cached": false,
+          "wall": 129.7,
+          "frame_idx": 3,
+          "t": 2.842
+        }
+      }
+    },
+    {
+      "id": "S5-C2__s4s03",
+      "base_cut": "S5-C2",
+      "seed": 9902,
+      "items": {
+        "breath_pause": {
+          "answer": "yes",
+          "detail": "The girl is pressing her hair with her hand and the boy is facing upward, both standing on grassy ground, while a large pale-rainbow whale floats between colorful clouds above them.",
+          "ok": true,
+          "cached": false,
+          "wall": 99.4,
+          "frame_idx": 3,
+          "t": 2.842
+        }
+      }
+    },
+    {
+      "id": "S6-C2__s4s03",
+      "base_cut": "S6-C2",
+      "seed": 9903,
+      "items": {
+        "dragon_beside_whale": {
+          "answer": "yes",
+          "detail": "The small teal dragon is flying beside the gigantic pale-rainbow whale in the sky with wings flapping, and the two children are visible running as small figures on the hill path below.",
+          "ok": true,
+          "cached": false,
+          "wall": 99.5,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S6-C3__s4s01",
+      "base_cut": "S6-C3",
+      "seed": 7904,
+      "items": {
+        "dragon_joins_pair": {
+          "answer": "yes",
+          "detail": "The small teal dragon is beside the girl and boy on a grassy hill, the girl is smiling, the boy is nodding, and a large pale-rainbow whale is visible in the sky ahead.",
+          "ok": true,
+          "cached": false,
+          "wall": 107.3,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S7-C1__s4s01",
+      "base_cut": "S7-C1",
+      "seed": 7905,
+      "items": {
+        "cloud_push": {
+          "answer": "yes",
+          "detail": "The small teal dragon is shown with its nose and wings pressed against the cloud, appearing to push it, while the whale in the water has a pale-rainbow watercolor gradient, not solid blue.",
+          "ok": true,
+          "cached": false,
+          "wall": 105.4,
+          "frame_idx": 4,
+          "t": 6.531
+        }
+      }
+    },
+    {
+      "id": "S7-C2__s4s01",
+      "base_cut": "S7-C2",
+      "seed": 7906,
+      "items": {
+        "light_gap": {
+          "answer": "yes",
+          "detail": "A bright shaft of light shines through a cloud gap, the pale-rainbow whale glides into it, and the small teal dragon flies below with wings spread.",
+          "ok": true,
+          "cached": false,
+          "wall": 89.6,
+          "frame_idx": 4,
+          "t": 3.875
+        }
+      }
+    },
+    {
+      "id": "S8-C1__s4s01",
+      "base_cut": "S8-C1",
+      "seed": 7907,
+      "items": {
+        "hilltop_wide": {
+          "answer": "yes",
+          "detail": "The girl in yellow dress with yellow ribbon, the boy in blue T-shirt, the small teal dragon, and the gigantic pale-rainbow whale are all visible from behind on the hilltop, with grass and ribbon appearing to move in the wind.",
+          "ok": true,
+          "cached": false,
+          "wall": 123.2,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    },
+    {
+      "id": "S8-C2__s4s01",
+      "base_cut": "S8-C2",
+      "seed": 7908,
+      "items": {
+        "hand_reach_stop": {
+          "answer": "yes",
+          "detail": "The girl's small child hand in a yellow sleeve is clearly raised and hovering mid-air toward the whale, with the boy and dragon visible and observing.",
+          "ok": true,
+          "cached": false,
+          "wall": 83.6,
+          "frame_idx": 1,
+          "t": 1.033
+        },
+        "hand_ownership": {
+          "answer": "yes",
+          "detail": "The raised hand is small, proportionate to a child, and connected to the girl’s yellow-dressed arm, matching her visible sleeve and headband, confirming it is her own hand.",
+          "ok": true,
+          "cached": false,
+          "wall": 99.5,
+          "frame_idx": 2,
+          "t": 1.963
+        }
+      }
+    }
+  ],
+  "wall": 997.4
+}

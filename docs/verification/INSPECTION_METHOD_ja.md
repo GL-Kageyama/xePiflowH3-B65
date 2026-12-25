@@ -82,3 +82,20 @@ S12-C3（前景の手＝奥の同じ少女の手、少女は1人だけ）で、v
 - チェックリスト: `script_checklist_v2`（relations追加）。質問文や期待回答を変えたら `RUBRIC` とキャッシュを更新する。
 - 検品結果のJSON/レビューは `results/`・`qa/` に保存し、`multi_layer_report.py` で `vlm_consistency` を確認する。
 - 生成側の修正はプロンプト/参照/構図の変更履歴（v2/v3/v4…）と一緒に `qa/REF_VARIANTS_LOOP1_REVIEW.md` に記録する。
+
+## 8. 参照画像の複製検品（ref_replica、2026-12-25追加）
+
+参照画像を2種類に分けて扱う。定義は `projects/3min_silent_film/prompts/shared/reference_policy.json`。
+
+| 区分 | 対象 | 扱い |
+|---|---|---|
+| **no_replica**（そのまま出してはNG） | `characters/c01_girl_watercolor.png`, `c02_boy_watercolor.png`, `c10_dragon_watercolor.png`, `loop3/girl_head_bob.png`, `loop3/girl_small_hands.png` | キャラクターの同一性参照としてのみ使う。**設定シートの絵・ポーズ（正面立ち・手を胸の前で組む等）や白紙背景のまま画面に出すのはNG**。 |
+| **anchor_ok**（ほとんどそのままを出してOK） | `characters/whale_main.png`, `backgrounds/bg1/bg2/bg3`, `props/prop1_rainbow_drop.png` | 場面・モチーフのアンカーとして近い再現を許容する。 |
+
+- **検出**: `scripts/check_ref_replica.py --manifest results/<stage>_manifest.json --stage <stage>`
+  - 各候補の6フレームと、そのカットが使う no_replica 参照を比較（96×54 正規化グレー相関 `g`、構図 `l`、エッジ `e`）。
+  - フラグ条件: `(g>=0.50 and e>=0.50) or (l>=0.75 and e>=0.50) or g>=0.85` → `ref_replica:<ref>`。
+  - 出力: `results/<stage>_ref_replica.json`。`select_stage2_candidates.py` が自動で読み込み、`ref_replica:*` を非参照フラグ（ハード側）としてランキングに反映する。
+- **リテイク規則**: `ref_replica` が付いた候補は、他の検品項目がすべて合格でも**不合格（リテイク必須）**。再生成時はプロンプトに「設定シートをそのまま出すな（正面立ち・手組み・白紙背景を描かない、後ろ姿で歩く等）」を明記する。
+- **校正（2026-12-25）**: Stage 4 Wave 2 の24候補で、S5-C1 の3候補のみが c01 複製で検出（g=0.54/0.90/0.71）。他21候補は最大 g=0.37 で検出0。Stage 2/3 でも検出0。
+- **初回適用例（S5-C1）**: Loop1 は初期フレームが c01 設定シート（正面立ち・手を胸の前で組む・白紙背景）を再現 → NG。Loop2 で「子どもは後ろ姿で坂を歩く／設定シートのポーズ・白紙背景を描かない」に修正 → `S5-C1__s4v2s01` は複製 g=0.009、32B yes/yes。

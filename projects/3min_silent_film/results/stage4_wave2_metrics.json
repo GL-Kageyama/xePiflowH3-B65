@@ -1,0 +1,583 @@
+{
+  "stage": "stage4_wave2",
+  "cuts": [
+    {
+      "id": "S5-C1__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.725,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 7.059,
+        "diff_last10_mean": 2.612,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 171.1833,
+        "contrast": 46.9418,
+        "saturation": 0.2906,
+        "edge": 0.0349
+      }
+    },
+    {
+      "id": "S5-C1__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.655,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 7.993,
+        "diff_last10_mean": 4.734,
+        "static_ratio": 0.008
+      },
+      "style": {
+        "luma": 176.2721,
+        "contrast": 48.1857,
+        "saturation": 0.2634,
+        "edge": 0.034
+      }
+    },
+    {
+      "id": "S5-C1__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.623,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 7.878,
+        "diff_last10_mean": 3.516,
+        "static_ratio": 0.008
+      },
+      "style": {
+        "luma": 175.7744,
+        "contrast": 47.3462,
+        "saturation": 0.2898,
+        "edge": 0.0343
+      }
+    },
+    {
+      "id": "S5-C2__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.745,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 4.096,
+        "diff_last10_mean": 2.584,
+        "static_ratio": 0.008
+      },
+      "style": {
+        "luma": 175.225,
+        "contrast": 48.4553,
+        "saturation": 0.3182,
+        "edge": 0.0359
+      }
+    },
+    {
+      "id": "S5-C2__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.982,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 5.035,
+        "diff_last10_mean": 3.599,
+        "static_ratio": 0.049
+      },
+      "style": {
+        "luma": 189.2608,
+        "contrast": 43.3202,
+        "saturation": 0.2568,
+        "edge": 0.027
+      }
+    },
+    {
+      "id": "S5-C2__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.888,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 3.982,
+        "diff_last10_mean": 3.327,
+        "static_ratio": 0.073
+      },
+      "style": {
+        "luma": 168.2475,
+        "contrast": 51.5288,
+        "saturation": 0.3358,
+        "edge": 0.0388
+      }
+    },
+    {
+      "id": "S6-C2__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.458,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 10.626,
+        "diff_last10_mean": 12.145,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 181.2937,
+        "contrast": 44.1512,
+        "saturation": 0.2914,
+        "edge": 0.0281
+      }
+    },
+    {
+      "id": "S6-C2__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.49,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 11.524,
+        "diff_last10_mean": 15.786,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 178.5934,
+        "contrast": 45.9801,
+        "saturation": 0.3278,
+        "edge": 0.0303
+      }
+    },
+    {
+      "id": "S6-C2__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.633,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 11.049,
+        "diff_last10_mean": 15.322,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 178.9222,
+        "contrast": 46.1594,
+        "saturation": 0.3238,
+        "edge": 0.0317
+      }
+    },
+    {
+      "id": "S6-C3__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.327,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 7.128,
+        "diff_last10_mean": 10.303,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 172.5666,
+        "contrast": 48.4324,
+        "saturation": 0.3511,
+        "edge": 0.0409
+      }
+    },
+    {
+      "id": "S6-C3__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.652,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 8.574,
+        "diff_last10_mean": 12.873,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 168.9924,
+        "contrast": 53.3927,
+        "saturation": 0.3497,
+        "edge": 0.043
+      }
+    },
+    {
+      "id": "S6-C3__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.477,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 9.782,
+        "diff_last10_mean": 12.913,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 189.1973,
+        "contrast": 41.9547,
+        "saturation": 0.2657,
+        "edge": 0.0332
+      }
+    },
+    {
+      "id": "S7-C1__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 209,
+      "duration": 8.708333,
+      "size_mb": 3.043,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 209,
+        "diff_mean": 4.89,
+        "diff_last10_mean": 1.264,
+        "static_ratio": 0.048
+      },
+      "style": {
+        "luma": 180.7264,
+        "contrast": 46.6873,
+        "saturation": 0.3105,
+        "edge": 0.0291
+      }
+    },
+    {
+      "id": "S7-C1__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 209,
+      "duration": 8.708333,
+      "size_mb": 3.492,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 209,
+        "diff_mean": 7.154,
+        "diff_last10_mean": 1.931,
+        "static_ratio": 0.043
+      },
+      "style": {
+        "luma": 181.4197,
+        "contrast": 49.0083,
+        "saturation": 0.3018,
+        "edge": 0.0302
+      }
+    },
+    {
+      "id": "S7-C1__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 209,
+      "duration": 8.708333,
+      "size_mb": 3.67,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 209,
+        "diff_mean": 6.032,
+        "diff_last10_mean": 2.084,
+        "static_ratio": 0.01
+      },
+      "style": {
+        "luma": 169.8786,
+        "contrast": 46.6615,
+        "saturation": 0.2982,
+        "edge": 0.0336
+      }
+    },
+    {
+      "id": "S7-C2__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.93,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 6.542,
+        "diff_last10_mean": 3.432,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 191.1179,
+        "contrast": 45.3183,
+        "saturation": 0.2342,
+        "edge": 0.0271
+      }
+    },
+    {
+      "id": "S7-C2__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.819,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 6.373,
+        "diff_last10_mean": 4.627,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 190.8438,
+        "contrast": 43.3454,
+        "saturation": 0.2214,
+        "edge": 0.0255
+      }
+    },
+    {
+      "id": "S7-C2__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.931,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 6.619,
+        "diff_last10_mean": 4.457,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 185.9132,
+        "contrast": 44.2446,
+        "saturation": 0.2565,
+        "edge": 0.0266
+      }
+    },
+    {
+      "id": "S8-C1__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.65,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 3.31,
+        "diff_last10_mean": 3.128,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 175.0986,
+        "contrast": 48.9092,
+        "saturation": 0.3221,
+        "edge": 0.0335
+      }
+    },
+    {
+      "id": "S8-C1__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.811,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 4.128,
+        "diff_last10_mean": 4.982,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 171.4866,
+        "contrast": 49.437,
+        "saturation": 0.3274,
+        "edge": 0.0338
+      }
+    },
+    {
+      "id": "S8-C1__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.914,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 3.767,
+        "diff_last10_mean": 3.856,
+        "static_ratio": 0.089
+      },
+      "style": {
+        "luma": 169.592,
+        "contrast": 53.775,
+        "saturation": 0.3404,
+        "edge": 0.0374
+      }
+    },
+    {
+      "id": "S8-C2__s4s01",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 1.99,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 6.997,
+        "diff_last10_mean": 2.957,
+        "static_ratio": 0.089
+      },
+      "style": {
+        "luma": 171.9165,
+        "contrast": 51.8848,
+        "saturation": 0.3284,
+        "edge": 0.0406
+      }
+    },
+    {
+      "id": "S8-C2__s4s02",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.156,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 9.159,
+        "diff_last10_mean": 1.383,
+        "static_ratio": 0.008
+      },
+      "style": {
+        "luma": 168.0865,
+        "contrast": 49.6328,
+        "saturation": 0.3657,
+        "edge": 0.041
+      }
+    },
+    {
+      "id": "S8-C2__s4s03",
+      "ok": true,
+      "errors": [],
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "nb_frames": 124,
+      "duration": 5.166667,
+      "size_mb": 2.129,
+      "has_audio_stream": true,
+      "motion": {
+        "frames": 124,
+        "diff_mean": 7.954,
+        "diff_last10_mean": 2.77,
+        "static_ratio": 0.0
+      },
+      "style": {
+        "luma": 172.2883,
+        "contrast": 52.1812,
+        "saturation": 0.3447,
+        "edge": 0.0429
+      }
+    }
+  ],
+  "ok_count": 24,
+  "count": 24
+}
