@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-26 05:21:13",
+  "source_edl": "/home/kage/xePiflowH3-B65/projects/3min_silent_film/results/stage6_edit_manifest.json",
+  "total_frames_expected": 4322,
+  "duration_expected": 180.0833,
+  "movies": [
+    {
+      "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/with_audio/film_v1_with_audio.mp4",
+      "audio": true,
+      "vf": "",
+      "ok": true,
+      "wall": 0.3,
+      "ffprobe": {
+        "duration": 180.133,
+        "size_mb": 76.148,
+        "bit_rate": 3546151,
+        "video_codec": "h264",
+        "width": 864,
+        "height": 480,
+        "fps": 24.0,
+        "nb_frames": 4322,
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio": {
+          "codec": "aac",
+          "sample_rate": 32000,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "file": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/silent/film_v1_silent.mp4",
+      "audio": false,
+      "vf": "",
+      "ok": true,
+      "wall": 0.3,
+      "ffprobe": {
+        "duration": 180.0837,
+        "size_mb": 73.291,
+        "bit_rate": 3414035,
+        "video_codec": "h264",
+        "width": 864,
+        "height": 480,
+        "fps": 24.0,
+        "nb_frames": 4322,
+        "pix_fmt": "yuv420p",
+        "has_audio": false,
+        "audio": null
+      }
+    }
+  ]
+}

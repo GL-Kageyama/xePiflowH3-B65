@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-26 08:36:54",
+  "source_dir": "/home/kage/デスクトップ/手動カット割り",
+  "files": [
+    {
+      "name": "S2-C1_s2s02_00001_.mp4",
+      "sha256": "998fa23e412c1e52a1c154c03e71e58df9b9509b45c03a9ef21eed42b220ec60",
+      "duration": 8.7083,
+      "size_bytes": 3267937,
+      "video_codec": "h264",
+      "width": 864,
+      "height": 480,
+      "r_frame_rate": "24/1",
+      "nb_frames": "209",
+      "stream_types": [
+        [
+          "video",
+          "h264"
+        ],
+        [
+          "audio",
+          "aac"
+        ]
+      ],
+      "creation_time": null
+    },
+    {
+      "name": "クジラ2.mp4",
+      "sha256": "302c06e6a2494d2ebe2e9e547f3148d719ceda5bd2fb8b3793169cc924d7966a",
+      "duration": 131.7983,
+      "size_bytes": 200472264,
+      "video_codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "24000/1001",
+      "nb_frames": "3160",
+      "stream_types": [
+        [
+          "audio",
+          "aac"
+        ],
+        [
+          "video",
+          "h264"
+        ],
+        [
+          "video",
+          "mjpeg"
+        ]
+      ],
+      "creation_time": "2026-12-25T21:30:16.000000Z"
+    }
+  ]
+}

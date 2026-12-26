@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-26",
+  "stage": "stage7_upscale",
+  "decision": "accepted_as_is",
+  "decided_by": "human (user)",
+  "note": "アップスケールと格子の除去は今回はこれでOK（クローズ）",
+  "adopted": {
+    "upscale": "RealESRGAN_x4plus_anime_6B (spandrel, XPU, fp16, batch 4)",
+    "recommended_output": "2x 1728x960",
+    "max_output": "4x 3456x1920 (kept as maximum-resolution version)",
+    "grid_handling": "追加対策なし。アップスケール（2x推奨）のみ採用。gblur/hqdn3d/4x->2x ダウン/FFTコムノッチは不採用（改善なし〜悪化）",
+    "full_films": [
+      "06_final/upscaled/anime6b_2x/film_v1_anime6b_2x_with_audio.mp4",
+      "06_final/upscaled/anime6b_2x/film_v1_anime6b_2x_silent.mp4",
+      "06_final/upscaled/anime6b_4x/film_v1_anime6b_4x_with_audio.mp4",
+      "06_final/upscaled/anime6b_4x/film_v1_anime6b_4x_silent.mp4"
+    ],
+    "per_cut_2x_clips": "06_final/imovie_assets_2x/ (28 clips, 1728x960, audio copied)"
+  },
+  "evidence": {
+    "trials": "results/stage7_upscale_trials.json",
+    "post_tests": "results/stage7_upscale_post_tests.json",
+    "notch_test": "results/stage7_grid_notch_test.json",
+    "upscaled_film_grid": "results/stage7_grid_metric_upscaled_films.json",
+    "final_media": "results/stage7_upscale_final_media.json",
+    "report": "qa/STAGE7_UPSCALE_REPORT.md"
+  },
+  "next": "Mac から届くカット割り変更（順序変更・差し替え・トリム等）を受領したら EDL を更新して再連結・再アップスケールする"
+}

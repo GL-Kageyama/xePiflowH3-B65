@@ -1,0 +1,62 @@
+{
+  "film": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/silent/film_v1_silent.mp4",
+  "sheet": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/sheets/stage6_boundaries.png",
+  "boundaries": [
+    {
+      "after_cut": "S1-C1",
+      "next_cut": "S1-C2",
+      "frame_last": 208,
+      "frame_first": 209,
+      "time": 8.7083
+    },
+    {
+      "after_cut": "S2-C2",
+      "next_cut": "S3-C1",
+      "frame_last": 665,
+      "frame_first": 666,
+      "time": 27.75
+    },
+    {
+      "after_cut": "S4-C2",
+      "next_cut": "S5-C1",
+      "frame_last": 1246,
+      "frame_first": 1247,
+      "time": 51.9583
+    },
+    {
+      "after_cut": "S6-C2",
+      "next_cut": "S6-C3",
+      "frame_last": 1827,
+      "frame_first": 1828,
+      "time": 76.1667
+    },
+    {
+      "after_cut": "S8-C2",
+      "next_cut": "S9-C1",
+      "frame_last": 2532,
+      "frame_first": 2533,
+      "time": 105.5417
+    },
+    {
+      "after_cut": "S9-C3",
+      "next_cut": "S10-C1",
+      "frame_last": 3159,
+      "frame_first": 3160,
+      "time": 131.6667
+    },
+    {
+      "after_cut": "S11-C1",
+      "next_cut": "S11-C2",
+      "frame_last": 3740,
+      "frame_first": 3741,
+      "time": 155.875
+    },
+    {
+      "after_cut": "S12-C2",
+      "next_cut": "S12-C3",
+      "frame_last": 4197,
+      "frame_first": 4198,
+      "time": 174.9167
+    }
+  ]
+}

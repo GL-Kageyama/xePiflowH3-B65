@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-26 09:27:03",
+  "stage": "stage8_manual_edit",
+  "analysis": 20,
+  "edl": "results/stage8_manual_edit_manifest.json",
+  "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+  "films": [
+    {
+      "name": "film_v2_manual_with_audio.mp4",
+      "role": "rebuilt from sources (with audio)",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/film_v2_manual_with_audio.mp4",
+      "sha256": "a980ebd5e0b5f3f745a4cf9a0870ce98d6702967369c765693b2571787f4ca73",
+      "width": 864,
+      "height": 480,
+      "frames": 3160,
+      "duration": 131.7162,
+      "has_audio": true,
+      "size_mb": 56.642,
+      "grid": {}
+    },
+    {
+      "name": "film_v2_manual_silent.mp4",
+      "role": "rebuilt from sources (silent)",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/film_v2_manual_silent.mp4",
+      "sha256": "40055a020cc2f075882049dcec1c512a25781c6a041b0d4db88b6f11b752e2ed",
+      "width": 864,
+      "height": 480,
+      "frames": 3160,
+      "duration": 131.6669,
+      "has_audio": false,
+      "size_mb": 54.554,
+      "grid": {}
+    },
+    {
+      "name": "film_v2_manual_anime6b_2x_with_audio.mp4",
+      "role": "2x 1728x960 with audio",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_2x/film_v2_manual_anime6b_2x_with_audio.mp4",
+      "sha256": "4649518c3290af84df27b966a975d84d67e57125981501cdf3956a0b6ab05737",
+      "width": 1728,
+      "height": 960,
+      "frames": 3160,
+      "duration": 131.7162,
+      "has_audio": true,
+      "size_mb": 215.215,
+      "grid": {}
+    },
+    {
+      "name": "film_v2_manual_anime6b_2x_silent.mp4",
+      "role": "2x 1728x960 silent",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_2x/film_v2_manual_anime6b_2x_silent.mp4",
+      "sha256": "eced116079756c7f9c47524982c10de820b2328885f04d8874e5ac49379523f8",
+      "width": 1728,
+      "height": 960,
+      "frames": 3160,
+      "duration": 131.6667,
+      "has_audio": false,
+      "size_mb": 213.129,
+      "grid": {
+        "p16_x_med": 1.0965,
+        "p16_y_med": 1.0981,
+        "p32_x_med": 1.1113,
+        "p32_y_med": 1.1311,
+        "p64_x_med": 1.1239,
+        "p64_y_med": 1.1589,
+        "sharpness_med": 468.87
+      }
+    },
+    {
+      "name": "film_v2_manual_anime6b_4x_with_audio.mp4",
+      "role": "4x 3456x1920 with audio",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_4x/film_v2_manual_anime6b_4x_with_audio.mp4",
+      "sha256": "5f3597520549f45f43f8c594e3ebb1347a2f6290cf940c73f730e1b352030080",
+      "width": 3456,
+      "height": 1920,
+      "frames": 3160,
+      "duration": 131.7162,
+      "has_audio": true,
+      "size_mb": 620.4,
+      "grid": {}
+    },
+    {
+      "name": "film_v2_manual_anime6b_4x_silent.mp4",
+      "role": "4x 3456x1920 silent",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_4x/film_v2_manual_anime6b_4x_silent.mp4",
+      "sha256": "4b7d86821e44e38f34e843f1924a1ed3fc8cc39a26b0ebd68ad6776a7ff93730",
+      "width": 3456,
+      "height": 1920,
+      "frames": 3160,
+      "duration": 131.6667,
+      "has_audio": false,
+      "size_mb": 618.317,
+      "grid": {
+        "p16_x_med": 1.1838,
+        "p16_y_med": 1.1321,
+        "p32_x_med": 1.1795,
+        "p32_y_med": 1.159,
+        "p64_x_med": 1.2072,
+        "p64_y_med": 1.2048,
+        "sharpness_med": 137.44
+      }
+    }
+  ],
+  "stats": {
+    "2x": {
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/film_v2_manual_with_audio.mp4",
+      "out": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_2x/film_v2_manual_anime6b_2x_with_audio.mp4",
+      "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+      "model_scale": 4.0,
+      "target": "1728x960",
+      "post": "",
+      "frames": 3160,
+      "wall": 816.2,
+      "half": true,
+      "batch": 4,
+      "sec_per_frame": 0.258,
+      "crf": 16,
+      "size_mb": 215.215
+    },
+    "4x": {
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/film_v2_manual_with_audio.mp4",
+      "out": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_4x/film_v2_manual_anime6b_4x_with_audio.mp4",
+      "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+      "model_scale": 4.0,
+      "target": "",
+      "post": "",
+      "frames": 3160,
+      "wall": 820.6,
+      "half": true,
+      "batch": 4,
+      "sec_per_frame": 0.26,
+      "crf": 16,
+      "size_mb": 620.4
+    }
+  },
+  "media_note": "Media on HDD under 06_final/manual_edit/; repo holds EDL/reports only."
+}

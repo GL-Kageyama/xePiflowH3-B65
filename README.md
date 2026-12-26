@@ -6,7 +6,7 @@
 
 - 上流 `shi3z/xePiflowH3` は読み取り専用として扱い、直接編集・コミットしない。
 - B65 向けの変更・成果・ドキュメントは、このフォーク `GL-Kageyama/xePiflowH3-B65` 側に置く。
-- B65 の主な成果: 独立 ComfyUI 0.47 環境、条件付けキャッシュ（テキスト/frame/I2V/R2V）、**279本のGUIワークフロー**、検証ドキュメント13本、長尺・表現の幅・アニメ演技・複数人シーンの検証結果。
+- B65 の主な成果: 独立 ComfyUI 0.47 環境、条件付けキャッシュ（テキスト/frame/I2V/R2V）、**279本のGUIワークフロー**、検証ドキュメント13本、長尺・表現の幅・アニメ演技・複数人シーンの検証結果、**3分無声作品プロジェクト（`projects/3min_silent_film`、Stage 1–8 完成 2026-12-26）**。
 
 ## リポジトリの役割（上流 B60 と B65 フォーク）
 
@@ -44,6 +44,28 @@
 - 検証ランナーと評価データ: `scripts/verify_batch.py`、`scripts/verify_long.py`、`scripts/verify_expressiveness.py`、`scripts/verify_anime.py`、`scripts/verify_multichar.py`、`scripts/eval_s0_extra.py`。
 - 実測・検証ドキュメント13本（`docs/verification/`）。
 
+## 3分無声作品プロジェクト（`projects/3min_silent_film`）— 完成（2026-12-26）
+
+MiniMax H3 で 3分無声作品「空飛ぶクジラ（仮）」を一気通貫で制作した検証（全8ステージ）。詳細・進捗は [`projects/3min_silent_film/README.md`](projects/3min_silent_film/README.md) と [`VIDEO_GENERATION_PLAN.md`](projects/3min_silent_film/VIDEO_GENERATION_PLAN.md)。
+
+- **Stage 1**: 全28カットの水彩参照プローブ・パターン選定（v2–v10 のループ、人間承認 76パターン）
+- **Stage 2–5**: ウェーブ別に本生成（R2V Ref2VA + Turbo4step、3候補/カット）→ 多層検品（Tier0 / mech / ref_replica / 8B 1問1答 / ArtiMuse / 32B単一フレーム仲裁、差し替えループ）→ 人間承認（pilot 6 / Wave1 5 / Wave2 8 / Wave3 9 = 28カット）
+- **Stage 6**: 28カット連結（`film_v1` with_audio/silent、4322f/180.083s）、差し替え可能な EDL・採用表（`results/stage6_edit_manifest.json`・`results/stage6_cut_selection_table.md`）、後処理試作（格子・アップスケール）
+- **Stage 7**: RealESRGAN_x4plus_anime_6B（spandrel/XPU, fp16）で **2x 1728×960（推奨）/ 4x 3456×1920（最大解像度）** を出力。格子低減は後処理では限定的（FFTコムは逆効果）と確認し、追加対策なしで確定（`results/stage7_decision.json`）
+- **Stage 8（最終版）**: Mac(iMovie) 手動編集書き出し `クジラ2.mp4`（1280×720/23.976fps）を元クリップへフレーム照合して解析 → **20カット構成**（28→20、削除8、順序変更、S2-C1 のみ承認外候補 `S2-C1__s2s02`、全カット全長）→ **元クリップから 864×480/24fps で再連結**（Mac版の再エンコードによるスケール/fps変化を回避）→ anime_6B で 2x/4x 再アップスケール（`results/stage8_decision.json`）
+
+最終成果物（HDD `$XEPI_ROOT/verify_film/stages/06_final/manual_edit/`）:
+
+| 版 | ファイル | 解像度 | 尺 | サイズ |
+|---|---|---|---:|---:|
+| 元解像度 | `film_v2_manual_{with_audio,silent}.mp4` | 864×480 | 131.667s | 56.6 / 54.6MB |
+| **2x（推奨）** | `upscaled/anime6b_2x/film_v2_manual_anime6b_2x_{with_audio,silent}.mp4` | 1728×960 | 131.67s | 225.7 / 223.5MB |
+| 4x（最大） | `upscaled/anime6b_4x/film_v2_manual_anime6b_4x_{with_audio,silent}.mp4` | 3456×1920 | 131.67s | 650.5 / 648.4MB |
+
+- 28カット版（v1）も保持: `06_final/{with_audio,silent}/film_v1_*.mp4`、`06_final/upscaled/anime6b_{2x,4x}/film_v1_*`
+- 検証ドキュメント: `projects/3min_silent_film/qa/STAGE{2..8}_*.md`（例: `STAGE8_MANUAL_EDIT_ANALYSIS.md` / `STAGE8_MANUAL_EDIT_REPORT.md` / `STAGE7_UPSCALE_REPORT.md` / `STAGE6_FINAL_EDIT_REPORT.md`）
+- メディアはこの公開フォークでは Git LFS アップロードが使えないため **HDD に保管**し、パスと sha256 を `results/stage8_manual_final_media.json`・`stage6_final_media.json`・`stage7_upscale_final_media.json` に記録しています（リポジトリには EDL・採用表・スクリプト・レポートのみ）。
+
 ### B65 での注意点
 
 - RAM 30GB のため、`--fast-disk` + swap 8GB + `XF_MEM_MAX=26G` が必須。H3 の DiT/TE ロード時に CPU メモリが急増するため。
@@ -59,7 +81,7 @@
 - [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) — 上流 B60 のベースライン・最適化記録（来歴保存用）
 - `docs/` — 上流 B60 由来の最適化・調査メモ（`PARETO_1214.md`、`DEPTH_1214.md`、`GPU_RESETS.md` 等）、`docs/assets/` に画像
 - [`workflows/`](workflows/) — GUI ワークフロー JSON の正本（279本）。`$XEPI_ROOT/ComfyUI/user/default/workflows/` へ同階層でミラー
-- [`projects/3min_silent_film/`](projects/3min_silent_film/) — 3分無声作品の制作検証（脚本・場面設計・ショットリスト・プロンプト・QA）
+- [`projects/3min_silent_film/`](projects/3min_silent_film/) — 3分無声作品の制作検証（脚本・場面設計・ショットリスト・プロンプト・QA。**Stage 1–8 完成 2026-12-26**、最終版は HDD `06_final/manual_edit/`）
 - `prompts/` — プロンプト・マニフェスト・スペック（verify / express / anime / multi_character 等）
 - `custom_nodes/` — 条件付けキャッシュ等のカスタムノードと上流由来の最適化コード
 - `bench/`、`tools/`、`xfa/`、`samples/` — 上流 B60 由来のベンチ・調査資産、サンプル動画
@@ -73,9 +95,9 @@
 - **既存の参照アセット**（`projects/3min_silent_film/assets/` など、LFS設定以前にコミット済みの画像）は通常のGitオブジェクトのまま維持しています（方針C）。履歴書き換え（`git lfs migrate import`）は行っていません。
 - 今後の画像・動画は LFS に保存し、**設定コミットとは別のコミット**で追加・プッシュします。
 - 検証用画像（`projects/3min_silent_film/qa/` 配下）は `qa/.gitignore` で除外し、コミットしません。
-- 最終動画（v2 R2V）は `projects/3min_silent_film/final/` に LFS で格納しています:
-  - `final/3min_silent_film_v2_r2v_with_audio.mp4`
-  - `final/3min_silent_film_v2_r2v_silent.mp4`
+- 3分無声作品プロジェクトの最終動画は、この公開フォークでは **LFS アップロードが使えないため HDD に保管**しています（リポジトリには動画を入れず、パスと sha256 を `results/*_final_media.json` に記録）。
+  - 置き場所: `$XEPI_ROOT/verify_film/stages/06_final/`（`manual_edit/` が最終版、`with_audio/`・`silent/`・`upscaled/` は 28カット版 v1）
+  - 詳細: 上の「3分無声作品プロジェクト — 完成」節、[`projects/3min_silent_film/README.md`](projects/3min_silent_film/README.md)
 
 ### セットアップ・取得
 

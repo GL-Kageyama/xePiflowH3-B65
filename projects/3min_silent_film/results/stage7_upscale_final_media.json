@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-26 07:35:43",
+  "stage": "stage7_upscale",
+  "model": "RealESRGAN_x4plus_anime_6B.safetensors (spandrel, XPU, fp16, batch 4)",
+  "baseline_864x480": {
+    "name": "film_v1_silent.mp4",
+    "grid": {
+      "p16_x_med": 1.0962,
+      "p16_y_med": 1.1194,
+      "p16_x_p90": 1.2159,
+      "p16_y_p90": 1.2278,
+      "p32_x_med": 1.1044,
+      "p32_y_med": 1.1225,
+      "p32_x_p90": 1.2385,
+      "p32_y_p90": 1.2402,
+      "sharpness_med": 340.42
+    }
+  },
+  "films": [
+    {
+      "name": "film_v1_anime6b_2x_with_audio.mp4",
+      "role": "2x 1728x960, with generated audio",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_2x/film_v1_anime6b_2x_with_audio.mp4",
+      "sha256": "d62e01c56897855204f4d3dc1ad337787200fbeb9868d0638c4be771a939bf38",
+      "width": 1728,
+      "height": 960,
+      "frames": 4322,
+      "fps": 24.0,
+      "duration": 180.133,
+      "has_audio": true,
+      "size_mb": 288.238,
+      "bit_rate": 13422961,
+      "grid": {}
+    },
+    {
+      "name": "film_v1_anime6b_2x_silent.mp4",
+      "role": "2x 1728x960, silent",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_2x/film_v1_anime6b_2x_silent.mp4",
+      "sha256": "f3c69b353ac3eb1889008b56e5b91f9ca891eb654c83c0ec99a90365052ae92a",
+      "width": 1728,
+      "height": 960,
+      "frames": 4322,
+      "fps": 24.0,
+      "duration": 180.0833,
+      "has_audio": false,
+      "size_mb": 285.384,
+      "bit_rate": 13293684,
+      "grid": {
+        "p16_x_med": 1.0959,
+        "p16_y_med": 1.0863,
+        "p16_x_p90": 1.1886,
+        "p16_y_p90": 1.1657,
+        "p16_x_max": 1.4227,
+        "p16_y_max": 1.3943,
+        "p32_x_med": 1.1092,
+        "p32_y_med": 1.1156,
+        "p64_x_med": 1.1197,
+        "p64_y_med": 1.1335,
+        "sharpness_med": 484.89
+      }
+    },
+    {
+      "name": "film_v1_anime6b_4x_with_audio.mp4",
+      "role": "4x 3456x1920, with generated audio",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_4x/film_v1_anime6b_4x_with_audio.mp4",
+      "sha256": "91cd237530b0eb8888bf286c77177a18ddba8e6f2c9ca8d2b1b054f5482d3f8a",
+      "width": 3456,
+      "height": 1920,
+      "frames": 4322,
+      "fps": 24.0,
+      "duration": 180.133,
+      "has_audio": true,
+      "size_mb": 832.929,
+      "bit_rate": 38788638,
+      "grid": {}
+    },
+    {
+      "name": "film_v1_anime6b_4x_silent.mp4",
+      "role": "4x 3456x1920, silent",
+      "path": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_4x/film_v1_anime6b_4x_silent.mp4",
+      "sha256": "aa6f228cb6e89444266c4abec282e312bd1a8d75811feb5e819e7a282b680566",
+      "width": 3456,
+      "height": 1920,
+      "frames": 4322,
+      "fps": 24.0,
+      "duration": 180.0833,
+      "has_audio": false,
+      "size_mb": 830.079,
+      "bit_rate": 38666560,
+      "grid": {
+        "p16_x_med": 1.1844,
+        "p16_y_med": 1.1279,
+        "p16_x_p90": 1.2796,
+        "p16_y_p90": 1.1771,
+        "p16_x_max": 1.4406,
+        "p16_y_max": 1.2708,
+        "p32_x_med": 1.1783,
+        "p32_y_med": 1.1461,
+        "p64_x_med": 1.2028,
+        "p64_y_med": 1.1862,
+        "sharpness_med": 140.09
+      }
+    }
+  ],
+  "stats": {
+    "2x": {
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/with_audio/film_v1_with_audio.mp4",
+      "out": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_2x/film_v1_anime6b_2x_with_audio.mp4",
+      "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+      "model_scale": 4.0,
+      "target": "1728x960",
+      "post": "",
+      "frames": 4322,
+      "wall": 1116.4,
+      "half": true,
+      "batch": 4,
+      "sec_per_frame": 0.258,
+      "crf": 16,
+      "size_mb": 288.238
+    },
+    "4x": {
+      "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/with_audio/film_v1_with_audio.mp4",
+      "out": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/upscaled/anime6b_4x/film_v1_anime6b_4x_with_audio.mp4",
+      "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+      "model_scale": 4.0,
+      "target": "",
+      "post": "",
+      "frames": 4322,
+      "wall": 1116.8,
+      "half": true,
+      "batch": 4,
+      "sec_per_frame": 0.258,
+      "crf": 16,
+      "size_mb": 832.929
+    }
+  },
+  "media_note": "Upscaled films are stored on the HDD under 06_final/upscaled/; repo holds reports only (Git LFS uploads to this public fork are rejected)."
+}

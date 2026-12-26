@@ -1,0 +1,15 @@
+{
+  "video": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/film_v2_manual_with_audio.mp4",
+  "out": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/verify_film/stages/06_final/manual_edit/upscaled/anime6b_4x/film_v2_manual_anime6b_4x_with_audio.mp4",
+  "model": "RealESRGAN_x4plus_anime_6B.safetensors",
+  "model_scale": 4.0,
+  "target": "",
+  "post": "",
+  "frames": 3160,
+  "wall": 820.6,
+  "half": true,
+  "batch": 4,
+  "sec_per_frame": 0.26,
+  "crf": 16,
+  "size_mb": 620.4
+}
