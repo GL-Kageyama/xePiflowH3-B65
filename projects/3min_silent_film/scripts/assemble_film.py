@@ -56,7 +56,7 @@ LOOP_MANIFESTS = {
     "stage5_wave3": ["results/stage5_wave3_manifest.json", "results/stage5_wave3_v2_manifest.json",
                      "results/stage5_wave3_v3_manifest.json"],
 }
-S01_APPROVED_TITLE = "空飛ぶクジラ（仮）"
+S01_APPROVED_TITLE = "クジラを追って"  # working title was 空飛ぶクジラ（仮）
 
 
 def load(p: Path, default=None):

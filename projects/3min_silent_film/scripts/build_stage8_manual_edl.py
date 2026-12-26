@@ -83,7 +83,8 @@ def main() -> None:
         })
         start += frames
     edl = {
-        "project": "3min_silent_film", "title": "空飛ぶクジラ（仮）— 手動カット割り版 (v2 manual)",
+        "project": "3min_silent_film",
+        "title": "クジラを追って — 手動カット割り版 (v2 manual)", "working_title": "空飛ぶクジラ（仮）",
         "stage": "stage8_manual_edit", "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "fps": 24, "width": 864, "height": 480, "cut_count": len(rows),
         "total_frames": start, "duration_sec": round(start / 24, 4),

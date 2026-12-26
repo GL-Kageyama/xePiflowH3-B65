@@ -25,5 +25,12 @@
   "edl": "results/stage8_manual_edit_manifest.json",
   "analysis": "qa/STAGE8_MANUAL_EDIT_ANALYSIS.md",
   "report": "qa/STAGE8_MANUAL_EDIT_REPORT.md",
-  "media_location": "HDD: $XEPI_ROOT/verify_film/stages/06_final/manual_edit/ (Git LFS upload is not available on this public fork; media kept on HDD, sha256 in results/stage8_manual_final_media.json)"
+  "media_location": "HDD: $XEPI_ROOT/verify_film/stages/06_final/manual_edit/ (Git LFS upload is not available on this public fork; media kept on HDD, sha256 in results/stage8_manual_final_media.json)",
+  "title": "クジラを追って",
+  "working_title": "空飛ぶクジラ（仮）",
+  "published": {
+    "platform": "YouTube",
+    "status": "published",
+    "date": "2026-12-26"
+  }
 }

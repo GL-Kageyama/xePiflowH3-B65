@@ -1,6 +1,6 @@
 {
   "project": "3min_silent_film",
-  "title": "空飛ぶクジラ（仮）",
+  "title": "クジラを追って",
   "stage": "06_final",
   "date": "2026-12-26 05:21:09",
   "fps": 24,
@@ -1451,5 +1451,6 @@
         }
       ]
     }
-  ]
+  ],
+  "working_title": "空飛ぶクジラ（仮）"
 }

@@ -46,7 +46,7 @@
 
 ## 3分無声作品プロジェクト（`projects/3min_silent_film`）— 完成（2026-12-26）
 
-MiniMax H3 で 3分無声作品「空飛ぶクジラ（仮）」を一気通貫で制作した検証（全8ステージ）。詳細・進捗は [`projects/3min_silent_film/README.md`](projects/3min_silent_film/README.md) と [`VIDEO_GENERATION_PLAN.md`](projects/3min_silent_film/VIDEO_GENERATION_PLAN.md)。
+MiniMax H3 で 3分無声作品 **「クジラを追って」**（制作時の仮題「空飛ぶクジラ（仮）」）を一気通貫で制作した検証（全8ステージ）。**2026-12-26 に YouTube へ公開済み。** 詳細・進捗は [`projects/3min_silent_film/README.md`](projects/3min_silent_film/README.md) と [`VIDEO_GENERATION_PLAN.md`](projects/3min_silent_film/VIDEO_GENERATION_PLAN.md)。
 
 - **Stage 1**: 全28カットの水彩参照プローブ・パターン選定（v2–v10 のループ、人間承認 76パターン）
 - **Stage 2–5**: ウェーブ別に本生成（R2V Ref2VA + Turbo4step、3候補/カット）→ 多層検品（Tier0 / mech / ref_replica / 8B 1問1答 / ArtiMuse / 32B単一フレーム仲裁、差し替えループ）→ 人間承認（pilot 6 / Wave1 5 / Wave2 8 / Wave3 9 = 28カット）

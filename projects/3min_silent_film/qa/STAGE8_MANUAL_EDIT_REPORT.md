@@ -54,7 +54,7 @@
 
 ## 3. 完成（2026-12-26 人間承認）
 
-- **これにて完成**（`results/stage8_decision.json`）。最終版は手動カット割り版（20カット, 3160f, 131.67s）を元クリップから再構成した 2x（1728×960, 推奨）/ 4x（3456×1920, 最大解像度版）。864×480 の元解像度版も保持。
+- **これにて完成**（`results/stage8_decision.json`）。**正式タイトル「クジラを追って」、2026-12-26 に YouTube へ公開済み**（制作時の仮題は「空飛ぶクジラ（仮）」）。最終版は手動カット割り版（20カット, 3160f, 131.67s）を元クリップから再構成した 2x（1728×960, 推奨）/ 4x（3456×1920, 最大解像度版）。864×480 の元解像度版も保持。
 - 成果物（`$XEPI_ROOT/verify_film/stages/06_final/manual_edit/`）:
   - `film_v2_manual_{with_audio,silent}.mp4`
   - `upscaled/anime6b_2x/film_v2_manual_anime6b_2x_{with_audio,silent}.mp4`

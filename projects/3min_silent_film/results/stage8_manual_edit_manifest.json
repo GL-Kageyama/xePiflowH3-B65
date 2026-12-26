@@ -1,6 +1,6 @@
 {
   "project": "3min_silent_film",
-  "title": "空飛ぶクジラ（仮）— 手動カット割り版 (v2 manual)",
+  "title": "クジラを追って — 手動カット割り版 (v2 manual)",
   "stage": "stage8_manual_edit",
   "date": "2026-12-26 08:48:10",
   "fps": 24,
@@ -1103,5 +1103,6 @@
         }
       ]
     }
-  ]
+  ],
+  "working_title": "空飛ぶクジラ（仮）"
 }

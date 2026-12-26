@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26 05:45:32",
   "stage": "06_final",
-  "title": "空飛ぶクジラ（仮）",
+  "title": "クジラを追って",
   "cut_count": 28,
   "total_frames": 4322,
   "duration_sec": 180.0833,
@@ -154,5 +154,6 @@
       "pix_fmt": "yuv420p",
       "grid": {}
     }
-  ]
+  ],
+  "working_title": "空飛ぶクジラ（仮）"
 }

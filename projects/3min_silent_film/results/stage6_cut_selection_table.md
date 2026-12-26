@@ -1,4 +1,4 @@
-# Stage 6 最終編集 採用表 — 空飛ぶクジラ（仮）（2026-12-26 05:21:09）
+# Stage 6 最終編集 採用表 — クジラを追って（旧仮題: 空飛ぶクジラ（仮））（2026-12-26 05:21:09）
 
 - 28カット / 4322f / 180.0833秒 @ 24fps / 864×480
 - 本表は `results/stage6_edit_manifest.json`（EDL）から自動生成。**採用元はすべて `$XEPI_ROOT/verify_film/stages/<NN_wave>/approved/` の確定ファイル**

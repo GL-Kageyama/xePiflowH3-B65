@@ -1,6 +1,6 @@
 # Stage 6 最終編集レポート（2026-12-26）
 
-- 作品: 空飛ぶクジラ（仮） / 28カット / 4322f / 180.0833秒 @ 24fps / 864×480
+- 作品: クジラを追って（制作時の仮題: 空飛ぶクジラ（仮）） / 28カット / 4322f / 180.0833秒 @ 24fps / 864×480
 - EDL（差し替え可能）: `results/stage6_edit_manifest.json`
 - **採用表（カット別・タイムコード付き）: `results/stage6_cut_selection_table.md`**
 - 差し替え候補プール（全候補のHDDパス）: `results/stage6_swap_candidates.json`
