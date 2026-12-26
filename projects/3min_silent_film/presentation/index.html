@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>クジラを追って — 制作の裏側 (LT)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #111519; overflow: hidden;
+               font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
+  #stagewrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; width: 1280px; height: 720px; display: none;
+           background-color: #fbf8f0; background-size: cover; background-position: center;
+           color: #1f272c; padding: 40px 150px 54px 56px; overflow: hidden; }
+  .slide.active { display: block; }
+  .slide::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(252,250,244,.95) 0%, rgba(252,250,244,.88) 48%, rgba(252,250,244,.22) 100%); }
+  .slide > * { position: relative; z-index: 1; }
+  .cover::before { display: none; }
+  .slide::after { content: attr(data-num) " / 15"; position: absolute; left: 26px; bottom: 14px;
+                  font-size: 15px; color: #9a9488; letter-spacing: .05em; z-index: 2; }
+  h2 { font-size: 46px; font-weight: 800; margin: 0 0 16px; letter-spacing: .01em; }
+  h2 small { font-size: 21px; font-weight: 500; color: #6d7a81; margin-left: 12px; }
+  ul { margin: 0; padding-left: 1.05em; font-size: 29px; line-height: 1.5; }
+  li { margin: 10px 0; }
+  li b, p b { color: #0e6c87; }
+  .cols { display: flex; gap: 28px; align-items: flex-start; }
+  .col { flex: 1; min-width: 0; }
+  .imgbox { background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.07); }
+  .imgbox img { display: block; max-width: 100%; max-height: 430px; width: auto; height: auto;
+                margin: 0 auto; border-radius: 4px; }
+  .imgbox.wide img { width: 100%; max-height: none; }
+  .cap { font-size: 16px; color: #7b766b; margin-top: 5px; text-align: center; line-height: 1.35; }
+  .refgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .refgrid .imgbox { padding: 4px 4px 0; }
+  .refgrid .imgbox img { width: 100%; height: 156px; object-fit: contain; background: #fff; }
+  .refgrid .capl { font-size: 15px; font-weight: 700; color: #3d4a52; text-align: center; padding: 2px 0 4px; }
+  .cards { display: grid; gap: 16px; }
+  .card { background: #fff; border: 1px solid #e2dac8; border-radius: 14px; padding: 16px 22px;
+          box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+  .card .n { font-size: 54px; font-weight: 800; color: #0e6c87; line-height: 1.05; }
+  .card .l { font-size: 19px; color: #545f68; margin-top: 3px; line-height: 1.3; }
+  .flow { display: flex; gap: 10px; align-items: stretch; }
+  .flow .st { flex: 1; background: #fff; border: 2px solid #a9cfdb; border-radius: 12px;
+              padding: 14px 10px; text-align: center; font-size: 26px; font-weight: 700;
+              color: #124e63; line-height: 1.25; display: flex; flex-direction: column; justify-content: center; }
+  .flow .st .s { display: block; font-size: 15px; font-weight: 500; color: #5e6b72; margin-top: 5px; }
+  .flow .st.hot { border-color: #e2a24a; color: #8a5510; background: #fffaf2; }
+  .flow .st.ok { border-color: #66a86a; color: #23642a; background: #f6fbf5; }
+  .arrow { align-self: center; font-size: 28px; color: #4a9bb5; font-weight: 700; }
+  .loopnote { font-size: 22px; color: #8a5510; font-weight: 700; margin-top: 10px; text-align: center; }
+  .flow.big { gap: 16px; }
+  .flow.big .st { padding: 30px 10px; font-size: 30px; border-radius: 16px; white-space: nowrap; }
+  .flow.big .st .s { font-size: 15px; margin-top: 8px; white-space: nowrap; }
+  .flow.big .arrow { font-size: 38px; }
+  .steps { font-size: 28px; line-height: 1.55; }
+  .steps .k { display: inline-block; min-width: 34px; text-align: center; background: #e3f1f5;
+              color: #0e6c87; border-radius: 6px; font-weight: 800; margin-right: 10px; }
+  .bignote { font-size: 30px; font-weight: 700; color: #134e62; margin-top: 12px; }
+  .note { font-size: 18px; color: #6e6a60; margin-top: 8px; }
+  .tech { font-size: 16px; font-weight: 500; color: #7e888e; margin-left: 6px; }
+  .badge { display: inline-block; font-size: 16px; font-weight: 700; border-radius: 6px; padding: 2px 10px;
+           margin-left: 12px; vertical-align: middle; letter-spacing: 0; }
+  .badge.ai { background: #e3f1f5; color: #0e6c87; }
+  .badge.human { background: #fdeee0; color: #a85a00; }
+  .badge.ai + .badge, .badge.human + .badge { margin-left: 6px; }
+  .cover { padding: 0; }
+  .cover .panel { position: absolute; left: 50px; top: 110px; width: 660px; background: rgba(255,252,246,.93);
+                  border-radius: 20px; padding: 32px 38px 28px; box-shadow: 0 8px 28px rgba(0,0,0,.20); }
+  .cover .kicker { font-size: 19px; letter-spacing: .16em; color: #2f7d95; font-weight: 700; }
+  .cover h1 { font-size: 80px; margin: 8px 0 12px; letter-spacing: .04em; font-weight: 800; }
+  .cover .sub { font-size: 26px; line-height: 1.5; color: #2c3a41; }
+  .cover .meta { margin-top: 18px; font-size: 19px; color: #4e5a61; }
+  .cover .url { margin-top: 4px; font-size: 21px; color: #1b6f88; font-weight: 700; }
+  .vidwrap { width: 900px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; }
+  .vidwrap video { display: block; width: 100%; }
+  .qr { position: absolute; right: 16px; bottom: 14px; z-index: 6; width: 104px; background: #fff;
+        border: 1px solid #d8d0bf; border-radius: 10px; padding: 6px 6px 2px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.22); text-align: center; }
+  .qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .qr span { display: block; font-size: 11px; font-weight: 700; color: #1b6f88; line-height: 1.7; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(17,21,25,.94); color: #e2e8ea;
+           font-size: 15px; padding: 8px 16px; display: none; z-index: 9; line-height: 1.45; }
+  #navhint { position: fixed; right: 10px; top: 6px; color: #67727a; font-size: 13px; z-index: 9; }
+  body.pdf #navhint, body.pdf #notes { display: none !important; }
+  body.pdf .vidwrap { background: #fff; }
+  .pdfnote { display: none; font-size: 16px; color: #6e6a60; text-align: center; margin-top: 6px; }
+  body.pdf .pdfnote { display: block; }
+  @media print {
+    @page { size: 13.3333in 7.5in; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    #navhint, #notes { display: none !important; }
+    #stagewrap { position: static; display: block; }
+    #stage { width: 1280px; height: auto; transform: none !important; }
+    .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="navhint">← → / Space: 次へ　F: 全画面　N: ノート</div>
+<div id="stagewrap"><div id="stage">
+
+<!-- 1 -->
+<section class="slide cover" data-num="1" style="background-image:url(assets/sbg_01.png)" data-notes="2分11秒・無声・水彩の短編を、H3 と手元の B65 だけで最後まで作った話。今日の主眼は『人間がやったことは4つだけ、あとは AI 自動生成』。作品は YouTube に公開済みです。">
+  <div class="panel">
+    <div class="kicker">手元のパソコン1台で作った 2分11秒の水彩アニメ</div>
+    <h1>クジラを追って</h1>
+    <div class="sub">「クジラを追って」ができるまで<br>— 脚本 → 動画制作 ⇄ 点検 → 結合 の4ステップ</div>
+    <div class="meta">LT 10分 ／ 2026-12-26 <span class="tech">（AI: MiniMax H3 ／ グラフィックボード: Intel Arc Pro B65）</span></div>
+    <div class="url">https://youtu.be/5eAICEwfy-0</div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-num="2" style="background-image:url(assets/sbg_02.png)" data-notes="完成尺は2分11秒。28カット用意して、手元の iMovie の手編集で20カットに絞りました。Mac 書き出しではなく元クリップから再構成して 2x/4x を作り直したのがポイントです。">
+  <h2>完成作品</h2>
+  <div class="cols">
+    <div class="col" style="flex:1.05">
+      <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+        <div class="card"><div class="n">20</div><div class="l">場面（カット）</div></div>
+        <div class="card"><div class="n">2分11秒</div><div class="l">1秒24コマ</div></div>
+      </div>
+      <div class="bignote">YouTube: https://youtu.be/5eAICEwfy-0</div>
+    </div>
+    <div class="col">
+      <div class="imgbox"><img src="assets/hero_whale.jpg" alt=""></div>
+      <div class="cap">完成版のワンシーン</div>
+    </div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-num="3" style="background-image:url(assets/sbg_03.png)" data-notes="本編（2分11秒）から5場面・33秒を抜粋して見てもらいます（音声は H3 の生成音声を保持）。S1-C1→S4-C2→S6-C2→S10-C1→S12-C2 の抜粋です。">
+  <h2>作品の抜粋 <small>— 本編から5場面・33秒</small></h2>
+  <div class="vidwrap">
+    <video src="assets/digest.mp4" controls preload="metadata" poster="assets/hero_ring.jpg"></video>
+  </div>
+  <div class="note" style="text-align:center">水たまりの空にクジラが跳ねる → 雲間のクジラ → ドラゴンと並走 → 虹の輪 → しずくを見て笑む<span class="tech">S1-C1 / S4-C2 / S6-C2 / S10-C1 / S12-C2</span></div>
+  <div class="pdfnote">※ 動画は HTML 版、または右の QR／YouTube で再生できます</div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-num="4" style="background-image:url(assets/sbg_flow4.png)" data-notes="今日の前提となる大枠のフローはこれだけ。① 脚本 → ② 動画制作 ⇄ ③ 動画の点検 → ④ 動画を結合。②と③は、OKが出るまで行き来します。">
+  <h2>全体の流れ <small>— この4ステップ</small></h2>
+  <div style="display:flex; flex-direction:column; justify-content:center; height:calc(100% - 80px)">
+    <div class="flow big">
+      <div class="st">① 脚本<span class="s">脚本・設計・絵コンテ</span></div>
+      <span class="arrow">→</span>
+      <div class="st hot">② 動画制作<span class="s">試作 → 本番（自動）</span></div>
+      <span class="arrow">⇄</span>
+      <div class="st hot">③ 動画の点検<span class="s">自動チェック ＋ 人間の確認</span></div>
+      <span class="arrow">→</span>
+      <div class="st ok">④ 動画を結合<span class="s">編集・高画質化</span></div>
+    </div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-num="5" style="background-image:url(assets/sbg_04.png)" data-notes="今日の主軸。人間がやったのは『全体計画』『フェーズごとの承認』『破綻の指摘』『最後のカット割りの再構成』の4つだけ。プローブ生成、本生成、検品の実測、集計、アップスケール、解析・再構成は AI が自動でやっています。">
+  <h2>結論 <small>— 人間がやったこと / AI が自動でしたこと</small></h2>
+  <div class="cols">
+    <div class="col">
+      <div class="card" style="border-color:#e2b05a;background:#fffaf2">
+        <div class="n" style="font-size:30px;color:#8a5510">人間がやったこと（4つだけ）</div>
+        <ol style="font-size:23px;line-height:1.55;margin:8px 0 0;padding-left:1.2em">
+          <li><b>全体の計画</b>（脚本・絵コンテ・作画ルール）</li>
+          <li><b>段階ごとの OK 出し</b>（人間の確認）</li>
+          <li><b>不具合の指摘</b>（設定シートの複製・遠景のクジラが大きい 等）</li>
+          <li><b>最後の並べ直し</b>（手元のアプリで場面の順番を組み替え）<br><span style="font-size:19px;color:#a85a00;font-weight:700">★ 全体のバランスを決める（現状のAIではまだ難しい）</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="n" style="font-size:30px">AI が自動でやったこと</div>
+        <ul style="font-size:23px;line-height:1.55;margin:8px 0 0">
+          <li>試作と本番の動画制作</li>
+          <li>何段階もの点検（機械の採点／画像を見るAI）</li>
+          <li>点数の集計・編集表・採用一覧・レポート</li>
+          <li>高画質化・手編集の読み取り・作り直し</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bignote" style="margin-top:12px">人間は<b>4つだけ</b>。それ以外は <b>AI が自動で作り、自動で点検</b></div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-num="6" style="background-image:url(assets/sbg_18.png)" data-notes="① 脚本。まず脚本から設計、絵コンテ（28カット）、そして参照素材（キャラクターの決定稿：少女・少年・ドラゴン・クジラ）と『作画ルール』を決めました。ここが人間の『全体計画』です。">
+  <h2>① 脚本・素材 <small>— 人間の担当（全体の計画）</small><span class="badge human">人間</span></h2>
+  <div class="cols">
+    <div class="col" style="flex:1.04">
+      <ul style="font-size:26px">
+        <li>脚本 → 設計 → <b>絵コンテ</b></li>
+        <li>参照素材：右の決定稿 ／ 背景 ／ 小道具</li>
+        <li>作画ルール：<b>水彩</b>／余計な人物は入れない<br>／場面ごとに参照を選ぶ</li>
+      </ul>
+      <div class="bignote" style="font-size:26px">ここで決めたルールが、後の自動チェックの基準になる</div>
+    </div>
+    <div class="col">
+      <div class="refgrid">
+        <div class="imgbox"><img src="assets/ref_girl.png" alt=""><div class="capl">少女</div></div>
+        <div class="imgbox"><img src="assets/ref_boy.png" alt=""><div class="capl">少年</div></div>
+        <div class="imgbox"><img src="assets/ref_dragon.png" alt=""><div class="capl">ドラゴン</div></div>
+        <div class="imgbox"><img src="assets/ref_whale.png" alt=""><div class="capl">クジラ</div></div>
+      </div>
+      <div class="cap">キャラクターの参照画像（決定稿）</div>
+    </div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-num="7" style="background-image:url(assets/sbg_07.png)" data-notes="実行環境は Arc Pro B65 の 32GB、RAM 30GB。独立 ComfyUI を port 8189 で動かし、モデルは HDD。条件付けキャッシュで再ロードを避けました。">
+  <h2>制作環境</h2>
+  <ul>
+    <li>手元のパソコン1台：グラフィックボード<span class="tech">（Intel Arc Pro B65・メモリ32GB）</span>＋ メモリ30GB</li>
+    <li>画像・動画生成ソフトを1つだけ動かす<span class="tech">（ComfyUI・port 8189）</span></li>
+    <li>大きなモデルは外付けハードディスク（2TB）に置く</li>
+    <li style="font-size:20px;color:#6e6a60">※ 一部の高速化機能は使えない環境（Cコンパイラ無し）</li>
+  </ul>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-num="8" style="background-image:url(assets/sbg_08.png)" data-notes="② 動画生成の第一阶段。22フレームの短いプローブを28カットに。v2〜v10 のループで169本作り、76パターンを人間が承認。参照の強さと自由構図を調整して独立素材に落ち着きました。">
+  <h2>② 動画制作: 試作 <small>— 短い試作で先行確認</small><span class="badge ai">AI 生成</span></h2>
+  <div class="cols">
+    <div class="col">
+      <div class="imgbox"><img src="assets/ref_loop_v1v2.jpg" alt=""></div>
+      <div class="cap">S12-C3 の試作の変化（v1→v2 の抜粋）</div>
+    </div>
+    <div class="col">
+      <ul>
+        <li>短い試作で先に試す<span class="tech">（プローブ生成）</span></li>
+        <li>作り直しを重ねて採用案を決定</li>
+        <li>「参照を強く使わない・構図は自由」に落ち着いた</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-num="9" style="background-image:url(assets/sbg_10.png)" data-notes="② 本生成。R2V（Ref2VA + Turbo4step LoRA）で1場面につき3案を生成し、比較して採用を決めます。ウェーブ制で pilot 6 → Wave1 5 → Wave2 8 → Wave3 9 と進め、計28カット・114候補。条件付けキャッシュで待ち時間を減らしました。図は S10-C1 の3案（同じ時刻）で、案2を採用。">
+  <h2>② 動画制作: 本番 <small>— 1場面につき3案</small><span class="badge ai">AI 自動生成</span></h2>
+  <div class="imgbox wide"><img src="assets/S10C1_3cand.jpg" alt=""></div>
+  <div class="cap">S10-C1 の3案（同じ時刻で比較）— 案2を採用</div>
+  <ul style="font-size:26px;margin-top:10px">
+    <li>参照画像をもとに、少ない手順で作る<span class="tech">（R2V・4ステップ）</span></li>
+    <li><b>1場面につき3案</b>を作り、比較して選ぶ</li>
+    <li>1本 2.5〜4.5分（5秒／9秒の2種類）</li>
+  </ul>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-num="10" style="background-image:url(assets/sbg_11.png)" data-notes="③ 動画の検品。機械指標 → 参照複製 → VLM（8B と 32B）→ 人間ゲート の4段。8B は1問1答を1,275フレーム、32B は単一原寸フレームで58問。最後に人間が6フレームシートで承認します。">
+  <h2>③ 動画の点検 <small>— 自動チェック → 人間のOK出し</small><span class="badge ai">AI 自動点検</span></h2>
+  <div class="steps">
+    <div><span class="k">1</span>機械のチェック<span style="font-size:19px;color:#68767d">（コマ数・静止しすぎ・黒画面）</span><span class="tech">Tier0・mech</span></div>
+    <div><span class="k">2</span>参照画像の複製チェック<span class="tech">（ref_replica）</span></div>
+    <div><span class="k">3</span>画像を見るAIに質問（8B ／ 32B）<span class="tech">VLM：Qwen3-VL</span></div>
+    <div><span class="k">4</span><b>人間のOK出し</b>（コマ一覧で確認）</div>
+  </div>
+  <div class="note">参考スコア：美的スコア<span class="tech">（ArtiMuse-8B・表示のみ、合否には使わない）</span></div>
+  <div class="bignote">OK が出るまで ② 動画制作 ⇄ ③ 点検 を繰り返す</div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-num="11" style="background-image:url(assets/sbg_09.png)" data-notes="検品の実例。S5-C1 は Loop1 がキャラ設定シートの複製になってしまい、人間ゲートで指摘。ref_replica 検品を新設し、Loop2 で解決しました。S9-C3 は『遠景クジラが大きい』を指摘し、参照画像を外して解決しています。">
+  <h2>③ 点検の実例 <small>— 指摘 → 直す → 作り直す</small><span class="badge human">人間の指摘</span></h2>
+  <div class="cols">
+    <div class="col">
+      <div class="imgbox"><img src="assets/S5C1_before.jpg" alt=""></div>
+      <div class="cap" style="color:#b03a2e">1回目（NG）: 設定シートがそのまま出力された</div>
+    </div>
+    <div class="col">
+      <div class="imgbox"><img src="assets/S5C1_after.jpg" alt=""></div>
+      <div class="cap" style="color:#2e7d32">2回目（OK）: 複製スコア 0.009 で合格<span class="tech">（32B VLM の判定）</span></div>
+    </div>
+  </div>
+  <div class="bignote">→ 参照画像の複製を自動で失格にする<b>参照コピー検出</b><span class="tech">ref_replica</span>を追加</div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-num="12" style="background-image:url(assets/sbg_13.png)" data-notes="④ 動画の結合。まず Stage6 で28カットをストリームコピーで無劣化連結。EDL と採用表を整備し、カットの差し替えはコマンド1つで再連結できます。">
+  <h2>④ 動画の結合: 編集 <small>— 差し替え可能</small><span class="badge human">人間のOK</span><span class="badge ai">AI が連結</span></h2>
+  <div class="cols">
+    <div class="col">
+      <div class="imgbox"><img src="assets/boundaries_v1_top3.jpg" alt=""></div>
+      <div class="cap">場面の境界の確認（抜粋）</div>
+    </div>
+    <div class="col">
+      <ul>
+        <li><b>画質を落とさず結合</b>（再エンコードなし）<span class="tech">ストリームコピー</span></li>
+        <li><b>編集表</b>と<b>採用一覧</b>で、あとから差し替えできる<span class="tech">（EDL）</span></li>
+        <li>1行の差し替えで、すぐ再結合できる</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-num="13" style="background-image:url(assets/sbg_14.png)" data-notes="④ 動画の結合の仕上げ。RealESRGAN の anime_6B で 2x（1728×960, 推奨）と 4x（3456×1920, 最大）を出力。">
+  <h2>④ 結合の仕上げ: 高画質化 <small>— 2倍 / 4倍</small><span class="badge ai">AI 自動</span></h2>
+  <div class="imgbox wide"><img src="assets/upscale_trial.jpg" alt=""></div>
+  <div class="cap">元の映像 ／ 2倍 ／ 4倍 ／ 別の方式 の比較<span class="tech">Real-ESRGAN anime6B ほか</span></div>
+  <div class="bignote"><b>2倍 1728×960（推奨）／ 4倍 3456×1920（最大）</b></div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-num="14" style="background-image:url(assets/sbg_16.png)" data-notes="最後の結合のやり直し。手元の iMovie で手でカット割りを組み替えた書き出しを元クリップに照合して20カットを復元し、元の 864×480/24fps で再連結して 2x/4x を作りました。補足：全体のバランスを見て順番・テンポ・強弱を決めるこの工程は、現状のAIではまだ難しい領域。">
+  <h2>④ 最後の並べ直し <small>— 全体のバランスを見る工程</small><span class="badge human">人間の編集</span><span class="badge ai">AI が読み取り・作り直し</span></h2>
+  <div class="cols">
+    <div class="col">
+      <div class="imgbox"><img src="assets/rebuilt_frame.jpg" alt=""></div>
+      <div class="cap">作り直した版のワンシーン</div>
+    </div>
+    <div class="col">
+      <ul>
+        <li>手元のアプリ<span class="tech">（iMovie）</span>で並べ替えた動画から、<b>使用した場面と順番を読み取る</b> → 再構成</li>
+        <li>元のコマから <b>864×480・1秒24コマ</b>で再結合</li>
+        <li>それを <b>2倍 / 4倍</b> に再出力</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bignote" style="color:#a85a00;margin-top:14px">全体のバランスを決めるのは<b>人間の役割</b> — 現状のAIではまだ難しい部分</div>
+  <div class="note">※ 場面の順番・テンポ・強弱を全体で判断する必要があり、現状のAIではまだ難しい</div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide cover" data-num="15" style="background-image:url(assets/sbg_19.png)" data-notes="まとめ。作品は YouTube で公開中。人間の仕事は4つだけ：全体計画・承認・破綻の指摘・最後のカット割り。なかでも最後の並べ直しは全体のバランスを見る工程で、現状のAIではまだ難しい。それ以外は AI による自動生成・自動検証でした。">
+  <div class="panel">
+    <h2 style="font-size:50px;margin:0 0 12px">まとめ <small>— クジラを追って</small></h2>
+    <div class="sub" style="font-size:24px">人間の担当は <b>4つだけ</b>：<br>全体の計画 ／ OK出し ／ 問題の指摘 ／ 最後の並べ直し</div>
+    <p style="font-size:22px;font-weight:700;color:#8a5510;background:#fffaf2;border:2px solid #e2b05a;border-radius:10px;padding:8px 14px;margin:12px 0 6px;line-height:1.45">★ 最後の並べ直しは <b>人間の役割</b><br><span style="font-size:19px;font-weight:500;color:#6b4a17">全体のバランスを決める工程で、現状のAIではまだ難しい</span></p>
+    <p style="font-size:28px;font-weight:700;color:#0e6c87;margin:14px 0 8px">https://youtu.be/5eAICEwfy-0</p>
+  </div>
+  <div class="qr"><img src="assets/qr_youtube.png" alt="YouTube QR"><span>YouTube で見る</span></div>
+</section>
+
+</div></div>
+<div id="notes"></div>
+<script>
+(function(){
+  var isPdf = location.search.indexOf('pdf') >= 0;
+  if (isPdf) {
+    document.body.classList.add('pdf');
+    var vs = document.querySelectorAll('video');
+    for (var vi = 0; vi < vs.length; vi++) {
+      var poster = vs[vi].getAttribute('poster') || '';
+      var im = document.createElement('img'); im.src = poster; im.alt = ''; im.style.display = 'block'; im.style.width = '100%';
+      vs[vi].parentNode.replaceChild(im, vs[vi]);
+    }
+  }
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var notes = document.getElementById('notes');
+  function fit(){
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  function show(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (idx !== n) {
+      var vids = slides[idx].querySelectorAll('video');
+      for (var i = 0; i < vids.length; i++) { try { vids[i].pause(); } catch(e){} }
+    }
+    slides[idx].classList.remove('active');
+    idx = n;
+    slides[idx].classList.add('active');
+    notes.textContent = slides[idx].getAttribute('data-notes') || '';
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { show(idx + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(idx - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen && document.exitFullscreen(); }
+    else if (e.key === 'n' || e.key === 'N') { notes.style.display = (notes.style.display === 'block') ? 'none' : 'block'; }
+  });
+  document.addEventListener('click', function(e){
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.clientX > window.innerWidth * 0.55) show(idx + 1); else show(idx - 1);
+  });
+  var m0 = parseInt((location.hash || '').slice(1), 10);
+  if (m0 >= 1) show(m0 - 1);
+})();
+</script>
+</body>
+</html>
+
