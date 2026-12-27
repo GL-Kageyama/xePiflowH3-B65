@@ -20,7 +20,7 @@
 | 項目 | 値 |
 |---|---|
 | GPU | Intel Arc Pro B65（XPU VRAM 34.2GB） |
-| システムRAM | 30GB（空き 24〜26GB） |
+| システムRAM | 30GB（空き 24〜26GB）※2026-12-23検証当時。2026-12-27 以降は 64GB（MemTotal 60.5GiB） |
 | SSD | 空き 137〜150GB（`/dev/sda4`） |
 | Python | `~/ComfyUI/.venv`（Python 3.14 / torch 2.15.0+xpu / transformers 5.27.1） |
 | 実行時状態 | H3 ComfyUI（:8189）停止。アイドル時は約22.8GBをVRAM予約するため、7B/8B級はH3停止で検証 |

@@ -1451,7 +1451,7 @@
    "title": "B65 Notes",
    "properties": {},
    "widgets_values": [
-    "## MiniMax H3 / pi-H3 1.5 (Arc B65 XPU) - full workflow (any prompt)\n\n- Text encoder: qwen3vl_32b_minimax_h3_int8_convrot.safetensors (this machine's file).\n- BlockSparseAttention (CUDA-only) removed; dense attention is used.\n- Triton fused kernels disabled (no C compiler): start with RMSROPE=0 XPU_INT8_FUSED=0.\n- Cold run loads TE + DiT (~10 min on 30GB RAM). For fast repeated runs use the cached workflow.\n- Resolution: change ResolutionSelector megapixels (0.42 ~= 864x480, 0.97 ~= 1344x768).\n- Output: ComfyUI/output/pih3/gui_full_*.mp4"
+    "## MiniMax H3 / pi-H3 1.5 (Arc B65 XPU) - full workflow (any prompt)\n\n- Text encoder: qwen3vl_32b_minimax_h3_int8_convrot.safetensors (this machine's file).\n- BlockSparseAttention (CUDA-only) removed; dense attention is used.\n- Triton fused kernels disabled (no C compiler): start with RMSROPE=0 XPU_INT8_FUSED=0.\n- Cold run loads TE + DiT (~10 min on 30GB RAM; 64GB since 2026-12-27). For fast repeated runs use the cached workflow.\n- Resolution: change ResolutionSelector megapixels (0.42 ~= 864x480, 0.97 ~= 1344x768).\n- Output: ComfyUI/output/pih3/gui_full_*.mp4"
    ],
    "color": "#432",
    "bgcolor": "#653"

@@ -89,7 +89,7 @@ def make_cached(base):
         "  2) Paste the SAME prompt here and Queue (DiT only; warm ~42s @ 864x480).\n"
         "- Default: 864x480, 124 frames (5s @24fps). 1344x768 takes ~149s.\n"
         "- Output: ComfyUI/output/pih3/gui_cached_*.mp4 (video + stereo audio).\n"
-        "- Server env (start_h3.sh): --fast-disk, XF_MEM_MAX=26G, XF_SWAP_MAX=8G, XPU_INT8=1, XPU_INT8_FUSED=0, RMSROPE=0"
+        "- Server env (start_h3.sh): --fast-disk, XF_MEM_MAX=56G (64GB RAM, 2026-12-27; was 26G on 32GB), XF_SWAP_MAX=8G, XPU_INT8=1, XPU_INT8_FUSED=0, RMSROPE=0"
     )
     note_n = note_node(base, 33, [920, 460], [460, 420], "B65 Notes", note)
     nodes = [n for n in nodes if n["id"] != 33] + [note_n]
@@ -131,7 +131,7 @@ def make_full(base):
         "- Text encoder: qwen3vl_32b_minimax_h3_int8_convrot.safetensors (this machine's file).\n"
         "- BlockSparseAttention (CUDA-only) removed; dense attention is used.\n"
         "- Triton fused kernels disabled (no C compiler): start with RMSROPE=0 XPU_INT8_FUSED=0.\n"
-        "- Cold run loads TE + DiT (~10 min on 30GB RAM). For fast repeated runs use the cached workflow.\n"
+        "- Cold run loads TE + DiT (~10 min on 30GB RAM; 64GB since 2026-12-27). For fast repeated runs use the cached workflow.\n"
         "- Resolution: change ResolutionSelector megapixels (0.42 ~= 864x480, 0.97 ~= 1344x768).\n"
         "- Output: ComfyUI/output/pih3/gui_full_*.mp4"
     )

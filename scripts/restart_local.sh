@@ -1,7 +1,7 @@
 #!/bin/bash
 # Local adaptation of restart.sh for this machine:
 #  - single Arc Pro B65 -> ONEAPI_DEVICE_SELECTOR=level_zero:0
-#  - RAM 30GB -> MemoryMax default 24G
+#  - RAM 64GB (was 30GB until 2026-12-27) -> MemoryMax default 56G
 #  - no curl -> wget wait loop
 D="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$D/.." && pwd)"
@@ -26,7 +26,7 @@ fi
 echo "restart_local.sh: attention path = $([ -n "$XFAT_LIB" ] && echo "FAT $XFAT_LIB NB=$XFAT_NB" || echo "stock (XFAT_OFF)")"
 cd "$XEPI_ROOT/ComfyUI"
 systemd-run --user --scope --quiet --unit=xepi-comfy-$RANDOM \
-  -p OOMPolicy=continue -p MemoryMax=${XF_MEM_MAX:-24G} -p MemorySwapMax=${XF_SWAP_MAX:-0} \
+  -p OOMPolicy=continue -p MemoryMax=${XF_MEM_MAX:-56G} -p MemorySwapMax=${XF_SWAP_MAX:-0} \
   flock -w ${XF_LOCK_WAIT:-900} ${XF_GPU_LOCK:-/tmp/b60.lock} \
   "$XEPI_ROOT/.venv/bin/python" main.py --listen 127.0.0.1 --port 8189 $COMFY_ARGS \
   > "$XEPI_ROOT/comfy.log" 2>&1 < /dev/null &
