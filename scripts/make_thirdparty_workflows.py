@@ -111,7 +111,7 @@ A0_CASES = [
 ]
 
 
-def patch_and_write(case):
+def patch_and_write(case, nhead="=== Third-party ext A0 ==="):
     prompt_path = os.path.join(REPO_ROOT, case["prompt_file"])
     prompt = open(prompt_path, encoding="utf-8").read().strip("\n")
     _, wf = mew.build_standard_workflow(case, prompt, case["rec"])
@@ -121,8 +121,8 @@ def patch_and_write(case):
         if n.get("type") == "SaveVideo" and n.get("widgets_values"):
             n["widgets_values"][0] = f"pih3/gui_tp_{case['id']}"
         if n.get("type") == "MarkdownNote" and n.get("widgets_values"):
-            n["widgets_values"] = [n["widgets_values"][0] + "\n\n=== Third-party ext A0 ===\n- " + case["note"]]
-    fname = f"h3_tp_{case['id']}.json"
+            n["widgets_values"] = [n["widgets_values"][0] + f"\n\n{nhead}\n- " + case["note"]]
+    fname = case.get("wf_name") or f"h3_tp_{case['id']}.json"
     for base in OUT_ROOTS:
         d = os.path.join(base, "08_thirdparty_ext", case["subdir"])
         os.makedirs(d, exist_ok=True)
@@ -132,12 +132,44 @@ def patch_and_write(case):
     return fname
 
 
+def load_a2_manifest(path):
+    """Read prompts/fast_motion/a2_manifest.json -> cases with "wf": true (A2 fast-motion)."""
+    p = path if os.path.isabs(path) else os.path.join(REPO_ROOT, path)
+    if not os.path.exists(p):
+        print("NO_MANIFEST", p)
+        return []
+    cases = []
+    for c in json.load(open(p, encoding="utf-8")):
+        if not c.get("wf"):
+            continue
+        rec = c.get("rec") or {"status": "success", "wall": None, "denoise_s": None, "output": ""}
+        cases.append({
+            "id": c["id"], "name": c.get("name", c["id"]), "subdir": c.get("subdir", "singularity"),
+            "cond_type": "r2v", "cond_name": c.get("cond_name", "a2_" + c["id"]),
+            "frames": c.get("frames", 124), "width": c.get("width", 864), "height": c.get("height", 480),
+            "seed": c.get("seed", 42), "steps": c.get("steps", 4),
+            "sampler": c.get("sampler", "res_multistep"), "scheduler": c.get("scheduler", "simple"),
+            "unet": c.get("unet", "Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors"),
+            "lora": c.get("lora", "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors"),
+            "lora_strength": c.get("lora_strength", 1.0),
+            "prompt_file": c["prompt_file"], "rec": rec,
+            "note": c.get("note", "A2 fast-motion case"),
+            "wf_name": c.get("wf_name") or f"h3_tp_singularity_v3_a2_{c['id']}.json",
+        })
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", default="a0")
-    ap.parse_args()
-    for case in A0_CASES:
-        patch_and_write(case)
+    ap.add_argument("--phase", default="a0", choices=["a0", "a2"])
+    ap.add_argument("--manifest", default="prompts/fast_motion/a2_manifest.json")
+    a = ap.parse_args()
+    if a.phase == "a2":
+        for case in load_a2_manifest(a.manifest):
+            patch_and_write(case, "=== A2 fast-motion (Singularity V3) ===")
+    else:
+        for case in A0_CASES:
+            patch_and_write(case)
 
 
 if __name__ == "__main__":

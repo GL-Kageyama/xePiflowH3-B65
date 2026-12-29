@@ -142,7 +142,7 @@ style × 被写体 × 場所 × 動き を横断的に組み合わせる（style
 - **人間の判断は入れない（完全自走）**: P0 準備 → P1 F1 → P2 F2 → P3（任意）設定差 → P4 評価 → P5 記録。
 - **AI 観測ゲート（各フェーズ末）**: status/wall、rubric スコア、記述指標、VLM 記述、ストリップ確認。合否と次フェーズ可否を AI が判定・記録。曖昧なら「条件付き/記録のみ」で先へ。
 - **停止はハード障害のみ**: encode 失敗（再試行 2 回）／ロード不可／同一 XPU エラー 2 回連続／時間枠超過。
-- **最後に人間が確認する（一度だけ）**: 最終確認パック = `FAST_MOTION_RESULTS_ja.md`（**向き不向きマップ**＋判定表）／`eval/a2_metrics.json`・`a2_vlm.json`・ストリップ画像／再現コマンド／コミット。
+- **最後に人間が確認する（完了後のみ・進行は止めない）**: 自走で P5（結果記録・WF 化・コミット・プッシュ）まで完遂した後に、人間確認用の「最終確認パック」を残す = `FAST_MOTION_RESULTS_ja.md`（**向き不向きマップ**＋判定表）／`eval/a2_metrics.json`・`a2_vlm.json`・ストリップ画像／再現コマンド／WF 一覧／コミット。**この確認は進行の前提ではなく、待たない**（AI 判定のまま完了させる）。
 
 ## 7. スケジュール・資源
 
@@ -164,7 +164,7 @@ style × 被写体 × 場所 × 動き を横断的に組み合わせる（style
 - 新規 cond: `cond_r2v/a2_*.pt`（45 本、**消さない**）／出力: `output/pih3/a2_*`（45＋任意3）
 - スクリプト: `scripts/make_a2_prompts.py`、`scripts/eval_a2.py`（記述指標＋ストリップ生成）、`scripts/vlm_a2.py`（rubric 採点）
 - 結果: **`docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md`**（新規: 判定表＋向き不向きマップ＋metrics/VLM サマリ）
-- 既存 WF は原則変更なし。結果に応じて `workflows/README.md` や Singularity WF の注意書きを更新
+- **ワークフロー化（合格時・自走内）**: §10 の手順で即時 WF 化（`python3 scripts/make_thirdparty_workflows.py --phase a2 --manifest prompts/fast_motion/a2_manifest.json`）。`workflows/README.md`・`workflows/08_thirdparty_ext/singularity/` を更新
 - コミット・プッシュ（`GL-Kageyama/xePiflowH3-B65`）
 
 ## 9. リスク・未決
@@ -174,5 +174,26 @@ style × 被写体 × 場所 × 動き を横断的に組み合わせる（style
 - **rubric の主観性**: VLM 採点は揺れ得る → 同一出力の位置入替 2 回、または AI のストリップ確認で補正。
 - **4step turbo 固定**の結論。8step は任意（P3）。20step は行わない。
 - **base 比較は行わない**（§1）。過去の `tp_a4_base_wushu` は参考残置。
-- 状態: **計画済み（未着手）**（rev2）。
+- 状態: **計画済み（未着手）**（rev6: WF 化フック準備済み・自走完遂可）。
+
+## 10. ワークフロー化の準備（合格時・自走内で実施）— rev6 追加
+
+**準備済み（2026-12-29）**:
+
+- `scripts/make_thirdparty_workflows.py` に **`--phase a2` フックを追加済み**（`--manifest prompts/fast_motion/a2_manifest.json`、`wf: true` のケースだけ生成）。A2 は A0-4 と同一グラフ（UNETLoader=Singularity V3／LoraLoaderModelOnly=turbo4step／H3R2VCondLoad=`a2_*`／BasicScheduler+KSamplerSelect／VAEDecode 等）なので `mew.build_standard_workflow` をそのまま使用（A0 の既存 WF と同構造・a0 出力の回帰一致を確認済み）。
+- 出力: `workflows/08_thirdparty_ext/singularity/h3_tp_singularity_v3_a2_<id>.json`（正本）＋ `$XEPI_ROOT/ComfyUI/user/default/workflows/08_thirdparty_ext/singularity/` ミラー（`wf_name` で上書き可）。
+- **manifest スキーマ**（`prompts/fast_motion/a2_manifest.json`。P0 の `scripts/make_a2_prompts.py` が生成し、P4/P5 で `wf` を更新）:
+  ```json
+  [{"id": "s1_man_gym_punch", "cond_name": "a2_s1_man_gym_punch",
+    "prompt_file": "prompts/fast_motion/a2_s1_man_gym_punch.txt",
+    "wf": true, "wf_name": "h3_tp_singularity_v3_a2_s1_man_gym_punch.json",
+    "rec": {"status": "success", "wall": 117.0, "output": "a2_s1_man_gym_punch_00001_.mp4"},
+    "note": "A2 F-S1: 男・体育館・パンチ・実写 / rubric ..." }]
+  ```
+  未指定項目の既定: unet=`Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors`、lora=`minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors`(1.0)、steps=4、864×480/124f/seed42、subdir=singularity、sampler=res_multistep/simple。
+- **WF 化の対象**: rubric 合格（(1) 動作成立 ≥3 かつ (3) 構造破綻 ≤2 かつ (4) スメア ≤2）のケース。合格が多い場合は**動き分類ごとの代表 1 本（目安 6〜8 本）**を WF 化し、残りは `cond_r2v/a2_*.pt`＋`run_h3_standard.py` で再現（manifest に記録）。「条件付き」は WF 化しない（結果ドキュメントのみ）。F3（8step）は WF 化しない。
+- **WF の MarkdownNote**: 条件（Singularity V3 / 864×480・124f・seed42 / 4step+turbo4step）、A2 の rubric 結果、他ケースは cond 差し替えで再現、を記載。
+- **README 更新**: `workflows/README.md` の `08_thirdparty_ext/singularity/` 行の本数・一覧に追記。`FAST_MOTION_RESULTS_ja.md` に WF 一覧・生成コマンドを記載。
+- **P5 の完了条件**: 結果ドキュメント・向き不向きマップ・WF（合格分）・README 更新・コミット＆プッシュまでを自走で完遂（人間確認は完了後）。
+
 

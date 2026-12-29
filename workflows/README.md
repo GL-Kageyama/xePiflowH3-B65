@@ -113,6 +113,7 @@ workflows/
 | `python3 scripts/make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
 | `python3 scripts/make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
 | `python3 scripts/make_thirdparty_workflows.py --phase a0` | `08_thirdparty_ext/{singularity,alissonerdx}/`（合格分のみ。名前は `h3_tp_<key>.json`） |
+| `python3 scripts/make_thirdparty_workflows.py --phase a2 --manifest prompts/fast_motion/a2_manifest.json` | `08_thirdparty_ext/singularity/h3_tp_singularity_v3_a2_<id>.json`（A2 合格分のみ。`wf: true` のケースを生成） |
 | `python3 scripts/make_omni_workflows.py` | `08_thirdparty_ext/everworld/`（EverWorld-Omni: `h3_tp_omni_{t2va,ref2va,compose2va}.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
