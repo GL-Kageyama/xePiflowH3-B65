@@ -69,7 +69,7 @@ workflows/
 | `08_thirdparty_ext/alissonerdx/` | 4 | A0/A0-4 第三者拡張（Alissonerdx）: `h3_tp_charswap_v11.json`（8step+DMD）/ `h3_tp_charswap_v11_4step.json`（4step+turbo, 高速・格子少）/ `h3_tp_lms_v1.json`（LMS r64 1.0, 4step）/ `h3_tp_lms_repair.json`（repair fro99 第二パス, 4step） |
 | `08_thirdparty_ext/singularity/` | 9 | A0-4: `h3_tp_singularity_v3_style.json`（Singularity V3 本体。style 系・速い動き（wushu）とも**人間目視で高評価**＝RESULTS §9.6 で判定修正）。**A2 fast-motion 代表 8本**（`h3_tp_singularity_v3_a2_{m5_pier_throw,m9_mountain_cloth,p2_beach_wave_splash,p5_pool_dive,s6_dog_beach_run,x1_anime_man_gym_punch,x2_watercolor_boy_forest_dash,x6_watercolor_oldwoman_park_spin}.json`、864×480/124f/seed42/4step+turbo4step）。詳細 `../docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md` |
 | `08_thirdparty_ext/everworld/` | 3 | A1 EverWorld-Omni-1.0（single-file, 6step lcm, 768×448/124f）: `h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）/ `h3_tp_omni_compose2va.json`（**条件付き参考**・PSNR 20dB 弱アンカー）。外部 turbo LoRA 禁止・H3 LoRA は adaln 非互換（§10） |
-| `09_fast_motion_short/` | 予定 | 高速モーション短編（パルクール×スチームパンク、約1分、背景実写＋人物アニメ、起承転結、急激な寄り）。検証素材〜要素検証（P0–P6）を自走で整備し、検証済みの代表カット/カメラ/パルクールを配置（計画: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`） |
+| `09_fast_motion_short/` | 予定 | 高速モーション短編の検証素材（カタログ型・作品は固めない）: 世界観3（背景10）・キャラ6・混在3方式・動き6・カメラ6・起承転結3型＝36 検証クリップ。検証後に代表カット/カメラ/パルクールの WF を配置（計画: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`） |
 
 ## 配置・命名ポリシー
 

@@ -12,7 +12,7 @@ Intel Arc Pro B65 上で実施した MiniMax H3 の検証ドキュメント。**
 | `06_multi_character/` | `06_multi_character/` | `MULTI_CHARACTER_PLAN_ja.md`、`MULTI_CHARACTER_RESULTS_ja.md` | 複数人シーン Phase 0–5 完了（78/78） |
 | `07_3min_silent_film/` | `07_3min_silent_film/` | `H3_VAE_GRID_NOTE_ja.md`、`INSPECTION_METHOD_ja.md`、`MULTILAYER_INSPECTION_ja.md` | 3分映画プロジェクト由来の知見（16px格子・検品方法・多層検品） |
 | `08_thirdparty_ext/` | `08_thirdparty_ext/` | `THIRD_PARTY_EXT_PLAN_ja.md`、`THIRD_PARTY_EXT_RESULTS_ja.md`、`FAST_MOTION_PLAN_ja.md`、`FAST_MOTION_RESULTS_ja.md` | 第三者拡張（X等で話題）の検証。A0（2026-12-29）: 採用 Character Swap v1.1・LMS r64、Singularity V3 は style 系・高速動きとも高評価（§9.6 判定修正）、upscaler は 1296×720 で成功。A1（同日深夜・自走）: EverWorld-Omni-1.0 は E0-E2/E5 合格・E3 条件付き・E4 LoRA 不合格・E6 未実施（results §9/§10）。**A2 fast-motion（12-30 未明・自走）完了**: Singularity V3 45 シナリオで pass 36/conditional 9/fail 0、WF 8本追加。V1〜V6 は未着手 |
-| `09_fast_motion_short/` | `09_fast_motion_short/`（予定） | `FAST_MOTION_SHORT_PLAN_ja.md` | **高速モーション短編（パルクール×スチームパンク、約1分、背景実写＋人物アニメ、起承転結、急激な寄り）** の検証素材計画（2026-12-30）。デザイン素材（背景5・キャラ2・小物）・12カットのプロンプト/cond・要素検証（StyleMix 3方式 / Camera 5 / Parkour 6 / Continuity）を自走で整備。**計画済み（未着手）**。本編の本生成は次段階 |
+| `09_fast_motion_short/` | `09_fast_motion_short/`（予定） | `FAST_MOTION_SHORT_PLAN_ja.md` | **高速モーション短編の検証素材（カタログ型・作品は固めない）** 計画（2026-12-30 rev2）。背景実写＋人物アニメ、世界観3（背景10）・キャラ6（性別/年齢/人外/機械）・混在方式3・パルクール動き6・カメラ6（急激な寄り含む）・起承転結3型×4ビート・キャラ×世界6＝**36検証クリップ**。幅を持たせて本制作で選べるようにする。**計画済み（未着手）** |
 
 ## 追加・変更のルール
 

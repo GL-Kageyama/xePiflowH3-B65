@@ -22,7 +22,7 @@ Intel Arc Pro B65 上で実施した検証の計画・結果・マトリクス�
 - `verification/06_multi_character/` — `MULTI_CHARACTER_PLAN_ja.md` / `MULTI_CHARACTER_RESULTS_ja.md`（Phase 0–5 78/78 成功）
 - `verification/07_3min_silent_film/` — `H3_VAE_GRID_NOTE_ja.md`（16px 格子の知見）、`INSPECTION_METHOD_ja.md`（検品方法の標準手順・L0〜L5）、`MULTILAYER_INSPECTION_ja.md`（多層検品 13.2〜13.5）
 - `verification/08_thirdparty_ext/` — `THIRD_PARTY_EXT_PLAN_ja.md`、`THIRD_PARTY_EXT_RESULTS_ja.md`（第三者拡張の検証。A0 完了 2026-12-29）、`FAST_MOTION_PLAN_ja.md` / `FAST_MOTION_RESULTS_ja.md`（A2 高速モーション 45 シナリオ 2026-12-30 完了）
-- `verification/09_fast_motion_short/` — `FAST_MOTION_SHORT_PLAN_ja.md`（高速モーション短編: パルクール×スチームパンク、背景実写＋人物アニメ、起承転結、急激な寄り。検証素材の計画 2026-12-30）
+- `verification/09_fast_motion_short/` — `FAST_MOTION_SHORT_PLAN_ja.md`（高速モーション短編の検証素材: 世界観3・キャラ6・混在3方式・動き6・カメラ6・起承転結3型＝36クリップのカタログ。作品は固めない 2026-12-30 rev2）
 
 ## B65 独自ドキュメント（`b65/`）
 

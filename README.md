@@ -194,7 +194,7 @@ B65 の検証結果（日本語）:
 - [`docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md`](docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md) — 検品方法の標準手順（L0〜L5）
 - [`docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md`](docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md) — 多層検品（13.2〜13.5）
 - [`docs/verification/08_thirdparty_ext/`](docs/verification/08_thirdparty_ext/) — 第三者拡張（X等で話題）の検証: `THIRD_PARTY_EXT_PLAN_ja.md`（計画）、`THIRD_PARTY_EXT_RESULTS_ja.md`（A0 結果 2026-12-29）、`FAST_MOTION_PLAN_ja.md` / `FAST_MOTION_RESULTS_ja.md`（A2 高速モーション 2026-12-30）
-- [`docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`](docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md) — 高速モーション短編（パルクール×スチームパンク、背景実写＋人物アニメ）の検証素材計画
+- [`docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`](docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md) — 高速モーション短編の検証素材計画（カタログ型: 世界観3・キャラ6・混在3方式・動き6・カメラ6・起承転結3型、作品は固めない）
 
 索引: [`docs/verification/README.md`](docs/verification/README.md)（フォルダ構成・対応 workflows・追加ルール）
 
