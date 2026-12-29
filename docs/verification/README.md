@@ -1,0 +1,27 @@
+# docs/verification — 検証ドキュメント索引（実証フェーズ別）
+
+Intel Arc Pro B65 上で実施した MiniMax H3 の検証ドキュメント。**実証フェーズごとにサブフォルダで管理**する。
+フォルダ番号は `workflows/` のフェーズ番号に対応（`02_expressiveness` は workflows の `02_express_s0` / `03_express_s1` / `04_express_s2` を1キャンペーンとして扱う）。
+
+| フォルダ | 対応 `workflows/` | ドキュメント | 内容 / 状態 |
+|---|---|---|---|
+| `00_base/` | `00_base/` | `PLAN_ja.md`、`VERIFY_MATRIX_ja.md` | セットアップ計画・環境・実測・GUI手順／16ケース検証マトリクス（16/16） |
+| `01_long_duration/` | `01_long_duration/` | `DURATION_RESEARCH_ja.md`、`LONG_DURATION_PLAN_ja.md`、`LONG_DURATION_RESULTS_ja.md` | 尺の上限調査・長尺（15s）・I2V継続（25.4s / 30.5s） |
+| `02_expressiveness/` | `02_express_s0_prompt_matrix/`、`03_express_s1/`、`04_express_s2/` | `EXPRESSIVENESS_PLAN_ja.md`、`EXPRESSIVENESS_RESEARCH_ja.md`、`EXPRESSIVENESS_RESULTS_ja.md`、`LORA_MATRIX_ja.md` | 表現の幅 Stage 0–2（95/95）／LoRA 別検証マトリクス |
+| `05_anime_acting/` | `05_anime_acting/` | `ANIME_ACTING_PLAN_ja.md`、`ANIME_ACTING_RESULTS_ja.md` | アニメ演技 Phase 0–2 完了（98/98）。Phase 3–5 は保留 |
+| `06_multi_character/` | `06_multi_character/` | `MULTI_CHARACTER_PLAN_ja.md`、`MULTI_CHARACTER_RESULTS_ja.md` | 複数人シーン Phase 0–5 完了（78/78） |
+| `07_3min_silent_film/` | `07_3min_silent_film/` | `H3_VAE_GRID_NOTE_ja.md`、`INSPECTION_METHOD_ja.md`、`MULTILAYER_INSPECTION_ja.md` | 3分映画プロジェクト由来の知見（16px格子・検品方法・多層検品） |
+| `08_thirdparty_ext/` | `08_thirdparty_ext/`（予定） | `THIRD_PARTY_EXT_PLAN_ja.md` | 第三者拡張（X等で話題）の検証計画。未実施 |
+
+## 追加・変更のルール
+
+1. **フォルダ**: `workflows/` のフェーズフォルダと同じ番号・同じ名前で作る（例: `09_<phase>/`）。対応する workflows フォルダが無い場合は、作る前に `workflows/README.md` の分類表を更新する。
+2. **ファイル名**: 既存の命名を維持する（`<PHASE>_PLAN_ja.md` / `_RESULTS_ja.md` / `_RESEARCH_ja.md` / `_NOTE_ja.md` / `_MATRIX_ja.md`、`00_base/` は `PLAN_ja.md`・`VERIFY_MATRIX_ja.md`）。結果の追記は既存ファイルへ行い、ファイル名は変更しない。
+3. **参照**: 他ドキュメントからは `docs/verification/<folder>/<file>` の形で参照する（同一フォルダ内はファイル名のみ可）。
+4. **索引**: フォルダ・ファイルを追加したら、この README の表と `docs/README.md`・ルート `README.md` のドキュメント一覧を更新する。
+
+## 関連
+
+- ワークフロー側の分類: [`../../workflows/README.md`](../../workflows/README.md)
+- スクリプト一覧: [`../../scripts/README.md`](../../scripts/README.md)
+- マシン全体の運用メモ: `/home/kage/ComfyUI/RUNBOOK.md`

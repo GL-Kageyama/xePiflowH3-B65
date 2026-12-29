@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-22 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）
+最終更新: 2026-12-29 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）。08_thirdparty_ext は 2026-12-29 着手（A0・検証後即WF化、合格分のみ）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -32,11 +32,14 @@ workflows/
 │   ├── three_person/                     # 12本: 複数人検証 Phase 3（3人グループ×M0/M1b）
 │   ├── five_person/                      # 6本: 複数人検証 Phase 4（5人最大・T01/T02・隊形）
 │   └── control_camera/                   # 10本: 複数人検証 Phase 5（AddGuide/ControlNet/FL2VA/Camera LoRA）
-└── 07_3min_silent_film/
-    ├── probe/cuts/                       # 28本: Stage 1 22f R2Vアセット準拠プローブ（GUI）
-    ├── probe/api/                        # 28本: 同APIプロンプトグラフ
-    ├── full/cuts/                        # 6本: Stage 2 本生成パイロット（GUI）
-    └── full/api/                         # 6本: 同APIプロンプトグラフ
+├── 07_3min_silent_film/
+│   ├── probe/cuts/                       # 28本: Stage 1 22f R2Vアセット準拠プローブ（GUI）
+│   ├── probe/api/                        # 28本: 同APIプロンプトグラフ
+│   ├── full/cuts/                        # 6本: Stage 2 本生成パイロット（GUI）
+│   └── full/api/                         # 6本: 同APIプロンプトグラフ
+└── 08_thirdparty_ext/                    # 予定: 第三者拡張の検証（A0: Singularity V3 / Alissonerdx）。合格分のみ検証直後に配置
+    ├── singularity/                      # Singularity V3 本体（ref2va差し替え）のA/B
+    └── alissonerdx/                      # Character Swap v1.1 / LMS / LMS latent upscaler
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -52,7 +55,7 @@ workflows/
 | `04_express_s2/controlnet/` | 4 | ControlNet Union 2.0（Canny / Depth / Pose / Inpaint） |
 | `05_anime_acting/character_style/` | 40 | アニメ演技検証 Phase 1: 10キャラ（老若男女・動物・人外）×4スタイル（cel/water/sketch/R2V） |
 | `05_anime_acting/expression/` | 58 | アニメ演技検証 Phase 2: 8感情×4スタイル(32)＋キャラ別表現(10)＋感情遷移(8)＋微表情(8) |
-| `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`../docs/verification/ANIME_ACTING_PLAN_ja.md` 参照） |
+| `05_anime_acting/{acting,movement,integration}/` | 予定 | Phase 3〜5の成功ケースを検証直後に配置（`../docs/verification/05_anime_acting/ANIME_ACTING_PLAN_ja.md` 参照） |
 | `06_multi_character/methods/` | 12 | 複数人検証 Phase 0: M0 prompt-only / M1a-c multi-ref R2V / 3人・5人 / AddGuide / ControlNet / FL2VA |
 | `06_multi_character/conversation/` | 24 | 複数人検証 Phase 1: 12ペア会話・関係性(M0)＋代表8ペア(M1b)＋カメラ4 |
 | `06_multi_character/action/` | 14 | 複数人検証 Phase 2: 2人アクション(M0 8＋M1b 4)＋カメラ2 |
@@ -61,6 +64,7 @@ workflows/
 | `06_multi_character/control_camera/` | 10 | 複数人検証 Phase 5: AddGuide2・ControlNet4・FL2VA2・Camera LoRA2 |
 | `07_3min_silent_film/probe/` | 56 | 3分無声水彩アニメ Stage 1: 22fアセット準拠プローブ（GUI `cuts/` 28 + API `api/` 28）。詳細は `07_3min_silent_film/README.md` |
 | `07_3min_silent_film/full/` | 12 | 3分無声水彩アニメ Stage 2: 本生成パイロット6カット（GUI `cuts/` 6 + API `api/` 6）。詳細は `07_3min_silent_film/README.md` |
+| `08_thirdparty_ext/` | 予定 | 第三者拡張の検証（A0: `singularity/`＝Singularity V3 本体A/B、`alissonerdx/`＝Character Swap v1.1 / LMS / LMS latent upscaler）。**合格分のみ検証直後に配置**（計画: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`） |
 
 ## 配置・命名ポリシー
 
@@ -86,7 +90,7 @@ workflows/
 6. **追加時の更新セット**  
    ワークフロー追加・変更時は次を同じコミットに含める:
    - ワークフローJSON（リポジトリ＋実環境ミラー）
-   - 対応する結果ドキュメント（`../docs/verification/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/LORA_MATRIX_ja.md`、`../docs/verification/LONG_DURATION_RESULTS_ja.md` など）
+   - 対応する結果ドキュメント（`../docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/02_expressiveness/LORA_MATRIX_ja.md`、`../docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md` など）
    - このREADMEの本数・インベントリ（増減があった場合）
    - 必要なら生成スクリプト・プロンプト・マニフェスト
 7. **アーカイブ**  
@@ -105,6 +109,7 @@ workflows/
 | `python3 scripts/make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
 | `python3 scripts/make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
 | `python3 scripts/make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
+| `python3 scripts/make_thirdparty_workflows.py --phase a0`（予定） | `08_thirdparty_ext/{singularity,alissonerdx}/`（合格分のみ。名前は `h3_tp_<key>.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
 - 基礎テンプレートの参照元は `00_base/piH3_1_5_DWD_B65_cached.json` / `_full.json`。移動・改名すると builder が壊れるため特に注意。
@@ -116,5 +121,6 @@ workflows/
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
+- `08_thirdparty_ext/`: 第三者拡張の検証（A0: Singularity V3 本体 / Alissonerdx の Character Swap v1.1・LMS・LMS upscaler）。**合格分のみ検証直後に `scripts/make_thirdparty_workflows.py` で生成・ミラー**（不合格・劣化は結果ドキュメントのみ。計画: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`）。第三者の example WF JSON 自体は取り込まない
 
-関連ドキュメント: `../docs/verification/EXPRESSIVENESS_PLAN_ja.md`、`../docs/verification/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/LORA_MATRIX_ja.md`、`../docs/verification/LONG_DURATION_RESULTS_ja.md`、`/home/kage/ComfyUI/RUNBOOK.md`
+関連ドキュメント: `../docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`、`../docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/02_expressiveness/LORA_MATRIX_ja.md`、`../docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`、`/home/kage/ComfyUI/RUNBOOK.md`

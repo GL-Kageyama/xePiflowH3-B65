@@ -1,6 +1,6 @@
 # MiniMax H3 アニメ系 表現・演技・動き 網羅検証計画（2026-12-18）
 
-関連: `EXPRESSIVENESS_PLAN_ja.md` / `EXPRESSIVENESS_RESULTS_ja.md` / `LORA_MATRIX_ja.md` / `workflows/README.md`
+関連: `../02_expressiveness/EXPRESSIVENESS_PLAN_ja.md` / `../02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md` / `../02_expressiveness/LORA_MATRIX_ja.md` / `workflows/README.md`
 
 ## 目的
 
@@ -189,7 +189,7 @@ H3以外の単純な画像生成として、通常ComfyUI（port 8188、`animagi
 | M8 | モーションLoRAスポット比較 | 6 | Anime Motion I2V base vs LoRA=2、Fight Flow 0.8、Wushu Action 0.8、Camera Motion 0.8、360 Orbit 1.0 |
 | — | 合計 | **38** | |
 
-- M8はプロンプト指示の限界を補えるかのスポット比較。強度は既存 `LORA_MATRIX_ja.md` の実測推奨値を使う。
+- M8はプロンプト指示の限界を補えるかのスポット比較。強度は既存 `../02_expressiveness/LORA_MATRIX_ja.md` の実測推奨値を使う。
 - M6はSDPoseを使わず、既存ポーズ動画をControlNet入力にする。ポーズ追従はエッジ相関・フレーム差分・目視で評価。
 - M7用のアニメ端点画像は既存アニメ出力から切り出す／必要なら新規生成し、`H3FrameCondSave` で保存する。
 - 評価: フレーム差分・オプティカルフロー（平均/最大/終盤）、滑らかさ・加速度・フリーズ、解剖学的破綻（手・関節・尾・翼）、二次運動、カメラ指示追従、Pose追従、端点一致（PSNR）。
@@ -244,7 +244,7 @@ H3以外の単純な画像生成として、通常ComfyUI（port 8188、`animagi
   - Ref2VA/R2V系: `h3_anime_<phase>_<key>.json`
   - 実環境 `$XEPI_ROOT/ComfyUI/user/default/workflows/05_anime_acting/...` へ同階層ミラー、`workflows/README.md` の分類表・本数を更新
 - 各Phase完了で結果追記・WF生成・コミット/push。全成功ケースをWF化する（失敗は結果ドキュメントのみ）。
-- 必要に応じて `LORA_MATRIX_ja.md` のアニメ・モーションLoRA行に本検証の知見を追記。
+- 必要に応じて `../02_expressiveness/LORA_MATRIX_ja.md` のアニメ・モーションLoRA行に本検証の知見を追記。
 
 ## スケジュール目安
 

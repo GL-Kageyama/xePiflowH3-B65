@@ -30,4 +30,4 @@ for f in files:
     print(os.path.basename(f), flush=True)
 txt = ["m  rule     param   relL2   mean-keep   (%d head-samples)" % len(next(iter(out.values())))]
 for kx, v in out.items(): txt.append("%-3d %-8s %-6.3f  %.4f  %.3f" % (kx[0], kx[1], kx[2], st.mean(x[0] for x in v), st.mean(x[1] for x in v)))
-print("\n".join(txt)); open("docs/sp_phase1e_1213.txt", "w").write("\n".join(txt) + "\n")
+print("\n".join(txt)); open("docs/upstream_b60/sp_phase1e_1213.txt", "w").write("\n".join(txt) + "\n")

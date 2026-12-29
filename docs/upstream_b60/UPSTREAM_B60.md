@@ -3,7 +3,7 @@
 この文書は、上流リポジトリ **`shi3z/xePiflowH3`**（Intel Arc Pro B60 向けの pi-H3 1.5 移植・高速化）の内容を、この B65 フォークに引き継いだ参照用メモです。
 
 > **重要:** ここに記載している性能値・最適化・環境は **上流の Arc Pro B60 で測定・実施されたもの**であり、B65 の実測値ではありません。  
-> B65 の環境・成果・実測値は [`../README.md`](../README.md) と [`verification/`](verification/) を参照してください。上流リポジトリは読み取り専用として扱い、変更・コミットは B65 フォーク側のみで行います。
+> B65 の環境・成果・実測値は [`../README.md`](../../README.md) と [`verification/`](../verification/) を参照してください。上流リポジトリは読み取り専用として扱い、変更・コミットは B65 フォーク側のみで行います。
 
 ## Overview (upstream B60)
 
@@ -20,7 +20,7 @@ It generates a **5 s, 24 fps video with synchronized audio in 2 denoising steps*
 Cold start (first run after launching the server: load the 27 GB text encoder + 21 GB DiT) is about 200-250 s.
 For reference, the earlier 8-step Turbo-LoRA setup on the same card took ~16 s/step at 864x480 (404 s cold).
 
-![comparison](assets/pih3_gpu_comparison.png)
+![comparison](../assets/pih3_gpu_comparison.png)
 
 > **Honest comparison with NVIDIA.** The NVIDIA bars are *published* numbers from the pi-H3 announcement pages
 > (RTX 3090: 14.6 s at 864x480 and 34.6 s at 1344x768; H100 about 6.2 s and B200 3.8 s at ~768p). They were **not measured here**
@@ -33,9 +33,9 @@ Same seed (102), same prompt, 864x480, 5 s with audio (`../samples/`):
 
 | stock ComfyUI XPU path | this repo (native int8 + fused kernels) |
 |---|---|
-| [`baseline_864x480_5s_seed102.mp4`](../samples/baseline_864x480_5s_seed102.mp4) | [`optimized_864x480_5s_seed102.mp4`](../samples/optimized_864x480_5s_seed102.mp4) |
+| [`baseline_864x480_5s_seed102.mp4`](../../samples/baseline_864x480_5s_seed102.mp4) | [`optimized_864x480_5s_seed102.mp4`](../../samples/optimized_864x480_5s_seed102.mp4) |
 
-![frame 60](../samples/frame60_stock_vs_optimized_seed102.png)
+![frame 60](../../samples/frame60_stock_vs_optimized_seed102.png)
 
 The two videos are not bit-identical (PSNR 24.5 dB between them; a stock-vs-stock rerun of the same seed gives 23-30 dB, because
 ops are not deterministic and int8 activation quantization adds noise), but content and quality are the same.
@@ -103,7 +103,7 @@ The 38.0 s figures above are from the earlier stack. The current production stac
 
 | dense reference | numerical floor | EL2 (current best stack) |
 |---|---|---|
-| [`dense_reference_seed6.mp4`](../samples/quality_seed6/dense_reference_seed6.mp4) | [`dense_xgoff_numerical_floor_seed6.mp4`](../samples/quality_seed6/dense_xgoff_numerical_floor_seed6.mp4) | [`EL2_current_best_stack_seed6.mp4`](../samples/quality_seed6/EL2_current_best_stack_seed6.mp4) |
+| [`dense_reference_seed6.mp4`](../../samples/quality_seed6/dense_reference_seed6.mp4) | [`dense_xgoff_numerical_floor_seed6.mp4`](../../samples/quality_seed6/dense_xgoff_numerical_floor_seed6.mp4) | [`EL2_current_best_stack_seed6.mp4`](../../samples/quality_seed6/EL2_current_best_stack_seed6.mp4) |
 
 **Depth-direction research (step 1 only; latent screening, gate v2 not yet run for these):** the single-stream DiT packs `[text 92 | audio 414 | video 14985]` rows through shared weights. Skipping whole blocks in step 1 is cheap for the video latent up to ~10 blocks, but skipping the *audio rows* too collapses audio (block 17: 0.12 -> 0.60 relL2). Skipping only the video rows (text/audio rows and video K/V still computed) keeps both modalities near the floor for 10-15 blocks (video 0.18-0.24, audio 0.12-0.15 vs floor 0.22 / 0.064). Estimated saving ~0.17-0.18 s per block (200 W basis, not measured; the skip is currently an exact emulation, no time is saved yet). See `DEPTH_1214.md`.
 
@@ -122,7 +122,7 @@ $XEPI_ROOT/.venv/bin/python scripts/run_pih3.py demo 864 480 124 1     # NAME W 
 * Micro-benchmarks and checks: `../bench/` (`bench_lin.py` per-layer linear, `chk.py` accuracy, `bench_sdpa.py`, `bench_sparse.py`, `test_sparse.py`, ...).
 * `../scripts/qual.py REF.mp4 TEST.mp4` prints PSNR of two same-seed videos; `../scripts/plot_compare.py` draws the chart.
 
-> 注: 上記コマンドは上流 B60 の再現メモです。この B65 フォークでは `scripts/` 配下に移動済みのためパスだけ現行構成に合わせています。B65 の起動手順は [`../README.md`](../README.md) を参照してください。
+> 注: 上記コマンドは上流 B60 の再現メモです。この B65 フォークでは `scripts/` 配下に移動済みのためパスだけ現行構成に合わせています。B65 の起動手順は [`../README.md`](../../README.md) を参照してください。
 
 ## Environment of the measurements (upstream B60)
 

@@ -108,7 +108,7 @@ def write_markdown(doc: dict) -> None:
           "- 音声付きは生成音声（AAC 32kHz stereo）を保持（無声化前の素材）。無声版は音声ストリームなし。",
           "- 両版とも 4322 frames・28カット順を確認（`results/stage6_ffprobe_report.json`）。",
           "", "## 2. 後処理トライアル（格子低減・2xアップスケール）", "",
-          "16px 格子は VAE 構造由来でワークフロー回避不可（`docs/verification/H3_VAE_GRID_NOTE_ja.md`）。",
+          "16px 格子は VAE 構造由来でワークフロー回避不可（`docs/verification/07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md`）。",
           "サンプル3カット（S12-C3 / S9-C3 / S1-C1）とフル尺で後処理の効果を実測した。",
           "詳細: `qa/STAGE6_POSTPROCESS_TRIALS.md`、`results/stage6_postprocess_trials.json`、",
           "クロップ比較: `$XEPI_ROOT/verify_film/stages/06_final/sheets/trial_<Cut>_crops.png`。",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """L4 arbitration with Qwen3-VL-32B (SDNQ uint4) for selected candidates.
 
-Limited operation (see docs/verification/INSPECTION_METHOD_ja.md):
+Limited operation (see docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md):
 the 32B model takes 55-133 s per single question on this machine (eager
 attention), so only finalists / contradictions / important cuts are run.
 

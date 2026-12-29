@@ -116,7 +116,7 @@ Stage 1 のシートVLM（Qwen3-VL-4B-Instruct に3〜4フレームのシート�
 - 4B と同じ所見（赤ワンピース・大人の手）に加え、少年の茶髪/緑T/青ショートパンツ、ドラゴンの青/黄を指摘。
   一方で同一モデル内で `character_identity:dragon`=no と `outfit:dragon`=yes が併存するなど、
   1問1答でも自己矛盾が残るため、**合議・複数質問の整合・人間目視は依然必須**。
-- 出力: `results/vlm_model_verification_8b_smoke.json`。詳細は `docs/VLM_MODEL_VERIFICATION.md`。
+- 出力: `results/vlm_model_verification_8b_smoke.json`。詳細は `docs/b65/VLM_MODEL_VERIFICATION.md`。
 
 ### 3.5 美的感覚の検品層: ArtiMuse-8B（13.4、2026-12-23）
 
@@ -125,7 +125,7 @@ Stage 1 のシートVLM（Qwen3-VL-4B-Instruct に3〜4フレームのシート�
 - 選好28本×3フレームのスコア: **min 33.09 / median 49.77 / max 61.95**（平均が低い: S4-C1 37.8、S1-C1 38.2、S3-C2 38.5／高い: S6-C1 59.8、S12-C1 59.4、S10-C1 56.8）。属性講評はスコア傾向と整合（S1-C1はAI生成アーティファクト指摘、S6-C1は高評価）。
 - 前処理は公式準拠の448単一リサイズを既定、`--preprocess pad`（アスペクト保持）も選択可（3カット比較で差+0.2〜+1.6点）。
 - `multi_layer_report.py` に「審美ArtiMuse」列（平均・最大）を追加。**attentionには入れず自動合否に使わない**（人間ゲートの参考指標）。`qa/MULTILAYER_REVIEW.md` と人間ゲートシートのヘッダーに表示。
-- 出力: `results/ref_variants_artimuse.json`、`results/ref_variants_artimuse_attrs_sample.json`、`results/ref_variants_artimuse_pad_sample.json`。詳細 `docs/VLM_MODEL_VERIFICATION.md` の ArtiMuse-8B 節。
+- 出力: `results/ref_variants_artimuse.json`、`results/ref_variants_artimuse_attrs_sample.json`、`results/ref_variants_artimuse_pad_sample.json`。詳細 `docs/b65/VLM_MODEL_VERIFICATION.md` の ArtiMuse-8B 節。
 
 ### 3.6 品物の検品層 本番: Qwen3-VL-8B-Instruct（選好28本、3フレーム/本、計822問）
 
@@ -142,7 +142,7 @@ Stage 1 のシートVLM（Qwen3-VL-4B-Instruct に3〜4フレームのシート�
   identityは両方向23問ずつ、scriptは8Bのみno 8問・4Bのみno 6問、refcompは8Bのみno 4問・4Bのみno 2問。
 - 主な所見: S12-C3の赤ワンピース・緑Tシャツ・大人の手、S12-C1の大人の手と赤いオーバーオール、S6-C2の少女がオレンジ髪＋ピンクのワンピース、
   S1-C1のクジラが水たまりから跳ねていない等（4Bの所見と一致するものが多い）。S12-C2は `ref_composition` のみで他はpass。
-- 出力: `results/ref_variants_frame_vlm_8b.json`。詳細 `docs/VLM_MODEL_VERIFICATION.md`。
+- 出力: `results/ref_variants_frame_vlm_8b.json`。詳細 `docs/b65/VLM_MODEL_VERIFICATION.md`。
 
 ### 3.7 32B 4bit（SDNQ uint4）最終演技確認（13.6、2026-12-24）
 
@@ -161,7 +161,7 @@ Stage 1 のシートVLM（Qwen3-VL-4B-Instruct に3〜4フレームのシート�
 
 ### 3.9 検品方法の確立とS12-C3の文脈校正（13.7、2026-12-24）
 
-- 標準手順を `docs/verification/INSPECTION_METHOD_ja.md` に文書化。チェックリストを **v2** に更新し、`role_binding`（前景の手/腕が同じキャラ本人のものか）と `duplicate_character`（同キャラの重複）を追加（S12-C3/S12-C1/S8-C2/S2-C1/S3-C2/S10-C2）。
+- 標準手順を `docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md` に文書化。チェックリストを **v2** に更新し、`role_binding`（前景の手/腕が同じキャラ本人のものか）と `duplicate_character`（同キャラの重複）を追加（S12-C3/S12-C1/S8-C2/S2-C1/S3-C2/S10-C2）。
 - S12-C3の校正（`results/ref_variants_relation_check_S12-C3.json`）: v1は `role_binding=no`（赤ドレス）。v2/v3/v4は `role_binding=yes`・`duplicate_character=no` だが `hand_ownership=no` で**質問間矛盾** → 自動passにせず仲裁/人間確認。
 - ユーザー指摘「奥にもうひとり女の子が写っている」は8Bの `duplicate_character=no` では拾えない構図・映像文法の問題 → 人間ゲートに「同じ人物に見えるか」を必須化し、生成は over-the-shoulder／腕の接続を明示する構図へ。
 - **ネガティブプロンプトは現行H3 R2V経路で入力不可**（positiveのみ・CFGなし・蒸留4step）。関係性制御はポジティブな関係記述・構図・参照クロップ・I2V/インペイントで行う。

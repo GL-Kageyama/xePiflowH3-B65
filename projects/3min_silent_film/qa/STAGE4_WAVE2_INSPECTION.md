@@ -10,7 +10,7 @@
 ## 0. 人間ゲート結果とリテイク（2026-12-25）
 
 - 人間ゲートで **S5-C1 Loop1（`S5-C1__s4s01`）がNG**: 動画の初期フレームに**キャラクター設定シート c01 の姿（正面立ち・手を胸の前で組む・白紙背景）がそのまま出ていた**。他7カット（S5-C2/S6-C2/S6-C3/S7-C1/S7-C2/S8-C1/S8-C2）はOK。
-- **参照画像の複製検品（ref_replica）を新設**（`prompts/shared/reference_policy.json` / `scripts/check_ref_replica.py` / `docs/verification/INSPECTION_METHOD_ja.md` 8章）:
+- **参照画像の複製検品（ref_replica）を新設**（`prompts/shared/reference_policy.json` / `scripts/check_ref_replica.py` / `docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md` 8章）:
   - no_replica（そのままはNG）: キャラ設定シート c01/c02/c10、girl_head_bob、girl_small_hands
   - anchor_ok（ほぼそのままOK）: whale_main、bg1/bg2/bg3、prop1
   - `ref_replica:*` が付いた候補は他項目が合格でも**不合格（リテイク必須）**。`select_stage2_candidates.py` が自動で読込。

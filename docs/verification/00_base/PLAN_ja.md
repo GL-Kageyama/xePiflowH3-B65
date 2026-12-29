@@ -2,7 +2,7 @@
 
 最終更新: 2026-12-18
 
-> 本文書は B65 フォークでの導入計画・実測・運用手順です。上流 B60 の最適化記録は [`../UPSTREAM_B60.md`](../UPSTREAM_B60.md) を参照してください。
+> 本文書は B65 フォークでの導入計画・実測・運用手順です。上流 B60 の最適化記録は [`../../upstream_b60/UPSTREAM_B60.md`](../../upstream_b60/UPSTREAM_B60.md) を参照してください。
 
 ## 目的
 - Intel Arc Pro B65 (Battlemage, VRAM 32GB, RAM 30GB, Ubuntu, PyTorch XPU) 上で、
@@ -42,13 +42,13 @@
 | `INT8_CHUNK_MB` | `256`（既定） | 作業領域制御 |
 
 ## 長尺動画の検証計画（2026-12-17）
-- 詳細: `~/xePiflowH3-B65/docs/verification/LONG_DURATION_PLAN_ja.md`
+- 詳細: `~/xePiflowH3-B65/docs/verification/01_long_duration/LONG_DURATION_PLAN_ja.md`
 - 目的: 5秒（124f）→最大15秒（362f, 24fps 17k+5グリッド）への延長検証、品質・音声同期・モチーフ横断、15秒超はI2V continuationで検証
 - 第一段階: Phase 1 フレーム数スイープ（124→209→277→362f、864×480・seed42・既存気球cond再利用・TE不要）
 
 ## 検証マトリクス結果（2026-12-17）
 - 4モチーフ（気球と鏡面湖 / 深海のクラゲとクジラ / 雨のネオン未来都市 / 夜桜と狐の神社）×4スタイル（実写シネマ / 日本アニメ / イラスト・絵本 / 3Dアニメ・トイ）= **16本をCLIで順次生成し 16/16 success**
-- 詳細計画・結果: `~/xePiflowH3-B65/docs/verification/VERIFY_MATRIX_ja.md`
+- 詳細計画・結果: `~/xePiflowH3-B65/docs/verification/00_base/VERIFY_MATRIX_ja.md`
 - 実測: Phase A条件付け（TEロード込み初回217.2秒、2回目149.8秒、3回目以降4〜6秒）、Phase B生成（01 DiTロード込み250.0秒、02〜16平均44.4秒/本・最小44.1・最大46.1秒、864×480/5s/2step）
 - 出力: `<XEPI_ROOT>/ComfyUI/output/pih3/01_balloon_live_00001_.mp4` 〜 `16_sakura_3dcg_00001_.mp4`（全件映像＋音声、合計55.8MB）
 - 実行スクリプト: `scripts/make_verify_prompts.py`（プロンプト生成）、`scripts/verify_batch.py`（encode/generate/status）

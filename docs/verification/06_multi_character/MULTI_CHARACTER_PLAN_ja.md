@@ -1,6 +1,6 @@
 # MiniMax H3 複数人シーン検証計画（st_sketch / ラフ手描きアニメ）
 
-関連: `ANIME_ACTING_PLAN_ja.md` / `ANIME_ACTING_RESULTS_ja.md` / `workflows/README.md`
+関連: `../05_anime_acting/ANIME_ACTING_PLAN_ja.md` / `../05_anime_acting/ANIME_ACTING_RESULTS_ja.md` / `workflows/README.md`
 
 ## 目的
 
@@ -286,7 +286,7 @@
   - Ref2VA/R2V/ControlNet系: `h3_multichar_<id>.json`
   - 実環境 `$XEPI_ROOT/ComfyUI/user/default/workflows/06_multi_character/...` へ同階層ミラー、`workflows/README.md` の分類・本数・ポリシーを更新
 - 各Phase完了ごとに結果追記・WF生成・コミット/push。全成功ケースをWF化（失敗は結果ドキュメントのみ）。
-- 知見は `LORA_MATRIX_ja.md` / `ANIME_ACTING_RESULTS_ja.md` と相互参照できるよう追記する。
+- 知見は `../02_expressiveness/LORA_MATRIX_ja.md` / `../05_anime_acting/ANIME_ACTING_RESULTS_ja.md` と相互参照できるよう追記する。
 
 ## スケジュール目安
 

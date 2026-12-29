@@ -49,4 +49,4 @@ for f in files:
 print("m norm prec thr : relL2  keepfrac  (F=%.2f, %d samples)" % (F, len(next(iter(out.values())))))
 txt = []
 for k_, v_ in out.items(): txt.append("m=%d %-6s %-5s %-5s: %.4f  %.3f" % (*k_, st.mean(x[0] for x in v_), st.mean(x[1] for x in v_)))
-print("\n".join(txt)); open("docs/sp_phase1c_1213.txt", "w").write("\n".join(txt) + "\n")
+print("\n".join(txt)); open("docs/upstream_b60/sp_phase1c_1213.txt", "w").write("\n".join(txt) + "\n")

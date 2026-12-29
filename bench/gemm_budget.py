@@ -1,4 +1,4 @@
-"""GEMM time budget per block-step (S=15491 tokens, 48 blocks x 2 steps = 96 block-steps). Times: MEASURED on card1 120 W by bench/xg_vs_intmm.py (docs/COMPUTE_ANALYSIS_1210.md) for the kernel used in production;
+"""GEMM time budget per block-step (S=15491 tokens, 48 blocks x 2 steps = 96 block-steps). Times: MEASURED on card1 120 W by bench/xg_vs_intmm.py (docs/upstream_b60/COMPUTE_ANALYSIS_1210.md) for the kernel used in production;
 bytes/FLOP/TOPS/roofline are computed here. Peak INT8 ~197 TOPS (quoted, 見積もり), VRAM copy 867 GB/s r+w (measured on card1) => ~435 GB/s per direction."""
 M = 15491; HID = 5376
 L = [  # name, M per call, N, K, calls, measured ms per call, kernel

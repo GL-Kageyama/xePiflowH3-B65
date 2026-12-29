@@ -138,7 +138,7 @@
   - v1: `role_binding=no`（赤ドレスで黄色袖でない）/ `duplicate_character=no` / `hand_ownership=no`
   - v2/v3/v4: `role_binding=yes` / `duplicate_character=no` / **`hand_ownership=no`** → **質問間矛盾**。8Bは「同じ少女の黄色袖」と認めつつ「大人サイズの手」とも判定する。
   - 8Bの `duplicate_character=no` では「別人物に見える」構図問題を拾えない → **人間ゲートで「同じ人物に見えるか」を必須確認**。
-- 対応: チェックリスト v2 に `role_binding` / `duplicate_character` を追加、`multi_layer_report.py` に矛盾検知（`vlm_consistency`）を追加、検品手順を `docs/verification/INSPECTION_METHOD_ja.md` に確立。生成側の次ループ（v5）は over-the-shoulder 構図＋手のサイズ・袖の接続明示、または I2V/インペイントを候補とする。
+- 対応: チェックリスト v2 に `role_binding` / `duplicate_character` を追加、`multi_layer_report.py` に矛盾検知（`vlm_consistency`）を追加、検品手順を `docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md` に確立。生成側の次ループ（v5）は over-the-shoulder 構図＋手のサイズ・袖の接続明示、または I2V/インペイントを候補とする。
 
 ## 6. 次の判断
 

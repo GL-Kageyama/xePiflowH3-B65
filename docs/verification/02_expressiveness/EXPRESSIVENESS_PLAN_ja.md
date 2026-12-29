@@ -1,6 +1,6 @@
 # MiniMax H3 表現の幅 検証計画（2026-12-18）
 
-関連: `EXPRESSIVENESS_RESEARCH_ja.md`（調査結果）、`LONG_DURATION_PLAN_ja.md` / `LONG_DURATION_RESULTS_ja.md`（尺の検証）
+関連: `EXPRESSIVENESS_RESEARCH_ja.md`（調査結果）、`../01_long_duration/LONG_DURATION_PLAN_ja.md` / `../01_long_duration/LONG_DURATION_RESULTS_ja.md`（尺の検証）
 
 ## 目的
 
@@ -87,7 +87,7 @@
   - R2V/ControlNet/標準4stepベース: `h3_express_<phase>_<key>.json`
   - 長尺継続の Anti-Burn 版: `piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json`
 - 各JSONの `MarkdownNote`（B65 Notes）に **検証日 / status / wall / デノイズ秒・s/it / 出力 / 入力素材 / cond sha1 / LoRA名・強度 / steps / 既知の注意** を記載。
-- 結果は `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_RESULTS_ja.md` にフェーズ別の表（ケース・設定・成否・時間・評価・対応ワークフロー）で記録。
+- 結果は `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md` にフェーズ別の表（ケース・設定・成否・時間・評価・対応ワークフロー）で記録。
 - 素材・出力:
   - プロンプト: `~/xePiflowH3-B65/prompts/express/`
   - 参照画像/動画/音声: `$XEPI_ROOT/ComfyUI/input/express/`（大容量はリポジトリに入れない）
@@ -272,10 +272,10 @@
   - `~/xePiflowH3-B65/scripts/dl_express.sh`（Stage 1/2 DL・レジューム・サイズ照合）
   - `~/xePiflowH3-B65/custom_nodes/h3_r2v_cond_cache.py`（R2V条件付けキャッシュ）
 - 結果・記録:
-  - `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_RESEARCH_ja.md`（調査）
-  - `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_PLAN_ja.md`（本計画）
-  - `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_RESULTS_ja.md`（結果・対応ワークフロー・推奨設定）
-  - `~/xePiflowH3-B65/docs/verification/LORA_MATRIX_ja.md`（LoRA 30本の対象タスク・トリガー・strength・step・互換性・結果・対応ワークフロー）
+  - `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_RESEARCH_ja.md`（調査）
+  - `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`（本計画）
+  - `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`（結果・対応ワークフロー・推奨設定）
+  - `~/xePiflowH3-B65/docs/verification/02_expressiveness/LORA_MATRIX_ja.md`（LoRA 30本の対象タスク・トリガー・strength・step・互換性・結果・対応ワークフロー）
   - 生データ: `$XEPI_ROOT/verify_express/{results.jsonl,*.log,eval/}`
   - 出力: `$XEPI_ROOT/ComfyUI/output/pih3/expr_*.mp4`
 - 検証済みワークフロー: `~/xePiflowH3-B65/workflows/` と `$XEPI_ROOT/ComfyUI/user/default/workflows/`

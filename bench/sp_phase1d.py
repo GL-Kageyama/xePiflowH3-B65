@@ -45,4 +45,4 @@ for f in files:
     print(os.path.basename(f), flush=True)
 txt = ["%-24s relL2   keep  oracle-tiles-lost  cost(exp work vs m=32)   [%d head-samples, F=%.2f]" % ("config", len(next(iter(out.values()))), F)]
 for kname, v in out.items(): txt.append("%-24s %.4f  %.3f  %.4f            %.3f" % (kname, *[st.mean(x[i] for x in v) for i in range(4)]))
-print("\n".join(txt)); open("docs/sp_phase1d_1213.txt", "w").write("\n".join(txt) + "\n")
+print("\n".join(txt)); open("docs/upstream_b60/sp_phase1d_1213.txt", "w").write("\n".join(txt) + "\n")

@@ -49,7 +49,7 @@ bf16 の 32B（約65GB）は VRAM 34.2GB / RAM 64GB（MemTotal 60.5GiB）にも�
 |---|---:|---|---|
 | SDNQ uint4-svd-r32（Qwen3-VL-32B-Instruct） | 20.59GB | `/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32`（`sdnq 0.3.1` は `/home/kage/models/sdnq_pkg`） | XPUロード可（温18.6秒/冷55.6秒）。1問1答は **55.9〜132.5秒/問（中央値83.9秒）**＝eagerフォールバックのため8Bの約25〜45倍遅い。3カット16問の比較で8B一致12/16・4B一致13/16。**最終演技確認の限定運用向け** |
 
-- 詳細記録: `docs/VLM_MODEL_VERIFICATION.md`「Qwen3-VL-32B-Instruct SDNQ uint4」節、比較データ `projects/3min_silent_film/results/qwen32b_sdnq_compare.json`、計画 `projects/3min_silent_film/VIDEO_GENERATION_PLAN.md` 13.6。
+- 詳細記録: `docs/b65/VLM_MODEL_VERIFICATION.md`「Qwen3-VL-32B-Instruct SDNQ uint4」節、比較データ `projects/3min_silent_film/results/qwen32b_sdnq_compare.json`、計画 `projects/3min_silent_film/VIDEO_GENERATION_PLAN.md` 13.6。
 - 用途: 選好・採用候補の最終演技確認（1カット代表1〜3フレーム×3〜5問、または8Bで0/3・要確認のカットに限定）。全候補・全フレームには使わない。
 
 ### 未導入候補
@@ -71,5 +71,5 @@ bf16 の 32B（約65GB）は VRAM 34.2GB / RAM 64GB（MemTotal 60.5GiB）にも�
 
 ## 6. 更新ルール
 
-- 観測・検品用のモデルを追加/削除/更新したら、この台帳の表と `docs/VLM_MODEL_VERIFICATION.md`（検証記録）を更新する。
+- 観測・検品用のモデルを追加/削除/更新したら、この台帳の表と `docs/b65/VLM_MODEL_VERIFICATION.md`（検証記録）を更新する。
 - 生成モデル（FLUX/H3 等）はこの台帳に含めず `~/ComfyUI/RUNBOOK.md` に記載する。

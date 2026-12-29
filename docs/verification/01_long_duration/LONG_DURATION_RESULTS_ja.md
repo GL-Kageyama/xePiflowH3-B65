@@ -1,6 +1,6 @@
 # MiniMax H3 長尺動画 検証結果（2026-12-17）
 
-- 計画: `~/xePiflowH3-B65/docs/verification/LONG_DURATION_PLAN_ja.md`
+- 計画: `~/xePiflowH3-B65/docs/verification/01_long_duration/LONG_DURATION_PLAN_ja.md`
 - 環境: Arc Pro B65 (VRAM 32GB) / RAM 30GB + swap 8GB / `--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0`
 - プロンプト: 既定の気球＋AI VFX（`prompts/default_prompt.txt`, cond `07d50f6b5672878df15d001162bdcc6d48558e2a.pt`）
 - 解像度/step: 864×480 / 2step（pi-H3 1.5 DWD adapter）/ seed 42 / COND_CACHE（TE不使用）

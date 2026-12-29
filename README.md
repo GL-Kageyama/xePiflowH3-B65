@@ -16,10 +16,10 @@
 | 実行ホスト | B60 環境（i7-8700 / RAM 60GB クラス） | 1 GPU / RAM 30GB + swap 8GB / Ubuntu 26.04 |
 | 主な役割 | B60 への移植・高速化（native int8、融合カーネル、sparse attention 実験） | B65 での安定動作、独立 ComfyUI 環境、条件付けキャッシュ、GUIワークフロー、検証結果 |
 | ランタイム | ComfyUI 0.47 + ComfyUI-piFlow | 独立 ComfyUI 0.47.0（`237920dcc`）を `$XEPI_ROOT/ComfyUI` に配置。pi-H3 1.5 DWD、PyTorch 2.15.0+xpu、triton 3.9.1、port 8189、モデルは HDD。`--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0`（Cコンパイラ無し） |
-| 実測値 | B60 の数値は `docs/UPSTREAM_B60.md` に保存 | B65 の数値はこの README と `docs/verification/` に記載 |
-| 主な成果物 | B60 最適化記録、サンプル、`bench/`・`xfa/`・カスタムノード | 279本のワークフロー、13本の検証ドキュメント、条件付けキャッシュ、検証スクリプト、B65 用起動ラッパー |
+| 実測値 | B60 の数値は `docs/upstream_b60/UPSTREAM_B60.md` に保存 | B65 の数値はこの README と `docs/verification/` に記載 |
+| 主な成果物 | B60 最適化記録、サンプル、`bench/`・`xfa/`・カスタムノード | 279本のワークフロー、17本の検証ドキュメント（実証フェーズ別）、条件付けキャッシュ、検証スクリプト、B65 用起動ラッパー |
 
-> **数値を混同しないこと:** 上流 B60 の数値（初期 38.0 s、後期 20.60 s @864×480 card0 など）は **B60 で測定されたもの**です。B65 は別環境であり、実測値も異なります（例: B65 の 5秒 @864×480 ウォームは約 42.1 s）。上流 B60 の詳細は [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) を参照してください。
+> **数値を混同しないこと:** 上流 B60 の数値（初期 38.0 s、後期 20.60 s @864×480 card0 など）は **B60 で測定されたもの**です。B65 は別環境であり、実測値も異なります（例: B65 の 5秒 @864×480 ウォームは約 42.1 s）。上流 B60 の詳細は [`docs/upstream_b60/UPSTREAM_B60.md`](docs/upstream_b60/UPSTREAM_B60.md) を参照してください。
 
 ## B65 実測結果（2026-12-17〜18）
 
@@ -27,13 +27,13 @@
 
 | 検証 | 結果 | 詳細 |
 |---|---|---|
-| 基本生成（pi-H3 2step、条件付けキャッシュ） | 5秒 @864×480: ウォーム **42.1 s**（denoise 38.5 s） / 1344×768: **149.2 s**（denoise 143.9 s） | [`docs/verification/PLAN_ja.md`](docs/verification/PLAN_ja.md) |
-| 16ケース検証マトリクス | 4モチーフ×4スタイル = **16/16 success**、ウォーム平均 **44.4 s/本** | [`docs/verification/VERIFY_MATRIX_ja.md`](docs/verification/VERIFY_MATRIX_ja.md) |
-| 長尺（17k+5 フレームグリッド） | **15.08 s @768×448 成功**（ウォーム 156.3 s、4モチーフ 4/4）。864×480 は 294f（12.25 s）が実用上限候補 | [`docs/verification/LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) |
-| 15秒超（I2V 継続 + 条件付けキャッシュ） | **25.42 s**（A 15.08 + B 5.17 + C 5.17）および **30.5 s**（A+B+C+D）を連結生成。高フレーム単発は不安定 | [`docs/verification/LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) |
-| 表現の幅 Stage 0–2 | Stage 0 **38/38**、Stage 1 **41/41**、Stage 2 **16/16**、合計 **95/95 success**（Embeddings / LoRA / R2V / ControlNet / Inpaint 等） | [`docs/verification/EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/EXPRESSIVENESS_RESULTS_ja.md)、[`LORA_MATRIX_ja.md`](docs/verification/LORA_MATRIX_ja.md) |
-| アニメ演技 | Phase 0–2 **98/98 success**（Phase 1 40本 + Phase 2 58本、WF 98本）。Phase 3–5 は保留 | [`docs/verification/ANIME_ACTING_RESULTS_ja.md`](docs/verification/ANIME_ACTING_RESULTS_ja.md) |
-| 複数人シーン（st_sketch） | Phase 0–5 **78/78 success**。M0 prompt-only と M1b multi-ref R2V（最大5人参照）、ControlNet / AddGuide / FL2VA / Camera LoRA 等 | [`docs/verification/MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/MULTI_CHARACTER_RESULTS_ja.md) |
+| 基本生成（pi-H3 2step、条件付けキャッシュ） | 5秒 @864×480: ウォーム **42.1 s**（denoise 38.5 s） / 1344×768: **149.2 s**（denoise 143.9 s） | [`docs/verification/00_base/PLAN_ja.md`](docs/verification/00_base/PLAN_ja.md) |
+| 16ケース検証マトリクス | 4モチーフ×4スタイル = **16/16 success**、ウォーム平均 **44.4 s/本** | [`docs/verification/00_base/VERIFY_MATRIX_ja.md`](docs/verification/00_base/VERIFY_MATRIX_ja.md) |
+| 長尺（17k+5 フレームグリッド） | **15.08 s @768×448 成功**（ウォーム 156.3 s、4モチーフ 4/4）。864×480 は 294f（12.25 s）が実用上限候補 | [`docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`](docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md) |
+| 15秒超（I2V 継続 + 条件付けキャッシュ） | **25.42 s**（A 15.08 + B 5.17 + C 5.17）および **30.5 s**（A+B+C+D）を連結生成。高フレーム単発は不安定 | [`docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`](docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md) |
+| 表現の幅 Stage 0–2 | Stage 0 **38/38**、Stage 1 **41/41**、Stage 2 **16/16**、合計 **95/95 success**（Embeddings / LoRA / R2V / ControlNet / Inpaint 等） | [`docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md)、[`LORA_MATRIX_ja.md`](docs/verification/02_expressiveness/LORA_MATRIX_ja.md) |
+| アニメ演技 | Phase 0–2 **98/98 success**（Phase 1 40本 + Phase 2 58本、WF 98本）。Phase 3–5 は保留 | [`docs/verification/05_anime_acting/ANIME_ACTING_RESULTS_ja.md`](docs/verification/05_anime_acting/ANIME_ACTING_RESULTS_ja.md) |
+| 複数人シーン（st_sketch） | Phase 0–5 **78/78 success**。M0 prompt-only と M1b multi-ref R2V（最大5人参照）、ControlNet / AddGuide / FL2VA / Camera LoRA 等 | [`docs/verification/06_multi_character/MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/06_multi_character/MULTI_CHARACTER_RESULTS_ja.md) |
 | 検証済みワークフロー | **279 JSON**（リポジトリ正本 + `$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー） | [`workflows/README.md`](workflows/README.md) |
 
 ### B65 向けに追加・蓄積したもの
@@ -42,7 +42,7 @@
 - 条件付けキャッシュ: テキスト `cond/`、フレーム `cond_frame/`、I2V `cond_i2v/`、R2V `cond_r2v/`（`custom_nodes/h3_*_cond_cache.py`、`scripts/encode_*.py`）。**条件付け保存後は TE が VRAM に残るため、サーバーをクリーン再起動してから生成する。**
 - 279本の GUI ワークフロー（基礎、長尺、表現 Stage 0–2、アニメ演技、複数人）と再生成ビルダー（`scripts/make_*_workflows.py`）。
 - 検証ランナーと評価データ: `scripts/verify_batch.py`、`scripts/verify_long.py`、`scripts/verify_expressiveness.py`、`scripts/verify_anime.py`、`scripts/verify_multichar.py`、`scripts/eval_s0_extra.py`。
-- 実測・検証ドキュメント13本（`docs/verification/`）。
+- 実測・検証ドキュメント17本（`docs/verification/`、実証フェーズ別フォルダ。索引: [`docs/verification/README.md`](docs/verification/README.md)）。
 
 ## 3分無声作品プロジェクト（`projects/3min_silent_film`）— 完成（2026-12-26）
 
@@ -77,9 +77,11 @@ MiniMax H3 で 3分無声作品 **「クジラを追って」**（制作時の�
 ## リポジトリ構成
 
 - [`scripts/`](scripts/) — 全 Python / shell スクリプト（一覧: [`scripts/README.md`](scripts/README.md)）
-- [`docs/verification/`](docs/verification/) — B65 の検証計画・結果・マトリクス（一覧: [`docs/README.md`](docs/README.md)）
-- [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) — 上流 B60 のベースライン・最適化記録（来歴保存用）
-- `docs/` — 上流 B60 由来の最適化・調査メモ（`PARETO_1214.md`、`DEPTH_1214.md`、`GPU_RESETS.md` 等）、`docs/assets/` に画像
+- [`docs/`](docs/) — ドキュメント（索引: [`docs/README.md`](docs/README.md)）
+  - [`docs/verification/`](docs/verification/) — B65 の検証計画・結果・マトリクス（**実証フェーズ別**。索引: [`docs/verification/README.md`](docs/verification/README.md)）
+  - [`docs/b65/`](docs/b65/) — B65 独自ドキュメント（観測モデル台帳 `OBSERVATION_MODELS_ja.md`、VLM 検証 `VLM_MODEL_VERIFICATION.md`）
+  - [`docs/upstream_b60/`](docs/upstream_b60/) — 上流 B60 の参考資料（[`UPSTREAM_B60.md`](docs/upstream_b60/UPSTREAM_B60.md) ＋最適化・調査メモ 15本／計測出力 27ファイル。来歴保存用）
+  - [`docs/assets/`](docs/assets/) — ドキュメント用画像
 - [`workflows/`](workflows/) — GUI ワークフロー JSON の正本（279本）。`$XEPI_ROOT/ComfyUI/user/default/workflows/` へ同階層でミラー
 - [`projects/3min_silent_film/`](projects/3min_silent_film/) — 3分無声作品の制作検証（脚本・場面設計・ショットリスト・プロンプト・QA。**Stage 1–8 完成 2026-12-26**、最終版は HDD `06_final/manual_edit/`）
 - `prompts/` — プロンプト・マニフェスト・スペック（verify / express / anime / multi_character 等）
@@ -180,20 +182,26 @@ pkill -f 'main.py --listen 127.0.0.1 --port 8189'
 
 B65 の検証結果（日本語）:
 
-- [`docs/verification/PLAN_ja.md`](docs/verification/PLAN_ja.md) — セットアップ計画・環境・実測・GUI 手順
-- [`docs/verification/VERIFY_MATRIX_ja.md`](docs/verification/VERIFY_MATRIX_ja.md) — 16ケース検証マトリクス
-- [`docs/verification/DURATION_RESEARCH_ja.md`](docs/verification/DURATION_RESEARCH_ja.md) — 15秒上限の調査・フレームグリッド
-- [`docs/verification/LONG_DURATION_PLAN_ja.md`](docs/verification/LONG_DURATION_PLAN_ja.md) / [`LONG_DURATION_RESULTS_ja.md`](docs/verification/LONG_DURATION_RESULTS_ja.md) — 長尺・I2V 継続
-- [`docs/verification/EXPRESSIVENESS_PLAN_ja.md`](docs/verification/EXPRESSIVENESS_PLAN_ja.md) / [`EXPRESSIVENESS_RESEARCH_ja.md`](docs/verification/EXPRESSIVENESS_RESEARCH_ja.md) / [`EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/EXPRESSIVENESS_RESULTS_ja.md) — 表現の幅 Stage 0–2
-- [`docs/verification/LORA_MATRIX_ja.md`](docs/verification/LORA_MATRIX_ja.md) — LoRA 別検証マトリクス
-- [`docs/verification/ANIME_ACTING_PLAN_ja.md`](docs/verification/ANIME_ACTING_PLAN_ja.md) / [`ANIME_ACTING_RESULTS_ja.md`](docs/verification/ANIME_ACTING_RESULTS_ja.md) — アニメ演技（Phase 0–2 完了、Phase 3–5 保留）
-- [`docs/verification/MULTI_CHARACTER_PLAN_ja.md`](docs/verification/MULTI_CHARACTER_PLAN_ja.md) / [`MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/MULTI_CHARACTER_RESULTS_ja.md) — 複数人シーン（Phase 0–5 完了）
+- [`docs/verification/00_base/PLAN_ja.md`](docs/verification/00_base/PLAN_ja.md) — セットアップ計画・環境・実測・GUI 手順
+- [`docs/verification/00_base/VERIFY_MATRIX_ja.md`](docs/verification/00_base/VERIFY_MATRIX_ja.md) — 16ケース検証マトリクス
+- [`docs/verification/01_long_duration/DURATION_RESEARCH_ja.md`](docs/verification/01_long_duration/DURATION_RESEARCH_ja.md) — 15秒上限の調査・フレームグリッド
+- [`docs/verification/01_long_duration/LONG_DURATION_PLAN_ja.md`](docs/verification/01_long_duration/LONG_DURATION_PLAN_ja.md) / [`LONG_DURATION_RESULTS_ja.md`](docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md) — 長尺・I2V 継続
+- [`docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`](docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md) / [`EXPRESSIVENESS_RESEARCH_ja.md`](docs/verification/02_expressiveness/EXPRESSIVENESS_RESEARCH_ja.md) / [`EXPRESSIVENESS_RESULTS_ja.md`](docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md) — 表現の幅 Stage 0–2
+- [`docs/verification/02_expressiveness/LORA_MATRIX_ja.md`](docs/verification/02_expressiveness/LORA_MATRIX_ja.md) — LoRA 別検証マトリクス
+- [`docs/verification/05_anime_acting/ANIME_ACTING_PLAN_ja.md`](docs/verification/05_anime_acting/ANIME_ACTING_PLAN_ja.md) / [`ANIME_ACTING_RESULTS_ja.md`](docs/verification/05_anime_acting/ANIME_ACTING_RESULTS_ja.md) — アニメ演技（Phase 0–2 完了、Phase 3–5 保留）
+- [`docs/verification/06_multi_character/MULTI_CHARACTER_PLAN_ja.md`](docs/verification/06_multi_character/MULTI_CHARACTER_PLAN_ja.md) / [`MULTI_CHARACTER_RESULTS_ja.md`](docs/verification/06_multi_character/MULTI_CHARACTER_RESULTS_ja.md) — 複数人シーン（Phase 0–5 完了）
+- [`docs/verification/07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md`](docs/verification/07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md) — 16px 格子アーティファクトの知見（VAE 構造由来・回避不可）
+- [`docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md`](docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md) — 検品方法の標準手順（L0〜L5）
+- [`docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md`](docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md) — 多層検品（13.2〜13.5）
+- [`docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`](docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md) — 第三者拡張（X等で話題）の検証計画（未実施）
 
-その他: [`docs/README.md`](docs/README.md)、[`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md)、[`scripts/README.md`](scripts/README.md)、[`workflows/README.md`](workflows/README.md)、`/home/kage/ComfyUI/RUNBOOK.md`。
+索引: [`docs/verification/README.md`](docs/verification/README.md)（フォルダ構成・対応 workflows・追加ルール）
+
+その他: [`docs/README.md`](docs/README.md)、[`docs/upstream_b60/UPSTREAM_B60.md`](docs/upstream_b60/UPSTREAM_B60.md)、[`scripts/README.md`](scripts/README.md)、[`workflows/README.md`](workflows/README.md)、`/home/kage/ComfyUI/RUNBOOK.md`。
 
 ## 上流 B60 について（来歴保存）
 
-このフォークには、上流 `shi3z/xePiflowH3`（Arc Pro B60 向け）のコード・最適化研究・サンプルが引き継がれています。**B60 の性能値・最適化の詳細は B65 の成果ではない**ため、README から分離して [`docs/UPSTREAM_B60.md`](docs/UPSTREAM_B60.md) にまとめています。B60 の実測（初期 38.0 s、後期 20.60 s など）、プロファイル、うまくいかなかった実験、B60 再現手順は同文書を参照してください。
+このフォークには、上流 `shi3z/xePiflowH3`（Arc Pro B60 向け）のコード・最適化研究・サンプルが引き継がれています。**B60 の性能値・最適化の詳細は B65 の成果ではない**ため、README から分離して [`docs/upstream_b60/UPSTREAM_B60.md`](docs/upstream_b60/UPSTREAM_B60.md) にまとめています。B60 の実測（初期 38.0 s、後期 20.60 s など）、プロファイル、うまくいかなかった実験、B60 再現手順は同文書を参照してください。
 
 - `samples/` の比較動画・品質サンプルは上流 B60 のものです。
 - `bench/`、`xfa/`、`custom_nodes/` の最適化コード、`docs/` 直下の `PARETO_1214.md` 等は上流 B60 由来の調査資産です。

@@ -1,7 +1,7 @@
 # MiniMax H3 表現の幅 検証結果（2026-12-18）
 
-- 計画: `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_PLAN_ja.md`
-- 調査: `~/xePiflowH3-B65/docs/verification/EXPRESSIVENESS_RESEARCH_ja.md`
+- 計画: `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`
+- 調査: `~/xePiflowH3-B65/docs/verification/02_expressiveness/EXPRESSIVENESS_RESEARCH_ja.md`
 - 環境: Arc Pro B65 (VRAM 32GB) / RAM 30GB + swap 8GB / `--fast-disk` / `XF_MEM_MAX=26G` / `XF_SWAP_MAX=8G` / `XPU_INT8=1` / `XPU_INT8_FUSED=0` / `RMSROPE=0`
 - 実行: ComfyUI 0.47.0 (port 8189) + pi-H3 1.5 DWD 2step/4step、FL2VA pruned int8、TE int8、video VAE int8、audio VAE fp32
 - 登録: `scripts/verify_expressiveness.py`（一括条件付けエンコード／生成／評価／即時ワークフロー化）、`scripts/make_expressiveness_workflows.py`、`custom_nodes/h3_frame_cond_cache.py`、`scripts/run_pih3_framed_cached.py`、`scripts/eval_s0_extra.py`

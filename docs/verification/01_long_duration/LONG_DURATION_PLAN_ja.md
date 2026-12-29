@@ -36,7 +36,7 @@
   - 15秒超: `piH3_1_5_DWD_B65_i2v_continuation_15s.json` ＋ 連結スクリプト `scripts/concat_long_clips.sh`
 - 各ワークフローの `MarkdownNote`（B65 Notes）に **検証日 / status / wall / デノイズ秒・s/it / VRAM・RAM / 出力ファイル名 / 既知の注意** を書き込む。
 - 生成スクリプト: `scripts/make_long_workflows.py`（`scripts/make_b65_workflows.py` のノード構成を再利用）に検証結果テーブル（frames・prompt file・seed・notes）を渡してJSONを生成。生成後は構造チェック（ノードtype・リンク整合・widget数・cond sha1一致）を通す。
-- 実環境へ即時コピーし、B65へ `git add workflows/ scripts/make_long_workflows.py docs/verification/LONG_DURATION_RESULTS_ja.md` → コミット→push。結果表（`LONG_DURATION_RESULTS_ja.md`）の各行に「対応ワークフローファイル名」を必ず記載する。
+- 実環境へ即時コピーし、B65へ `git add workflows/ scripts/make_long_workflows.py docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md` → コミット→push。結果表（`LONG_DURATION_RESULTS_ja.md`）の各行に「対応ワークフローファイル名」を必ず記載する。
 
 ## Phase 0: 準備（目安10分）
 1. サーバー（port 8189）起動・DiTウォーム状態、HDDマウント、キュー0を確認。
@@ -103,7 +103,7 @@
   - `python3 scripts/verify_long.py eval --video ...`（ffprobe/コンタクトシート/差分統計）
   - `python3 scripts/make_long_workflows.py`（結果テーブルから `workflows/piH3_1_5_DWD_B65_cached_<frames>f_<sec>s.json` を生成し、構造チェック後に実環境へコピー）
 - 結果・記録:
-  - `~/xePiflowH3-B65/docs/verification/LONG_DURATION_RESULTS_ja.md`（成否・計測値・**対応ワークフローファイル**・cond sha1）
+  - `~/xePiflowH3-B65/docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`（成否・計測値・**対応ワークフローファイル**・cond sha1）
   - `$XEPI_ROOT/verify_long/{results.jsonl,*.log,contact_*.png}`
   - 出力動画: `$XEPI_ROOT/ComfyUI/output/pih3/long_*.mp4`
   - 検証済みワークフロー: `~/xePiflowH3-B65/workflows/` と `$XEPI_ROOT/ComfyUI/user/default/workflows/`
