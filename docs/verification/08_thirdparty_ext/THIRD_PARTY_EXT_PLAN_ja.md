@@ -181,6 +181,10 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 - 状態: **完了（2026-12-29 22:55、自走実行・E6 のみ任意未実施）**。人間確認済み（RESULTS §10.9）: compose2va WF は条件付き参考として残す／Base 重み 32GB は HDD に残す／音声の主観聴取は未実施のままで可。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §10。判定: E0 合格 / E1 合格 4/4 / E2 合格（Turbo 148〜151s, Base 1404s 非推奨）/ E3 条件付き（部分成功: VLM 全 yes、PSNR 20.3/19.6dB）/ E4 不合格（H3 LoRA は adaln 非互換・repair は崩壊）/ E5 合格（32kHz stereo、cond 流用可）/ E6 未実施。WF 3本追加（`everworld/h3_tp_omni_{t2va,ref2va,compose2va}.json`、compose は条件付き参考）。DL: Turbo 21.1GB＋Base 34.0GB（sha256 一致）。追加: `scripts/run_omni.py`、`scripts/make_omni_workflows.py`、`prompts/thirdparty/a1_*`。**cond 追加なし**（既存 `a0_lms.pt` を流用可確認）。
 
 
+## 0.7 A2 高速モーション検証（Fast-Motion Deep Dive）— 2026-12-29 追加（計画）
+
+A0-4 の wushu 比較（base vs Singularity V3）で見つかった「Singularity V3 は速い動きを減衰させる」現象を、**被写体（複数パターン・性別・年齢・人以外）／場所／動き／スタイル（実写・アニメ・水彩・3D）** の多次元マトリクスで深掘りする計画。詳細は専用ファイル **[`FAST_MOTION_PLAN_ja.md`](FAST_MOTION_PLAN_ja.md)** を参照（24 cond・48 runs＋任意 Omni 3 runs、約3時間、自走＋AI 観測ゲート＋最終人間確認）。状態: **計画済み（未着手）**。
+
 ## 1. 調査サマリ（2026-12-29時点）と採否
 
 x.com はJS必須で本文を直接取得できないため、Brave検索の X 投稿スニペット・Reddit・GitHub検索・HF trending/API で裏取りした。候補と採否:
