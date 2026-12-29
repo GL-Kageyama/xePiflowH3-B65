@@ -2,7 +2,7 @@
 
 関連: `../02_expressiveness/EXPRESSIVENESS_PLAN_ja.md` / `../02_expressiveness/LORA_MATRIX_ja.md` / `../01_long_duration/LONG_DURATION_RESULTS_ja.md` / `../07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md` / `workflows/README.md` / `/home/kage/third_party/README.md`
 
-改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み** / **同日 A0 検証完了（T0〜T6、結果は `THIRD_PARTY_EXT_RESULTS_ja.md`）** / **同日 A0-4 追試完了（§0.5）と EverWorld-Omni 検証（A1・§0.6）の計画欄を追加**
+改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み** / **同日 A0 検証完了（T0〜T6、結果は `THIRD_PARTY_EXT_RESULTS_ja.md`）** / **同日 A0-4 追試完了（§0.5）と EverWorld-Omni 検証（A1・§0.6）の計画欄を追加** / **同日 §0.6 を完全自走プロトコル（人間判断なし・各段階で AI 観測ゲート・最後に人間確認パック）に改訂**
 
 ## 目的
 
@@ -118,7 +118,9 @@ A0 の結果（`THIRD_PARTY_EXT_RESULTS_ja.md`）で「筋が良い」と判断�
 
 A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverWorld-Omni-1.0**（EverWorld、2026-12-21〜。HF ComfyUI リポは 48 likes / 82,506 DL）を検証する。MiniMax-H3 の 33B フルファインチューンで、H3 と同一アーキテクチャのまま **T2VA / I2VA / FL2VA / REF2VA を 1 チェックポイントに統合**し、**Compose2VA**（始点・終点フレーム＋画像/動画/音声参照）、**6step Turbo（ネイティブ蒸留）**、**AdaLN-pruned 19.68GiB 単一ファイル**を特徴とする。調査資料（README・COMFYUI.md・VRAM_BENCHMARK.md・WEIGHTS.md・FAQ.md・SERVING_AND_GGUF.md・LORA_TRAINING.md・MULTIREF_TURBO.md・公式 WF 5本・SHA256SUMS）は `$XEPI_ROOT/verify_thirdparty/everworld_omni/` に保存済み。
 
-**基本方針: このモデルならではの観点（H3 との差分・Omni 独自機能）を E0→E6 の順に 1 つずつ検証し、各段階の結果を見て次へ進む／止めるを自律判定する。** 既存 H3 と同じ一般的な観点を並べるのではなく、「単一チェックポイント化」「AdaLN pruning」「ネイティブ 6step Turbo」「Compose2VA」「モード横断 LoRA」という **Omni 固有の主張を順番に実証**していく。人間の判断待ちはせず、ハード障害（DL 失敗・ロード不可・同一 XPU エラー 2 回連続・時間枠超過）でのみ中断して記録する。
+**基本方針: このモデルならではの観点（H3 との差分・Omni 独自機能）を E0→E6 の順に 1 つずつ検証し、各段階の結果を見て次へ進む／止めるを自律判定する。** 既存 H3 と同じ一般的な観点を並べるのではなく、「単一チェックポイント化」「AdaLN pruning」「ネイティブ 6step Turbo」「Compose2VA」「モード横断 LoRA」という **Omni 固有の主張を順番に実証**していく。
+
+**進行は完全自走（人間の判断は不要）。要所で AI 観測（客観指標＋VLM＋出力画像確認）を経て合否を出し、最後に一度だけ人間が確認する。** 人間の承認・確認待ちでは止めない。ハード障害（DL 失敗・ロード不可・同一 XPU エラー 2 回連続・時間枠超過）でのみ中断し、そこまでの結果を記録する。詳細は次節「自律進行プロトコル」。
 
 ### モデル要点（調査メモ）
 
@@ -141,28 +143,41 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 - API 実行は当方の自前グラフ（`scripts/run_h3_standard.py` 系を Omni 用に派生）で行い、`ComfySwitchNode`（フロント専用）には依存しない。
 - 未確認: XPU での 6step lcm 実測速度、HDD からの 21GB ロード時間、既存 `cond_r2v/*.pt` の流用可否、既存 H3 LoRA との併用。
 
-### 検証観点（このモデルならではの差分を順番に）
+### 自律進行プロトコル（人間の判断なし・要所で AI 観測・最後に人間が確認）
 
-| 段階 | 観点（Omni 固有） | 内容・測り方 | 合格/判定 | 状態 |
-|---|---|---|---|---|
-| E0 | **DL・読込・AdaLN-pruned 互換** | pruned int8_convrot（21.1GB）を HDD `models/diffusion_models/` へ。`UNETLoader` でロード可か（`use_adaln_curves` 検出）、ロード時間・常駐 VRAM、ComfyUI 0.47 での動作 | ロード成功・破綻なし。失敗なら原因記録し E1 以降を保留 | 計画済み |
-| E1 | **単一チェックポイント化（4モード統一）** | 同じ 1 ファイルで T2VA / I2VA / FL2VA / REF2VA を順に 1 本ずつ生成（768×448/124f/seed42、6step lcm）。既存 H3 の fl2va/ref2va 2 モデル運用との違いを確認 | 4モードすべて完走。モードごとの注意点を記録 | 計画済み |
-| E2 | **ネイティブ 6step Turbo（外部 LoRA なし）** | Turbo 6step vs Base 50step（同一 prompt/seed）で wall・画質・音声を比較。当方 H3 4step turbo の実測（864×480 117s 等）とも比較。**外部 turbo LoRA を重ねない** | Turbo が破綻なく動き、wall が実用域（数分以内）。Base との差を記録 | 計画済み |
-| E3 | **Compose2VA（始点＋終点＋refs）** | `MiniMaxH3AddGuide` を frame_idx=0 と -1 の 2 本、ref 画像/音声を併用。当方 H3 に無い「first+last+ref 同時」を試す | 始点/終点が一致し、ref の人物/音声が反映。破綻なし | 計画済み |
-| E4 | **モード横断 LoRA 互換** | 既存 H3 LoRA（Alissonerdx charswap v1.1 / LMS / LMS repair）を Omni に適用し、同一 LoRA が REF2VA 等で効くか、AdaLN-pruned 重みで干渉しないかを確認。AdaLN 層を対象とする LoRA は非互換の可能性を注記 | 破綻なく適用でき、効果が視認できるか。不可なら理由を記録 | 計画済み |
-| E5 | **音声・口パク／既存 cond 流用** | Omni の 32kHz ステレオ音声の品質・口パク（VLM/指標。聴取確認は後日でも可）。既存 `cond_r2v/*.pt`（TE 出力）が Omni でも再利用できるか | 音声破綻なし。cond 再利用可否を記録 | 計画済み |
-| E6 | （任意）**GGUF Q4_K_M 11.97GiB** | `ComfyUI-GGUF` の `UnetLoaderGGUF` が XPU で動くか、低 VRAM 経路の実測 | 動けば記録。XPU 非対応なら不採用として記録 | 計画済み |
+- **人間の判断は入れない（完全自走）**: 承認待ち・確認待ちをせず、AI が E0→E6 を連続実行する。各段階の終わりに「AI 観測ゲート」を通し、合否と次段階へ進む可否を AI が判定・記録する（判定根拠は数値＋VLM＋画像で残す）。
+- **AI 観測ゲート（各段階の終わりに必ず実施）**: ①サーバーログ／`results.jsonl`（status・wall・denoise・VRAM・ロード時間） ②客観指標（`a4_eval.py` 系: block16 / lap_var / diff_mean / PSNR） ③VLM 8B の項目別チェック（破綻の有無・意図一致・参照一致。**右列バイアス対策で A/B は 2 回カウンタバランス**、食い違えば「不明」として指標優先） ④AI 自身による出力画像/コンタクトシートの確認（読める範囲で）。曖昧な場合は「合格にしない」ではなく **「条件付き／記録のみ」ラベルを付けて先へ進む**（止めない）。
+- **段階を止めるのはハード障害のみ**: DL 失敗（再試行 2 回）／ロード不可（3 回試行）／同一 XPU エラー 2 回連続／時間枠超過。止めた場合も、そこまでの結果と原因を記録し、残段階は「未実施」として結果ドキュメントに残す。
+- **最後に人間が確認する（一度だけ）**: 自走完了後、人間が確認できる「**最終確認パック**」を残す:
+  1. `THIRD_PARTY_EXT_RESULTS_ja.md` §10 の **判定サマリ表**（E0〜E6 の合否・採用/不採用・WF・注意点・未解決）
+  2. 出力一覧＋**コンタクトシート**（`$XEPI_ROOT/verify_thirdparty/eval/a1_contact_*.png`）、`a1_metrics.json`、`a1_vlm.json`
+  3. 合格分の検証済み WF（`workflows/08_thirdparty_ext/everworld/`、正本＋ミラー）と `workflows/README.md` の更新
+  4. 再現コマンド・既定値・ライセンス注意
+  5. コミット・プッシュ（`GL-Kageyama/xePiflowH3-B65`）
+  人間はこのパックを見て採用/保留だけを判断すればよい（途中の意思決定は不要）。
+
+### 検証観点（このモデルならではの差分を順番に AI 観測→自律判定）
+
+| 段階 | 観点（Omni 固有） | 内容 | AI 観測（ゲート） | 自律判定（合格ライン） | 状態 |
+|---|---|---|---|---|---|
+| E0 | **DL・読込・AdaLN-pruned 互換** | pruned int8_convrot（21.1GB）を HDD `models/diffusion_models/` へ。`UNETLoader` でロード可か（`use_adaln_curves` 検出）、ロード時間・常駐 VRAM | status/wall、サーバーログの `adaln_t_table` 検出・loaded サイズ、smoke 1本のフレーム数/音声、VLM 破綻チェック | ロード成功＋smoke success＋破綻なし。不可なら原因記録し E1 以降を保留 | 計画済み |
+| E1 | **単一チェックポイント化（4モード統一）** | 同じ 1 ファイルで T2VA / I2VA / FL2VA / REF2VA を 1 本ずつ（768×448/124f/seed42、6step lcm） | status、出力の解像度/フレーム/音声、I2VA・FL2VA の先頭（末尾）一致 PSNR、REF2VA の VLM 参照一致（2回）、破綻チェック | 4/4 完走、先頭（末尾）PSNR ≥ 20dB（既存 Stage0 は約 30dB）、VLM で参照/意図一致、破綻なし | 計画済み |
+| E2 | **ネイティブ 6step Turbo（外部 LoRA なし）** | Turbo 6step vs Base 50step（同一 prompt/seed）で wall・画質・音声を比較。当方 H3 4step の実測（864×480 117s）とも比較。**外部 turbo LoRA を重ねない** | wall/denoise、lap_var/block16/diff_mean、VLM QUALITY（2回）、音声 RMS | Turbo 完走・破綻なし・wall ≤ 600s（768×448/124f、初回ロード除く）。Base との差は記録（劣化が明確なら条件付き） | 計画済み |
+| E3 | **Compose2VA（始点＋終点＋refs）** | `MiniMaxH3AddGuide` を frame_idx=0 と -1、ref 画像/音声を併用 | 始点/終点フレーム PSNR（vs 入力）、VLM（始点・終点一致・ref 反映・破綻、2回）、音声有無 | 始点 ≥ 25dB かつ 終点 ≥ 20dB、VLM pass。未達なら「部分成功」として記録 | 計画済み |
+| E4 | **モード横断 LoRA 互換** | 既存 H3 LoRA（Alissonerdx charswap v1.1 / LMS / LMS repair）を Omni に適用。AdaLN 層対象 LoRA は非互換の可能性を注記 | LoRA 適用時のエラー/警告、出力 vs LoRA なしの PSNR・lap_var、VLM 効果確認（2回） | エラーなく完走できること。効果は「無し/弱/明確」で記録。不可なら理由を記録 | 計画済み |
+| E5 | **音声・口パク／既存 cond 流用** | 32kHz ステレオ音声の品質（長さ・チャンネル・RMS・無音区間）。既存 `cond_r2v/*.pt` が Omni で再利用できるか | 音声トラック情報（av/ffprobe）、RMS、口パクは VLM/波形で補助、cond 再利用の成否 | 音声長＝映像長±1f・32kHz stereo・破綻なし。cond 再利用の可否を記録 | 計画済み |
+| E6 | （任意）**GGUF Q4_K_M 11.97GiB** | `ComfyUI-GGUF` の `UnetLoaderGGUF` が XPU で動くか | ロード可否・エラーログ | 動けば記録、XPU 不可なら不採用として記録 | 計画済み |
 
 ### 実行順・資源・記録
 
-- 実行順: E0（DL 21.1GB → ロード確認）→ E1（4モード×1本）→ E2（Turbo/Base 比較）→ E3（Compose2VA）→ E4（LoRA 互換）→ E5（音声・cond）→ E6（任意）。**1段階ずつ結果を確認してから次へ**（前段が破綻・ロード不可なら以降は保留して記録）。
+- 実行順: E0（DL 21.1GB → ロード確認）→ E1 → E2 → E3 → E4 → E5 → E6（任意）。各段階の **AI 観測ゲートで合否を出して自動で次へ**（ハード障害時のみ停止して記録）。
 - 追加DL: `everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors`（21.1GB）＋（E2/Base 比較用）`everworld_omni_1.0_int8_convrot.safetensors`（31.7GB、任意。まずは Turbo のみで可）。取得は `wget` か `hf`（`~/.local/bin/curl` は SIGFPE で不可）。HDD 空き 1.4TB。
 - 共通条件は §2 に準拠（まず 768×448/124f/seed42、6step lcm＋ManualSigmas、CFG 1）。サーバーは `scripts/start_h3.sh`、生成後停止。XPU エラー後は 10 分待って再起動。
-- 評価: 客観指標（`a4_eval.py` 系の block16 / lap_var / diff_mean、PSNR）＋目視＋VLM 8B（**右列バイアスあり** → 近接ペアは指標＋目視を主、A/B はカウンタバランス）。A0-4 の教訓（DEVICE_LOST は高解像度・upscaler で出やすい）を踏まえ、まず 768×448 で小さく。
+- 評価（AI 観測）: 客観指標（`a4_eval.py` 系）＋VLM 8B（右列バイアス回避のため A/B 2 回）＋AI の画像確認。A0-4 の教訓（DEVICE_LOST は高解像度・upscaler で出やすい）を踏まえ、まず 768×448 で小さく。
 - ワークフロー化: 合格した段階ごとに `workflows/08_thirdparty_ext/everworld/` へ即時 WF 化（`scripts/make_thirdparty_workflows.py` に Omni ケース追加。正本＋`$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー）。第三者の example WF JSON は取り込まない。
-- 結果記録先: `THIRD_PARTY_EXT_RESULTS_ja.md` §10 以降に「EverWorld-Omni 検証（A1）」として追記。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
-- 打ち切り条件: DL 90分超／ロード不可／同一 XPU エラー 2 回連続／時間枠（DL込み目安 3〜4時間）超過 → 時点の結果を記録して中断。
-- 状態: **計画済み（未着手）**。
+- 結果記録先: `THIRD_PARTY_EXT_RESULTS_ja.md` §10 以降に「EverWorld-Omni 検証（A1）」として追記（**最終確認パック**を含む）。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
+- 打ち切り条件: DL 失敗（再試行2回）／ロード不可（3回試行）／同一 XPU エラー 2 回連続／時間枠（DL込み目安 3〜4時間）超過 → 時点の結果を記録して中断。
+- 状態: **計画済み（未着手・自走実行待ち）**。
 
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
