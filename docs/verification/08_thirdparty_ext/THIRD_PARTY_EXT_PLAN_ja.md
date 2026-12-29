@@ -2,7 +2,7 @@
 
 関連: `../02_expressiveness/EXPRESSIVENESS_PLAN_ja.md` / `../02_expressiveness/LORA_MATRIX_ja.md` / `../01_long_duration/LONG_DURATION_RESULTS_ja.md` / `../07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md` / `workflows/README.md` / `/home/kage/third_party/README.md`
 
-改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み** / **同日 A0 検証完了（T0〜T6、結果は `THIRD_PARTY_EXT_RESULTS_ja.md`）**
+改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み** / **同日 A0 検証完了（T0〜T6、結果は `THIRD_PARTY_EXT_RESULTS_ja.md`）** / **同日 A0-4 追試完了（§0.5）と EverWorld-Omni 検証（A1・§0.6）の計画欄を追加**
 
 ## 目的
 
@@ -113,6 +113,57 @@ A0 の結果（`THIRD_PARTY_EXT_RESULTS_ja.md`）で「筋が良い」と判断�
 - 判定（自律）: 各 Block で既存（A0/A0-4）と比べ、①`grid_metric` 系の block16 / lap_var / diff_mean ②VLM 8B ブラインド A/B ③破綻の有無。改善が確認できれば WF を追加・更新（例: charswap の 4step 版、LMS の 8step 版）。小さな差は記録のみ。
 - 実行順: encode 2本 → サーバー再起動 → base ブロック（S基準3＋C5＋L5）→ Singularity ブロック（3）→ 再起動 → U 2本 → サーバー停止。
 - 状態: **完了（2026-12-29 20:45）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §9。18本中 17本 success（`tp_a4_cswap_4step_s125` のみ DEVICE_LOST で未完）。判定: Singularity V3 は **style 限定採用**（速い動きは base 有利）、LMS は **強度 1.0・4step 推奨**（1.5・8step に利なし）、**LMS repair は第二パス採用**、**CharSwap は 4step 高速版を採用**、**LMS upscaler は 1296×720/73f で成功**（WF は未作成・記録のみ）。WF 追加 3本: `alissonerdx/h3_tp_charswap_v11_4step.json`、`alissonerdx/h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`。新 cond: `a0_lms_repair`・`a0_charswap_c04`（消さない）。事故: 18:31 に OS 再クラッシュ→19:11 再開、20:12 に DEVICE_LOST→20:34 に再開して完走。
+
+## 0.6 EverWorld-Omni 検証（A1）— 2026-12-29 追加（計画）
+
+A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverWorld-Omni-1.0**（EverWorld、2026-12-21〜。HF ComfyUI リポは 48 likes / 82,506 DL）を検証する。MiniMax-H3 の 33B フルファインチューンで、H3 と同一アーキテクチャのまま **T2VA / I2VA / FL2VA / REF2VA を 1 チェックポイントに統合**し、**Compose2VA**（始点・終点フレーム＋画像/動画/音声参照）、**6step Turbo（ネイティブ蒸留）**、**AdaLN-pruned 19.68GiB 単一ファイル**を特徴とする。調査資料（README・COMFYUI.md・VRAM_BENCHMARK.md・WEIGHTS.md・FAQ.md・SERVING_AND_GGUF.md・LORA_TRAINING.md・MULTIREF_TURBO.md・公式 WF 5本・SHA256SUMS）は `$XEPI_ROOT/verify_thirdparty/everworld_omni/` に保存済み。
+
+**基本方針: このモデルならではの観点（H3 との差分・Omni 独自機能）を E0→E6 の順に 1 つずつ検証し、各段階の結果を見て次へ進む／止めるを自律判定する。** 既存 H3 と同じ一般的な観点を並べるのではなく、「単一チェックポイント化」「AdaLN pruning」「ネイティブ 6step Turbo」「Compose2VA」「モード横断 LoRA」という **Omni 固有の主張を順番に実証**していく。人間の判断待ちはせず、ハード障害（DL 失敗・ロード不可・同一 XPU エラー 2 回連続・時間枠超過）でのみ中断して記録する。
+
+### モデル要点（調査メモ）
+
+| 項目 | 内容 |
+|---|---|
+| 素性 | `EverWorld/EverWorld-Omni-1.0`（Base 50step）/ `-1.0-Turbo`（6step）。MiniMaxAI/MiniMax-H3 の finetune。33B、50 main blocks＋2 token-refiner、56 heads×128、hidden 5376（H3 と同一） |
+| モード | T2VA / I2VA / FL2VA / REF2VA / **Compose2VA**（first+last frame＋refs）。24fps 映像＋32kHz ステレオ音声 |
+| ComfyUI 重み | **推奨 `everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors` 19.68GiB（21,135,268,568 B）**、fp8_scaled 19.67GiB、非pruned int8/fp8 31.7GiB、bf16 61.73GiB。GGUF（pruned, Q4_K_M 11.97〜Q8_0 20.12GiB）も 12-29 公開 |
+| AdaLN pruning | `adaln_proj`＋`time_embedder`（13.0B）を FP32 `adaln_t_table [1025,12]` に置換（rel_L2 2.27e-6）。-12.02GiB |
+| Turbo 設定 | 6step `lcm`、`ManualSigmas` = `1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0`、CFG 1、`BasicGuider`。Base は 50step `euler`（`BasicScheduler`）。出発点 768×448 / 124f / `ref_image_size=match` |
+| 禁止事項 | **Turbo に外部高速 LoRA（LightX2V / PDD / 当方 `ref2v_turbo_4step` 等）を重ねない**（二重加速で劣化） |
+| 流用 | TE は当方 `qwen3vl_32b_minimax_h3_int8_convrot`、VAE は `minimax_h3_video_vae_int8_convrot`＋`minimax_h3_audio_vae_fp32`（公式 nvfp4 TE は NVIDIA 専用なので使わない）。カスタムノード不要（公式 WF は comfy-core のみ: UNETLoader/CLIPLoader/VAELoader/MiniMaxH3*Video/MiniMaxH3AddGuide/ManualSigmas/KSamplerSelect/BasicGuider/RandomNoise/SamplerCustomAdvanced/VAEDecode(++Audio)/CreateVideo/SaveVideo/PrimitiveBoolean/ComfySwitchNode） |
+| ベンダー主張 | OmniVBench 768P: Base 71.79 / Turbo 70.52 / H3 Ref2VA 70.43。MultiRef-Compass 300例: Turbo 4.5406 / Base 4.5414 / H3 4.4941（/5）、6step は 50step の約 7.2倍速（L20Z）。**当機で再測する** |
+| ライセンス | コード・WF・変換 script = Apache-2.0。重み = MiniMax H3 Community License（EU/UK/韓国/米国除外。A0 と同じ扱い） |
+
+### 当機での事前確認（ローカルコードで確認済み）
+
+- ComfyUI 0.47.0（`$XEPI_ROOT/ComfyUI`）に `adaln_t_table` / `adaln_curve_grid` の検出（`comfy/model_detection.py` 420・1074行）と `MiniMaxH3ImageToVideo` / `ReferenceToVideo` / `AddGuide` / `ManualSigmas` / `MiniMaxH3LatentUpscaleWithModel` が**既にある** → カスタムノード追加なしで pruned 単一ファイルが読める見込み（要実測）。
+- VRAM: pruned は常駐 19.64GiB → B65 31.9GiB に収まる（当方 ref2va int8 20.97GB が full load 実績あり）。RAM 64GB。
+- API 実行は当方の自前グラフ（`scripts/run_h3_standard.py` 系を Omni 用に派生）で行い、`ComfySwitchNode`（フロント専用）には依存しない。
+- 未確認: XPU での 6step lcm 実測速度、HDD からの 21GB ロード時間、既存 `cond_r2v/*.pt` の流用可否、既存 H3 LoRA との併用。
+
+### 検証観点（このモデルならではの差分を順番に）
+
+| 段階 | 観点（Omni 固有） | 内容・測り方 | 合格/判定 | 状態 |
+|---|---|---|---|---|
+| E0 | **DL・読込・AdaLN-pruned 互換** | pruned int8_convrot（21.1GB）を HDD `models/diffusion_models/` へ。`UNETLoader` でロード可か（`use_adaln_curves` 検出）、ロード時間・常駐 VRAM、ComfyUI 0.47 での動作 | ロード成功・破綻なし。失敗なら原因記録し E1 以降を保留 | 計画済み |
+| E1 | **単一チェックポイント化（4モード統一）** | 同じ 1 ファイルで T2VA / I2VA / FL2VA / REF2VA を順に 1 本ずつ生成（768×448/124f/seed42、6step lcm）。既存 H3 の fl2va/ref2va 2 モデル運用との違いを確認 | 4モードすべて完走。モードごとの注意点を記録 | 計画済み |
+| E2 | **ネイティブ 6step Turbo（外部 LoRA なし）** | Turbo 6step vs Base 50step（同一 prompt/seed）で wall・画質・音声を比較。当方 H3 4step turbo の実測（864×480 117s 等）とも比較。**外部 turbo LoRA を重ねない** | Turbo が破綻なく動き、wall が実用域（数分以内）。Base との差を記録 | 計画済み |
+| E3 | **Compose2VA（始点＋終点＋refs）** | `MiniMaxH3AddGuide` を frame_idx=0 と -1 の 2 本、ref 画像/音声を併用。当方 H3 に無い「first+last+ref 同時」を試す | 始点/終点が一致し、ref の人物/音声が反映。破綻なし | 計画済み |
+| E4 | **モード横断 LoRA 互換** | 既存 H3 LoRA（Alissonerdx charswap v1.1 / LMS / LMS repair）を Omni に適用し、同一 LoRA が REF2VA 等で効くか、AdaLN-pruned 重みで干渉しないかを確認。AdaLN 層を対象とする LoRA は非互換の可能性を注記 | 破綻なく適用でき、効果が視認できるか。不可なら理由を記録 | 計画済み |
+| E5 | **音声・口パク／既存 cond 流用** | Omni の 32kHz ステレオ音声の品質・口パク（VLM/指標。聴取確認は後日でも可）。既存 `cond_r2v/*.pt`（TE 出力）が Omni でも再利用できるか | 音声破綻なし。cond 再利用可否を記録 | 計画済み |
+| E6 | （任意）**GGUF Q4_K_M 11.97GiB** | `ComfyUI-GGUF` の `UnetLoaderGGUF` が XPU で動くか、低 VRAM 経路の実測 | 動けば記録。XPU 非対応なら不採用として記録 | 計画済み |
+
+### 実行順・資源・記録
+
+- 実行順: E0（DL 21.1GB → ロード確認）→ E1（4モード×1本）→ E2（Turbo/Base 比較）→ E3（Compose2VA）→ E4（LoRA 互換）→ E5（音声・cond）→ E6（任意）。**1段階ずつ結果を確認してから次へ**（前段が破綻・ロード不可なら以降は保留して記録）。
+- 追加DL: `everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors`（21.1GB）＋（E2/Base 比較用）`everworld_omni_1.0_int8_convrot.safetensors`（31.7GB、任意。まずは Turbo のみで可）。取得は `wget` か `hf`（`~/.local/bin/curl` は SIGFPE で不可）。HDD 空き 1.4TB。
+- 共通条件は §2 に準拠（まず 768×448/124f/seed42、6step lcm＋ManualSigmas、CFG 1）。サーバーは `scripts/start_h3.sh`、生成後停止。XPU エラー後は 10 分待って再起動。
+- 評価: 客観指標（`a4_eval.py` 系の block16 / lap_var / diff_mean、PSNR）＋目視＋VLM 8B（**右列バイアスあり** → 近接ペアは指標＋目視を主、A/B はカウンタバランス）。A0-4 の教訓（DEVICE_LOST は高解像度・upscaler で出やすい）を踏まえ、まず 768×448 で小さく。
+- ワークフロー化: 合格した段階ごとに `workflows/08_thirdparty_ext/everworld/` へ即時 WF 化（`scripts/make_thirdparty_workflows.py` に Omni ケース追加。正本＋`$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー）。第三者の example WF JSON は取り込まない。
+- 結果記録先: `THIRD_PARTY_EXT_RESULTS_ja.md` §10 以降に「EverWorld-Omni 検証（A1）」として追記。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
+- 打ち切り条件: DL 90分超／ロード不可／同一 XPU エラー 2 回連続／時間枠（DL込み目安 3〜4時間）超過 → 時点の結果を記録して中断。
+- 状態: **計画済み（未着手）**。
+
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
 
