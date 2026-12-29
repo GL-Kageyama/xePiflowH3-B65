@@ -193,7 +193,7 @@ B65 の検証結果（日本語）:
 - [`docs/verification/07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md`](docs/verification/07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md) — 16px 格子アーティファクトの知見（VAE 構造由来・回避不可）
 - [`docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md`](docs/verification/07_3min_silent_film/INSPECTION_METHOD_ja.md) — 検品方法の標準手順（L0〜L5）
 - [`docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md`](docs/verification/07_3min_silent_film/MULTILAYER_INSPECTION_ja.md) — 多層検品（13.2〜13.5）
-- [`docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`](docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md) — 第三者拡張（X等で話題）の検証計画（未実施）
+- [`docs/verification/08_thirdparty_ext/`](docs/verification/08_thirdparty_ext/) — 第三者拡張（X等で話題）の検証: `THIRD_PARTY_EXT_PLAN_ja.md`（計画）、`THIRD_PARTY_EXT_RESULTS_ja.md`（A0 結果 2026-12-29）
 
 索引: [`docs/verification/README.md`](docs/verification/README.md)（フォルダ構成・対応 workflows・追加ルール）
 

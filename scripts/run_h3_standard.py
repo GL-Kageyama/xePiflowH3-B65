@@ -20,10 +20,10 @@ scheduler = os.environ.get("SCHEDULER", "simple")
 cond_type = os.environ.get("COND_TYPE", "t2v")
 cond_name = os.environ.get("COND_NAME", "")
 prompt = os.environ.get("H3_PROMPT", "")
-LORA = os.environ.get("LORA")
-LORA_STRENGTH = float(os.environ.get("LORA_STRENGTH", "1.0"))
-LORA2 = os.environ.get("LORA2")
-LORA2_STRENGTH = float(os.environ.get("LORA2_STRENGTH", "1.0"))
+LORA = os.environ.get("LORA") or None
+LORA_STRENGTH = float(os.environ.get("LORA_STRENGTH") or "1.0")
+LORA2 = os.environ.get("LORA2") or None
+LORA2_STRENGTH = float(os.environ.get("LORA2_STRENGTH") or "1.0")
 
 default_unet = "minimax_h3_ref2va_pruned_int8_convrot.safetensors" if cond_type == "r2v" else "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 g = {

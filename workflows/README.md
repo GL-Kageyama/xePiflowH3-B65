@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-29 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）。08_thirdparty_ext は 2026-12-29 着手（A0・検証後即WF化、合格分のみ）
+最終更新: 2026-12-29 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）+ 08_thirdparty_ext 2 JSON（A0: Alissonerdx のみ採用。詳細 `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -37,9 +37,8 @@ workflows/
 │   ├── probe/api/                        # 28本: 同APIプロンプトグラフ
 │   ├── full/cuts/                        # 6本: Stage 2 本生成パイロット（GUI）
 │   └── full/api/                         # 6本: 同APIプロンプトグラフ
-└── 08_thirdparty_ext/                    # 予定: 第三者拡張の検証（A0: Singularity V3 / Alissonerdx）。合格分のみ検証直後に配置
-    ├── singularity/                      # Singularity V3 本体（ref2va差し替え）のA/B
-    └── alissonerdx/                      # Character Swap v1.1 / LMS / LMS latent upscaler
+└── 08_thirdparty_ext/                    # 2本: 第三者拡張（A0 検証済み。合格分のみ）
+    └── alissonerdx/                      # 2本: Character Swap v1.1 / LMS r64（Singularity V3・upscaler は不採用）
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -64,7 +63,7 @@ workflows/
 | `06_multi_character/control_camera/` | 10 | 複数人検証 Phase 5: AddGuide2・ControlNet4・FL2VA2・Camera LoRA2 |
 | `07_3min_silent_film/probe/` | 56 | 3分無声水彩アニメ Stage 1: 22fアセット準拠プローブ（GUI `cuts/` 28 + API `api/` 28）。詳細は `07_3min_silent_film/README.md` |
 | `07_3min_silent_film/full/` | 12 | 3分無声水彩アニメ Stage 2: 本生成パイロット6カット（GUI `cuts/` 6 + API `api/` 6）。詳細は `07_3min_silent_film/README.md` |
-| `08_thirdparty_ext/` | 予定 | 第三者拡張の検証（A0: `singularity/`＝Singularity V3 本体A/B、`alissonerdx/`＝Character Swap v1.1 / LMS / LMS latent upscaler）。**合格分のみ検証直後に配置**（計画: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`） |
+| `08_thirdparty_ext/alissonerdx/` | 2 | A0 第三者拡張（Alissonerdx）: `h3_tp_charswap_v11.json`（Character Swap v1.1, 8step+DMD turbo）/ `h3_tp_lms_v1.json`（LMS r64, 4step+turbo）。Singularity V3 本体（A/B 2勝2敗・見送り）と LMS latent upscaler（DEVICE_LOST で不採用）は WF なし（結果: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`） |
 
 ## 配置・命名ポリシー
 
@@ -109,7 +108,7 @@ workflows/
 | `python3 scripts/make_expressiveness_workflows.py --phase s2` | `04_express_s2/{r2v_core,r2v_loras,controlnet}/`（manifestのgroup `R2V`/`RL`/`CN`で自動振り分け） |
 | `python3 scripts/make_anime_workflows.py --phase p1\|p2\|p3\|p4\|p5` | `05_anime_acting/{character_style,expression,acting,movement,integration}/`（成功結果から即時生成、名前は `piH3_1_5_DWD_B65_anime_<id>.json` / `h3_anime_<id>.json`） |
 | `python3 scripts/make_multichar_workflows.py --phase p0\|p1\|p2\|p3\|p4\|p5` | `06_multi_character/{methods,conversation,action,three_person,five_person,control_camera}/`（名前は `piH3_1_5_DWD_B65_multichar_<id>.json` / `h3_multichar_<id>.json`） |
-| `python3 scripts/make_thirdparty_workflows.py --phase a0`（予定） | `08_thirdparty_ext/{singularity,alissonerdx}/`（合格分のみ。名前は `h3_tp_<key>.json`） |
+| `python3 scripts/make_thirdparty_workflows.py --phase a0` | `08_thirdparty_ext/alissonerdx/`（合格分のみ。名前は `h3_tp_<key>.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
 - 基礎テンプレートの参照元は `00_base/piH3_1_5_DWD_B65_cached.json` / `_full.json`。移動・改名すると builder が壊れるため特に注意。
@@ -121,6 +120,6 @@ workflows/
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
-- `08_thirdparty_ext/`: 第三者拡張の検証（A0: Singularity V3 本体 / Alissonerdx の Character Swap v1.1・LMS・LMS upscaler）。**合格分のみ検証直後に `scripts/make_thirdparty_workflows.py` で生成・ミラー**（不合格・劣化は結果ドキュメントのみ。計画: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_PLAN_ja.md`）。第三者の example WF JSON 自体は取り込まない
+- `08_thirdparty_ext/`: A0 検証完了（2026-12-29）。採用は `alissonerdx/h3_tp_charswap_v11.json` / `h3_tp_lms_v1.json` の 2本のみ（`scripts/make_thirdparty_workflows.py --phase a0` で生成・ミラー）。Singularity V3 本体（`singularity/`）と LMS latent upscaler は不採用のため WF なし（結果: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`、計画: `.../THIRD_PARTY_EXT_PLAN_ja.md`）。第三者の example WF JSON 自体は取り込まない
 
 関連ドキュメント: `../docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`、`../docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/02_expressiveness/LORA_MATRIX_ja.md`、`../docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`、`/home/kage/ComfyUI/RUNBOOK.md`

@@ -2,7 +2,7 @@
 
 関連: `../02_expressiveness/EXPRESSIVENESS_PLAN_ja.md` / `../02_expressiveness/LORA_MATRIX_ja.md` / `../01_long_duration/LONG_DURATION_RESULTS_ja.md` / `../07_3min_silent_film/H3_VAE_GRID_NOTE_ja.md` / `workflows/README.md` / `/home/kage/third_party/README.md`
 
-改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み**
+改訂: 2026-12-29 初版 / 同日 レビュー反映（V1の pi-H3 経路、V6 ブロッカー解消、A/A 対照、BypassLoRA 比較、候補 V9/V10 追加、Phase 順序をリスク順に変更、見積り修正）/ **同日 重点検証 A0（Singularity V3 本体・Alissonerdx）を追加し最優先に組込み** / **同日 A0 検証完了（T0〜T6、結果は `THIRD_PARTY_EXT_RESULTS_ja.md`）**
 
 ## 目的
 
@@ -20,14 +20,18 @@
 | 段階 | 内容 | 目安 | 状態 |
 |---|---|---:|---|
 | T0 | HDDマウント・ディレクトリ作成・DL開始 | 5分 | **完了（13:33 着手）** |
-| T1 | A0 のDL（約25GB: Alissonerdx 小物 1.7MB＋LoRA 1.5GB＋upscaler 0.69GB＋Singularity 20.97GB＋DMD LoRA 2.29GB 任意） | 50〜90分 | 実行中 |
-| T2 | `custom_nodes`／site-packages スナップショット、**動画ガイド用 cond 保存**（A0-2/3: LoadVideo→AddGuide→H3R2VCondSave、TEロード込み）、A/A 対照 2本 | 25〜40分 | スナップショット済 |
-| T3 | **A0-1 Singularity V3 本体**（8本） | 20〜35分 | — |
-| T4 | **A0-2 Character Swap v1.1**（2〜4本） | 15〜25分 | — |
-| T5 | **A0-3 LMS LoRA／LMS latent upscaler**（3〜4本） | 15〜25分 | — |
-| T6 | 評価（VLM 8B＋指標＋目視）・結果記録・WF化 | 30〜45分 | — |
-| — | **合計** | **3〜4時間** | — |
+| T1 | A0 のDL（約25GB: Alissonerdx 小物 1.7MB＋LoRA 1.5GB＋upscaler 0.69GB＋Singularity 20.97GB＋DMD LoRA 2.29GB 任意） | 50〜90分 | **完了（14:19 `a0_dl.done`）** |
+| T2 | `custom_nodes`／site-packages スナップショット、**動画ガイド用 cond 保存**（A0-2/3: LoadVideo→AddGuide→H3R2VCondSave、TEロード込み）、A/A 対照 2本 | 25〜40分 | **完了**（スナップショット、`a0_charswap.pt` 253s・`a0_lms.pt` 35s、A/A は stage1b で実施） |
+| T3 | **A0-1 Singularity V3 本体**（8本） | 20〜35分 | **完了（8/8 success）** |
+| T4 | **A0-2 Character Swap v1.1**（2〜4本） | 15〜25分 | **完了（2/2 success、s42+off。s43 は OS クラッシュで中断）** |
+| T5 | **A0-3 LMS LoRA／LMS latent upscaler**（3〜4本） | 15〜25分 | **LMS 完了（s42 success、s43 はキャッシュ応答）。upscaler は DEVICE_LOST で失敗（2回）** |
+| T6 | 評価（VLM 8B＋指標＋目視）・結果記録・WF化 | 30〜45分 | **完了**（`THIRD_PARTY_EXT_RESULTS_ja.md`、WF 2本） |
+| — | **合計** | **3〜4時間** | **完了（13:33–18:00、OSクラッシュ・GPUリセット待機含む）** |
 
+- **結果**: [`THIRD_PARTY_EXT_RESULTS_ja.md`](THIRD_PARTY_EXT_RESULTS_ja.md) — 採用: Character Swap v1.1（`alissonerdx/h3_tp_charswap_v11.json`）・LMS r64（`alissonerdx/h3_tp_lms_v1.json`）。見送り: Singularity V3 本体（VLM 2勝2敗・指標混在）。不採用: LMS latent upscaler（`UR_RESULT_ERROR_DEVICE_LOST`）。
+- **中断記録**: 15:12 `tp_a0_charswap_s43` 実行中に OS クラッシュ→再起動。16:20 upscaler で xe engine reset（ハング→16:49 kill、10分ガード後に再開）。T0〜T6 は再起動後の手動再開で完走（`/tmp/a0_resume.sh` → `/tmp/a0_stage1b2.sh`）。
+
+- **自律進行（2026-12-29 追加）**: 人間の判断待ちはしない。T0→T6 を**自動で走り切る**。判定は本計画の合否基準＋客観指標で自律的に行い、採用/不採用・既定値は結果ドキュメントに記録する（人間は後から確認）。止めるのは「DL失敗・ロード不可・同一XPUエラー2回連続・時間枠超過」のハード障害のみ。
 - **打ち切り条件**: DL が90分超／同一 XPU エラーが2回連続／ロード不可 → 時点の結果を `THIRD_PARTY_EXT_RESULTS_ja.md` に記録して中断。
 - DLログ: `$XEPI_ROOT/dl_thirdparty/logs/a0_dl.log`（完了マーカー `a0_dl.done`）。DL先: LoRA/upscaler は `$XEPI_ROOT/ComfyUI/models/`、docs/workflows は `$XEPI_ROOT/verify_thirdparty/alissonerdx/`。
 

@@ -11,7 +11,7 @@ Intel Arc Pro B65 上で実施した MiniMax H3 の検証ドキュメント。**
 | `05_anime_acting/` | `05_anime_acting/` | `ANIME_ACTING_PLAN_ja.md`、`ANIME_ACTING_RESULTS_ja.md` | アニメ演技 Phase 0–2 完了（98/98）。Phase 3–5 は保留 |
 | `06_multi_character/` | `06_multi_character/` | `MULTI_CHARACTER_PLAN_ja.md`、`MULTI_CHARACTER_RESULTS_ja.md` | 複数人シーン Phase 0–5 完了（78/78） |
 | `07_3min_silent_film/` | `07_3min_silent_film/` | `H3_VAE_GRID_NOTE_ja.md`、`INSPECTION_METHOD_ja.md`、`MULTILAYER_INSPECTION_ja.md` | 3分映画プロジェクト由来の知見（16px格子・検品方法・多層検品） |
-| `08_thirdparty_ext/` | `08_thirdparty_ext/`（予定） | `THIRD_PARTY_EXT_PLAN_ja.md` | 第三者拡張（X等で話題）の検証計画。未実施 |
+| `08_thirdparty_ext/` | `08_thirdparty_ext/` | `THIRD_PARTY_EXT_PLAN_ja.md`、`THIRD_PARTY_EXT_RESULTS_ja.md` | 第三者拡張（X等で話題）の検証。A0 完了（2026-12-29）: 採用 Character Swap v1.1・LMS r64（WF 2本）、Singularity V3 本体は見送り、LMS latent upscaler は DEVICE_LOST で不採用。V1〜V6 は未着手 |
 
 ## 追加・変更のルール
 

@@ -47,6 +47,7 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_expressiveness_workflows.py` | `02_`–`04_` 表現検証ワークフロー |
 | `make_anime_assets.py` / `make_anime_prompts.py` / `make_anime_workflows.py` | アニメ演技検証の素材・プロンプト・ワークフロー |
 | `make_multichar_prompts.py` / `make_multichar_workflows.py` | 複数人検証のプロンプト・ワークフロー |
+| `make_thirdparty_workflows.py` | 第三者拡張検証（A0）の合格分ワークフロー（`08_thirdparty_ext/`） |
 
 ## 検証・評価
 

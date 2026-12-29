@@ -1,0 +1,10 @@
+{
+  "name": "a0_lms",
+  "prompt_file": "prompts/thirdparty/a0_lms.txt",
+  "width": 864,
+  "height": 480,
+  "length": 124,
+  "ref_image_size": "match",
+  "images": [],
+  "guides": [{"video": "thirdparty/a0_guide_src.mp4", "audio_from_video": true, "frame_idx": 0}]
+}

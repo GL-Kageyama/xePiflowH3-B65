@@ -8,7 +8,9 @@ SPEC JSON:
    "images": ["express/a.png", ...],
    "videos": [{"file": "express/v.mp4", "with_audio": true}, ...],
    "audios": ["express/a.wav", ...],
-   "guides": [{"image": "express/g.png", "audio": "express/g.wav", "frame_idx": 0}, ...]}
+   "guides": [{"image": "express/g.png", "audio": "express/g.wav", "frame_idx": 0},
+              {"video": "thirdparty/a0_guide_src.mp4", "audio_from_video": true, "frame_idx": 0},
+              ...]}
 """
 import json
 import os
@@ -71,14 +73,25 @@ rv = nid()
 g[rv] = {"class_type": "MiniMaxH3ReferenceToVideo", "inputs": rv_inputs}
 positive = [rv, 0]
 for guide in spec.get("guides", []):
-    ai = nid()
-    g[ai] = {"class_type": "LoadImage", "inputs": {"image": guide["image"]}}
+    if guide.get("video"):
+        # aligned source-video guide: multi-frame batch is treated as a clip by MiniMaxH3AddGuide
+        lv = nid()
+        g[lv] = {"class_type": "LoadVideo", "inputs": {"file": guide["video"]}}
+        gv = nid()
+        g[gv] = {"class_type": "GetVideoComponents", "inputs": {"video": [lv, 0]}}
+        image_ref, video_audio = [gv, 0], [gv, 1]
+    else:
+        ai = nid()
+        g[ai] = {"class_type": "LoadImage", "inputs": {"image": guide["image"]}}
+        image_ref, video_audio = [ai, 0], None
     gi = {"positive": positive, "vae": ["vae", 0], "audio_vae": ["avae", 0], "latent": [rv, 1],
-          "image": [ai, 0], "frame_idx": int(guide.get("frame_idx", 0))}
+          "image": image_ref, "frame_idx": int(guide.get("frame_idx", 0))}
     if guide.get("audio"):
         aa = nid()
         g[aa] = {"class_type": "LoadAudio", "inputs": {"audio": guide["audio"]}}
         gi["audio"] = [aa, 0]
+    elif guide.get("audio_from_video") and video_audio is not None:
+        gi["audio"] = video_audio
     gid = nid()
     g[gid] = {"class_type": "MiniMaxH3AddGuide", "inputs": gi}
     positive = [gid, 0]
