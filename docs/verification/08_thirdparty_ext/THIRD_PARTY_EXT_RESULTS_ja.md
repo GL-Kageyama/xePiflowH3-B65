@@ -13,8 +13,9 @@
 | A0-2 Character Swap v1.1（8step + DMD turbo） | 完走 2/2。参照キャラへ置換が視認でき、背景・構図・動きを保持。VLM も ON を選択 | **採用（条件付き）** | `alissonerdx/h3_tp_charswap_v11.json` |
 | A0-3 LMS v1.0 r64（シャープ化 LoRA） | 完走（4step + turbo）。16px 格子は低下（1.0774→1.0494）、VLM は crisper で LMS を選択。Laplacian はやや低下 | **採用（条件付き）** | `alissonerdx/h3_tp_lms_v1.json` |
 | A0-3 LMS latent upscaler（2×: 1728×960） | **失敗**。2 回とも `UR_RESULT_ERROR_DEVICE_LOST`（xe engine reset）。この環境では実行不可 | **不採用** | なし |
+| **A0-4 追試（観点別 18本）** | §9。Singularity は style 系で優位・速い動きで劣化 → **用途限定採用**、LMS repair は **第二パス採用**、CharSwap 4step は **採用（高速版）**、upscaler は 1296×720 で **成功** | 下記 §9 | 3本追加 |
 
-未実施（時間枠外・記録のみ）: LMS Repair fro99、Character Swap 2 本目の seed（`s43`。OS クラッシュで中断）、Singularity の 20step 比較、Alissonerdx の Motion Transfer v2 / TARA / Face Motion / Head Swap / Style Transfer / VFX Edit、V1〜V6。
+未実施（時間枠外・記録のみ）: Singularity の 20step 比較、Character Swap 2 本目の seed の 8step（`s43` は 4step のみ検証）、Alissonerdx の Motion Transfer v2 / TARA / Face Motion / Head Swap / Style Transfer / VFX Edit、V1〜V6。
 
 ---
 
@@ -178,11 +179,96 @@ $XEPI_ROOT/.venv/bin/python /tmp/a0_vlm.py
 
 ## 8. 未実施・次回候補
 
-- `tp_a0_charswap_s43`（2 本目 seed）: OS クラッシュで中断、未実行。
-- LMS 8step / 強度違い、`lms repair fro99` LoRA。
-- upscaler の低解像度再試行（1296×720/73f）。
+- `tp_a0_charswap_s43`（8step / DMD の 2 本目 seed）: OS クラッシュで中断、未実行（4step 版は §9 で検証済み）。
+- CharSwap 4step の強度 1.25: GPU リセット（DEVICE_LOST）で完走できず、良否は未確定（§9）。
 - Alissonerdx: Motion Transfer v2 / TARA（`ComfyUI-BFSNodes` 依存）、Face Motion（`ComfyUI-MFM` 依存）、Head Swap / Style Transfer / VFX Edit。
 - Singularity の 20step 比較、V5 Singularity V3 LoRA（t8star）との比較、V1〜V6。
+- 追試の詳細は §9（A0-4）。
+
+---
+
+## 9. 追試 A0-4（観点を変えた複数パターン）— 2026-12-29 追加
+
+計画: `THIRD_PARTY_EXT_PLAN_ja.md` §0.5。A0 で「筋が良い」3 系統（Singularity V3 / LMS / Character Swap）を観点別に追試し、upscaler を低解像度で再試行した。基準は 864×480/124f/seed42、4step + `ref2v_turbo_4step`（付記ある場合を除く）。新規 cond 2 本を encode（`a0_lms_repair` 264s、`a0_charswap_c04` 41s）。評価物は `eval/a4_metrics.json` / `eval/a4_vlm.json` / `eval/a4_vlm_poscheck.json`、シートは `eval/a4_contact_*.png`。
+
+### 9.1 実行一覧（wall 秒、すべて success 除く明記）
+
+| Block | ID | cond / 変更点 | wall | 備考 |
+|---|---|---|---:|---|
+| S | `tp_a4_base_style_s43` / `tp_a4_sing_style_s43` | style, **seed 43** | 317.9 / 294.4 | seed 一貫性 |
+| S | `tp_a4_base_wushu` / `tp_a4_sing_wushu` | wushu（速い動き） | 117.2 / 116.1 | 別ケース |
+| S | `tp_a4_base_anime2real` / `tp_a4_sing_anime2real` | anime2real（画風変換） | 117.1 / 119.1 | 別ケース |
+| L | `tp_a4_lms_s05` | strength **0.5** | 454.5 | 初回ロード込み |
+| L | `tp_a4_lms_s15` | strength **1.5** | 248.2 | |
+| L | `tp_a4_lms_8step` | **8 steps**（作者 WF 準拠の step 数） | 437.4 | |
+| L | `tp_a4_lms_s43` | seed 43 | 237.2 | |
+| L | `tp_a4_repair` | **a0_lms_repair**（新規 cond）+ `lms_repair_fro99`@1.0→turbo4step | 249.2 | 修復 LoRA 単独 |
+| C | `tp_a4_cswap_4step` | **4step**（DMD なし、turbo4step） | 382.2（1回目は DEVICE_LOST で失敗→再試行成功） | |
+| C | `tp_a4_cswap_4step_s08` | strength **0.8** | 259.2 | |
+| C | `tp_a4_cswap_4step_s125` | strength **1.25** | — | **FAIL: DEVICE_LOST（20:12:29）→ハング、kill** |
+| C | `tp_a4_cswap_4step_s43` | seed 43 | 263.3 | |
+| C | `tp_a4_cswap_c04` | **a0_charswap_c04**（参照＝`c04_man_neutral.png`） | 247.2 | 参照変更 |
+| U | `tp_a4_up_lms_1296` | FL2VA + `h3_upscaler_lms_v0.1`、864×480/73f→**1296×720**、refine4/denoise0.25 | 392.5 | 成功 |
+| U | `tp_a4_up_lbh_1296` | 同条件 LBH 3D upscaler（対照） | 159.6 | 成功 |
+
+出力: `$XEPI_ROOT/ComfyUI/output/pih3/tp_a4_*_00001_.mp4`（18 本）。
+
+### 9.2 客観指標（`eval/a4_metrics.json`）
+
+| ファイル | lap_var | block16 | diff_mean | 比較メモ |
+|---|---:|---:|---:|---|
+| `base_style_s43` → `sing_style_s43` | 275.7 → **430.8** | 0.9764 → 0.9942 | 4.680 → 3.807 | シャープ寄り・動き減（A0 s42 と同傾向: 279.7→458.6） |
+| `base_wushu` → `sing_wushu` | 293.2 → **153.8** | 1.0215 → 1.0041 | 9.368 → **5.395** | 速い動きが明確に減衰（キックが弱くなる） |
+| `base_anime2real` → `sing_anime2real` | 101.8 → 116.8 | 1.0804 → **1.0149** | 17.085 → **7.712** | 格子は減、動きは大きく減 |
+| `lms_s05`（0.5） | 57.0 | **1.0422** | 10.736 | 格子は 1.0 より少なめ |
+| `lms_s42`（1.0, A0） | 63.8 | 1.0494 | 11.688 | 基準 |
+| `lms_s15`（1.5） | **42.4** | 1.0656 | 13.601 | 強すぎるとぼけ・格子増 |
+| `lms_8step` | 51.3 | 1.0524 | 12.783 | 4step より明確な改善なし |
+| `lms_s43` | 58.5 | 1.0496 | 13.088 | seed 差は同水準 |
+| `repair`（a0_lms_repair） | **84.2** | **1.0021** | 11.653 | ソース(73.4)超えのシャープ、格子ほぼ無し、**PSNR vs src 29.17dB**（LMS は 13.45） |
+| `cswap_4step`（1.0） | 146.0 | 1.0456 | 12.178 | 8step(183.0/1.0763/12.671) と off(106.9/1.0760/12.622) の中間。格子は 4step の方が少ない |
+| `cswap_4step_s08` | 125.0 | 1.0552 | 12.255 | 弱め（ディテール減） |
+| `cswap_4step_s43` | 138.1 | 1.0436 | 12.121 | seed 一貫 |
+| `cswap_c04` | 199.2 | 1.0488 | 12.752 | 別参照でも成立 |
+| `up_lms_1296` | **814.4** | 1.3604 | 15.752 | 1296×720/73f。LBH(710.6/1.3485/15.283) よりシャープ、格子はほぼ同等 |
+
+PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.40（別モデル）、`lms_s05 vs 1.0` 13.48 / `s15` 9.69 / `8step` 12.11 / `s43` 12.42、`repair vs lms` 13.68、**`repair vs src` 29.17**、`cswap 4step vs off` 16.28 / `vs 8step` 19.07 / `s08` 19.85 / `s43` 22.41 / `c04` 15.78、`up lms vs lbh` 22.22。
+
+### 9.3 VLM 8B の結果と**位置バイアス**（重要な注意）
+
+`eval/a4_vlm.json` の選択は次の通りだが、**本バッチの VLM は「右列（B）を選びがち」な位置バイアスを示した**（`eval/a4_vlm_poscheck.json`）: `repair_vs_lms` は元で B、A/B を入れ替えて再質問すると**また B（＝今度は repair）**。`cswap_c04_vs_c03` も元で B（誤り。実際は左の c04 が参照一致で、目視で男性デニム姿を確認）、入れ替え後も B（＝c04 側）→ **内容ではなく位置で答えた**。したがって本節の判定は **客観指標＋目視を主、VLM は補助**とする（A0 本体の VLM は aa で A を選ぶなど右バイアスでは説明できないケースもあり、一概に無効ではないが、近接ペアの単独根拠にはしない）。
+
+| ペア | VLM 選択 | 採用判断 |
+|---|---|---|
+| `sing_style_s43` | B（Sing） | 指標も「シャープ寄り」で整合（ただし位置バイアス注意） |
+| `sing_wushu` | A（base） | 「B はモーションブラー・スメア大」＝指標（lap −48%, diff −42%）と整合。**Singularity は速い動きに弱い** |
+| `sing_anime2real` | B（Sing） | 指標は格子減・動き減。優位は限定的と見る |
+| `lms_s05 vs s10` | A（s05） | 信頼性低（差が小さい）。指標は s05 が格子少なめ・lap 低め |
+| `lms_s15 vs s10` | B（s10） | 指標は 1.5 がぼけ・格子増で、1.0 以下を推奨する材料 |
+| `lms_8step vs 4step` | B（4step） | 指標も 8step に利なし |
+| `repair vs lms` | B（lms）→ **位置バイアスで無効** | 指標は repair が優位（lap 84.2 / block16 1.0021 / PSNR vs src 29.17） |
+| `cswap_4step vs off` | B（4step） | 目視でも参照キャラ（赤コート黒髪）への置換を確認 |
+| `cswap_4step vs 8step` | B（4step） | 目視でも両方成立、差は軽微 |
+| `cswap_c04 vs c03` | B（誤答）→ **位置バイアスで無効** | **目視**: c04 は男性（デニムジャケット・白T）に正しく置換 → 参照変更は機能した |
+| `up_lms vs lbh` | A（lms） | 指標（lap 814 vs 711）と方向一致 |
+
+### 9.4 判定（A0-4）
+
+- **Singularity V3 — 用途限定採用（style/ディテール系のみ）**: style ケースは seed 42/43 の両方で高シャープ（lap +56〜64%）・VLM も B。anime2real も格子 −6%。一方 **wushu（速い動き）は lap −48%・diff −42% で動きが弱く、base 有利**（A0 の identity/audio 劣勢も同傾向）。→ 動きの大きい題材には使わない。WF 追加: `singularity/h3_tp_singularity_v3_style.json`（cond `s2_r2v_style`, 4step, seed42、A0 出力 `tp_a0_sing_style_00001_.mp4` を基準に）。
+- **LMS r64 — 推奨設定を確定**: 強度 **1.0**（0.5 は同等でやや格子減、1.5 は lap 42.4・block16 1.0656 で非推奨）、**4step** 維持（8step に利なし）。WF `h3_tp_lms_v1.json` は変更なし。
+- **LMS repair fro99 — 第二パスとして採用（条件付き）**: 新 cond `a0_lms_repair`（修復プロンプト＋guide）＋ repair@1.0→turbo4step 4step で、**ソース基準 PSNR 29.17dB・lap 84.2（ソース 73.4 超）・block16 1.0021（ほぼ格子なし）**。公式推奨は Pika turbo + 6step なので、本検証は当方 4step 経路での代替結果。WF 追加: `alissonerdx/h3_tp_lms_repair.json`。**cond `a0_lms_repair` は必須（消さない）**。
+- **Character Swap v1.1 — 4step 版を採用（高速・軽量）**: 4step + turbo4step で置換成立（目視・VLM・PSNR 16.28 vs off）。8step+DMD より **格子が少なく（1.0456 vs 1.0763）**、warm 実測 115〜260s（対 640s）。強度 1.0・seed 42/43 で安定、参照変更（c04）も成立。強度 0.8 はディテール減（lap 125）、1.25 は **DEVICE_LOST で未確定**。WF 追加: `alissonerdx/h3_tp_charswap_v11_4step.json`。
+- **LMS latent upscaler — 1296×720/73f なら成功（条件付き採用）**: 392.5s で完走、LBH 対照 159.6s。lap 814.4（LBH 710.6）、block16 1.3604（LBH 1.3485）で「より鮮明・格子ほぼ同等」。**1728×960 は不可**（A0 の DEVICE_LOST）。WF は未作成（latent upscaler の GUI WF ビルダーが無いため記録のみ。コマンドは §7 の `run_h3_latent_upscale.py` に `UPSCALE_MODEL=h3_upscaler_lms_v0.1.safetensors UPSCALE_W=1296 UPSCALE_H=720` を渡す）。
+
+### 9.5 A0-4 の事故・中断
+
+- 18:22:55 `tp_a4_cswap_4step` 初回が DEVICE_LOST（`release_ws.py` の synchronize）→ 18:31 頃に **OS が再度クラッシュ（2回目の再起動）**。
+- 再起動後（19:11〜）に残りを再開。20:12:29 に `tp_a4_cswap_4step_s125` で **xe Engine reset（ccs）** → ハング。20:21 に kill すると bcs リセットが再度発生し、10 分ガードのため 20:34 に `XF_IGNORE_RECENT=1` で再起動して残り（s43, c04）を完走。
+- いずれも **DEVICE_LOST は charswap(4step) 系と upscaler 高解像度に偏る**。charswap 4step は再試行で成功（382.2s）、s125 のみ未完。
+- A0-4 用の cond 追加: `cond_r2v/a0_lms_repair.pt`（8.4MB）、`cond_r2v/a0_charswap_c04.pt`（20.3MB）— **どちらも消さない**。
+
+
+
 
 
 

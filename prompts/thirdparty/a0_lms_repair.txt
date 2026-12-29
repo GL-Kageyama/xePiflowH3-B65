@@ -1,0 +1,3 @@
+integrated_multimodal_description: Enhance this video with sharp, crisp details while preserving a natural photorealistic appearance. Repair this video. Remove the comb-like streaks, jagged edges, ghosting and crumbled pixels around hair, particles and moving outlines, and restore small distant faces to natural, coherent faces. Hair strands, fabric, water and edges become clean and continuous. The content, framing, motion, lighting, colors and level of sharpness stay the same. Everything is in clean focus, with clear edges and fine natural detail.
+overall_soundscape: None.
+non_diegetic_music: None.

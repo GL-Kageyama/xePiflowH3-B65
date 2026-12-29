@@ -59,6 +59,54 @@ A0_CASES = [
                  "cond `a0_lms`: video guide = input/thirdparty/a0_guide_src.mp4 (AddGuide frame_idx=0), no image refs. "
                  "LoRA chain: LMS -> Ref2v turbo 4step. Source: Alissonerdx/Minimax-H3-ComfyUI (HF, 2026-12-27)."),
     },
+    # ---- A0-4 follow-up (THIRD_PARTY_EXT_RESULTS_ja.md §9) ----
+    {
+        "id": "charswap_v11_4step", "name": "charswap_v11_4step", "subdir": "alissonerdx",
+        "cond_type": "r2v", "cond_name": "a0_charswap",
+        "frames": 124, "width": 864, "height": 480, "seed": 42, "steps": 4,
+        "sampler": "res_multistep", "scheduler": "simple",
+        "unet": BASE_UNET,
+        "lora": "minimax_h3_character_swap_v1.1_ref2va_fro.safetensors", "lora_strength": 1.0,
+        "lora2": TURBO, "lora2_strength": 1.0,
+        "prompt_file": "prompts/thirdparty/a0_charswap_v11.txt",
+        "rec": {"status": "success", "wall": 382.2, "denoise_s": None,
+                "output": "tp_a4_cswap_4step_00001_.mp4"},
+        "note": ("A0-4 Character Swap v1.1 4step variant (DMD 8step 版の高速・軽量代替). "
+                 "4step + Ref2v turbo 4step: grid block16 1.0456 (vs 1.0763 for 8step), warm 115-260s, "
+                 "swap verified by VLM/visual (PSNR 16.28 vs off), seed42/43 both OK; strength 1.0 recommended "
+                 "(0.8 = less detail; 1.25 untested due to GPU DEVICE_LOST)."),
+    },
+    {
+        "id": "lms_repair", "name": "lms_repair", "subdir": "alissonerdx",
+        "cond_type": "r2v", "cond_name": "a0_lms_repair",
+        "frames": 124, "width": 864, "height": 480, "seed": 42, "steps": 4,
+        "sampler": "res_multistep", "scheduler": "simple",
+        "unet": BASE_UNET,
+        "lora": "minimax_h3_lms_v1.0_repair_fro99.safetensors", "lora_strength": 1.0,
+        "lora2": TURBO, "lora2_strength": 1.0,
+        "prompt_file": "prompts/thirdparty/a0_lms_repair.txt",
+        "rec": {"status": "success", "wall": 249.2, "denoise_s": None,
+                "output": "tp_a4_repair_00001_.mp4"},
+        "note": ("A0-4 LMS v1.0 Repair fro99 (second-pass motion-artifact repair + sharpening). "
+                 "cond `a0_lms_repair` = repair prompt + video guide a0_guide_src.mp4 (AddGuide frame_idx=0). "
+                 "Adapted to our 4step turbo route (official: Pika turbo + 6step). "
+                 "Objective: lap_var 84.2 (src 73.4), block16 1.0021, PSNR vs src 29.17dB."),
+    },
+    {
+        "id": "singularity_v3_style", "name": "singularity_v3_style", "subdir": "singularity",
+        "cond_type": "r2v", "cond_name": "s2_r2v_style",
+        "frames": 124, "width": 864, "height": 480, "seed": 42, "steps": 4,
+        "sampler": "res_multistep", "scheduler": "simple",
+        "unet": "Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors",
+        "lora": TURBO, "lora_strength": 1.0,
+        "prompt_file": "prompts/express/s2_r2v_style.txt",
+        "rec": {"status": "success", "wall": 117.1, "denoise_s": None,
+                "output": "tp_a0_sing_style_00001_.mp4"},
+        "note": ("A0-4 Singularity V3 (limited adoption: style/fine-detail only). "
+                 "cond `s2_r2v_style` reused (Stage 2 R2V style case). Wins on style: lap_var 279.7->458.6, "
+                 "VLM B at seed42/43. DO NOT use for fast motion (wushu: lap -48%, diff -42%, base favored); "
+                 "identity/audio also weaker (A0)."),
+    },
 ]
 
 

@@ -26,6 +26,7 @@
 | T4 | **A0-2 Character Swap v1.1**（2〜4本） | 15〜25分 | **完了（2/2 success、s42+off。s43 は OS クラッシュで中断）** |
 | T5 | **A0-3 LMS LoRA／LMS latent upscaler**（3〜4本） | 15〜25分 | **LMS 完了（s42 success、s43 はキャッシュ応答）。upscaler は DEVICE_LOST で失敗（2回）** |
 | T6 | 評価（VLM 8B＋指標＋目視）・結果記録・WF化 | 30〜45分 | **完了**（`THIRD_PARTY_EXT_RESULTS_ja.md`、WF 2本） |
+| A0-4 | 追試（観点別 18本・§0.5） | 60〜80分 | **完了（2026-12-29 20:45、17/18 success）。結果 §9・WF 3本追加** |
 | — | **合計** | **3〜4時間** | **完了（13:33–18:00、OSクラッシュ・GPUリセット待機含む）** |
 
 - **結果**: [`THIRD_PARTY_EXT_RESULTS_ja.md`](THIRD_PARTY_EXT_RESULTS_ja.md) — 採用: Character Swap v1.1（`alissonerdx/h3_tp_charswap_v11.json`）・LMS r64（`alissonerdx/h3_tp_lms_v1.json`）。見送り: Singularity V3 本体（VLM 2勝2敗・指標混在）。不採用: LMS latent upscaler（`UR_RESULT_ERROR_DEVICE_LOST`）。
@@ -80,6 +81,38 @@
 - `workflows/README.md` の分類表・本数・builder 対応表を同じコミットで更新
 - 第三者の example WF JSON は取り込まない（当方 WF のみ。§6 の運用に従う）
 - 一時停止・再開時も、合格済みのものは**都度** WF 化する（後でまとめて、はしない）
+
+## 0.5 追試 A0-4（観点を変えた複数パターン）— 2026-12-29 追加
+
+A0 の結果（`THIRD_PARTY_EXT_RESULTS_ja.md`）で「筋が良い」と判断した 3 系統（**Singularity V3 / LMS / Character Swap v1.1**）を、設定・入力・ケースを変えた複数パターンで追試する。upscaler は低解像度で 1 回だけ再試行。基準は 864×480/124f/seed42・標準経路（`scripts/run_h3_standard.py`、4step + `ref2v_turbo_4step`）で、変えるのは表の「観点」列のみ。所要 60〜80分（生成 18 本＋新規 cond 2本の encode＋評価）。1本ずつ順次実行し、モデル切替はブロック単位にする。
+
+| Block | ID | cond | モデル/LoRA | steps / 強度 / seed | 観点 |
+|---|---|---|---|---:|---|
+| S | `tp_a4_base_style_s43` | s2_r2v_style | base + turbo4step | 4 / 1.0 / **43** | seed 一貫性（基準） |
+| S | `tp_a4_sing_style_s43` | s2_r2v_style | Singularity + turbo4step | 4 / 1.0 / **43** | seed 一貫性（Singularity） |
+| S | `tp_a4_base_wushu` | s2_r2v_wushu | base + turbo4step | 4 / 1.0 / 42 | 別ケース: 速い動き |
+| S | `tp_a4_sing_wushu` | s2_r2v_wushu | Singularity + turbo4step | 4 / 1.0 / 42 | 別ケース: 速い動き（Sing） |
+| S | `tp_a4_base_anime2real` | s2_r2v_anime2real | base + turbo4step | 4 / 1.0 / 42 | 別ケース: 画風変換 |
+| S | `tp_a4_sing_anime2real` | s2_r2v_anime2real | Singularity + turbo4step | 4 / 1.0 / 42 | 別ケース: 画風変換（Sing） |
+| L | `tp_a4_lms_s05` | a0_lms | base + lms_r64→turbo4step | 4 / **0.5** / 42 | 強度スイープ |
+| L | `tp_a4_lms_s15` | a0_lms | base + lms_r64→turbo4step | 4 / **1.5** / 42 | 強度スイープ |
+| L | `tp_a4_lms_8step` | a0_lms | base + lms_r64→turbo4step | **8** / 1.0 / 42 | ステップ数（作者WFは8step） |
+| L | `tp_a4_lms_s43` | a0_lms | base + lms_r64→turbo4step | 4 / 1.0 / **43** | seed 一貫性 |
+| L | `tp_a4_repair` | **a0_lms_repair**（新規） | base + lms_repair→turbo4step | 4 / 1.0 / 42 | 修復 LoRA（滑り・縞の修復）単独 |
+| C | `tp_a4_cswap_4step` | a0_charswap | base + charswap→turbo4step | **4** / 1.0 / 42 | ステップ削減（8→4、DMD なし） |
+| C | `tp_a4_cswap_4step_s08` | a0_charswap | base + charswap→turbo4step | 4 / **0.8** / 42 | 強度 |
+| C | `tp_a4_cswap_4step_s125` | a0_charswap | base + charswap→turbo4step | 4 / **1.25** / 42 | 強度 |
+| C | `tp_a4_cswap_4step_s43` | a0_charswap | base + charswap→turbo4step | 4 / 1.0 / **43** | seed 一貫性 |
+| C | `tp_a4_cswap_c04` | **a0_charswap_c04**（新規） | base + charswap→turbo4step | 4 / 1.0 / 42 | 参照人物を変える（男性キャラ） |
+| U | `tp_a4_up_lms_1296` | H3CondLoad(default prompt) | FL2VA + fl2v turbo + `h3_upscaler_lms_v0.1` | 4+refine4 / denoise 0.25 / 42 | upscaler 低解像度再試行（864×480/73f→1296×720） |
+| U | `tp_a4_up_lbh_1296` | 同上 | 同上（LBH 3D upscaler 対照） | 同上 | 対照 |
+
+- 新規 cond（`scripts/encode_r2v_cond.py`、TE ロード込み 1回目約200s・2回目約35s）:
+  - `a0_lms_repair`: prompt `prompts/thirdparty/a0_lms_repair.txt`（同梱 WF の PrimitiveStringMultiline 既定文）＋ guide `thirdparty/a0_guide_src.mp4`
+  - `a0_charswap_c04`: prompt `prompts/thirdparty/a0_charswap_c04.txt`＋ ref `anime/characters/c04_man_neutral.png`＋ guide
+- 判定（自律）: 各 Block で既存（A0/A0-4）と比べ、①`grid_metric` 系の block16 / lap_var / diff_mean ②VLM 8B ブラインド A/B ③破綻の有無。改善が確認できれば WF を追加・更新（例: charswap の 4step 版、LMS の 8step 版）。小さな差は記録のみ。
+- 実行順: encode 2本 → サーバー再起動 → base ブロック（S基準3＋C5＋L5）→ Singularity ブロック（3）→ 再起動 → U 2本 → サーバー停止。
+- 状態: **完了（2026-12-29 20:45）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §9。18本中 17本 success（`tp_a4_cswap_4step_s125` のみ DEVICE_LOST で未完）。判定: Singularity V3 は **style 限定採用**（速い動きは base 有利）、LMS は **強度 1.0・4step 推奨**（1.5・8step に利なし）、**LMS repair は第二パス採用**、**CharSwap は 4step 高速版を採用**、**LMS upscaler は 1296×720/73f で成功**（WF は未作成・記録のみ）。WF 追加 3本: `alissonerdx/h3_tp_charswap_v11_4step.json`、`alissonerdx/h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`。新 cond: `a0_lms_repair`・`a0_charswap_c04`（消さない）。事故: 18:31 に OS 再クラッシュ→19:11 再開、20:12 に DEVICE_LOST→20:34 に再開して完走。
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
 
