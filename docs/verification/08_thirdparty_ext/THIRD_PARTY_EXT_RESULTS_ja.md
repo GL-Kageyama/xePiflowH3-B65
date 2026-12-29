@@ -387,6 +387,15 @@ PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.4
 - Omni 用 LoRA 学習（公式 train_lora.py、当機は XPU で未検証）。
 - ベンダー主張ベンチ（OmniVBench / MultiRef-Compass）の完全再現は時間枠外（単一プロンプトの比較のみ）。
 
+### 10.9 人間確認（2026-12-29）
+
+自走完了後の最終確認として、以下を人間が確認・確定した:
+
+1. **Compose2VA WF は条件付き（参考）として残す**（`workflows/08_thirdparty_ext/everworld/h3_tp_omni_compose2va.json`、採用判断は利用時に行う）。
+2. **Base 用重み 32GB は HDD に残す**（`$XEPI_ROOT/ComfyUI/models/diffusion_models/everworld_omni_1.0_int8_convrot.safetensors`、削除しない）。
+3. 音声の主観聴取（口パク・音量感）は**未実施のままで可**（必要になった時点で追加確認）。
+
+
 
 
 

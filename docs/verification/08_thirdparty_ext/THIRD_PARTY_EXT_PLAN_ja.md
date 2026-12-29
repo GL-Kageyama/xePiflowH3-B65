@@ -178,7 +178,7 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 - ワークフロー化: 合格した段階ごとに `workflows/08_thirdparty_ext/everworld/` へ即時 WF 化（`scripts/make_thirdparty_workflows.py` に Omni ケース追加。正本＋`$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー）。第三者の example WF JSON は取り込まない。
 - 結果記録先: `THIRD_PARTY_EXT_RESULTS_ja.md` §10 以降に「EverWorld-Omni 検証（A1）」として追記（**最終確認パック**を含む）。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
 - 打ち切り条件: DL 失敗（再試行2回）／ロード不可（3回試行）／同一 XPU エラー 2 回連続／時間枠（DL込み目安 3〜4時間）超過 → 時点の結果を記録して中断。
-- 状態: **完了（2026-12-29 22:55、自走実行・E6 のみ任意未実施）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §10。判定: E0 合格 / E1 合格 4/4 / E2 合格（Turbo 148〜151s, Base 1404s 非推奨）/ E3 条件付き（部分成功: VLM 全 yes、PSNR 20.3/19.6dB）/ E4 不合格（H3 LoRA は adaln 非互換・repair は崩壊）/ E5 合格（32kHz stereo、cond 流用可）/ E6 未実施。WF 3本追加（`everworld/h3_tp_omni_{t2va,ref2va,compose2va}.json`、compose は条件付き参考）。DL: Turbo 21.1GB＋Base 34.0GB（sha256 一致）。追加: `scripts/run_omni.py`、`scripts/make_omni_workflows.py`、`prompts/thirdparty/a1_*`。**cond 追加なし**（既存 `a0_lms.pt` を流用可確認）。
+- 状態: **完了（2026-12-29 22:55、自走実行・E6 のみ任意未実施）**。人間確認済み（RESULTS §10.9）: compose2va WF は条件付き参考として残す／Base 重み 32GB は HDD に残す／音声の主観聴取は未実施のままで可。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §10。判定: E0 合格 / E1 合格 4/4 / E2 合格（Turbo 148〜151s, Base 1404s 非推奨）/ E3 条件付き（部分成功: VLM 全 yes、PSNR 20.3/19.6dB）/ E4 不合格（H3 LoRA は adaln 非互換・repair は崩壊）/ E5 合格（32kHz stereo、cond 流用可）/ E6 未実施。WF 3本追加（`everworld/h3_tp_omni_{t2va,ref2va,compose2va}.json`、compose は条件付き参考）。DL: Turbo 21.1GB＋Base 34.0GB（sha256 一致）。追加: `scripts/run_omni.py`、`scripts/make_omni_workflows.py`、`prompts/thirdparty/a1_*`。**cond 追加なし**（既存 `a0_lms.pt` を流用可確認）。
 
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
