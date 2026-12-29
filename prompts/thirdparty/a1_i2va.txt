@@ -1,0 +1,1 @@
+Animate the first frame with a slow camera push. Keep the scene consistent. A soft breeze is audible.

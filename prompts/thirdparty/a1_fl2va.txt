@@ -1,0 +1,1 @@
+Move smoothly from the first image to the last with a continuous camera motion and a rising string chord.

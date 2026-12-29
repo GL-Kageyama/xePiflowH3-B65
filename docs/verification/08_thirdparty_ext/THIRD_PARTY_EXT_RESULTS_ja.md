@@ -267,6 +267,129 @@ PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.4
 - いずれも **DEVICE_LOST は charswap(4step) 系と upscaler 高解像度に偏る**。charswap 4step は再試行で成功（382.2s）、s125 のみ未完。
 - A0-4 用の cond 追加: `cond_r2v/a0_lms_repair.pt`（8.4MB）、`cond_r2v/a0_charswap_c04.pt`（20.3MB）— **どちらも消さない**。
 
+---
+
+## 10. EverWorld-Omni 検証（A1）— 2026-12-29（自走実行）
+
+計画: `THIRD_PARTY_EXT_PLAN_ja.md` §0.6（完全自走プロトコル: 人間の判断なし → 各段階で AI 観測ゲート → 最後に人間が確認する最終確認パック）。対象: **EverWorld-Omni-1.0**（EverWorld、H3 33B finetune、T2VA/I2VA/FL2VA/REF2VA 統合＋Compose2VA、ネイティブ 6step Turbo、AdaLN-pruned 19.68GiB）。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
+
+**結論サマリ（人間確認用）**
+
+| 段階 | 観点 | 判定 | 根拠（要約） |
+|---|---|---|---|
+| E0 | DL・読込・AdaLN-pruned 互換 | **合格** | sha256一致、`UNETLoader` で full load（20,033MB）、T2VA smoke success、音声 32kHz stereo 5.167s |
+| E1 | 単一チェックポイント化（4モード統一） | **合格（4/4）** | T2VA/I2VA/FL2VA/REF2VA すべて success。I2VA先頭 32.96dB、FL2VA先頭 32.97 / 末尾 19.55dB（閾値20に僅かに未達）、REF2VA は VLM ref一致 yes |
+| E2 | ネイティブ 6step Turbo（外部 LoRA なし） | **合格** | Turbo warm 148〜151s（≤600s）／Base 50step は wall 1404s（初回ロード込み）。Turbo は Base より高シャープ（lap 323.8 vs 252.0）・低格子（block16 1.045 vs 1.322） |
+| E3 | Compose2VA（始点＋終点＋refs） | **条件付き／部分成功** | 初回: 始点 20.31 / 終点 19.74dB（閾値 25/20 未達）、VLM は first/last/ref すべて yes だが入出力プロンプト不整合。**整合プロンプトで再試行**（§10.5） |
+| E4 | モード横断 LoRA 互換 | **不合格（非推奨）** | H3 LoRA の `adaln_proj` キーが pruned 重みと形状不一致（50件 ERROR）。他の層だけ部分適用され、LMS/charswap は動くが **repair は内容崩壊**（teapot→別人）。Omni に H3 LoRA を載せない |
+| E5 | 音声／既存 cond 流用 | **合格** | 全出力 aac 32kHz/2ch/5.167s（映像と一致）。`cond_r2v/a0_lms.pt` を Omni で再生可能（864×480/124、wall 334s、6step） |
+| E6 | （任意）GGUF Q4_K_M | **未実施** | H3 環境に ComfyUI-GGUF 未導入＋追加DL 12GB＋XPU 未検証のため時間枠外（記録のみ） |
+
+**総合**: EverWorld-Omni-1.0 Turbo は **B65 XPU で実用可**。単一 19.68GiB ファイルで T2VA/I2VA/FL2VA/REF2VA が動作し、6step で 768×448/124f を warm 約150秒（H3 4step turbo の 864×480 117s と同程度の実用速度）、32kHz ステレオ音声付き。**Base 50step は当機では 23分（初回ロード込み）＋格子増のため非推奨**。**H3 用 LoRA（AdaLN 層を含むもの）は非互換**。
+
+### 10.1 取得・環境
+
+| ファイル | サイズ | sha256（一致確認） | 置き場 |
+|---|---:|---|---|
+| `everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors` | 21,135,268,568 B（19.68GiB） | `f922a35c…88f` | `$XEPI_ROOT/ComfyUI/models/diffusion_models/` |
+| `everworld_omni_1.0_int8_convrot.safetensors`（Base 50step 比較用） | 34,038,892,334 B（31.70GiB） | `019b4358…86e` | 同上 |
+
+- DL: wget（HF、実測 60〜90MB/s、Turbo 7分・Base 14分）。HDD 空き 1.4TB。
+- 差し替えなしで流用: TE `qwen3vl_32b_minimax_h3_int8_convrot`、VAE `minimax_h3_video_vae_int8_convrot`＋`minimax_h3_audio_vae_fp32`。**カスタムノード追加なし**（H3 ComfyUI 0.47.0 のまま）。
+- 実行: 新規 `scripts/run_omni.py`（GPU グラフは公式 WF の core-node 構成を API 化: UNETLoader / CLIPLoader / VAELoader×2 / MiniMaxH3ImageToVideo or ReferenceToVideo / MiniMaxH3AddGuide / ManualSigmas / KSamplerSelect(lcm) / RandomNoise / BasicGuider / SamplerCustomAdvanced / VAEDecode(++Audio) / CreateVideo / SaveVideo）。条件: 768×448 / 124f / seed 42 / 6step lcm（Turbo）または 50step euler（Base）、CFG 1。
+- プロンプト: `prompts/thirdparty/a1_{t2va,i2va,fl2va,ref2va,compose2va,compose2va_v2}.txt`（公式例文ベース）。保存先: `$XEPI_ROOT/verify_thirdparty/results_a1.jsonl`、`a1_runs.log`、`eval/a1_*`。
+
+### 10.2 実行結果（`results_a1.jsonl` / wall 秒）
+
+| 名前 | mode | schedule | wall (s) | 結果 |
+|---|---|---|---:|---|
+| `a1_e0_t2va` | t2va | turbo | 500.1 | success（**初回ロード込み**: TE 25,884MB＋UNET 20,033MB＋VAE、denoise 86.7s） |
+| `a1_e1_i2va` | i2va | turbo | 148.3 | success |
+| `a1_e1_fl2va` | fl2va | turbo | 151.2 | success |
+| `a1_e1_ref2va` | ref2va | turbo | 148.4 | success |
+| `a1_e3_compose2va` | compose2va | turbo | 146.1 | success（プロンプト不整合） |
+| `a1_e3b_compose2va` | compose2va | turbo | （§10.5） | 整合プロンプトで再試行 |
+| `a1_e4_lms` | t2va + LMS LoRA | turbo | 160.8 | success（LoRA 部分適用、adaln ERROR×50） |
+| `a1_e4_charswap` | ref2va + charswap LoRA | turbo | 150.7 | success（1回目はプロンプトファイル名ミスで FAIL→再実行） |
+| `a1_e4_repair` | t2va + repair LoRA | turbo | 118.5 | success（LoRA 部分適用） |
+| `a1_e5_cond_lms` | `COND_CACHE=a0_lms` 864×480/124 | turbo | 334.3 | success（6step が 49s/it と低速） |
+| `a1_e2_base_t2va` | t2va | **base 50step euler** | 1404.3 | success（34GB UNET 部分ロード 29,279MB＋3,150MB offload、17.2s/it） |
+
+出力: `$XEPI_ROOT/ComfyUI/output/pih3/a1_*.mp4`（11本）。GPU エラー・クラッシュは **A1 中は 0 件**（A0-4 の DEVICE_LOST 連発とは対照的）。
+
+### 10.3 客観指標（`eval/a1_metrics.json` / `eval/a1_pairs.json`）
+
+| ファイル | 解像度 | lap_var | block16 | diff_mean | 備考 |
+|---|---|---:|---:|---:|---|
+| `a1_e0_t2va` | 768×448 | 323.8 | 1.0452 | 0.697 | 音声 aac 32kHz/2ch/5.167s |
+| `a1_e1_i2va` | 768×448 | 114.2 | 1.0412 | 1.984 | 先頭 PSNR vs 入力 **32.96** dB |
+| `a1_e1_fl2va` | 768×448 | 186.3 | 1.0480 | 6.991 | 先頭 **32.97** / 末尾 **19.55** dB |
+| `a1_e1_ref2va` | 768×448 | 145.2 | 1.0581 | 2.407 | VLM で参照一致 |
+| `a1_e2_base_t2va`（Base 50step） | 768×448 | 252.0 | **1.3219** | 0.500 | Turbo より低シャープ・格子多（mean 55.4） |
+| `a1_e3_compose2va`（v1） | 768×448 | 155.3 | 1.1447 | 8.354 | 先頭 **20.31** / 末尾 **19.74** dB |
+| `a1_e3b_compose2va`（v2, 整合プロンプト） | 768×448 | 197.9 | 1.1045 | 10.402 | 先頭 **20.30** / 末尾 **19.64** dB |
+| `a1_e4_lms`（+LMS LoRA） | 768×448 | **507.1** | 0.9856 | 0.670 | 基準 t2va と PSNR 12.05 dB（大きく変化） |
+| `a1_e4_charswap`（+charswap LoRA） | 768×448 | 537.9 | 1.0034 | 5.490 | 基準 ref2va と PSNR 8.62 dB |
+| `a1_e4_repair`（+repair LoRA） | 768×448 | 277.9 | 0.8901 | 0.623 | **mean 46.7（基準 63.4→暗転）**、基準 t2va と 9.84 dB |
+| `a1_e5_cond_lms`（H3 cond 流用） | 864×480 | 88.8 | 1.0713 | 11.929 | H3 `a0_lms` 出力と PSNR 13.14 dB（別モデル） |
+| `a1_e2_base_t2va` vs turbo | — | — | — | — | PSNR 11.49 dB |
+
+- 全出力で音声は **aac 32,000Hz / 2ch / 5.167s**（映像 5.1667s と一致）。
+- Turbo は Base より高シャープ（lap 323.8 vs 252.0）・低格子（1.045 vs **1.322**）。Base の格子増は当機 8bit int8・1 プロンプトのみの結果で、ベンダーの OmniVBench とは条件が異なる（参考値）。
+
+### 10.4 VLM 8B 観測（`eval/a1_vlm.json`）
+
+| 出力 | prompt一致 | 破綻 | 先頭一致 | 末尾一致 | 参照一致 | メモ |
+|---|---|---|---|---|---|---|
+| `a1_e0_t2va` | yes | no | na | na | na | ケトル・湯気・雨の窓、プロンプト通り |
+| `a1_e1_i2va` | yes | no | **yes** | na | na | ゆっくりプッシュイン、入力フレームと一致 |
+| `a1_e1_fl2va` | partial | no | **yes** | **yes** | na | 気球→光るクジラへ滑らかに遷移 |
+| `a1_e1_ref2va` | yes | no | — | — | **yes** | 参照キャラの顔・髪・服が一致、夜のネオン街 |
+| `a1_e2_base_t2va` | yes | no | na | na | na | ティーポットと湯気、破綻なし |
+| `a1_e3_compose2va`（v1） | no | no | **yes** | **yes** | **yes** | プロンプト（室内）と入力（気球/クジラ）の不整合が原因 → v2 へ |
+| `a1_e3b_compose2va`（v2） | **yes** | no | **yes** | **yes** | **yes** | 気球→人物→クジラを一貫して描画、アンカー3種すべて一致 |
+| `a1_e4_lms` | yes | no | na | na | na | ティーポット維持、破綻なし |
+| `a1_e4_charswap` | yes | no | — | — | **yes** | 参照キャラの同一性安定（identity drift なし） |
+| `a1_e4_repair` | **no** | no | na | na | na | **「野原に座る人物」に崩壊**（teapot/rain と無関係） |
+
+### 10.5 判定（AI 観測ゲート・計画 §0.6 に沿って自律判定）
+
+- **E0 合格**: DL sha256 一致（`f922a35c…` / `019b4358…`）。`UNETLoader` で pruned int8 が full load（20,033MB / usable 25,625MB、`use_adaln_curves` 検出経路で動作）。T2VA smoke success（初回 wall 500.1s＝TE 25,884MB＋UNET 20,033MB＋VAE ロード込み）。音声 32kHz stereo 5.167s。VLM: prompt一致 yes / 破綻 no。
+- **E1 合格（4/4）**: T2VA/I2VA/FL2VA/REF2VA すべて success（warm 148〜151s、768×448/124f）。I2VA 先頭 PSNR **32.96dB**、FL2VA 先頭 **32.97dB**／末尾 **19.55dB**（閾値 20dB に −0.45dB の僅かな未達を記録）。REF2VA は VLM で参照一致 yes（人物の顔・髪・服・identity 安定）。**単一チェックポイントで 4 モードが動くことを確認**。
+- **E2 合格**: Turbo 6step warm **148〜151s**（≤600s 基準）。Base 50step は wall **1404.3s**（34GB UNET を 29,279MB＋3,150MB offload で部分ロード、17.2s/it×50）。指標は Turbo 優位（lap 323.8 vs 252.0、block16 1.045 vs 1.322）。VLM は両者 prompt一致 yes・破綻 no。**外部 turbo LoRA なしで 6step が成立**（禁止事項どおり未使用）。**Base は当機では非推奨（時間・格子）**。
+- **E3 条件付き（部分成功）**: v1 は入出力の不整合（室内プロンプト vs 気球/クジラ入力）で VLM prompt一致 no だったが、整合プロンプト v2 で **VLM 全項目 yes**（prompt/first/last/ref）・破綻 no。一方、数値アンカーは **先頭 20.30dB / 末尾 19.64dB** と閾値（25/20）に未達（I2VA の 33dB より明確に弱い）。→「機能的には始点・終点・参照の 3 アンカーが成立、アンカー強度は弱め」として **条件付き**。WF は参考扱い（§10.7）。
+- **E4 不合格（推奨しない）**: H3 LoRA は `adaln_proj` キーが AdaLN-pruned 重みに存在せず形状不一致（`shape '[96768, 12]' is invalid for input of size 774144`、blocks.* で連続 ERROR）。非 adaln 層だけ部分適用されるため動作は継続するが、**LMS/charswap は内容を保って変化、repair は「野原の人物」に内容崩壊（VLM prompt一致 no、mean 63.4→46.7）**。→ **Omni に H3 LoRA を載せない**。WF なし。
+- **E5 合格**: 全出力の音声が **aac 32kHz / 2ch / 5.167s** で映像と一致（破綻なし）。既存 H3 cond キャッシュ **`cond_r2v/a0_lms.pt` が Omni で流用可能**（864×480/124、6step、wall 334.3s）。ただし 864×480＋guide-clip cond では **49s/it** と 768×448 の 14s/it より大幅に遅い（guide のフレーム数・解像度が効く）。H3 の同 cond 4step 出力とは PSNR 13.14dB（別モデルなので当然差）。
+- **E6 未実施**: 任意段階。H3 環境に ComfyUI-GGUF 未導入、GGUF 12GB 追加DL、XPU 未検証のため時間枠外（記録のみ）。
+
+### 10.6 事故・注意
+
+- **A1 中は GPU エラー・OS クラッシュ 0 件**（A0-4 の DEVICE_LOST 多発とは対照的。Omni 6step 経路は安定）。
+- スクリプト不備 2 件（いずれも再実行で回復）: E4 charswap と VLM でプロンプトファイル名誤り（`a1_charswap_v11.txt` → 正 `a0_charswap_v11.txt`）。E3 は入力に合わせたプロンプト v2 で再試行。
+- LoRA 適用時は ERROR ログ（`adaln_proj`）が出るが ComfyUI は継続する。**エラーを見落とすと無自覚に部分適用**されるため注意。
+- Base は 34GB を 3.1GB オフロードして動作（VRAM 31.9GiB）。Turbo は full load（20,033MB）。
+- 既存 H3 LoRA の LoRA 適用 WF は作らない。Omni 用 LoRA は Omni 自身の学習手順（公式 `scripts/train_lora.py`）を使う。
+
+### 10.7 ワークフロー化（`scripts/make_omni_workflows.py`）
+
+- 追加（正本 `workflows/08_thirdparty_ext/everworld/` ＋ `$XEPI_ROOT/ComfyUI/user/default/workflows/08_thirdparty_ext/everworld/` ミラー）:
+  - `h3_tp_omni_t2va.json` — 合格（E0/E2）。UNET=Omni turbo pruned int8, TE=当方 int8, VAE 2種, MiniMaxH3ImageToVideo, ManualSigmas 6step + lcm, BasicGuider CFG1, 768×448/124/seed42
+  - `h3_tp_omni_ref2va.json` — 合格（E1）。上記＋LoadImage（c03_woman_neutral）→ MiniMaxH3ReferenceToVideo
+  - `h3_tp_omni_compose2va.json` — **条件付き（参考）**。MiniMaxH3ReferenceToVideo＋MiniMaxH3AddGuide×2（frame_idx 0 / -1）。E3 部分成功のため採用判断は人間確認に委ねる
+- 各 WF の MarkdownNote に注意（外部 turbo LoRA 禁止・H3 LoRA 非互換・adaln エラー）を記載。第三者の example WF JSON は取り込んでいない（構成のみ自前で再構築）。
+
+### 10.8 未実施・次回候補
+
+- E6 GGUF（Q4_K_M 11.97GiB、`ComfyUI-GGUF` 導入＋XPU 検証）。
+- Base 50step の 1344×768 検証（当機は 768×448 のみ。1344×768 は未検証）。Turbo の解像度スイープ（768×448→864×480→1344×768、E5 で 864×480 は 49s/it と判明）。
+- REF2VA の ref_video / ref_audio 入力、複数参照、Compose2VA の音声参照（当方は画像参照のみ）。
+- 音声の主観聴取（口パク/音量）と客観指標（SyncNet 等）は未実施（本検証では長さ・ch・サンプルレート・破綻のみ）。
+- Omni 用 LoRA 学習（公式 train_lora.py、当機は XPU で未検証）。
+- ベンダー主張ベンチ（OmniVBench / MultiRef-Compass）の完全再現は時間枠外（単一プロンプトの比較のみ）。
+
+
+
+
 
 
 

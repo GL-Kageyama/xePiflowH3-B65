@@ -26,6 +26,7 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `run_h3_standard.py` | 標準経路（Ref2VA / R2V / Turbo LoRA 等） |
 | `run_h3_controlnet.py` | Fun ControlNet Union 2.0（Canny / Depth / Pose / Inpaint） |
 | `run_h3_latent_upscale.py` | Latent Upscaler 3D |
+| `run_omni.py` | EverWorld-Omni-1.0（T2VA / I2VA / FL2VA / REF2VA / Compose2VA、6step lcm または 50step euler、`COND_CACHE` 流用可） |
 | `run_sdpose_extract.py` / `run_sdpose_image_test.py` | SDPose 前処理の検証用（この XPU 環境では不安定） |
 | `concat_long_clips.sh` | 生成済みクリップの連結 |
 
@@ -48,6 +49,7 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_anime_assets.py` / `make_anime_prompts.py` / `make_anime_workflows.py` | アニメ演技検証の素材・プロンプト・ワークフロー |
 | `make_multichar_prompts.py` / `make_multichar_workflows.py` | 複数人検証のプロンプト・ワークフロー |
 | `make_thirdparty_workflows.py` | 第三者拡張検証（A0）の合格分ワークフロー（`08_thirdparty_ext/`） |
+| `make_omni_workflows.py` | EverWorld-Omni-1.0 の GUI ワークフロー（`08_thirdparty_ext/everworld/`） |
 
 ## 検証・評価
 

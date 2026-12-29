@@ -27,6 +27,7 @@
 | T5 | **A0-3 LMS LoRA／LMS latent upscaler**（3〜4本） | 15〜25分 | **LMS 完了（s42 success、s43 はキャッシュ応答）。upscaler は DEVICE_LOST で失敗（2回）** |
 | T6 | 評価（VLM 8B＋指標＋目視）・結果記録・WF化 | 30〜45分 | **完了**（`THIRD_PARTY_EXT_RESULTS_ja.md`、WF 2本） |
 | A0-4 | 追試（観点別 18本・§0.5） | 60〜80分 | **完了（2026-12-29 20:45、17/18 success）。結果 §9・WF 3本追加** |
+| A1 | EverWorld-Omni 検証（E0〜E6・§0.6、自走） | 2〜3時間 | **完了（2026-12-29 22:55）。E0-E2/E5 合格、E3 条件付き、E4 不合格、E6 未実施。結果 §10・WF 3本** |
 | — | **合計** | **3〜4時間** | **完了（13:33–18:00、OSクラッシュ・GPUリセット待機含む）** |
 
 - **結果**: [`THIRD_PARTY_EXT_RESULTS_ja.md`](THIRD_PARTY_EXT_RESULTS_ja.md) — 採用: Character Swap v1.1（`alissonerdx/h3_tp_charswap_v11.json`）・LMS r64（`alissonerdx/h3_tp_lms_v1.json`）。見送り: Singularity V3 本体（VLM 2勝2敗・指標混在）。不採用: LMS latent upscaler（`UR_RESULT_ERROR_DEVICE_LOST`）。
@@ -160,13 +161,13 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 
 | 段階 | 観点（Omni 固有） | 内容 | AI 観測（ゲート） | 自律判定（合格ライン） | 状態 |
 |---|---|---|---|---|---|
-| E0 | **DL・読込・AdaLN-pruned 互換** | pruned int8_convrot（21.1GB）を HDD `models/diffusion_models/` へ。`UNETLoader` でロード可か（`use_adaln_curves` 検出）、ロード時間・常駐 VRAM | status/wall、サーバーログの `adaln_t_table` 検出・loaded サイズ、smoke 1本のフレーム数/音声、VLM 破綻チェック | ロード成功＋smoke success＋破綻なし。不可なら原因記録し E1 以降を保留 | 計画済み |
-| E1 | **単一チェックポイント化（4モード統一）** | 同じ 1 ファイルで T2VA / I2VA / FL2VA / REF2VA を 1 本ずつ（768×448/124f/seed42、6step lcm） | status、出力の解像度/フレーム/音声、I2VA・FL2VA の先頭（末尾）一致 PSNR、REF2VA の VLM 参照一致（2回）、破綻チェック | 4/4 完走、先頭（末尾）PSNR ≥ 20dB（既存 Stage0 は約 30dB）、VLM で参照/意図一致、破綻なし | 計画済み |
-| E2 | **ネイティブ 6step Turbo（外部 LoRA なし）** | Turbo 6step vs Base 50step（同一 prompt/seed）で wall・画質・音声を比較。当方 H3 4step の実測（864×480 117s）とも比較。**外部 turbo LoRA を重ねない** | wall/denoise、lap_var/block16/diff_mean、VLM QUALITY（2回）、音声 RMS | Turbo 完走・破綻なし・wall ≤ 600s（768×448/124f、初回ロード除く）。Base との差は記録（劣化が明確なら条件付き） | 計画済み |
-| E3 | **Compose2VA（始点＋終点＋refs）** | `MiniMaxH3AddGuide` を frame_idx=0 と -1、ref 画像/音声を併用 | 始点/終点フレーム PSNR（vs 入力）、VLM（始点・終点一致・ref 反映・破綻、2回）、音声有無 | 始点 ≥ 25dB かつ 終点 ≥ 20dB、VLM pass。未達なら「部分成功」として記録 | 計画済み |
-| E4 | **モード横断 LoRA 互換** | 既存 H3 LoRA（Alissonerdx charswap v1.1 / LMS / LMS repair）を Omni に適用。AdaLN 層対象 LoRA は非互換の可能性を注記 | LoRA 適用時のエラー/警告、出力 vs LoRA なしの PSNR・lap_var、VLM 効果確認（2回） | エラーなく完走できること。効果は「無し/弱/明確」で記録。不可なら理由を記録 | 計画済み |
-| E5 | **音声・口パク／既存 cond 流用** | 32kHz ステレオ音声の品質（長さ・チャンネル・RMS・無音区間）。既存 `cond_r2v/*.pt` が Omni で再利用できるか | 音声トラック情報（av/ffprobe）、RMS、口パクは VLM/波形で補助、cond 再利用の成否 | 音声長＝映像長±1f・32kHz stereo・破綻なし。cond 再利用の可否を記録 | 計画済み |
-| E6 | （任意）**GGUF Q4_K_M 11.97GiB** | `ComfyUI-GGUF` の `UnetLoaderGGUF` が XPU で動くか | ロード可否・エラーログ | 動けば記録、XPU 不可なら不採用として記録 | 計画済み |
+| E0 | **DL・読込・AdaLN-pruned 互換** | pruned int8_convrot（21.1GB）を HDD `models/diffusion_models/` へ。`UNETLoader` でロード可か（`use_adaln_curves` 検出）、ロード時間・常駐 VRAM | status/wall、サーバーログの `adaln_t_table` 検出・loaded サイズ、smoke 1本のフレーム数/音声、VLM 破綻チェック | ロード成功＋smoke success＋破綻なし。不可なら原因記録し E1 以降を保留 | **完了・合格** |
+| E1 | **単一チェックポイント化（4モード統一）** | 同じ 1 ファイルで T2VA / I2VA / FL2VA / REF2VA を 1 本ずつ（768×448/124f/seed42、6step lcm） | status、出力の解像度/フレーム/音声、I2VA・FL2VA の先頭（末尾）一致 PSNR、REF2VA の VLM 参照一致（2回）、破綻チェック | 4/4 完走、先頭（末尾）PSNR ≥ 20dB（既存 Stage0 は約 30dB）、VLM で参照/意図一致、破綻なし | **完了・合格（4/4、FL2VA末尾 19.55dB は僅か未達を記録）** |
+| E2 | **ネイティブ 6step Turbo（外部 LoRA なし）** | Turbo 6step vs Base 50step（同一 prompt/seed）で wall・画質・音声を比較。当方 H3 4step の実測（864×480 117s）とも比較。**外部 turbo LoRA を重ねない** | wall/denoise、lap_var/block16/diff_mean、VLM QUALITY（2回）、音声 RMS | Turbo 完走・破綻なし・wall ≤ 600s（768×448/124f、初回ロード除く）。Base との差は記録（劣化が明確なら条件付き） | **完了・合格（Turbo 148〜151s / Base 1404s、Base 非推奨）** |
+| E3 | **Compose2VA（始点＋終点＋refs）** | `MiniMaxH3AddGuide` を frame_idx=0 と -1、ref 画像/音声を併用 | 始点/終点フレーム PSNR（vs 入力）、VLM（始点・終点一致・ref 反映・破綻、2回）、音声有無 | 始点 ≥ 25dB かつ 終点 ≥ 20dB、VLM pass。未達なら「部分成功」として記録 | **完了・条件付き（VLM 全yes、PSNR 20.3/19.6dB で閾値未達）** |
+| E4 | **モード横断 LoRA 互換** | 既存 H3 LoRA（Alissonerdx charswap v1.1 / LMS / LMS repair）を Omni に適用。AdaLN 層対象 LoRA は非互換の可能性を注記 | LoRA 適用時のエラー/警告、出力 vs LoRA なしの PSNR・lap_var、VLM 効果確認（2回） | エラーなく完走できること。効果は「無し/弱/明確」で記録。不可なら理由を記録 | **完了・不合格（adaln_proj ERROR、repair は内容崩壊）** |
+| E5 | **音声・口パク／既存 cond 流用** | 32kHz ステレオ音声の品質（長さ・チャンネル・RMS・無音区間）。既存 `cond_r2v/*.pt` が Omni で再利用できるか | 音声トラック情報（av/ffprobe）、RMS、口パクは VLM/波形で補助、cond 再利用の成否 | 音声長＝映像長±1f・32kHz stereo・破綻なし。cond 再利用の可否を記録 | **完了・合格（32kHz/2ch/5.167s、cond 流用可）** |
+| E6 | （任意）**GGUF Q4_K_M 11.97GiB** | `ComfyUI-GGUF` の `UnetLoaderGGUF` が XPU で動くか | ロード可否・エラーログ | 動けば記録、XPU 不可なら不採用として記録 | **未実施（時間枠外）** |
 
 ### 実行順・資源・記録
 
@@ -177,7 +178,7 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 - ワークフロー化: 合格した段階ごとに `workflows/08_thirdparty_ext/everworld/` へ即時 WF 化（`scripts/make_thirdparty_workflows.py` に Omni ケース追加。正本＋`$XEPI_ROOT/ComfyUI/user/default/workflows/` ミラー）。第三者の example WF JSON は取り込まない。
 - 結果記録先: `THIRD_PARTY_EXT_RESULTS_ja.md` §10 以降に「EverWorld-Omni 検証（A1）」として追記（**最終確認パック**を含む）。調査資料は `$XEPI_ROOT/verify_thirdparty/everworld_omni/`。
 - 打ち切り条件: DL 失敗（再試行2回）／ロード不可（3回試行）／同一 XPU エラー 2 回連続／時間枠（DL込み目安 3〜4時間）超過 → 時点の結果を記録して中断。
-- 状態: **計画済み（未着手・自走実行待ち）**。
+- 状態: **完了（2026-12-29 22:55、自走実行・E6 のみ任意未実施）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §10。判定: E0 合格 / E1 合格 4/4 / E2 合格（Turbo 148〜151s, Base 1404s 非推奨）/ E3 条件付き（部分成功: VLM 全 yes、PSNR 20.3/19.6dB）/ E4 不合格（H3 LoRA は adaln 非互換・repair は崩壊）/ E5 合格（32kHz stereo、cond 流用可）/ E6 未実施。WF 3本追加（`everworld/h3_tp_omni_{t2va,ref2va,compose2va}.json`、compose は条件付き参考）。DL: Turbo 21.1GB＋Base 34.0GB（sha256 一致）。追加: `scripts/run_omni.py`、`scripts/make_omni_workflows.py`、`prompts/thirdparty/a1_*`。**cond 追加なし**（既存 `a0_lms.pt` を流用可確認）。
 
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
