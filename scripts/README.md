@@ -51,6 +51,7 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_thirdparty_workflows.py` | 第三者拡張検証（A0）の合格分ワークフロー（`08_thirdparty_ext/`） |
 | `make_omni_workflows.py` | EverWorld-Omni-1.0 の GUI ワークフロー（`08_thirdparty_ext/everworld/`） |
 | `make_a2_prompts.py` | A2 fast-motion 45 ケースのプロンプト/spec/manifest 生成（`prompts/fast_motion/`） |
+| `make_pk_workflows.py` | 09 fast-motion short の合格分ワークフロー（`wf: true` を都度生成 → `09_fast_motion_short/h3_pk_<id>.json`＋ミラー） |
 
 ## 検証・評価
 

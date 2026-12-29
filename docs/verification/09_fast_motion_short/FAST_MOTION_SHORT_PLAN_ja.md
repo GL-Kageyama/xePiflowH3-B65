@@ -154,13 +154,14 @@
 | P0 | 計画確定・`scripts/make_pk_prompts.py`（36 ケース＋デザイン用プロンプト/manifest） | 20分 |
 | P1 | **デザイン素材**: 背景 10×2 候補、キャラ 6×2 候補（＋CH-1 水彩/透過）→ VLM 確認 → 代表選定（**メイン ComfyUI 8188**、H3 停止） | 50分 |
 | P2 | 条件付け: R2V cond 約 30 本 encode ＋ 方式(b)/継続用の I2V spec・合成画像作成 | 35分 |
-| P3 | StyleMix 6 本 ＋ Camera 6 本 | 40分 |
-| P4 | Parkour 6 本 ＋ キャラ×世界 6 本 | 40分 |
-| P5 | 起承転結 12 本（SB-1 は I2V 継続/ハードカット両方） | 35分 |
+| P3 | StyleMix 6 本 ＋ Camera 6 本 → 合格分は**都度 WF 化**（§10） | 40分 |
+| P4 | Parkour 6 本 ＋ キャラ×世界 6 本 → 合格分は**都度 WF 化** | 40分 |
+| P5 | 起承転結 12 本（SB-1 は I2V 継続/ハードカット両方）→ 合格分は**都度 WF 化** | 35分 |
 | P6 | 評価（rubric・strips・継続 PSNR）・カタログ集計・方式/パターンの採否記録 | 40分 |
-| P7 | 結果ドキュメント・検証済み WF（必要分）・README 更新・commit/push | 30分 |
+| P7 | 結果ドキュメント・WF（適宜・合格分）・README 更新・commit/push | 30分 |
 | — | **合計** | **約 4 時間** |
 
+- **ワークフロー化は適宜（自走内・§10）**: 各フェーズの判定直後に、合格ケースはその場で `wf: true` にして WF 生成・ミラー・README 反映（P7 まで待たない。人間の承認も待たない）。
 - 資源: **新規DLなし**（H3: Singularity V3 + `ref2v_turbo_4step`／デザイン: Z-Image-Turbo・Qwen-Image 2.1 既存）。**8188 と 8189 は同時起動しない**。HDD 空き 1.4TB。
 - 注意: A0-4 の DEVICE_LOST 教訓 → 864×480 から。XPU エラー後は 10 分待って再起動。VLM は H3 停止後に実行。TE ロード後はクリーン再起動してから生成。
 
@@ -171,16 +172,17 @@
 - **cond**: `cond_r2v/pk_*.pt`（約30、**消さない**）＋方式(b)/継続の I2V 条件（`cond_i2v/` 等）
 - **検証クリップ**: `output/pih3/pk_*.mp4`（36本＋継続用）、評価 `eval/pk_metrics.json`・`pk_vlm.json`・`pk_judgment.json`・`pk_strips/`・`pk_continuity.json`
 - **結果ドキュメント**: **`09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md`** — カタログ表（世界・キャラ・方式・動き・カメラ・型ごとの成立/条件付き/不成立＋所見）、StyleMix 既定方式の推奨、本制作向けの「選べる選択肢一覧（幅）」、未検証事項
-- **スクリプト**: `scripts/make_pk_prompts.py`、`scripts/make_film_steam_assets.py`（デザイン生成ドライバ、既存 `run_comic.py` 使用）、`scripts/eval_pk.py`、`scripts/vlm_pk.py`、`scripts/grade_pk.py`
-- **検証済み WF（必要分）**: `workflows/09_fast_motion_short/`（例: 採用方式の代表、急寄り、パルクール、連続）＋ミラー＋`workflows/README.md`
+- **スクリプト**: `scripts/make_pk_prompts.py`、`scripts/make_film_steam_assets.py`（デザイン生成ドライバ、既存 `run_comic.py` 使用）、`scripts/eval_pk.py`、`scripts/vlm_pk.py`、`scripts/grade_pk.py`、`scripts/make_pk_workflows.py`（WF 化、§10）
+- **検証済み WF（適宜・合格分／§10）**: `workflows/09_fast_motion_short/h3_pk_<id>.json`（正本＋`$XEPI_ROOT/ComfyUI/user/default/workflows/09_fast_motion_short/` ミラー）＋`workflows/README.md` 更新
 - **本制作への引き継ぎ**: 世界観3×背景10・キャラ6・混在3方式の比較・動き6・カメラ6・起承転結3型の結果 → 次段階で「作品」を選んで固定
 
 ## 8. 自律進行プロトコル（A1/A2 と同じ）
 
-- **人間の判断は入れない（完全自走）**: P0→P7 を連続実行。各フェーズ末に **AI 観測ゲート**（status/wall、rubric、style_separation/camera_readability/beat_legibility、VLM 記述、strips、継続 PSNR）で合否を判定し次へ。曖昧なら「条件付き／記録のみ」で先へ。
+- **人間の判断は入れない（完全自走・完遂まで）**: P0→P7 を連続実行。各フェーズ末に **AI 観測ゲート**（status/wall、rubric、style_separation/camera_readability/beat_legibility、VLM 記述、strips、継続 PSNR）で合否を判定し次へ。曖昧なら「条件付き／記録のみ」で先へ。
+- **WF 化・commit/push も自走内（人間の承認を待たない）**: 合格ケースは判定直後に AI が都度 WF 化（§10）し、ミラー・README 更新・最終 commit/push まで自動で行う。**人間の判断を待たずに完遂**する。
 - **停止はハード障害のみ**: 生成失敗連続2回／ロード不可／同一 XPU エラー2回連続／時間枠超過。
 - **最後に人間が確認する（完了後のみ・進行を止めない）**: 最終確認パック = `FAST_MOTION_SHORT_RESULTS_ja.md`／デザイン候補＋strips／評価 JSON／WF／再現コマンド／commit・push。
-- P7 完了条件: 結果ドキュメント（カタログ）・WF（必要分）・README 更新・**commit/push** まで自走で完遂。
+- P7 完了条件: 結果ドキュメント（カタログ）・**WF（適宜・合格分）**・README 更新・**commit/push** まで自走で完遂。
 
 ## 9. リスク・未決（計画時点）
 
@@ -191,7 +193,23 @@
 - デザイン生成（8188）とショット生成（8189）のサーバー切替が発生（同時起動しない）。
 - **AI 画像確認の制約**（画像表示不可の可能性）: VLM＋strips で判定し strips 保存（人間最終確認）。
 - 本段階では**作品を確定しない**（世界観・キャラ・型は幅のまま）。本編 1 分の本生成・音声/音楽・編集・最終書き出しは次段階（P8+）で、今回のカタログから選択して固定する。
-- 状態: **計画済み（未着手）**（rev2）。
+- 状態: **計画済み（未着手）**（rev3: WF化「適宜」ルール＋フック準備・完全自走での完遂を明記）。
+
+## 10. ワークフロー化ポリシー（適宜・自走内）— rev3 追加
+
+- **基本（適宜）**: 合格したものは**その都度**（P3–P5 の各群の判定直後、および P6 のカタログ確定時）に AI が WF 化する。**P7 までまとめて待たない・人間の承認を待たない**。
+- **WF 化の対象（合格の定義）**:
+  - 一般: motion_complete ≥3 かつ structural_break ≤2 かつ smear_ghost ≤2
+  - StyleMix: ＋ `style_separation` ≥3（方式比較で採用した方式の代表）
+  - Camera: ＋ `camera_readability` ≥3（**急寄り push-in / snap zoom を優先**）
+  - 起承転結: ＋ `beat_legibility` ≥3（型ごとの代表ビート）
+  - 継続: 連続が成立した方式（PSNR 目安）は手順を結果ドキュメントへ（R2V WF＋I2V 継続は別手順で記載）
+- **本数の目安**: 合格が多ければ分類代表で **6–12 本**（StyleMix 既定方式 1–2／Camera 合格分／Parkour 合格分／SB 代表／char×world 代表）。Conditional・Fail は WF 化しない（結果ドキュメントのみ）。
+- **生成（フック準備済み）**: `python3 scripts/make_pk_workflows.py --manifest prompts/film_steam/pk_manifest.json`
+  - manifest の `wf: true` ケースを `mew.build_standard_workflow`（R2V 標準経路: UNET=Singularity V3 / `ref2v_turbo_4step`@1.0 / 4step / 864×480・124f・seed42）で生成 → `workflows/09_fast_motion_short/h3_pk_<id>.json`（正本）＋ `$XEPI_ROOT/ComfyUI/user/default/workflows/09_fast_motion_short/` ミラー。
+  - `wf / wf_name / rec / note` は `grade_pk.py --set-wf` が manifest に設定。WF の MarkdownNote に「世界・キャラ・方式・カメラ/動き・rubric 点数・条件」を記載。
+  - 方式 (b)（I2VA/合成フレーム）は R2V ビルダー対象外 → 必要な場合は I2VA 用 WF を別途用意（当面は結果ドキュメント＋合成画像・cond で再現可）。
+- **README**: `workflows/README.md` の `09_fast_motion_short/` 行（本数・一覧）を WF 追加ごとに更新。
 
 
 
