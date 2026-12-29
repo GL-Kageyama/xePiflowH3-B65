@@ -113,7 +113,7 @@ A0 の結果（`THIRD_PARTY_EXT_RESULTS_ja.md`）で「筋が良い」と判断�
   - `a0_charswap_c04`: prompt `prompts/thirdparty/a0_charswap_c04.txt`＋ ref `anime/characters/c04_man_neutral.png`＋ guide
 - 判定（自律）: 各 Block で既存（A0/A0-4）と比べ、①`grid_metric` 系の block16 / lap_var / diff_mean ②VLM 8B ブラインド A/B ③破綻の有無。改善が確認できれば WF を追加・更新（例: charswap の 4step 版、LMS の 8step 版）。小さな差は記録のみ。
 - 実行順: encode 2本 → サーバー再起動 → base ブロック（S基準3＋C5＋L5）→ Singularity ブロック（3）→ 再起動 → U 2本 → サーバー停止。
-- 状態: **完了（2026-12-29 20:45）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §9。18本中 17本 success（`tp_a4_cswap_4step_s125` のみ DEVICE_LOST で未完）。判定: Singularity V3 は **style 限定採用**（速い動きは base 有利）、LMS は **強度 1.0・4step 推奨**（1.5・8step に利なし）、**LMS repair は第二パス採用**、**CharSwap は 4step 高速版を採用**、**LMS upscaler は 1296×720/73f で成功**（WF は未作成・記録のみ）。WF 追加 3本: `alissonerdx/h3_tp_charswap_v11_4step.json`、`alissonerdx/h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`。新 cond: `a0_lms_repair`・`a0_charswap_c04`（消さない）。事故: 18:31 に OS 再クラッシュ→19:11 再開、20:12 に DEVICE_LOST→20:34 に再開して完走。
+- 状態: **完了（2026-12-29 20:45）**。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §9。18本中 17本 success（`tp_a4_cswap_4step_s125` のみ DEVICE_LOST で未完）。判定: Singularity V3 は style 系・速い動きとも高評価（wushu は人間目視で Sing を高評価、RESULTS §9.6 で判定修正・A2 §0.7 で深掘り）、LMS は **強度 1.0・4step 推奨**（1.5・8step に利なし）、**LMS repair は第二パス採用**、**CharSwap は 4step 高速版を採用**、**LMS upscaler は 1296×720/73f で成功**（WF は未作成・記録のみ）。WF 追加 3本: `alissonerdx/h3_tp_charswap_v11_4step.json`、`alissonerdx/h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`。新 cond: `a0_lms_repair`・`a0_charswap_c04`（消さない）。事故: 18:31 に OS 再クラッシュ→19:11 再開、20:12 に DEVICE_LOST→20:34 に再開して完走。
 
 ## 0.6 EverWorld-Omni 検証（A1）— 2026-12-29 追加（計画）
 
@@ -181,9 +181,9 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 - 状態: **完了（2026-12-29 22:55、自走実行・E6 のみ任意未実施）**。人間確認済み（RESULTS §10.9）: compose2va WF は条件付き参考として残す／Base 重み 32GB は HDD に残す／音声の主観聴取は未実施のままで可。結果: `THIRD_PARTY_EXT_RESULTS_ja.md` §10。判定: E0 合格 / E1 合格 4/4 / E2 合格（Turbo 148〜151s, Base 1404s 非推奨）/ E3 条件付き（部分成功: VLM 全 yes、PSNR 20.3/19.6dB）/ E4 不合格（H3 LoRA は adaln 非互換・repair は崩壊）/ E5 合格（32kHz stereo、cond 流用可）/ E6 未実施。WF 3本追加（`everworld/h3_tp_omni_{t2va,ref2va,compose2va}.json`、compose は条件付き参考）。DL: Turbo 21.1GB＋Base 34.0GB（sha256 一致）。追加: `scripts/run_omni.py`、`scripts/make_omni_workflows.py`、`prompts/thirdparty/a1_*`。**cond 追加なし**（既存 `a0_lms.pt` を流用可確認）。
 
 
-## 0.7 A2 高速モーション検証（Fast-Motion Deep Dive）— 2026-12-29 追加（計画）
+## 0.7 A2 高速モーション検証（Fast-Motion Deep Dive）— 2026-12-29 追加（rev2・計画）
 
-A0-4 の wushu 比較（base vs Singularity V3）で見つかった「Singularity V3 は速い動きを減衰させる」現象を、**被写体（複数パターン・性別・年齢・人以外）／場所／動き／スタイル（実写・アニメ・水彩・3D）** の多次元マトリクスで深掘りする計画。詳細は専用ファイル **[`FAST_MOTION_PLAN_ja.md`](FAST_MOTION_PLAN_ja.md)** を参照（24 cond・48 runs＋任意 Omni 3 runs、約3時間、自走＋AI 観測ゲート＋最終人間確認）。状態: **計画済み（未着手）**。
+A0-4 の wushu 出力（`tp_a4_sing_wushu`）を人間が高評価したことを受け（RESULTS §9.6: 機械指標/VLM による「base 有利」判定は撤回）、**Singularity V3 の高速モーション表現を多次元マトリクス（被写体・複数／性別／年齢／人以外・場所・動き・スタイル）で評価する計画**。**base との A/B は行わない**（`tp_a4_base_wushu` のやり方はこの検証では不要）。詳細は専用ファイル **[`FAST_MOTION_PLAN_ja.md`](FAST_MOTION_PLAN_ja.md)** を参照（24 cond・24 runs＋任意 8step 3 runs、約2.5時間、自走＋AI 観測ゲート＋最終人間確認）。評価は画像・目視（rubric）を主とし、数値（diff/lap 等）は記述用に降格。状態: **計画済み（未着手）**。
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
 

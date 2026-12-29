@@ -13,7 +13,7 @@
 | A0-2 Character Swap v1.1（8step + DMD turbo） | 完走 2/2。参照キャラへ置換が視認でき、背景・構図・動きを保持。VLM も ON を選択 | **採用（条件付き）** | `alissonerdx/h3_tp_charswap_v11.json` |
 | A0-3 LMS v1.0 r64（シャープ化 LoRA） | 完走（4step + turbo）。16px 格子は低下（1.0774→1.0494）、VLM は crisper で LMS を選択。Laplacian はやや低下 | **採用（条件付き）** | `alissonerdx/h3_tp_lms_v1.json` |
 | A0-3 LMS latent upscaler（2×: 1728×960） | **失敗**。2 回とも `UR_RESULT_ERROR_DEVICE_LOST`（xe engine reset）。この環境では実行不可 | **不採用** | なし |
-| **A0-4 追試（観点別 18本）** | §9。Singularity は style 系で優位・速い動きで劣化 → **用途限定採用**、LMS repair は **第二パス採用**、CharSwap 4step は **採用（高速版）**、upscaler は 1296×720 で **成功** | 下記 §9 | 3本追加 |
+| **A0-4 追試（観点別 18本）** | §9。Singularity は style 系で高評価・**速い動き（wushu）も人間目視で高評価（§9.6 で判定修正）**、LMS repair は **第二パス採用**、CharSwap 4step は **採用（高速版）**、upscaler は 1296×720 で **成功** | 下記 §9 | 3本追加 |
 
 未実施（時間枠外・記録のみ）: Singularity の 20step 比較、Character Swap 2 本目の seed の 8step（`s43` は 4step のみ検証）、Alissonerdx の Motion Transfer v2 / TARA / Face Motion / Head Swap / Style Transfer / VFX Edit、V1〜V6。
 
@@ -218,7 +218,7 @@ $XEPI_ROOT/.venv/bin/python /tmp/a0_vlm.py
 | ファイル | lap_var | block16 | diff_mean | 比較メモ |
 |---|---:|---:|---:|---|
 | `base_style_s43` → `sing_style_s43` | 275.7 → **430.8** | 0.9764 → 0.9942 | 4.680 → 3.807 | シャープ寄り・動き減（A0 s42 と同傾向: 279.7→458.6） |
-| `base_wushu` → `sing_wushu` | 293.2 → **153.8** | 1.0215 → 1.0041 | 9.368 → **5.395** | 速い動きが明確に減衰（キックが弱くなる） |
+| `base_wushu` → `sing_wushu` | 293.2 → **153.8** | 1.0215 → 1.0041 | 9.368 → **5.395** | **§9.6 で撤回**: 値の低下は「動き減衰」ではなく破綻/ノイズ減と解釈（人間目視は Sing を高評価） |
 | `base_anime2real` → `sing_anime2real` | 101.8 → 116.8 | 1.0804 → **1.0149** | 17.085 → **7.712** | 格子は減、動きは大きく減 |
 | `lms_s05`（0.5） | 57.0 | **1.0422** | 10.736 | 格子は 1.0 より少なめ |
 | `lms_s42`（1.0, A0） | 63.8 | 1.0494 | 11.688 | 基準 |
@@ -241,7 +241,7 @@ PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.4
 | ペア | VLM 選択 | 採用判断 |
 |---|---|---|
 | `sing_style_s43` | B（Sing） | 指標も「シャープ寄り」で整合（ただし位置バイアス注意） |
-| `sing_wushu` | A（base） | 「B はモーションブラー・スメア大」＝指標（lap −48%, diff −42%）と整合。**Singularity は速い動きに弱い** |
+| `sing_wushu` | A（base） | **§9.6 で撤回**: VLM 右列バイアス/目視優先ルールで無効。人間目視は **Sing を高評価** |
 | `sing_anime2real` | B（Sing） | 指標は格子減・動き減。優位は限定的と見る |
 | `lms_s05 vs s10` | A（s05） | 信頼性低（差が小さい）。指標は s05 が格子少なめ・lap 低め |
 | `lms_s15 vs s10` | B（s10） | 指標は 1.5 がぼけ・格子増で、1.0 以下を推奨する材料 |
@@ -254,7 +254,7 @@ PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.4
 
 ### 9.4 判定（A0-4）
 
-- **Singularity V3 — 用途限定採用（style/ディテール系のみ）**: style ケースは seed 42/43 の両方で高シャープ（lap +56〜64%）・VLM も B。anime2real も格子 −6%。一方 **wushu（速い動き）は lap −48%・diff −42% で動きが弱く、base 有利**（A0 の identity/audio 劣勢も同傾向）。→ 動きの大きい題材には使わない。WF 追加: `singularity/h3_tp_singularity_v3_style.json`（cond `s2_r2v_style`, 4step, seed42、A0 出力 `tp_a0_sing_style_00001_.mp4` を基準に）。
+- **Singularity V3 — 高評価（style 系・速い動きとも。§9.6 で判定修正）**: style ケースは seed 42/43 の両方で高シャープ・VLM も B。anime2real も格子 −6%。**wushu（速い動き）は機械指標が base より低かったが、人間目視では `tp_a4_sing_wushu` を高評価**（§9.6。指標の低下は破綻/ノイズ減と解釈）。WF 追加: `singularity/h3_tp_singularity_v3_style.json`（cond `s2_r2v_style`, 4step, seed42、A0 出力 `tp_a0_sing_style_00001_.mp4` を基準に。注意書きの「速い動き不可」は §9.6 で修正済み）。
 - **LMS r64 — 推奨設定を確定**: 強度 **1.0**（0.5 は同等でやや格子減、1.5 は lap 42.4・block16 1.0656 で非推奨）、**4step** 維持（8step に利なし）。WF `h3_tp_lms_v1.json` は変更なし。
 - **LMS repair fro99 — 第二パスとして採用（条件付き）**: 新 cond `a0_lms_repair`（修復プロンプト＋guide）＋ repair@1.0→turbo4step 4step で、**ソース基準 PSNR 29.17dB・lap 84.2（ソース 73.4 超）・block16 1.0021（ほぼ格子なし）**。公式推奨は Pika turbo + 6step なので、本検証は当方 4step 経路での代替結果。WF 追加: `alissonerdx/h3_tp_lms_repair.json`。**cond `a0_lms_repair` は必須（消さない）**。
 - **Character Swap v1.1 — 4step 版を採用（高速・軽量）**: 4step + turbo4step で置換成立（目視・VLM・PSNR 16.28 vs off）。8step+DMD より **格子が少なく（1.0456 vs 1.0763）**、warm 実測 115〜260s（対 640s）。強度 1.0・seed 42/43 で安定、参照変更（c04）も成立。強度 0.8 はディテール減（lap 125）、1.25 は **DEVICE_LOST で未確定**。WF 追加: `alissonerdx/h3_tp_charswap_v11_4step.json`。
@@ -268,6 +268,16 @@ PSNR（A/B）: `sing_style_s43` 9.82 / `sing_wushu` 9.95 / `sing_anime2real` 9.4
 - A0-4 用の cond 追加: `cond_r2v/a0_lms_repair.pt`（8.4MB）、`cond_r2v/a0_charswap_c04.pt`（20.3MB）— **どちらも消さない**。
 
 ---
+
+### 9.6 人間目視による再判定（2026-12-29・重要な訂正）
+
+- 人間が `tp_a4_sing_wushu_00001_.mp4` と `tp_a4_base_wushu_00001_.mp4` を目視し、**`tp_a4_sing_wushu` を高評価**（base より良い）と判断した。
+- これにより §9.2〜§9.4 の **「wushu は base 有利（Singularity は速い動きに弱い）」判定は撤回**する。理由:
+  - `diff_mean`（フレーム間差分）と `lap_var`（Laplacian 分散）は「動きの大きさ／シャープさ」の代理指標に過ぎず、**ノイズ・破綻・ちらつき・過剰ディテールも増やす**。Sing の値が低いことは「動きが弱い」ではなく「破綻・ノイズが少ない（＝クリーン）」と解釈できる。
+  - VLM 8B は本バッチで右列バイアスが確認されており（§9.3）、`sing_wushu` の「A（base）優位」も信頼できない。
+  - 計画の原則「判定は人手目視を最終とする」に従い、**目視判定を正**とする。
+- したがって Singularity V3 の位置づけを「style 限定採用」から **「style 系で高評価、速い動き（wushu）も人間目視で高評価」** に修正。`h3_tp_singularity_v3_style.json` の注意書きも修正（速い動きを禁じる記述を削除）。
+- この経験（代理指標と VLM の限界）を踏まえ、速い動きの深掘りは **A2 計画（`FAST_MOTION_PLAN_ja.md`）** で、base との A/B を主軸にせず、Singularity の高速モーションを多次元で目視・VLM・記述指標で評価する方式に再設計した。
 
 ## 10. EverWorld-Omni 検証（A1）— 2026-12-29（自走実行）
 

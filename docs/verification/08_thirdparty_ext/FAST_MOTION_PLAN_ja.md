@@ -1,41 +1,40 @@
-# A2 高速モーション検証計画（Fast-Motion Deep Dive）— 2026-12-29 追加
+# A2 高速モーション検証計画（Fast-Motion Deep Dive — Singularity V3 の高速モーション評価）— 2026-12-29（rev2）
 
-関連: [`THIRD_PARTY_EXT_RESULTS_ja.md`](THIRD_PARTY_EXT_RESULTS_ja.md) §9（A0-4: `tp_a4_base_wushu` / `tp_a4_sing_wushu`） / [`THIRD_PARTY_EXT_PLAN_ja.md`](THIRD_PARTY_EXT_PLAN_ja.md) §0.6（A1） / `../02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md` / `workflows/README.md`
+関連: [`THIRD_PARTY_EXT_RESULTS_ja.md`](THIRD_PARTY_EXT_RESULTS_ja.md) §9.6（人間目視による再判定） / [`THIRD_PARTY_EXT_PLAN_ja.md`](THIRD_PARTY_EXT_PLAN_ja.md) §0.6（A1） / `../02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md` / `workflows/README.md`
+
+改訂: 初版 2026-12-29（base vs Singularity の A/B 計画）→ **同日 rev2: 人間目視の再判定（`tp_a4_sing_wushu` を高評価）を反映し、base との A/B を主軸から外した**。
 
 ## 1. 目的・背景
 
-- A0-4 の wushu 比較（同一 cond `s2_r2v_wushu`・同一 seed 42・4step + `ref2v_turbo_4step`・864×480/124f）で、**Singularity V3 は base ref2va より速い動きが弱い**ことが分かった:
-  - `tp_a4_base_wushu`: lap_var 293.2 / block16 1.0215 / diff_mean 9.368
-  - `tp_a4_sing_wushu`: lap_var **153.8（−47.5%）** / block16 1.0041 / diff_mean **5.395（−42.4%）**
-  - VLM 8B: base 有利（Singularity は蹴りのフレームで motion blur / smearing と指摘）
-- ただしこれは **1 ケースのみ**（成人女性・道場・格闘の蹴り連打・実写・単独）。**被写体（複数・性別・年齢・人以外）、場所、動き、スタイル**を変えたときに同じ減衰が起きるのか、どの条件なら許容できるのかを多次元で確かめる。
-- 副次目的: base vs Singularity の **「高速モーション推奨マップ」** を作る（`workflows/08_thirdparty_ext/singularity/h3_tp_singularity_v3_style.json` の注意書き「速い動きには base」を条件別の根拠に格上げする）。
-- 余力があれば Omni Turbo（A1）も代表ケースで比較する（F3・任意）。
+- A0-4 の wushu ケース（cond `s2_r2v_wushu`, 864×480/124f, seed 42, 4step + `ref2v_turbo_4step`）について、**人間が `tp_a4_sing_wushu` を `tp_a4_base_wushu` より高く評価した**（RESULTS §9.6）。
+- 一方、当時の機械指標（`diff_mean` 9.368→5.395, `lap_var` 293.2→153.8）と VLM 8B は「base 有利」と出していた。→ **代理指標は破綻・ノイズ・過剰ディテールも「動き／シャープさ」として数えてしまう**こと、VLM には右列バイアスがあることが分かった（§9.3・§9.6）。
+- **本計画の主目的**: 採用候補モデル **Singularity V3 の高速モーション表現を、多次元（被写体・複数パターン／性別／年齢／人以外／場所／動き／スタイル）で評価**し、「どの条件で速い動きが破綻なく迫力をもって描けるか」の **向き不向きマップ** を作る。
+- **base との A/B は行わない**（`tp_a4_base_wushu` のやり方はこの動きの検証では不要、という判断。RESULTS §9.6）。過去の base 出力は参考として残置（再実行しない）。
+- 任意の追加軸として、**Singularity 自身の設定差**（4step turbo 既定 vs 8step + DMD）を 3 ケースで確認する（P3・任意）。
 
-## 2. 仮説（探索的に検証する問い）
+## 2. 検証する問い
 
-- **H1**: Singularity V3 は base に対して高速モーションのエネルギーを減らす（diff / lap が低下する）。減衰率は条件で変わる。
-- **H2**: スタイル（実写・アニメ・水彩・3D）で減衰の出方が変わるか（実写格闘で最大、stylized では目立たない or 逆に強い、など）。
-- **H3**: 被写体（男性/子ども/高齢者/複数人/犬/ロボット/ドラゴン）で減衰が異なるか。
-- **H4**: 場所（夜のネオン街・海辺の水しぶき・森）や動きの種類（ダッシュ・ジャンプ・スピン・カメラウィップ・布/髪・投擲）でも同様か。
-- 仮説は探索前提。結果で棄却・更新してよい。
+- **Q1 被写体**: 単独（男性/女性）・子ども・高齢者・複数人・人以外（犬・ロボット・ドラゴン）で、速い動きは成立するか／破綻は出ないか。
+- **Q2 場所**: 道場・夜のネオン街・海辺（水しぶき）・森で差は出るか。
+- **Q3 動き**: 蹴り/パンチ・ダッシュ・ジャンプ/宙返り・高速スピン・カメラ高速ウィップパン・布/髪のなびき・投擲/落下で差は出るか。
+- **Q4 スタイル**: 実写・アニメ 2D・水彩・3D で差は出るか。
+- Q5（任意）: 4step turbo で不足が出る条件は、8step + DMD で改善するか。
 
-## 3. 固定条件・素材
+## 3. 固定条件・素材（各ケース Singularity V3 で 1 本）
 
 | 項目 | 値 |
 |---|---|
 | 解像度 / 尺 | **864×480 / 124f（5.17s）/ 24fps**（A0-4 と同一） |
 | サンプリング | seed 42 / CFG 1 / `res_multistep` + `simple` / **4step** + `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16` |
-| モデル A（基準） | `minimax_h3_ref2va_pruned_int8_convrot.safetensors`（base ref2va） |
-| モデル B（比較） | **`Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors`**（Singularity V3） |
-| cond | 新規 R2V cond `cond_r2v/a2_*.pt`。<Picture 1>（複数人は <Picture 1>/<Picture 2>）に `anime/characters/*_neutral.png`、場所・動き・スタイルはプロンプト文で指定。`scripts/encode_r2v_cond.py` で encode（TE 初回ロード ~200s、以降 ~35s/本） |
-| 生成 | `scripts/run_h3_standard.py NAME 864 480 124 42`（`UNET`・`STEPS=4`・`LORA=turbo4step`・`COND_TYPE=r2v`・`COND_NAME=a2_*`） |
-| Baseline F00 | A0-4 の既存結果 `tp_a4_base_wushu` / `tp_a4_sing_wushu` を**再利用**（再実行しない） |
-| 素材 | character sheets c01–c10（c02 boy, c03 woman, c04 man, c05 oldwoman, c06 oldman, c07 cat, c08 dog, c09 robot, c10 dragon）／スタイルはプロンプト文（実績: 実写, anime2d, watercolor, 3D） |
+| モデル | **Singularity V3**: `Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors`（A0-4 と同一。base は使わない） |
+| cond | 新規 R2V cond `cond_r2v/a2_*.pt`。<Picture 1>（複数人は <Picture 1>/<Picture 2>）に `anime/characters/*_neutral.png`、場所・動き・スタイルはプロンプト文で指定。`scripts/encode_r2v_cond.py`（TE 初回 ~200s、以降 ~35s/本） |
+| 生成 | `scripts/run_h3_standard.py NAME 864 480 124 42`（`UNET=Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors`, `STEPS=4`, `LORA=minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors`, `COND_TYPE=r2v`, `COND_NAME=a2_*`） |
+| Baseline F00 | 既存の **`tp_a4_sing_wushu_00001_.mp4`**（= cond `s2_r2v_wushu` の Sing 出力）を再利用（再実行しない） |
+| 素材 | character sheets c01–c10（c02 boy, c03 woman, c04 man, c05 oldwoman, c06 oldman, c07 cat, c08 dog, c09 robot, c10 dragon）。スタイルはプロンプト文（実写真付き/アニメ2D/水彩/3D） |
 
-## 4. マトリクス（1 因子スイープ＋少数クロス）
+## 4. マトリクス（1 因子スイープ＋少数クロス ＝ cond 24 本・生成 24 本）
 
-### 4.1 F1 単一因子スイープ（baseline から 1 因子だけ変更、各ケース A/B 2 本）
+### 4.1 F1 単一因子スイープ（baseline から 1 因子だけ変更）
 
 | ID | 因子 | 変更内容（ref・場所・動き・スタイル） | 動きの主眼 |
 |---|---|---|---|
@@ -60,7 +59,7 @@
 | F-T2 | スタイル | c03・道場・蹴り・**水彩（手描き水彩）** | 蹴り |
 | F-T3 | スタイル | c03・道場・蹴り・**3D/CG** | 蹴り |
 
-- **F00 = baseline**: c03（成人女性）・道場・蹴り連打・実写（= `s2_r2v_wushu`、A0-4 結果を再利用）。
+- **F00 = baseline**: c03（成人女性）・道場・蹴り連打・実写（= `s2_r2v_wushu`、`tp_a4_sing_wushu` を再利用）。
 
 ### 4.2 F2 クロス（相互作用の確認・4 本）
 
@@ -71,65 +70,68 @@
 | F-X3 | 夜の街 × 2 人 c03+c04 × 追走/ダッシュ |
 | F-X4 | 3D × ロボット c09 × 高速回転 |
 
-**本数**: cond **24 本**（8+3+6+3+4）、生成 **24×2 = 48 本**（＋既存 baseline 2 本の再利用）。
+**本数**: cond **24 本**（8+3+6+3+4）、生成 **24 本**（Singularity のみ、各 1 本）。
 
-### 4.3 F3（任意）Omni Turbo 比較
+### 4.3 F3（任意）設定差の確認（3 本）
 
-- F00（wushu）/ F-M1（dash）/ F-T1（anime kick）の 3 cond を **Omni Turbo**（`SCHEDULE=turbo`, `COND_CACHE=a2_*` 流用, 864×480）で各 1 本（A1 で cond 流用可を確認済み）。計 3 本。
+- F00（wushu）/ F-M1（dash）/ F-T1（anime kick）の 3 cond を **8step + DMD**（`LORA=minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors`, `STEPS=8`）で 1 本ずつ。4step 既定と比較し、破綻/迫力が変わるかを見る（Singularity 同士）。
 
-## 5. 評価（AI 観測ゲート）
+## 5. 評価（AI 観測ゲート）— 画像・目視を主、数値は記述用
 
-- **指標**（新規 `scripts/eval_a2.py`、`a4_eval.py` 系の拡張）:
-  - `diff_mean`（フレーム間差分平均＝動きエネルギー）、**`diff_p95`**（速い瞬間の上位数%）
-  - **`lap_mean` / `lap_p95`**（動きが速いフレームでのシャープさ＝スメア検出）、`block16`（格子）、`mean/std`
-  - **`R_diff = diff(B)/diff(A)`**、**`R_p95 = diff_p95(B)/diff_p95(A)`**、**`R_lap = lap(B)/lap(A)`**
-  - 参考: フレーム差分のピーク位置と、その前後数フレームの lap（ピーク部のスメア具合）
-- **VLM 8B**（新規 `scripts/vlm_a2.py`）: 各ペアの**高密度 8 フレームシート**（速い区間を中心に抽出）を提示し、
-  ①「どちらが指定の動き（例: 蹴り・ダッシュ）を実際に大きく速く行っているか」 ②「スメア/ゴースト/破綻はどちらが多いか」を
-  **A/B カウンタバランス 2 回**で質問（A0-4 の右列バイアス対策）。2 回一致を採用、不一致は「不明」。
-- **AI による画像確認**: シート/フレームストリップを AI が確認し、VLM と食い違ったら画像を正とする。
-- **判定基準（暫定）**:
-  - `R_diff < 0.70` または VLM 2 回とも base 優位 → **Singularity 減衰（base 推奨）**
-  - `0.70 ≤ R_diff < 0.90` → 弱減衰（条件次第で base 推奨）
-  - `R_diff ≥ 0.90` → 同等
-- **集計**: 因子ごとの平均 `R_diff`、VLM の base 勝率、減衰上位/下位ケース一覧 → **推奨マップ**を作る。
+- **速い動きの良し悪しは数値の大小では決めない**（§9.6 の教訓）。各出力の **高密度 8 フレームストリップ**（速い区間を含む; 例: frame diff ピーク付近を厚めに）と 4 フレームシートを作り、以下を評価する。
+- **rubric（VLM 8B で各出力に採点 + AI がストリップ確認）**:
+  1. **動作の成立**: 蹴りが伸びて戻る／走りが画面を横切る／回転が一周する／物が飛んで落ちる 等が読み取れるか（0–5: 0=不成立, 3=部分的, 5=明確）
+  2. **速度感・迫力**: 体感のスピード/パワー（1–5）
+  3. **構造破綻**: 手足の溶け・増殖・付け根の歪み・顔崩れ（0–5: 0=無し）
+  4. **スメア/ゴースト/二重像**: 速いフレームの残像・尾引き（0–5: 0=無し）
+  5. **時間的一貫性**: ちらつき・途中で identity が変わる・カクつき（0–5: 0=無し）
+  6. **被写体保持**: 顔・髪・服・体格の一貫（0–5: 0=破綻大）
+  7. **スタイル適合**: 実写/アニメ 2D/水彩/3D の指定通りの見え方（1–5）
+  - 単体評価（A/B ではない）のため、VLM には**ペア比較をさせない**（右列バイアス回避）。必要なら同一出力を A/B 両位置で 2 回採点し、差が大きい項目は「不安定」と記録。
+- **記述用の客観指標（合否には使わない）**: `diff_mean` / `diff_p95` / `lap_mean` / `lap_p95` / `block16` / diff ピーク位置。**値が低いことは「破綻・ノイズが少ない」場合もあれば「動きが弱い」場合もある**ため、rubric と併記して解釈だけ残す。
+- **AI 画像確認**: ストリップを AI が確認（画像表示が使えない環境では、その旨と不確実性を明記し、VLM 記述＋フレーム統計を根拠にする）。
+- **判定（暫定）**:
+  - **合格**: (1) 動作の成立 ≥3 かつ (3) 構造破綻 ≤2 かつ (4) スメア ≤2
+  - **条件付き**: (1)≥3 だが (3)/(4) のどちらかが 3、または (2) 速度感 ≤2
+  - **不適**: (1) ≤2（動作が読み取れない）または (3) ≥4（大きく崩れる）
+- **集計**: 因子ごとに合格率・主な失敗要因（破綻/スメア/不成立）を集計し、**向き不向きマップ**（OK/条件付き/不適）を作る。
 
 ## 6. 自律進行プロトコル（A1 と同じ）
 
-- **人間の判断は入れない（完全自走）**: P0 準備 → P1 F1 → P2 F2 →（任意）P3 Omni → P4 評価 → P5 記録 を連続実行。
-- **AI 観測ゲート（各フェーズ末）**: status/wall、指標（R_diff / R_p95 / R_lap / block16）、VLM（カウンタバランス 2 回）、AI のシート確認。合否と次フェーズ可否を AI が判定・記録。曖昧なら「条件付き／記録のみ」で先へ進む（止めない）。
+- **人間の判断は入れない（完全自走）**: P0 準備 → P1 F1 → P2 F2 → P3（任意）設定差 → P4 評価 → P5 記録。
+- **AI 観測ゲート（各フェーズ末）**: status/wall、rubric スコア、記述指標、VLM 記述、ストリップ確認。合否と次フェーズ可否を AI が判定・記録。曖昧なら「条件付き/記録のみ」で先へ。
 - **停止はハード障害のみ**: encode 失敗（再試行 2 回）／ロード不可／同一 XPU エラー 2 回連続／時間枠超過。
-- **最後に人間が確認する（一度だけ）**: 最終確認パック = `FAST_MOTION_RESULTS_ja.md`（**推奨マップ**＋判定表）／`eval/a2_metrics.json`・`a2_vlm.json`・コンタクトシート／再現コマンド／コミット。
+- **最後に人間が確認する（一度だけ）**: 最終確認パック = `FAST_MOTION_RESULTS_ja.md`（**向き不向きマップ**＋判定表）／`eval/a2_metrics.json`・`a2_vlm.json`・ストリップ画像／再現コマンド／コミット。
 
 ## 7. スケジュール・資源
 
 | 段階 | 内容 | 目安 |
 |---|---|---:|
 | P0 | プロンプト/spec 24 本作成（`scripts/make_a2_prompts.py`）＋ encode（TE ロード込み） | 30分 |
-| P1 | F1 40 runs（base 群 → Singularity 群にグループ化、モデル切替を最小化） | 90分 |
-| P2 | F2 8 runs | 20分 |
-| P3 | （任意）Omni 3 runs | 15分 |
-| P4 | 評価（metrics・VLM・画像確認・集計） | 30分 |
-| P5 | 結果記録・推奨マップ・計画/README 更新・コミット | 20分 |
-| — | **合計** | **約 3 時間**（P3 込み ~3.2h） |
+| P1 | F1 20 runs（Singularity のみ） | 50分 |
+| P2 | F2 4 runs | 10分 |
+| P3 | （任意）設定差 3 runs（8step+DMD） | 10分 |
+| P4 | 評価（rubric・記述指標・VLM・ストリップ・集計） | 30分 |
+| P5 | 結果記録・向き不向きマップ・README 更新・コミット | 20分 |
+| — | **合計** | **約 2.5 時間** |
 
-- 資源: 新規 DL なし（モデル・ref 画像は既存、HDD 空き 1.4TB）。cond 以外の新規重み不要。XPU エラー時は 10 分待って再起動（`scripts/start_h3.sh`）。1 本ずつ順次実行。
-- 注意: 4step の同一 seed でもモデル間で構図は変わる（「同じ題材での動きの質」の A/B）。VLM 右列バイアス既知 → カウンタバランス必須。速い動きの判定は代理指標（フレーム差分・lap・VLM・画像）。
+- 資源: 新規 DL なし（既存モデル・既存 ref 画像、HDD 空き 1.4TB）。cond 以外の新規重み不要。XPU エラー時は 10 分待って再起動（`scripts/start_h3.sh`）。1 本ずつ順次。
 
 ## 8. 成果物
 
-- `prompts/fast_motion/a2_*.txt`＋`prompts/fast_motion/a2_specs/*.json`（`scripts/make_a2_prompts.py` で生成）
-- 新規 cond: `cond_r2v/a2_*.pt`（24 本、**消さない**）／出力: `output/pih3/a2_*`
-- スクリプト: `scripts/make_a2_prompts.py`、`scripts/eval_a2.py`、`scripts/vlm_a2.py`
-- 結果: **`docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md`**（新規、判定表＋推奨マップ＋metrics/VLM サマリ）
-- 既存 WF は原則変更なし。推奨マップに応じて `h3_tp_singularity_v3_style.json` や `workflows/README.md` の注意書きを更新（動きの大きい題材は base 等）
+- `prompts/fast_motion/a2_*.txt`＋`prompts/fast_motion/a2_specs/*.json`（`scripts/make_a2_prompts.py`）
+- 新規 cond: `cond_r2v/a2_*.pt`（24 本、**消さない**）／出力: `output/pih3/a2_*`（24＋任意3）
+- スクリプト: `scripts/make_a2_prompts.py`、`scripts/eval_a2.py`（記述指標＋ストリップ生成）、`scripts/vlm_a2.py`（rubric 採点）
+- 結果: **`docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md`**（新規: 判定表＋向き不向きマップ＋metrics/VLM サマリ）
+- 既存 WF は原則変更なし。結果に応じて `workflows/README.md` や Singularity WF の注意書きを更新
 - コミット・プッシュ（`GL-Kageyama/xePiflowH3-B65`）
 
 ## 9. リスク・未決
 
-- `<Picture 1>` にキャラシート（アニメ調）を使うため、スタイル次元は**プロンプト指定のみで比較**になる（実写→アニメ/水彩が弱い可能性）。P0 で必要ならスタイル用 ref（`express/style_ref_anime.png` 等）を使うかを判断する。
-- 「速さ」は物理量ではなく、フレーム差分・lap・VLM による代理指標。
-- 4step turbo の結論が 20step/Base 50 に一般化するかは未検証（必要なら F3 で 20step を 1 本だけ追加）。
-- 1 因子スイープは交互作用を体系分離しない（F2 で一部確認のみ）。
-- 状態: **計画済み（未着手）**。
+- **画像確認の制約**: AI の画像表示が使えない場合、VLM 記述＋フレーム統計が主根拠になる（不確実性を結果に明記し、最終判断は人間）。
+- **スタイル次元**: `<Picture 1>` はキャラシート（アニメ調）のため、スタイルはプロンプト指定のみの比較。弱い場合は `express/style_ref_anime.png` 等のスタイル用 ref を P0 で検討。
+- **rubric の主観性**: VLM 採点は揺れ得る → 同一出力の位置入替 2 回、または AI のストリップ確認で補正。
+- **4step turbo 固定**の結論。8step は任意（P3）。20step は行わない。
+- **base 比較は行わない**（§1）。過去の `tp_a4_base_wushu` は参考残置。
+- 状態: **計画済み（未着手）**（rev2）。
 

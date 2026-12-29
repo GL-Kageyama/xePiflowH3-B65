@@ -102,10 +102,11 @@ A0_CASES = [
         "prompt_file": "prompts/express/s2_r2v_style.txt",
         "rec": {"status": "success", "wall": 117.1, "denoise_s": None,
                 "output": "tp_a0_sing_style_00001_.mp4"},
-        "note": ("A0-4 Singularity V3 (limited adoption: style/fine-detail only). "
-                 "cond `s2_r2v_style` reused (Stage 2 R2V style case). Wins on style: lap_var 279.7->458.6, "
-                 "VLM B at seed42/43. DO NOT use for fast motion (wushu: lap -48%, diff -42%, base favored); "
-                 "identity/audio also weaker (A0)."),
+        "note": ("A0-4 Singularity V3. cond `s2_r2v_style` reused (Stage 2 R2V style case). "
+                 "Style case: lap_var 279.7->458.6, VLM B at seed42/43. Fast motion (wushu): proxy metrics "
+                 "(lap -48%, diff -42%) were lower than base, but HUMAN visual review rated tp_a4_sing_wushu higher "
+                 "(2026-12-29, RESULTS §9.6) - the lower numbers reflect fewer artifacts/noise, not weaker motion. "
+                 "A2 plan (FAST_MOTION_PLAN_ja.md) deepens fast-motion evaluation."),
     },
 ]
 
