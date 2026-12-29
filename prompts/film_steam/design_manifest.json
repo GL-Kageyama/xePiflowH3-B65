@@ -1,0 +1,120 @@
+[
+ {
+  "id": "bg_a1",
+  "kind": "bg",
+  "out_name": "bg_a1",
+  "prompt_file": "prompts/film_steam/design_bg_a1.txt",
+  "world": "W-A"
+ },
+ {
+  "id": "bg_a2",
+  "kind": "bg",
+  "out_name": "bg_a2",
+  "prompt_file": "prompts/film_steam/design_bg_a2.txt",
+  "world": "W-A"
+ },
+ {
+  "id": "bg_a3",
+  "kind": "bg",
+  "out_name": "bg_a3",
+  "prompt_file": "prompts/film_steam/design_bg_a3.txt",
+  "world": "W-A"
+ },
+ {
+  "id": "bg_a4",
+  "kind": "bg",
+  "out_name": "bg_a4",
+  "prompt_file": "prompts/film_steam/design_bg_a4.txt",
+  "world": "W-A"
+ },
+ {
+  "id": "bg_b1",
+  "kind": "bg",
+  "out_name": "bg_b1",
+  "prompt_file": "prompts/film_steam/design_bg_b1.txt",
+  "world": "W-B"
+ },
+ {
+  "id": "bg_b2",
+  "kind": "bg",
+  "out_name": "bg_b2",
+  "prompt_file": "prompts/film_steam/design_bg_b2.txt",
+  "world": "W-B"
+ },
+ {
+  "id": "bg_b3",
+  "kind": "bg",
+  "out_name": "bg_b3",
+  "prompt_file": "prompts/film_steam/design_bg_b3.txt",
+  "world": "W-B"
+ },
+ {
+  "id": "bg_c1",
+  "kind": "bg",
+  "out_name": "bg_c1",
+  "prompt_file": "prompts/film_steam/design_bg_c1.txt",
+  "world": "W-C"
+ },
+ {
+  "id": "bg_c2",
+  "kind": "bg",
+  "out_name": "bg_c2",
+  "prompt_file": "prompts/film_steam/design_bg_c2.txt",
+  "world": "W-C"
+ },
+ {
+  "id": "bg_c3",
+  "kind": "bg",
+  "out_name": "bg_c3",
+  "prompt_file": "prompts/film_steam/design_bg_c3.txt",
+  "world": "W-C"
+ },
+ {
+  "id": "char_ch1",
+  "kind": "char",
+  "out_name": "char_ch1",
+  "prompt_file": "prompts/film_steam/design_char_ch1.txt"
+ },
+ {
+  "id": "char_ch2",
+  "kind": "char",
+  "out_name": "char_ch2",
+  "prompt_file": "prompts/film_steam/design_char_ch2.txt"
+ },
+ {
+  "id": "char_ch3",
+  "kind": "char",
+  "out_name": "char_ch3",
+  "prompt_file": "prompts/film_steam/design_char_ch3.txt"
+ },
+ {
+  "id": "char_ch4",
+  "kind": "char",
+  "out_name": "char_ch4",
+  "prompt_file": "prompts/film_steam/design_char_ch4.txt"
+ },
+ {
+  "id": "char_ch5",
+  "kind": "char",
+  "out_name": "char_ch5",
+  "prompt_file": "prompts/film_steam/design_char_ch5.txt"
+ },
+ {
+  "id": "char_ch6",
+  "kind": "char",
+  "out_name": "char_ch6",
+  "prompt_file": "prompts/film_steam/design_char_ch6.txt"
+ },
+ {
+  "id": "char_ch1_watercolor",
+  "kind": "watercolor",
+  "out_name": "char_ch1_watercolor",
+  "prompt_file": "prompts/film_steam/design_char_ch1_watercolor.txt"
+ },
+ {
+  "id": "char_ch1_rgba",
+  "kind": "rgba",
+  "out_name": "char_ch1_rgba",
+  "prompt_file": "prompts/film_steam/design_char_ch1_rgba.txt"
+ }
+]

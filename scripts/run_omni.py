@@ -125,7 +125,10 @@ if SCHEDULE == "turbo":
 else:
     g["21"] = {"class_type": "BasicScheduler", "inputs": {"model": model_ref, "scheduler": "simple", "steps": STEPS, "denoise": 1.0}}
     sigmas_ref = ["21", 0]
-    g["22"] = {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}}
+    if SCHEDULE == "h3":
+        g["22"] = {"class_type": "KSamplerSelect", "inputs": {"sampler_name": os.environ.get("SAMPLER", "res_multistep")}}
+    else:
+        g["22"] = {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}}
 g["23"] = {"class_type": "RandomNoise", "inputs": {"noise_seed": seed}}
 g["24"] = {"class_type": "BasicGuider", "inputs": {"model": model_ref, "conditioning": cond_ref}}
 g["25"] = {"class_type": "SamplerCustomAdvanced", "inputs": {

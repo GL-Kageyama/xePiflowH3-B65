@@ -1,0 +1,16 @@
+pk_fast_motion
+subject_definitions:
+<Subject 1> is a young courier girl with short black hair, brass goggles, worn brown leather jacket, satchel, drawn as a 2D cel-shaded anime character with clean line art.
+
+summary:
+[text + action] <Subject 1> bursts into a sprint across the rooftop walkway, coat flapping in rooftops of a steampunk city (brass pipes, water tanks, chimneys, railings, high above the streets).
+
+retention_analysis:
+<Subject 1>: keep the 2D cel-shaded anime character style (clean line art, cel shading) in every frame; the environment stays photorealistic live-action.
+
+detailed_description:
+STYLE RULE: the character is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep the two looks separate.
+[Shot 1] <Subject 1> bursts into a sprint across the rooftop walkway, coat flapping. The setting is photorealistic live-action cinematic steampunk city rooftops with brass pipes, water tanks, chimneys, railings; high above the streets; daytime clear light. Camera: a fast tracking shot follows her from behind.
+
+overall_soundscape: Quick footsteps and wind.
+non_diegetic_music: A driving steampunk adventure score.

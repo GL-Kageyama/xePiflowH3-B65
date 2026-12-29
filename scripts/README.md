@@ -52,6 +52,8 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_omni_workflows.py` | EverWorld-Omni-1.0 の GUI ワークフロー（`08_thirdparty_ext/everworld/`） |
 | `make_a2_prompts.py` | A2 fast-motion 45 ケースのプロンプト/spec/manifest 生成（`prompts/fast_motion/`） |
 | `make_pk_workflows.py` | 09 fast-motion short の合格分ワークフロー（`wf: true` を都度生成 → `09_fast_motion_short/h3_pk_<id>.json`＋ミラー） |
+| `make_pk_prompts.py` | 09 のデザイン＋36 検証ケースのプロンプト/spec/manifest 生成（`prompts/film_steam/`） |
+| `make_film_steam_assets.py` | 09 のデザイン素材を生成（メイン ComfyUI 8188・Z-Image-Turbo / Qwen-Image 2.1 透過 → `input/film_steam/`） |
 
 ## 検証・評価
 
@@ -66,6 +68,9 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `eval_a2.py` | A2 fast-motion の記述指標＋ストリップ生成（`eval/a2_metrics.json`, `a2_strip_*.png`） |
 | `vlm_a2.py` | A2 rubric 採点（Qwen3-VL-8B、単体評価 7 項目） |
 | `grade_a2.py` | A2 判定・集計（向き不向きマップ）・WF 代表選定（`--set-wf`） |
+| `eval_pk.py` | 09 の記述指標・strips・連続性 PSNR（`eval/pk_metrics.json`, `pk_continuity.json`, `pk_strip_*.png`） |
+| `vlm_pk.py` | 09 の rubric 採点（Qwen3-VL-8B、stylemix/camera/parkour/SB/charworld） |
+| `grade_pk.py` | 09 の判定・集計・WF 代表選定（`--set-wf`、`eval/pk_judgment.json`） |
 | `qual.py` | 動画 PSNR 比較 |
 | `plot_compare.py` | 生成時間比較グラフ（`docs/assets/pih3_gpu_comparison.png`） |
 

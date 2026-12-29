@@ -1,0 +1,818 @@
+[
+ {
+  "id": "sm_a_wa",
+  "cond_name": "pk_sm_a_wa",
+  "prompt_file": "prompts/film_steam/pk_sm_a_wa.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sm_a_wa.json",
+  "group": "stylemix",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "bursts into a sprint across the rooftop walkway, coat flapping",
+  "camera": "a fast tracking shot follows her from behind",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 332.0,
+   "denoise_s": null,
+   "output": "pk_sm_a_wa_00001_.mp4"
+  },
+  "note": "09 catalog (stylemix): world=W-A, char=ch1, method=a, bursts into a sprint across the rooftop walkway, coat flapping / camera: a fast tracking shot follows her from behind / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_sm_a_wa.json"
+ },
+ {
+  "id": "sm_b_wa",
+  "cond_name": null,
+  "prompt_file": "prompts/film_steam/pk_sm_b_wa.txt",
+  "spec_file": null,
+  "group": "stylemix",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "b",
+  "action": "bursts into a sprint across the rooftop walkway, coat flapping",
+  "camera": "a fast tracking shot follows her from behind",
+  "comp": "film_steam/comp_sm_b_wa.png",
+  "refs": [],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sm_c_wa",
+  "cond_name": "pk_sm_c_wa",
+  "prompt_file": "prompts/film_steam/pk_sm_c_wa.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sm_c_wa.json",
+  "group": "stylemix",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "c",
+  "action": "bursts into a sprint across the rooftop walkway, coat flapping",
+  "camera": "a fast tracking shot follows her from behind",
+  "comp": null,
+  "refs": [],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sm_a_wb",
+  "cond_name": "pk_sm_a_wb",
+  "prompt_file": "prompts/film_steam/pk_sm_a_wb.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sm_a_wb.json",
+  "group": "stylemix",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch1",
+  "method": "a",
+  "action": "sprints down the wet night street, splashing through puddles",
+  "camera": "a fast tracking shot follows her",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_b1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 124.1,
+   "denoise_s": null,
+   "output": "pk_sm_a_wb_00001_.mp4"
+  },
+  "note": "09 catalog (stylemix): world=W-B, char=ch1, method=a, sprints down the wet night street, splashing through puddles / camera: a fast tracking shot follows her / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_sm_a_wb.json"
+ },
+ {
+  "id": "sm_b_wb",
+  "cond_name": null,
+  "prompt_file": "prompts/film_steam/pk_sm_b_wb.txt",
+  "spec_file": null,
+  "group": "stylemix",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch1",
+  "method": "b",
+  "action": "sprints down the wet night street, splashing through puddles",
+  "camera": "a fast tracking shot follows her",
+  "comp": "film_steam/comp_sm_b_wb.png",
+  "refs": [],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sm_c_wb",
+  "cond_name": "pk_sm_c_wb",
+  "prompt_file": "prompts/film_steam/pk_sm_c_wb.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sm_c_wb.json",
+  "group": "stylemix",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch1",
+  "method": "c",
+  "action": "sprints down the wet night street, splashing through puddles",
+  "camera": "a fast tracking shot follows her",
+  "comp": null,
+  "refs": [],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cam_pushin",
+  "cond_name": "pk_cam_pushin",
+  "prompt_file": "prompts/film_steam/pk_cam_pushin.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_pushin.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "stands on a rooftop and turns toward the camera",
+  "camera": "the camera makes a very fast crash push-in toward her face",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 122.3,
+   "denoise_s": null,
+   "output": "pk_cam_pushin_00001_.mp4"
+  },
+  "note": "09 catalog (camera): world=W-A, char=ch1, method=a, stands on a rooftop and turns toward the camera / camera: the camera makes a very fast crash push-in toward her face / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_cam_pushin.json"
+ },
+ {
+  "id": "cam_snapzoom",
+  "cond_name": "pk_cam_snapzoom",
+  "prompt_file": "prompts/film_steam/pk_cam_snapzoom.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_snapzoom.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "looks over her shoulder",
+  "camera": "the camera performs a sudden snap zoom onto her face",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_cam_snapzoom_00001_.mp4"
+  },
+  "note": "09 catalog (camera): world=W-A, char=ch1, method=a, looks over her shoulder / camera: the camera performs a sudden snap zoom onto her face / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_cam_snapzoom.json"
+ },
+ {
+  "id": "cam_whip",
+  "cond_name": "pk_cam_whip",
+  "prompt_file": "prompts/film_steam/pk_cam_whip.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_whip.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "a brass drone flies past; she turns",
+  "camera": "the camera whips rapidly across the rooftop and lands on her",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_cam_whip_00001_.mp4"
+  },
+  "note": "09 catalog (camera): world=W-A, char=ch1, method=a, a brass drone flies past; she turns / camera: the camera whips rapidly across the rooftop and lands on her / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_cam_whip.json"
+ },
+ {
+  "id": "cam_tilt",
+  "cond_name": "pk_cam_tilt",
+  "prompt_file": "prompts/film_steam/pk_cam_tilt.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_tilt.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "leaps upward off the rooftop",
+  "camera": "the camera tilts up quickly following her jump",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cam_lowtrack",
+  "cond_name": "pk_cam_lowtrack",
+  "prompt_file": "prompts/film_steam/pk_cam_lowtrack.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_lowtrack.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a2",
+  "char": "ch1",
+  "method": "a",
+  "action": "runs through the market",
+  "camera": "the camera tracks low near the ground following her",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cam_overhead",
+  "cond_name": "pk_cam_overhead",
+  "prompt_file": "prompts/film_steam/pk_cam_overhead.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cam_overhead.json",
+  "group": "camera",
+  "world": "W-A",
+  "bg": "a2",
+  "char": "ch1",
+  "method": "a",
+  "action": "runs through the market",
+  "camera": "the camera looks down from overhead and tracks her from above",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "mv_vault",
+  "cond_name": "pk_mv_vault",
+  "prompt_file": "prompts/film_steam/pk_mv_vault.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_vault.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "vaults over a brass railing in one swift motion",
+  "camera": "a side tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_mv_vault_00001_.mp4"
+  },
+  "note": "09 catalog (parkour): world=W-A, char=ch1, method=a, vaults over a brass railing in one swift motion / camera: a side tracking shot / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_mv_vault.json"
+ },
+ {
+  "id": "mv_leap",
+  "cond_name": "pk_mv_leap",
+  "prompt_file": "prompts/film_steam/pk_mv_leap.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_leap.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "leaps across a wide gap between rooftops",
+  "camera": "a wide side tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 122.2,
+   "denoise_s": null,
+   "output": "pk_mv_leap_00001_.mp4"
+  },
+  "note": "09 catalog (parkour): world=W-A, char=ch1, method=a, leaps across a wide gap between rooftops / camera: a wide side tracking shot / rubric mc=5 sp=4 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_mv_leap.json"
+ },
+ {
+  "id": "mv_wallrun",
+  "cond_name": "pk_mv_wallrun",
+  "prompt_file": "prompts/film_steam/pk_mv_wallrun.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_wallrun.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "runs along a brick wall and kicks off to the next roof",
+  "camera": "tracking alongside",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_mv_wallrun_00001_.mp4"
+  },
+  "note": "09 catalog (parkour): world=W-A, char=ch1, method=a, runs along a brick wall and kicks off to the next roof / camera: tracking alongside / rubric mc=5 sp=4 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_mv_wallrun.json"
+ },
+ {
+  "id": "mv_slide",
+  "cond_name": "pk_mv_slide",
+  "prompt_file": "prompts/film_steam/pk_mv_slide.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_slide.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a2",
+  "char": "ch1",
+  "method": "a",
+  "action": "slides under a burst of steam from a pipe",
+  "camera": "a low fixed shot then a quick pan",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "mv_roll",
+  "cond_name": "pk_mv_roll",
+  "prompt_file": "prompts/film_steam/pk_mv_roll.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_roll.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a2",
+  "char": "ch1",
+  "method": "a",
+  "action": "lands, rolls forward and springs up running",
+  "camera": "a low tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "mv_climb",
+  "cond_name": "pk_mv_climb",
+  "prompt_file": "prompts/film_steam/pk_mv_climb.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_mv_climb.json",
+  "group": "parkour",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "climbs a brass pipe ladder quickly toward the roof edge",
+  "camera": "a slow upward tilt",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb1_c1",
+  "cond_name": "pk_sb1_c1",
+  "prompt_file": "prompts/film_steam/pk_sb1_c1.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb1_c1.json",
+  "group": "sb1",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "starts sprinting across the rooftop",
+  "camera": "a tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_sb1_c1_00001_.mp4"
+  },
+  "note": "09 catalog (sb1): world=W-A, char=ch1, method=a, starts sprinting across the rooftop / camera: a tracking shot / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=5 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_sb1_c1.json"
+ },
+ {
+  "id": "sb1_c2",
+  "cond_name": "pk_sb1_c2",
+  "prompt_file": "prompts/film_steam/pk_sb1_c2.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb1_c2.json",
+  "group": "sb1",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "vaults over brass pipes and leaps to the next roof",
+  "camera": "a wide tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb1_c3",
+  "cond_name": "pk_sb1_c3",
+  "prompt_file": "prompts/film_steam/pk_sb1_c3.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb1_c3.json",
+  "group": "sb1",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "a clockwork pursuer rises behind her; she turns in alarm",
+  "camera": "the camera whips to the pursuer and snaps into a fast crash push-in on her face",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb1_c4",
+  "cond_name": "pk_sb1_c4",
+  "prompt_file": "prompts/film_steam/pk_sb1_c4.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb1_c4.json",
+  "group": "sb1",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "makes a huge leap to the far rooftop and escapes",
+  "camera": "a wide tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb2_c1",
+  "cond_name": "pk_sb2_c1",
+  "prompt_file": "prompts/film_steam/pk_sb2_c1.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb2_c1.json",
+  "group": "sb2",
+  "world": "W-A",
+  "bg": "a3",
+  "char": "ch3",
+  "method": "a",
+  "action": "the old inventor examines giant brass gears and notices a glowing steam core",
+  "camera": "a slow push-in",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_sb2_c1_00001_.mp4"
+  },
+  "note": "09 catalog (sb2): world=W-A, char=ch3, method=a, the old inventor examines giant brass gears and notices a glowing steam core / camera: a slow push-in / rubric mc=5 sp=3 sb=0 sg=0 sep=5 cr=5 beat=5 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_sb2_c1.json"
+ },
+ {
+  "id": "sb2_c2",
+  "cond_name": "pk_sb2_c2",
+  "prompt_file": "prompts/film_steam/pk_sb2_c2.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb2_c2.json",
+  "group": "sb2",
+  "world": "W-A",
+  "bg": "a3",
+  "char": "ch3",
+  "method": "a",
+  "action": "reaches out and lifts the steam core, examining it closely",
+  "camera": "a close-up",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb2_c3",
+  "cond_name": "pk_sb2_c3",
+  "prompt_file": "prompts/film_steam/pk_sb2_c3.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb2_c3.json",
+  "group": "sb2",
+  "world": "W-A",
+  "bg": "a3",
+  "char": "ch3",
+  "method": "a",
+  "action": "the machinery suddenly starts moving; the steam core flashes",
+  "camera": "the camera snaps into a rapid zoom on the flashing core then his startled face",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb2_c4",
+  "cond_name": "pk_sb2_c4",
+  "prompt_file": "prompts/film_steam/pk_sb2_c4.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb2_c4.json",
+  "group": "sb2",
+  "world": "W-A",
+  "bg": "a3",
+  "char": "ch3",
+  "method": "a",
+  "action": "he slides under the moving gears and dashes out",
+  "camera": "a fast low tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb3_c1",
+  "cond_name": "pk_sb3_c1",
+  "prompt_file": "prompts/film_steam/pk_sb3_c1.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb3_c1.json",
+  "group": "sb3",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch2",
+  "method": "a",
+  "action": "the young mechanic faces a clockwork robot silhouette on the wet street",
+  "camera": "a low angle slow push-in",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 125.1,
+   "denoise_s": null,
+   "output": "pk_sb3_c1_00001_.mp4"
+  },
+  "note": "09 catalog (sb3): world=W-B, char=ch2, method=a, the young mechanic faces a clockwork robot silhouette on the wet street / camera: a low angle slow push-in / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=5 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_sb3_c1.json"
+ },
+ {
+  "id": "sb3_c2",
+  "cond_name": "pk_sb3_c2",
+  "prompt_file": "prompts/film_steam/pk_sb3_c2.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb3_c2.json",
+  "group": "sb3",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch2",
+  "method": "a",
+  "action": "both dash and vault over crates in a fast exchange",
+  "camera": "a whip pan between them",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb3_c3",
+  "cond_name": "pk_sb3_c3",
+  "prompt_file": "prompts/film_steam/pk_sb3_c3.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb3_c3.json",
+  "group": "sb3",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch2",
+  "method": "a",
+  "action": "a pipe bursts and he slips, falling",
+  "camera": "the camera crashes into a rapid push-in on his strained face",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "sb3_c4",
+  "cond_name": "pk_sb3_c4",
+  "prompt_file": "prompts/film_steam/pk_sb3_c4.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_sb3_c4.json",
+  "group": "sb3",
+  "world": "W-B",
+  "bg": "b1",
+  "char": "ch2",
+  "method": "a",
+  "action": "he rolls, springs up and leaps to safety",
+  "camera": "the camera pulls back wide",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cw_ch1",
+  "cond_name": "pk_cw_ch1",
+  "prompt_file": "prompts/film_steam/pk_cw_ch1.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch1.json",
+  "group": "charworld",
+  "world": "W-A",
+  "bg": "a1",
+  "char": "ch1",
+  "method": "a",
+  "action": "dashes across the rooftop walkway",
+  "camera": "a tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 123.1,
+   "denoise_s": null,
+   "output": "pk_cw_ch1_00001_.mp4"
+  },
+  "note": "09 catalog (charworld): world=W-A, char=ch1, method=a, dashes across the rooftop walkway / camera: a tracking shot / rubric mc=5 sp=5 sb=0 sg=0 sep=5 cr=5 beat=None / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_pk_cw_ch1.json"
+ },
+ {
+  "id": "cw_ch2",
+  "cond_name": "pk_cw_ch2",
+  "prompt_file": "prompts/film_steam/pk_cw_ch2.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch2.json",
+  "group": "charworld",
+  "world": "W-B",
+  "bg": "b2",
+  "char": "ch2",
+  "method": "a",
+  "action": "vaults over a station bench and railing",
+  "camera": "a side tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cw_ch3",
+  "cond_name": "pk_cw_ch3",
+  "prompt_file": "prompts/film_steam/pk_cw_ch3.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch3.json",
+  "group": "charworld",
+  "world": "W-A",
+  "bg": "a3",
+  "char": "ch3",
+  "method": "a",
+  "action": "climbs up a chain between the big gears",
+  "camera": "an upward tilt shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cw_ch4",
+  "cond_name": "pk_cw_ch4",
+  "prompt_file": "prompts/film_steam/pk_cw_ch4.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch4.json",
+  "group": "charworld",
+  "world": "W-C",
+  "bg": "c1",
+  "char": "ch4",
+  "method": "a",
+  "action": "leaps up the stone steps in one bound",
+  "camera": "a low tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch4.png",
+   "film_steam/bg_c1.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cw_ch5",
+  "cond_name": "pk_cw_ch5",
+  "prompt_file": "prompts/film_steam/pk_cw_ch5.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch5.json",
+  "group": "charworld",
+  "world": "W-B",
+  "bg": "b3",
+  "char": "ch5",
+  "method": "a",
+  "action": "slides under a moored airship's brass gangway",
+  "camera": "a low tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch5.png",
+   "film_steam/bg_b3.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "cw_ch6",
+  "cond_name": "pk_cw_ch6",
+  "prompt_file": "prompts/film_steam/pk_cw_ch6.txt",
+  "spec_file": "prompts/film_steam/pk_specs/pk_cw_ch6.json",
+  "group": "charworld",
+  "world": "W-A",
+  "bg": "a2",
+  "char": "ch6",
+  "method": "a",
+  "action": "rolls under a stall and sprints away",
+  "camera": "a low tracking shot",
+  "comp": null,
+  "refs": [
+   "film_steam/char_ch6.png",
+   "film_steam/bg_a2.png"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ }
+]

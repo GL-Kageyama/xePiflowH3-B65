@@ -1,0 +1,13 @@
+{
+ "name": "pk_cw_ch4",
+ "prompt_file": "prompts/film_steam/pk_cw_ch4.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch4.png",
+  "film_steam/bg_c1.png"
+ ],
+ "guides": []
+}

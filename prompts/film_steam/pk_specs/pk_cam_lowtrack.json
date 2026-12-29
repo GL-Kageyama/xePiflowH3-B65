@@ -1,0 +1,13 @@
+{
+ "name": "pk_cam_lowtrack",
+ "prompt_file": "prompts/film_steam/pk_cam_lowtrack.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch1.png",
+  "film_steam/bg_a2.png"
+ ],
+ "guides": []
+}

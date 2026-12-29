@@ -1,8 +1,8 @@
 # 09 高速モーション短編の検証素材計画（カタログ型・作品は固めない）— 2026-12-30（rev2）
 
-関連: [`../08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md`](../08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md)（A2） / [`../08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`](../08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md) §9.6 / [`../07_3min_silent_film/`](../07_3min_silent_film/) / [`../../workflows/README.md`](../../workflows/README.md)
+関連: [`../08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md`](../08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md)（A2） / [`../08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`](../08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md) §9.6 / [`../07_3min_silent_film/`](../07_3min_silent_film/) / [`../../workflows/README.md`](../../workflows/README.md) / **結果: [`FAST_MOTION_SHORT_RESULTS_ja.md`](FAST_MOTION_SHORT_RESULTS_ja.md)（完了 2026-12-30）**
 
-改訂: 初版 2026-12-30（「真鍮の心臓」12カットの固定コンセプト）→ **同日 rev2: この検証段階では作品を確定しない。キャラ・世界観・動き・カメラ・話型は「幅（複数パターン）」で揃え、本制作で選んで固められるようにする**。
+改訂: 初版 2026-12-30（「真鍮の心臓」12カットの固定コンセプト）→ **同日 rev2: この検証段階では作品を確定しない。キャラ・世界観・動き・カメラ・話型は「幅（複数パターン）」で揃え、本制作で選んで固められるようにする** → rev3: WF 化「適宜」＋完全自走ルール → **実行完了（2026-12-30・自走、結果は上記 RESULTS）**。
 
 ## 1. 目的（この段階では作品を固めない）
 
@@ -194,7 +194,7 @@
 - デザイン生成（8188）とショット生成（8189）のサーバー切替が発生（同時起動しない）。
 - **AI 画像確認の制約**（画像表示不可の可能性）: VLM＋strips で判定し strips 保存（人間最終確認）。
 - 本段階では**作品を確定しない**（世界観・キャラ・型は幅のまま）。本編 1 分の本生成・音声/音楽・編集・最終書き出しは次段階（P8+）で、今回のカタログから選択して固定する。
-- 状態: **計画済み（未着手）**（rev3: WF化「適宜」ルール＋フック準備・完全自走での完遂を明記）。
+- 状態: **完了（2026-12-30・自走完遂）** — 36/36 生成成功・rubric 全 pass・WF 12 本・結果 [`FAST_MOTION_SHORT_RESULTS_ja.md`](FAST_MOTION_SHORT_RESULTS_ja.md)（rev3: WF化「適宜」ルール＋フック準備・完全自走での完遂を明記）。
 
 ## 10. ワークフロー化ポリシー（適宜・自走内）— rev3 追加
 

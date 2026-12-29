@@ -1,0 +1,13 @@
+{
+ "name": "pk_sb3_c1",
+ "prompt_file": "prompts/film_steam/pk_sb3_c1.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch2.png",
+  "film_steam/bg_b1.png"
+ ],
+ "guides": []
+}

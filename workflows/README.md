@@ -41,7 +41,7 @@ workflows/
 │   ├── singularity/                      # 9本: Singularity V3（style 1 + A2 fast-motion 代表 8）
 │   ├── alissonerdx/                      # 4本: Character Swap v1.1（8step / 4step）、LMS r64、LMS repair
 │   └── everworld/                        # 3本: EverWorld-Omni-1.0（t2va / ref2va 合格、compose2va 条件付き参考）
-└── 09_fast_motion_short/                 # 予定: 高速モーション短編（パルクール×スチームパンク）。検証後に代表カットを配置
+└── 09_fast_motion_short/                 # 12本: 高速モーション短編の検証素材（背景実写×人物アニメ・急寄り/パルクール/SB代表）
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -69,7 +69,7 @@ workflows/
 | `08_thirdparty_ext/alissonerdx/` | 4 | A0/A0-4 第三者拡張（Alissonerdx）: `h3_tp_charswap_v11.json`（8step+DMD）/ `h3_tp_charswap_v11_4step.json`（4step+turbo, 高速・格子少）/ `h3_tp_lms_v1.json`（LMS r64 1.0, 4step）/ `h3_tp_lms_repair.json`（repair fro99 第二パス, 4step） |
 | `08_thirdparty_ext/singularity/` | 9 | A0-4: `h3_tp_singularity_v3_style.json`（Singularity V3 本体。style 系・速い動き（wushu）とも**人間目視で高評価**＝RESULTS §9.6 で判定修正）。**A2 fast-motion 代表 8本**（`h3_tp_singularity_v3_a2_{m5_pier_throw,m9_mountain_cloth,p2_beach_wave_splash,p5_pool_dive,s6_dog_beach_run,x1_anime_man_gym_punch,x2_watercolor_boy_forest_dash,x6_watercolor_oldwoman_park_spin}.json`、864×480/124f/seed42/4step+turbo4step）。詳細 `../docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md` |
 | `08_thirdparty_ext/everworld/` | 3 | A1 EverWorld-Omni-1.0（single-file, 6step lcm, 768×448/124f）: `h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）/ `h3_tp_omni_compose2va.json`（**条件付き参考**・PSNR 20dB 弱アンカー）。外部 turbo LoRA 禁止・H3 LoRA は adaln 非互換（§10） |
-| `09_fast_motion_short/` | 予定 | 高速モーション短編の検証素材（カタログ型・作品は固めない）: 世界観3（背景10）・キャラ6・混在3方式・動き6・カメラ6・起承転結3型＝36 検証クリップ。検証後に代表カット/カメラ/パルクールの WF を配置（計画: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`） |
+| `09_fast_motion_short/` | 12 | 高速モーション短編の検証素材（カタログ型・作品は固めない。**完了 2026-12-30**）: StyleMix 既定方式(a) 2本 `h3_pk_sm_a_{wa,wb}.json`、**急寄り** `h3_pk_cam_{pushin,snapzoom}.json` ＋ `cam_whip`、パルクール `h3_pk_mv_{vault,leap,wallrun}.json`、起承転結 3型の起 `h3_pk_sb{1,2,3}_c1.json`、キャラ×世界 `h3_pk_cw_ch1.json`。条件: 背景実写×人物アニメ、Singularity V3 / `ref2v_turbo_4step` / 4step / 864×480・124f・seed42、R2V cond `cond_r2v/pk_*.pt`。結果: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md` |
 
 ## 配置・命名ポリシー
 

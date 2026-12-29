@@ -1,0 +1,16 @@
+pk_fast_motion
+subject_definitions:
+<Subject 1> is a young courier girl with short black hair, brass goggles, worn brown leather jacket, satchel, drawn as a 2D cel-shaded anime character with clean line art.
+
+summary:
+[text + action] <Subject 1> sprints down the wet night street, splashing through puddles in a wet cobblestone street at night lit by gas lamps (steam vents, red brick shops).
+
+retention_analysis:
+<Subject 1>: keep the 2D cel-shaded anime character style (clean line art, cel shading) in every frame; the environment stays photorealistic live-action.
+
+detailed_description:
+STYLE RULE: the character is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep the two looks separate.
+[Shot 1] <Subject 1> sprints down the wet night street, splashing through puddles. The setting is photorealistic live-action cinematic wet cobblestone street at night lit by gas lamps, steam vents and red brick shops; steampunk. Camera: a fast tracking shot follows her.
+
+overall_soundscape: Splashing footsteps and distant steam.
+non_diegetic_music: A driving steampunk adventure score.

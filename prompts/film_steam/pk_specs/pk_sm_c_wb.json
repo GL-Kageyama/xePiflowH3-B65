@@ -1,0 +1,10 @@
+{
+ "name": "pk_sm_c_wb",
+ "prompt_file": "prompts/film_steam/pk_sm_c_wb.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [],
+ "guides": []
+}

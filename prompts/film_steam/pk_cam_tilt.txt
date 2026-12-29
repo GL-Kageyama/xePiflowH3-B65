@@ -1,0 +1,18 @@
+pk_fast_motion
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>: young courier girl with short black hair, brass goggles, worn brown leather jacket, satchel, 2D cel-shaded anime character.
+<Picture 2> is the background reference: rooftops of a steampunk city (brass pipes, water tanks, chimneys, railings, high above the streets) (photorealistic live-action environment).
+
+summary:
+[reference images + action] <Subject 1> leaps upward off the rooftop in rooftops of a steampunk city (brass pipes, water tanks, chimneys, railings, high above the streets); the character is 2D cel-shaded anime, the background is photorealistic live-action.
+
+retention_analysis:
+<Picture 1>: reference - identity and 2D cel-shaded anime character style of <Subject 1>.
+<Picture 2>: reference - photorealistic live-action background and environment.
+
+detailed_description:
+STYLE RULE: the character <Subject 1> is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep these two looks separate.
+[Shot 1] <Subject 1> leaps upward off the rooftop. The setting is photorealistic live-action cinematic steampunk city rooftops with brass pipes, water tanks, chimneys, railings; high above the streets; daytime clear light. Camera: the camera tilts up quickly following her jump.
+
+overall_soundscape: A fast upward whoosh and landing thud.
+non_diegetic_music: A driving steampunk adventure score.
