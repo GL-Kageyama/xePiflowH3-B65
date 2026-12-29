@@ -1,0 +1,956 @@
+[
+ {
+  "id": "s1_man_gym_punch",
+  "cond_name": "a2_s1_man_gym_punch",
+  "prompt_file": "prompts/fast_motion/a2_s1_man_gym_punch.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s1_man_gym_punch.json",
+  "images": [
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "gym",
+  "motion": "man_punch",
+  "class": "格闘",
+  "refs": [
+   "c04"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s2_boy_park_dash_jump",
+  "cond_name": "a2_s2_boy_park_dash_jump",
+  "prompt_file": "prompts/fast_motion/a2_s2_boy_park_dash_jump.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s2_boy_park_dash_jump.json",
+  "images": [
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "park",
+  "motion": "boy_dash_jump",
+  "class": "走る/跳ぶ",
+  "refs": [
+   "c02"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s3_oldwoman_arcade_spin",
+  "cond_name": "a2_s3_oldwoman_arcade_spin",
+  "prompt_file": "prompts/fast_motion/a2_s3_oldwoman_arcade_spin.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s3_oldwoman_arcade_spin.json",
+  "images": [
+   "anime/characters/c05_oldwoman_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "arcade",
+  "motion": "oldwoman_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c05"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s4_oldman_forest_staff",
+  "cond_name": "a2_s4_oldman_forest_staff",
+  "prompt_file": "prompts/fast_motion/a2_s4_oldman_forest_staff.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s4_oldman_forest_staff.json",
+  "images": [
+   "anime/characters/c06_oldman_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "forest",
+  "motion": "oldman_staff",
+  "class": "武術/道具",
+  "refs": [
+   "c06"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s5_two_station_chase",
+  "cond_name": "a2_s5_two_station_chase",
+  "prompt_file": "prompts/fast_motion/a2_s5_two_station_chase.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s5_two_station_chase.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png",
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "station",
+  "motion": "two_chase",
+  "class": "複数人/走る",
+  "refs": [
+   "c03",
+   "c04"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s6_dog_beach_run",
+  "cond_name": "a2_s6_dog_beach_run",
+  "prompt_file": "prompts/fast_motion/a2_s6_dog_beach_run.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s6_dog_beach_run.json",
+  "images": [
+   "anime/characters/c08_dog_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "beach",
+  "motion": "dog_run_leap",
+  "class": "動物",
+  "refs": [
+   "c08"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 119.1,
+   "denoise_s": null,
+   "output": "a2_s6_dog_beach_run_00001_.mp4"
+  },
+  "note": "A2 fast-motion (subject): live, beach, dog_run_leap [動物] / rubric motion_complete=5 speed=5 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_s6_dog_beach_run.json"
+ },
+ {
+  "id": "s7_robot_warehouse_spin_punch",
+  "cond_name": "a2_s7_robot_warehouse_spin_punch",
+  "prompt_file": "prompts/fast_motion/a2_s7_robot_warehouse_spin_punch.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s7_robot_warehouse_spin_punch.json",
+  "images": [
+   "anime/characters/c09_robot_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "warehouse",
+  "motion": "robot_spin_punch",
+  "class": "機械",
+  "refs": [
+   "c09"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "s8_dragon_mountain_dive",
+  "cond_name": "a2_s8_dragon_mountain_dive",
+  "prompt_file": "prompts/fast_motion/a2_s8_dragon_mountain_dive.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_s8_dragon_mountain_dive.json",
+  "images": [
+   "anime/characters/c10_dragon_neutral.png"
+  ],
+  "block": "subject",
+  "style": "live",
+  "place": "mountain",
+  "motion": "dragon_dive",
+  "class": "幻想/飛行",
+  "refs": [
+   "c10"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "p1_neon_skate",
+  "cond_name": "a2_p1_neon_skate",
+  "prompt_file": "prompts/fast_motion/a2_p1_neon_skate.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_p1_neon_skate.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "place",
+  "style": "live",
+  "place": "neon",
+  "motion": "skate_slalom",
+  "class": "乗る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "p2_beach_wave_splash",
+  "cond_name": "a2_p2_beach_wave_splash",
+  "prompt_file": "prompts/fast_motion/a2_p2_beach_wave_splash.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_p2_beach_wave_splash.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "place",
+  "style": "live",
+  "place": "beach",
+  "motion": "beach_wave",
+  "class": "走る/水",
+  "refs": [
+   "c03"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 118.1,
+   "denoise_s": null,
+   "output": "a2_p2_beach_wave_splash_00001_.mp4"
+  },
+  "note": "A2 fast-motion (place): live, beach, beach_wave [走る/水] / rubric motion_complete=5 speed=4 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_p2_beach_wave_splash.json"
+ },
+ {
+  "id": "p3_forest_flip",
+  "cond_name": "a2_p3_forest_flip",
+  "prompt_file": "prompts/fast_motion/a2_p3_forest_flip.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_p3_forest_flip.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "place",
+  "style": "live",
+  "place": "forest",
+  "motion": "forest_flip",
+  "class": "跳ぶ/回る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "p4_rooftop_drop",
+  "cond_name": "a2_p4_rooftop_drop",
+  "prompt_file": "prompts/fast_motion/a2_p4_rooftop_drop.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_p4_rooftop_drop.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "place",
+  "style": "live",
+  "place": "rooftop",
+  "motion": "rooftop_drop",
+  "class": "落ちる",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "p5_pool_dive",
+  "cond_name": "a2_p5_pool_dive",
+  "prompt_file": "prompts/fast_motion/a2_p5_pool_dive.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_p5_pool_dive.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "place",
+  "style": "live",
+  "place": "pool",
+  "motion": "pool_dive",
+  "class": "水/飛ぶ",
+  "refs": [
+   "c03"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 117.2,
+   "denoise_s": null,
+   "output": "a2_p5_pool_dive_00001_.mp4"
+  },
+  "note": "A2 fast-motion (place): live, pool, pool_dive [水/飛ぶ] / rubric motion_complete=5 speed=4 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_p5_pool_dive.json"
+ },
+ {
+  "id": "m1_neon_dash",
+  "cond_name": "a2_m1_neon_dash",
+  "prompt_file": "prompts/fast_motion/a2_m1_neon_dash.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m1_neon_dash.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "neon",
+  "motion": "dash",
+  "class": "走る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m2_gym_flip",
+  "cond_name": "a2_m2_gym_flip",
+  "prompt_file": "prompts/fast_motion/a2_m2_gym_flip.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m2_gym_flip.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "gym_court",
+  "motion": "flip",
+  "class": "跳ぶ/回る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m3_park_dance_spin",
+  "cond_name": "a2_m3_park_dance_spin",
+  "prompt_file": "prompts/fast_motion/a2_m3_park_dance_spin.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m3_park_dance_spin.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "park",
+  "motion": "dance_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m4_rooftop_dance",
+  "cond_name": "a2_m4_rooftop_dance",
+  "prompt_file": "prompts/fast_motion/a2_m4_rooftop_dance.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m4_rooftop_dance.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "rooftop",
+  "motion": "dance_fast",
+  "class": "踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m5_pier_throw",
+  "cond_name": "a2_m5_pier_throw",
+  "prompt_file": "prompts/fast_motion/a2_m5_pier_throw.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m5_pier_throw.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "pier",
+  "motion": "throw",
+  "class": "投げる",
+  "refs": [
+   "c03"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 118.1,
+   "denoise_s": null,
+   "output": "a2_m5_pier_throw_00001_.mp4"
+  },
+  "note": "A2 fast-motion (motion): live, pier, throw [投げる] / rubric motion_complete=5 speed=4 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_m5_pier_throw.json"
+ },
+ {
+  "id": "m6_warehouse_jumpdown",
+  "cond_name": "a2_m6_warehouse_jumpdown",
+  "prompt_file": "prompts/fast_motion/a2_m6_warehouse_jumpdown.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m6_warehouse_jumpdown.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "warehouse",
+  "motion": "jumpdown",
+  "class": "落ちる",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m7_gym_rope",
+  "cond_name": "a2_m7_gym_rope",
+  "prompt_file": "prompts/fast_motion/a2_m7_gym_rope.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m7_gym_rope.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "gym_court",
+  "motion": "rope",
+  "class": "跳ぶ",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m8_arcade_turn_dash",
+  "cond_name": "a2_m8_arcade_turn_dash",
+  "prompt_file": "prompts/fast_motion/a2_m8_arcade_turn_dash.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m8_arcade_turn_dash.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "arcade",
+  "motion": "turn_dash",
+  "class": "走る/切り返し",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "m9_mountain_cloth",
+  "cond_name": "a2_m9_mountain_cloth",
+  "prompt_file": "prompts/fast_motion/a2_m9_mountain_cloth.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m9_mountain_cloth.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "mountain",
+  "motion": "cloth_turn",
+  "class": "布/物理",
+  "refs": [
+   "c03"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 117.1,
+   "denoise_s": null,
+   "output": "a2_m9_mountain_cloth_00001_.mp4"
+  },
+  "note": "A2 fast-motion (motion): live, mountain, cloth_turn [布/物理] / rubric motion_complete=5 speed=5 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_m9_mountain_cloth.json"
+ },
+ {
+  "id": "m10_station_whip",
+  "cond_name": "a2_m10_station_whip",
+  "prompt_file": "prompts/fast_motion/a2_m10_station_whip.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_m10_station_whip.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "motion",
+  "style": "live",
+  "place": "station",
+  "motion": "whip_pan",
+  "class": "カメラ",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "t1_park_spin_anime",
+  "cond_name": "a2_t1_park_spin_anime",
+  "prompt_file": "prompts/fast_motion/a2_t1_park_spin_anime.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_t1_park_spin_anime.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "style",
+  "style": "anime2d",
+  "place": "park",
+  "motion": "dance_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "t2_park_spin_watercolor",
+  "cond_name": "a2_t2_park_spin_watercolor",
+  "prompt_file": "prompts/fast_motion/a2_t2_park_spin_watercolor.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_t2_park_spin_watercolor.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "style",
+  "style": "watercolor",
+  "place": "park",
+  "motion": "dance_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "t3_park_spin_3d",
+  "cond_name": "a2_t3_park_spin_3d",
+  "prompt_file": "prompts/fast_motion/a2_t3_park_spin_3d.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_t3_park_spin_3d.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "style",
+  "style": "3d",
+  "place": "park",
+  "motion": "dance_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "t4_park_spin_sketch",
+  "cond_name": "a2_t4_park_spin_sketch",
+  "prompt_file": "prompts/fast_motion/a2_t4_park_spin_sketch.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_t4_park_spin_sketch.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png"
+  ],
+  "block": "style",
+  "style": "sketch",
+  "place": "park",
+  "motion": "dance_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c03"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x1_anime_man_gym_punch",
+  "cond_name": "a2_x1_anime_man_gym_punch",
+  "prompt_file": "prompts/fast_motion/a2_x1_anime_man_gym_punch.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x1_anime_man_gym_punch.json",
+  "images": [
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "block": "cross",
+  "style": "anime2d",
+  "place": "gym",
+  "motion": "man_punch",
+  "class": "格闘",
+  "refs": [
+   "c04"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 118.1,
+   "denoise_s": null,
+   "output": "a2_x1_anime_man_gym_punch_00001_.mp4"
+  },
+  "note": "A2 fast-motion (cross): anime2d, gym, man_punch [格闘] / rubric motion_complete=5 speed=4 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_x1_anime_man_gym_punch.json"
+ },
+ {
+  "id": "x2_watercolor_boy_forest_dash",
+  "cond_name": "a2_x2_watercolor_boy_forest_dash",
+  "prompt_file": "prompts/fast_motion/a2_x2_watercolor_boy_forest_dash.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x2_watercolor_boy_forest_dash.json",
+  "images": [
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "block": "cross",
+  "style": "watercolor",
+  "place": "forest_path",
+  "motion": "boy_dash_jump",
+  "class": "走る/跳ぶ",
+  "refs": [
+   "c02"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 118.1,
+   "denoise_s": null,
+   "output": "a2_x2_watercolor_boy_forest_dash_00001_.mp4"
+  },
+  "note": "A2 fast-motion (cross): watercolor, forest_path, boy_dash_jump [走る/跳ぶ] / rubric motion_complete=5 speed=5 break=0 smear=0 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_x2_watercolor_boy_forest_dash.json"
+ },
+ {
+  "id": "x3_two_neon_chase",
+  "cond_name": "a2_x3_two_neon_chase",
+  "prompt_file": "prompts/fast_motion/a2_x3_two_neon_chase.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x3_two_neon_chase.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png",
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "block": "cross",
+  "style": "live",
+  "place": "neon",
+  "motion": "two_chase",
+  "class": "複数人/走る",
+  "refs": [
+   "c03",
+   "c04"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x4_3d_robot_warehouse_spin_punch",
+  "cond_name": "a2_x4_3d_robot_warehouse_spin_punch",
+  "prompt_file": "prompts/fast_motion/a2_x4_3d_robot_warehouse_spin_punch.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x4_3d_robot_warehouse_spin_punch.json",
+  "images": [
+   "anime/characters/c09_robot_neutral.png"
+  ],
+  "block": "cross",
+  "style": "3d",
+  "place": "warehouse",
+  "motion": "robot_spin_punch",
+  "class": "機械",
+  "refs": [
+   "c09"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x5_dog_beach_splash",
+  "cond_name": "a2_x5_dog_beach_splash",
+  "prompt_file": "prompts/fast_motion/a2_x5_dog_beach_splash.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x5_dog_beach_splash.json",
+  "images": [
+   "anime/characters/c08_dog_neutral.png"
+  ],
+  "block": "cross",
+  "style": "live",
+  "place": "beach",
+  "motion": "dog_run_leap",
+  "class": "動物",
+  "refs": [
+   "c08"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x6_watercolor_oldwoman_park_spin",
+  "cond_name": "a2_x6_watercolor_oldwoman_park_spin",
+  "prompt_file": "prompts/fast_motion/a2_x6_watercolor_oldwoman_park_spin.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x6_watercolor_oldwoman_park_spin.json",
+  "images": [
+   "anime/characters/c05_oldwoman_neutral.png"
+  ],
+  "block": "cross",
+  "style": "watercolor",
+  "place": "park",
+  "motion": "oldwoman_spin",
+  "class": "回る/踊る",
+  "refs": [
+   "c05"
+  ],
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 119.1,
+   "denoise_s": null,
+   "output": "a2_x6_watercolor_oldwoman_park_spin_00001_.mp4"
+  },
+  "note": "A2 fast-motion (cross): watercolor, park, oldwoman_spin [回る/踊る] / rubric motion_complete=5 speed=4 break=0 smear=1 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_tp_singularity_v3_a2_x6_watercolor_oldwoman_park_spin.json"
+ },
+ {
+  "id": "x7_anime_oldman_forest_staff",
+  "cond_name": "a2_x7_anime_oldman_forest_staff",
+  "prompt_file": "prompts/fast_motion/a2_x7_anime_oldman_forest_staff.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x7_anime_oldman_forest_staff.json",
+  "images": [
+   "anime/characters/c06_oldman_neutral.png"
+  ],
+  "block": "cross",
+  "style": "anime2d",
+  "place": "forest",
+  "motion": "oldman_staff",
+  "class": "武術/道具",
+  "refs": [
+   "c06"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x8_3d_dragon_mountain_dive",
+  "cond_name": "a2_x8_3d_dragon_mountain_dive",
+  "prompt_file": "prompts/fast_motion/a2_x8_3d_dragon_mountain_dive.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x8_3d_dragon_mountain_dive.json",
+  "images": [
+   "anime/characters/c10_dragon_neutral.png"
+  ],
+  "block": "cross",
+  "style": "3d",
+  "place": "mountain",
+  "motion": "dragon_dive",
+  "class": "幻想/飛行",
+  "refs": [
+   "c10"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x9_sketch_dog_park_leap",
+  "cond_name": "a2_x9_sketch_dog_park_leap",
+  "prompt_file": "prompts/fast_motion/a2_x9_sketch_dog_park_leap.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x9_sketch_dog_park_leap.json",
+  "images": [
+   "anime/characters/c08_dog_neutral.png"
+  ],
+  "block": "cross",
+  "style": "sketch",
+  "place": "park",
+  "motion": "dog_run_leap",
+  "class": "動物",
+  "refs": [
+   "c08"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x10_anime_two_arcade_chase",
+  "cond_name": "a2_x10_anime_two_arcade_chase",
+  "prompt_file": "prompts/fast_motion/a2_x10_anime_two_arcade_chase.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x10_anime_two_arcade_chase.json",
+  "images": [
+   "anime/characters/c03_woman_neutral.png",
+   "anime/characters/c04_man_neutral.png"
+  ],
+  "block": "cross",
+  "style": "anime2d",
+  "place": "arcade",
+  "motion": "two_chase",
+  "class": "複数人/走る",
+  "refs": [
+   "c03",
+   "c04"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x11_watercolor_robot_rooftop_spin",
+  "cond_name": "a2_x11_watercolor_robot_rooftop_spin",
+  "prompt_file": "prompts/fast_motion/a2_x11_watercolor_robot_rooftop_spin.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x11_watercolor_robot_rooftop_spin.json",
+  "images": [
+   "anime/characters/c09_robot_neutral.png"
+  ],
+  "block": "cross",
+  "style": "watercolor",
+  "place": "rooftop",
+  "motion": "robot_spin_punch",
+  "class": "機械",
+  "refs": [
+   "c09"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x12_3d_boy_gym_flip",
+  "cond_name": "a2_x12_3d_boy_gym_flip",
+  "prompt_file": "prompts/fast_motion/a2_x12_3d_boy_gym_flip.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x12_3d_boy_gym_flip.json",
+  "images": [
+   "anime/characters/c02_boy_neutral.png"
+  ],
+  "block": "cross",
+  "style": "3d",
+  "place": "gym_court",
+  "motion": "flip",
+  "class": "跳ぶ/回る",
+  "refs": [
+   "c02"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x13_oldwoman_beach_wave",
+  "cond_name": "a2_x13_oldwoman_beach_wave",
+  "prompt_file": "prompts/fast_motion/a2_x13_oldwoman_beach_wave.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x13_oldwoman_beach_wave.json",
+  "images": [
+   "anime/characters/c05_oldwoman_neutral.png"
+  ],
+  "block": "cross",
+  "style": "live",
+  "place": "beach",
+  "motion": "beach_wave",
+  "class": "走る/水",
+  "refs": [
+   "c05"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x14_anime_cat_park_leap",
+  "cond_name": "a2_x14_anime_cat_park_leap",
+  "prompt_file": "prompts/fast_motion/a2_x14_anime_cat_park_leap.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x14_anime_cat_park_leap.json",
+  "images": [
+   "anime/characters/c07_cat_neutral.png"
+  ],
+  "block": "cross",
+  "style": "anime2d",
+  "place": "park",
+  "motion": "cat_leap",
+  "class": "動物",
+  "refs": [
+   "c07"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x15_sketch_oldman_station_staff",
+  "cond_name": "a2_x15_sketch_oldman_station_staff",
+  "prompt_file": "prompts/fast_motion/a2_x15_sketch_oldman_station_staff.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x15_sketch_oldman_station_staff.json",
+  "images": [
+   "anime/characters/c06_oldman_neutral.png"
+  ],
+  "block": "cross",
+  "style": "sketch",
+  "place": "station",
+  "motion": "oldman_staff",
+  "class": "武術/道具",
+  "refs": [
+   "c06"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x16_3d_robot_pool_dive",
+  "cond_name": "a2_x16_3d_robot_pool_dive",
+  "prompt_file": "prompts/fast_motion/a2_x16_3d_robot_pool_dive.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x16_3d_robot_pool_dive.json",
+  "images": [
+   "anime/characters/c09_robot_neutral.png"
+  ],
+  "block": "cross",
+  "style": "3d",
+  "place": "pool",
+  "motion": "pool_dive",
+  "class": "水/飛ぶ",
+  "refs": [
+   "c09"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x17_watercolor_oldman_mountain_cloth_staff",
+  "cond_name": "a2_x17_watercolor_oldman_mountain_cloth_staff",
+  "prompt_file": "prompts/fast_motion/a2_x17_watercolor_oldman_mountain_cloth_staff.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x17_watercolor_oldman_mountain_cloth_staff.json",
+  "images": [
+   "anime/characters/c06_oldman_neutral.png"
+  ],
+  "block": "cross",
+  "style": "watercolor",
+  "place": "mountain",
+  "motion": "cloth_staff",
+  "class": "布+棒術",
+  "refs": [
+   "c06"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "x18_dragon_neon_dive",
+  "cond_name": "a2_x18_dragon_neon_dive",
+  "prompt_file": "prompts/fast_motion/a2_x18_dragon_neon_dive.txt",
+  "spec_file": "prompts/fast_motion/a2_specs/a2_x18_dragon_neon_dive.json",
+  "images": [
+   "anime/characters/c10_dragon_neutral.png"
+  ],
+  "block": "cross",
+  "style": "live",
+  "place": "neon",
+  "motion": "dragon_dive",
+  "class": "幻想/飛行",
+  "refs": [
+   "c10"
+  ],
+  "wf": false,
+  "rec": null,
+  "note": ""
+ }
+]

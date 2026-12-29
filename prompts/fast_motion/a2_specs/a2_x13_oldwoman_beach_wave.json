@@ -1,0 +1,12 @@
+{
+ "name": "a2_x13_oldwoman_beach_wave",
+ "prompt_file": "prompts/fast_motion/a2_x13_oldwoman_beach_wave.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c05_oldwoman_neutral.png"
+ ],
+ "guides": []
+}

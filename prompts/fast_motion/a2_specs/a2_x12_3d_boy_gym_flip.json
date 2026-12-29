@@ -1,0 +1,12 @@
+{
+ "name": "a2_x12_3d_boy_gym_flip",
+ "prompt_file": "prompts/fast_motion/a2_x12_3d_boy_gym_flip.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c02_boy_neutral.png"
+ ],
+ "guides": []
+}

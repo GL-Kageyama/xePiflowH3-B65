@@ -1,0 +1,12 @@
+{
+ "name": "a2_s7_robot_warehouse_spin_punch",
+ "prompt_file": "prompts/fast_motion/a2_s7_robot_warehouse_spin_punch.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c09_robot_neutral.png"
+ ],
+ "guides": []
+}

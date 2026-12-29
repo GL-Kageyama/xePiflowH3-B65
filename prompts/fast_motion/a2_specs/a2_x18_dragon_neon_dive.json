@@ -1,0 +1,12 @@
+{
+ "name": "a2_x18_dragon_neon_dive",
+ "prompt_file": "prompts/fast_motion/a2_x18_dragon_neon_dive.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c10_dragon_neutral.png"
+ ],
+ "guides": []
+}

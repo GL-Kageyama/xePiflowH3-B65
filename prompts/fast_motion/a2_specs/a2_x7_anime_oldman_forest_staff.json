@@ -1,0 +1,12 @@
+{
+ "name": "a2_x7_anime_oldman_forest_staff",
+ "prompt_file": "prompts/fast_motion/a2_x7_anime_oldman_forest_staff.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c06_oldman_neutral.png"
+ ],
+ "guides": []
+}

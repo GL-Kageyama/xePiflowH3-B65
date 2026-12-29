@@ -1,0 +1,18 @@
+a2_fast_motion
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>, a dog.
+<Subject 1> is a dog from <Picture 1>.
+
+summary:
+[reference image + action] <Subject 1> sprints at full speed and leaps to catch a flying disc in a grassy park lawn, black-and-white pencil sketch style, preserving identity from <Picture 1>.
+
+retention_analysis:
+<Picture 1>: reference - identity of <Subject 1>.
+<Subject 1>: fully_preserved - identity and appearance preserved while performing the fast motion.
+
+detailed_description:
+The target video is in black-and-white pencil sketch style with cross-hatching and rough graphite lines.
+[Shot 1] <Subject 1> sprints rapidly and leaps into the air to catch a flying disc, low tracking shot The setting is a sunny park lawn with trees. The camera follows the fast motion smoothly.
+
+overall_soundscape: Fast nails on the ground and a cheerful bark.
+non_diegetic_music: An upbeat playful rhythm.

@@ -1,0 +1,12 @@
+{
+ "name": "a2_x5_dog_beach_splash",
+ "prompt_file": "prompts/fast_motion/a2_x5_dog_beach_splash.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c08_dog_neutral.png"
+ ],
+ "guides": []
+}

@@ -50,6 +50,7 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_multichar_prompts.py` / `make_multichar_workflows.py` | 複数人検証のプロンプト・ワークフロー |
 | `make_thirdparty_workflows.py` | 第三者拡張検証（A0）の合格分ワークフロー（`08_thirdparty_ext/`） |
 | `make_omni_workflows.py` | EverWorld-Omni-1.0 の GUI ワークフロー（`08_thirdparty_ext/everworld/`） |
+| `make_a2_prompts.py` | A2 fast-motion 45 ケースのプロンプト/spec/manifest 生成（`prompts/fast_motion/`） |
 
 ## 検証・評価
 
@@ -61,6 +62,9 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `verify_anime.py` | アニメ演技検証 |
 | `verify_multichar.py` | 複数人検証（`verify_anime.py` のラッパー） |
 | `eval_s0_extra.py` | Stage 0 の追加客観評価 |
+| `eval_a2.py` | A2 fast-motion の記述指標＋ストリップ生成（`eval/a2_metrics.json`, `a2_strip_*.png`） |
+| `vlm_a2.py` | A2 rubric 採点（Qwen3-VL-8B、単体評価 7 項目） |
+| `grade_a2.py` | A2 判定・集計（向き不向きマップ）・WF 代表選定（`--set-wf`） |
 | `qual.py` | 動画 PSNR 比較 |
 | `plot_compare.py` | 生成時間比較グラフ（`docs/assets/pih3_gpu_comparison.png`） |
 

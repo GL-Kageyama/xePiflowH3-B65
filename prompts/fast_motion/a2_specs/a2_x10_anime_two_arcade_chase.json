@@ -1,0 +1,13 @@
+{
+ "name": "a2_x10_anime_two_arcade_chase",
+ "prompt_file": "prompts/fast_motion/a2_x10_anime_two_arcade_chase.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "anime/characters/c03_woman_neutral.png",
+  "anime/characters/c04_man_neutral.png"
+ ],
+ "guides": []
+}

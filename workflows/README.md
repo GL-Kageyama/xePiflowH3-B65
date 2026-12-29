@@ -1,6 +1,6 @@
 # workflows/ 管理ポリシー（MiniMax H3 / xePiflowH3-B65）
 
-最終更新: 2026-12-29 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）+ 08_thirdparty_ext 8 JSON（A0/A0-4: alissonerdx 4 + singularity 1、A1 EverWorld-Omni: everworld 3。詳細 `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md`）
+最終更新: 2026-12-30 / 総数: 279 JSON（既存検証）+ 07_3min_silent_film 68 JSON（probe 56: GUI 28 + API 28、full 12: GUI 6 + API 6）+ 08_thirdparty_ext 16 JSON（A0/A0-4: alissonerdx 4 + singularity 1、A1 EverWorld-Omni: everworld 3、A2 fast-motion: singularity 8。詳細 `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md` / `FAST_MOTION_RESULTS_ja.md`）
 
 このディレクトリは、検証済み ComfyUI ワークフローJSONの**正本（single source of truth）**です。
 実行環境である `$XEPI_ROOT/ComfyUI/user/default/workflows/` には、**同じ相対パス・同じ階層**でミラー配置します。
@@ -37,8 +37,8 @@ workflows/
 │   ├── probe/api/                        # 28本: 同APIプロンプトグラフ
 │   ├── full/cuts/                        # 6本: Stage 2 本生成パイロット（GUI）
 │   └── full/api/                         # 6本: 同APIプロンプトグラフ
-└── 08_thirdparty_ext/                    # 8本: 第三者拡張（A0/A0-4/A1 検証済み。合格分のみ）
-    ├── singularity/                      # 1本: Singularity V3（style限定採用: h3_tp_singularity_v3_style）
+└── 08_thirdparty_ext/                    # 16本: 第三者拡張（A0/A0-4/A1/A2 検証済み。合格分のみ）
+    ├── singularity/                      # 9本: Singularity V3（style 1 + A2 fast-motion 代表 8）
     ├── alissonerdx/                      # 4本: Character Swap v1.1（8step / 4step）、LMS r64、LMS repair
     └── everworld/                        # 3本: EverWorld-Omni-1.0（t2va / ref2va 合格、compose2va 条件付き参考）
 ```
@@ -66,7 +66,7 @@ workflows/
 | `07_3min_silent_film/probe/` | 56 | 3分無声水彩アニメ Stage 1: 22fアセット準拠プローブ（GUI `cuts/` 28 + API `api/` 28）。詳細は `07_3min_silent_film/README.md` |
 | `07_3min_silent_film/full/` | 12 | 3分無声水彩アニメ Stage 2: 本生成パイロット6カット（GUI `cuts/` 6 + API `api/` 6）。詳細は `07_3min_silent_film/README.md` |
 | `08_thirdparty_ext/alissonerdx/` | 4 | A0/A0-4 第三者拡張（Alissonerdx）: `h3_tp_charswap_v11.json`（8step+DMD）/ `h3_tp_charswap_v11_4step.json`（4step+turbo, 高速・格子少）/ `h3_tp_lms_v1.json`（LMS r64 1.0, 4step）/ `h3_tp_lms_repair.json`（repair fro99 第二パス, 4step） |
-| `08_thirdparty_ext/singularity/` | 1 | A0-4: `h3_tp_singularity_v3_style.json`（Singularity V3 本体。style 系・速い動き（wushu）とも**人間目視で高評価**＝RESULTS §9.6 で判定修正、A2 `FAST_MOTION_PLAN_ja.md` で高速モーションを深掘り予定。詳細 `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md` §9） |
+| `08_thirdparty_ext/singularity/` | 9 | A0-4: `h3_tp_singularity_v3_style.json`（Singularity V3 本体。style 系・速い動き（wushu）とも**人間目視で高評価**＝RESULTS §9.6 で判定修正）。**A2 fast-motion 代表 8本**（`h3_tp_singularity_v3_a2_{m5_pier_throw,m9_mountain_cloth,p2_beach_wave_splash,p5_pool_dive,s6_dog_beach_run,x1_anime_man_gym_punch,x2_watercolor_boy_forest_dash,x6_watercolor_oldwoman_park_spin}.json`、864×480/124f/seed42/4step+turbo4step）。詳細 `../docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md` |
 | `08_thirdparty_ext/everworld/` | 3 | A1 EverWorld-Omni-1.0（single-file, 6step lcm, 768×448/124f）: `h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）/ `h3_tp_omni_compose2va.json`（**条件付き参考**・PSNR 20dB 弱アンカー）。外部 turbo LoRA 禁止・H3 LoRA は adaln 非互換（§10） |
 
 ## 配置・命名ポリシー
@@ -126,6 +126,6 @@ workflows/
 - `03_express_s1/` 配下: Latent Upscaler 検証WF（`h3_express_s1_latent_upscale*.json` を予定）
 - `01_long_duration/` 配下: Anti-Burn 継続WF（`piH3_1_5_DWD_B65_i2v_continuation_cached_antiburn.json` を予定）
 - `04_express_s2/r2v_loras/` 等: 追加のR2V応用・目視評価後の派生WF
-- `08_thirdparty_ext/`: A0（2026-12-29）＋追試 A0-4＋A1 EverWorld-Omni（同日深夜）完了。採用 8本: `alissonerdx/h3_tp_charswap_v11.json`（8step+DMD）、`h3_tp_charswap_v11_4step.json`（4step 高速版）、`h3_tp_lms_v1.json`、`h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`（style/高速動き対応）、`everworld/h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）、`h3_tp_omni_compose2va.json`（条件付き参考）。LMS latent upscaler は 1296×720 で成功したが GUI WF は未作成（記録のみ）。詳細: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md` §9・§10。第三者の example WF JSON 自体は取り込まない
+- `08_thirdparty_ext/`: A0（2026-12-29）＋追試 A0-4＋A1 EverWorld-Omni（同日深夜）＋A2 fast-motion（12-30 未明）完了。採用 16本: `alissonerdx/h3_tp_charswap_v11.json`（8step+DMD）、`h3_tp_charswap_v11_4step.json`（4step 高速版）、`h3_tp_lms_v1.json`、`h3_tp_lms_repair.json`、`singularity/h3_tp_singularity_v3_style.json`、`everworld/h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）、`h3_tp_omni_compose2va.json`（条件付き参考）、**A2 `singularity/h3_tp_singularity_v3_a2_*.json` 8本**（動き分類代表）。LMS latent upscaler は 1296×720 で成功したが GUI WF は未作成（記録のみ）。詳細: `../docs/verification/08_thirdparty_ext/THIRD_PARTY_EXT_RESULTS_ja.md` §9・§10、`FAST_MOTION_RESULTS_ja.md`。第三者の example WF JSON 自体は取り込まない
 
 関連ドキュメント: `../docs/verification/02_expressiveness/EXPRESSIVENESS_PLAN_ja.md`、`../docs/verification/02_expressiveness/EXPRESSIVENESS_RESULTS_ja.md`、`../docs/verification/02_expressiveness/LORA_MATRIX_ja.md`、`../docs/verification/01_long_duration/LONG_DURATION_RESULTS_ja.md`、`/home/kage/ComfyUI/RUNBOOK.md`

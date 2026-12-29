@@ -1,0 +1,18 @@
+a2_fast_motion
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>, a woman with short dark hair.
+<Subject 1> is a woman with short dark hair from <Picture 1>.
+
+summary:
+[reference image + action] <Subject 1> spins rapidly in a dance turn in a grassy park lawn, 3D CG animated style, preserving identity from <Picture 1>.
+
+retention_analysis:
+<Picture 1>: reference - identity of <Subject 1>.
+<Subject 1>: fully_preserved - identity and appearance preserved while performing the fast motion.
+
+detailed_description:
+The target video is in 3D CG animated style with smooth shading and cinematic lighting.
+[Shot 1] <Subject 1> spins rapidly in a series of dance turns, arms extended, medium shot The setting is a sunny park lawn with trees. The camera follows the fast motion smoothly.
+
+overall_soundscape: Cloth flutter and light footsteps.
+non_diegetic_music: A graceful waltz.

@@ -1,0 +1,18 @@
+a2_fast_motion
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>, a young man with short black hair.
+<Subject 1> is a young man with short black hair from <Picture 1>.
+
+summary:
+[reference image + action] <Subject 1> throws a rapid combination of fast punches at a heavy bag in a gym with heavy bags, realistic live-action cinematic style, preserving identity from <Picture 1>.
+
+retention_analysis:
+<Picture 1>: reference - identity of <Subject 1>.
+<Subject 1>: fully_preserved - identity and appearance preserved while performing the fast motion.
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] <Subject 1> throws a rapid combination of fast punches at a heavy bag with sharp footwork, full-body shot The setting is a bright gymnasium with a boxing ring and heavy bags. The camera follows the fast motion smoothly.
+
+overall_soundscape: Sharp punches, exhales and the creak of the heavy bag.
+non_diegetic_music: A driving percussive beat.

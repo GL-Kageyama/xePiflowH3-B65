@@ -183,7 +183,7 @@ A0（Singularity V3 / Alissonerdx）とは別系統の第三者モデル **EverW
 
 ## 0.7 A2 高速モーション検証（Fast-Motion Deep Dive）— 2026-12-29 追加（rev2・計画）
 
-A0-4 の wushu 出力（`tp_a4_sing_wushu`）を人間が高評価したことを受け（RESULTS §9.6: 機械指標/VLM による「base 有利」判定は撤回）、**Singularity V3 の高速モーション表現を多次元マトリクス（被写体・複数／性別／年齢／人以外・場所・動き・スタイル）で評価する計画**。**base との A/B は行わない**（`tp_a4_base_wushu` のやり方はこの検証では不要）。詳細は専用ファイル **[`FAST_MOTION_PLAN_ja.md`](FAST_MOTION_PLAN_ja.md)** を参照（**45 cond・45 runs**＋任意 8step 3 runs、約3.5〜4時間、自走＋AI 観測ゲート＋最終人間確認。**F2 クロスを 18 本に拡大**＝style×被写体×場所×動きの横断カバレッジ、猫 c07 追加）。**動きも場所も偏らせず多様化**（動き: ダッシュ／跳躍／舞踏スピン／ダンス／投擲／落下・着地／縄跳び／急ターン／棒術／スケートボード／水しぶき／飛行／追走／カメラウィップ／布・髪。場所: 道場は baseline の1回のみ、街/海/森/屋上/商店街/駅/体育館/公園/倉庫/山/埠頭/プール）。評価は画像・目視（rubric）を主とし、数値（diff/lap 等）は記述用に降格。**WF 化は `make_thirdparty_workflows.py --phase a2` フック準備済み（FAST_MOTION_PLAN §10）、人間確認は完了後のみで進行を止めない（自走完遂可）**。状態: **計画済み（未着手）**。
+A0-4 の wushu 出力（`tp_a4_sing_wushu`）を人間が高評価したことを受け（RESULTS §9.6: 機械指標/VLM による「base 有利」判定は撤回）、**Singularity V3 の高速モーション表現を多次元マトリクス（被写体・複数／性別／年齢／人以外・場所・動き・スタイル）で評価する計画**。**base との A/B は行わない**（`tp_a4_base_wushu` のやり方はこの検証では不要）。詳細は専用ファイル **[`FAST_MOTION_PLAN_ja.md`](FAST_MOTION_PLAN_ja.md)** を参照（**45 cond・45 runs**＋任意 8step 3 runs、約3.5〜4時間、自走＋AI 観測ゲート＋最終人間確認。**F2 クロスを 18 本に拡大**＝style×被写体×場所×動きの横断カバレッジ、猫 c07 追加）。**動きも場所も偏らせず多様化**（動き: ダッシュ／跳躍／舞踏スピン／ダンス／投擲／落下・着地／縄跳び／急ターン／棒術／スケートボード／水しぶき／飛行／追走／カメラウィップ／布・髪。場所: 道場は baseline の1回のみ、街/海/森/屋上/商店街/駅/体育館/公園/倉庫/山/埠頭/プール）。評価は画像・目視（rubric）を主とし、数値（diff/lap 等）は記述用に降格。**WF 化は `make_thirdparty_workflows.py --phase a2` フック準備済み（FAST_MOTION_PLAN §10）、人間確認は完了後のみで進行を止めない（自走完遂可）**。状態: **完了（2026-12-30 03:30 自走）**。結果 [`FAST_MOTION_RESULTS_ja.md`](FAST_MOTION_RESULTS_ja.md): 45/45 成功、pass 36 / conditional 9 / fail 0、WF 8 本追加。
 
 ## 1. 調査サマリ（2026-12-29時点）と採否
 

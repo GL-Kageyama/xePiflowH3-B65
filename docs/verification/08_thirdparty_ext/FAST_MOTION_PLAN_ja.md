@@ -174,7 +174,7 @@ style × 被写体 × 場所 × 動き を横断的に組み合わせる（style
 - **rubric の主観性**: VLM 採点は揺れ得る → 同一出力の位置入替 2 回、または AI のストリップ確認で補正。
 - **4step turbo 固定**の結論。8step は任意（P3）。20step は行わない。
 - **base 比較は行わない**（§1）。過去の `tp_a4_base_wushu` は参考残置。
-- 状態: **計画済み（未着手）**（rev6: WF 化フック準備済み・自走完遂可）。
+- 状態: **完了（2026-12-30 03:30 自走）**。結果: [`FAST_MOTION_RESULTS_ja.md`](FAST_MOTION_RESULTS_ja.md)。45/45 生成成功、rubric pass 36 / conditional 9 / fail 0、F3 同等、WF 代表 8 本生成。残: 人間の最終確認（strips）のみ。
 
 ## 10. ワークフロー化の準備（合格時・自走内で実施）— rev6 追加
 

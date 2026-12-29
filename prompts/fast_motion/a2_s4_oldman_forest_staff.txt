@@ -1,0 +1,18 @@
+a2_fast_motion
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>, an elderly man with grey hair.
+<Subject 1> is an elderly man with grey hair from <Picture 1>.
+
+summary:
+[reference image + action] <Subject 1> spins a long wooden staff at high speed and swings it in sharp arcs in a forest clearing, realistic live-action cinematic style, preserving identity from <Picture 1>.
+
+retention_analysis:
+<Picture 1>: reference - identity of <Subject 1>.
+<Subject 1>: fully_preserved - identity and appearance preserved while performing the fast motion.
+
+detailed_description:
+The target video is in realistic live-action cinematic style.
+[Shot 1] <Subject 1> rotates a long wooden staff at high speed over the head and swings it in sharp cutting arcs, wide shot The setting is a forest clearing surrounded by tall trees. The camera follows the fast motion smoothly.
+
+overall_soundscape: Whistling staff whooshes and crisp strikes.
+non_diegetic_music: A rhythmic taiko pulse.
