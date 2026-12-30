@@ -1,0 +1,13 @@
+{
+ "name": "rd_i6_robot_eye_on",
+ "prompt_file": "prompts/shot_direction/rd_i6_robot_eye_on.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch5.png",
+  "film_steam/bg_b1.png"
+ ],
+ "guides": []
+}

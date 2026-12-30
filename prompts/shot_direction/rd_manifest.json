@@ -1,0 +1,633 @@
+[
+ {
+  "id": "r1_pursuer_night",
+  "cond_name": "rd_r1_pursuer_night",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r1_pursuer_night.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r1_pursuer_night.json",
+  "group": "R",
+  "world": "W-B",
+  "bg": "b1",
+  "chars": [
+   "ch2"
+  ],
+  "elements": "1,2,3",
+  "action": "stops on the wet night street as a huge brass clockwork pursuer rises up behind him; he spins around, eyes wide, and gasps",
+  "camera": "the camera holds a wide medium shot with him small in the street while the pursuer rises behind him, then snaps into a fast crash push-in on his face",
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 342.1,
+   "denoise_s": null,
+   "output": "rd_r1_pursuer_night_00001_.mp4"
+  },
+  "note": "10 shot-direction (R) [pass(参照級)]: world=W-B, chars=ch2, elements=1,2,3 / stops on the wet night street as a huge brass clockwork pursuer rises up behind him; he spins around, eyes wide, and gasps / camera: the camera holds a wide medium shot with him small in the street while the pursuer rises behind him, then snaps into a fast crash push-in on his face / depth=6 mc=4 sb=0 sg=0 sep=5 reveal=4 react=4 camdyn=4 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_r1_pursuer_night.json"
+ },
+ {
+  "id": "r2_airship_tilt",
+  "cond_name": "rd_r2_airship_tilt",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r2_airship_tilt.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r2_airship_tilt.json",
+  "group": "R",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,2,3",
+  "action": "stands on the rooftop as a huge steampunk airship passes overhead; she looks up in awe and then turns back toward the camera",
+  "camera": "the camera starts close on her face, tilts up fast to the airship passing overhead, then whips back down and pushes in on her face",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "r3_floor_gives",
+  "cond_name": "rd_r3_floor_gives",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r3_floor_gives.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r3_floor_gives.json",
+  "group": "R",
+  "world": "W-A",
+  "bg": "a3",
+  "chars": [
+   "ch2"
+  ],
+  "elements": "1,2,3",
+  "action": "the iron plate under his feet drops away and he falls into the clock tower, arms flailing",
+  "camera": "the camera holds a medium shot as the floor gives way, then plunges into a steep top-down view following him down",
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_a3.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "r4_gate_opens",
+  "cond_name": "rd_r4_gate_opens",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r4_gate_opens.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r4_gate_opens.json",
+  "group": "R",
+  "world": "W-B",
+  "bg": "b2",
+  "chars": [
+   "ch5"
+  ],
+  "elements": "1,2,3",
+  "action": "stands with her back to the camera in front of a closed iron gate; the gate swings open with blinding light and she turns her head toward it",
+  "camera": "the camera starts behind her in a medium wide shot, pushes toward the opening gate, then swings around to her face",
+  "refs": [
+   "film_steam/char_ch5.png",
+   "film_steam/bg_b2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "r5_steam_reveal",
+  "cond_name": "rd_r5_steam_reveal",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r5_steam_reveal.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r5_steam_reveal.json",
+  "group": "R",
+  "world": "W-A",
+  "bg": "a2",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,2,3,4",
+  "action": "the thick steam clears to reveal a clockwork pursuer standing in the market; she freezes and gasps",
+  "camera": "the camera looks across the market through drifting steam, then the instant the steam clears it pushes in fast on her face",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 130.1,
+   "denoise_s": null,
+   "output": "rd_r5_steam_reveal_00001_.mp4"
+  },
+  "note": "10 shot-direction (R) [pass(参照級)]: world=W-A, chars=ch1, elements=1,2,3,4 / the thick steam clears to reveal a clockwork pursuer standing in the market; she freezes and gasps / camera: the camera looks across the market through drifting steam, then the instant the steam clears it pushes in fast on her face / depth=6 mc=3 sb=0 sg=0 sep=5 reveal=4 react=4 camdyn=4 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_r5_steam_reveal.json"
+ },
+ {
+  "id": "r6_shadow_wall",
+  "cond_name": "rd_r6_shadow_wall",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_r6_shadow_wall.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_r6_shadow_wall.json",
+  "group": "R",
+  "world": "W-B",
+  "bg": "b1",
+  "chars": [
+   "ch3"
+  ],
+  "elements": "1,2,3",
+  "action": "a giant shadow of a mechanical pursuer creeps across the brick wall; the old inventor turns around in alarm",
+  "camera": "the camera pans along the brick wall following the creeping shadow, then swings to the old inventor's face and pushes in fast",
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_b1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 130.1,
+   "denoise_s": null,
+   "output": "rd_r6_shadow_wall_00001_.mp4"
+  },
+  "note": "10 shot-direction (R) [pass(参照級)]: world=W-B, chars=ch3, elements=1,2,3 / a giant shadow of a mechanical pursuer creeps across the brick wall; the old inventor turns around in alarm / camera: the camera pans along the brick wall following the creeping shadow, then swings to the old inventor's face and pushes in fast / depth=6 mc=4 sb=0 sg=0 sep=5 reveal=4 react=4 camdyn=4 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_r6_shadow_wall.json"
+ },
+ {
+  "id": "i1_gear_to_face",
+  "cond_name": "rd_i1_gear_to_face",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i1_gear_to_face.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i1_gear_to_face.json",
+  "group": "I",
+  "world": "W-A",
+  "bg": "a3",
+  "chars": [
+   "ch3"
+  ],
+  "elements": "1,3,5",
+  "action": "his hands turn a small brass gear, then he looks up and stares at a glowing steam core between the giant gears",
+  "camera": "the camera starts on a tight insert of his hands and the gear, rises to his face, then pushes toward the glowing core",
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "i2_key_grab",
+  "cond_name": "rd_i2_key_grab",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i2_key_grab.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i2_key_grab.json",
+  "group": "I",
+  "world": "W-A",
+  "bg": "a2",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,3,5",
+  "action": "a brass key falls through the air; her hand darts out and catches it, and she looks up",
+  "camera": "the camera follows the falling key down, holds tight on her hand catching it, then rises to her face",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 128.3,
+   "denoise_s": null,
+   "output": "rd_i2_key_grab_00001_.mp4"
+  },
+  "note": "10 shot-direction (I) [near(参照−1)]: world=W-A, chars=ch1, elements=1,3,5 / a brass key falls through the air; her hand darts out and catches it, and she looks up / camera: the camera follows the falling key down, holds tight on her hand catching it, then rises to her face / depth=5 mc=4 sb=0 sg=1 sep=5 reveal=3 react=3 camdyn=3 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_i2_key_grab.json"
+ },
+ {
+  "id": "i3_window_figure",
+  "cond_name": "rd_i3_window_figure",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i3_window_figure.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i3_window_figure.json",
+  "group": "I",
+  "world": "W-B",
+  "bg": "b2",
+  "chars": [
+   "ch2"
+  ],
+  "elements": "1,3,5",
+  "action": "he notices a dark figure moving behind the station window; he turns his head toward it and stares",
+  "camera": "the camera starts on the window where a figure moves in the dark, cuts to his face, then pushes toward the window",
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_b2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "i4_edge_look",
+  "cond_name": "rd_i4_edge_look",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i4_edge_look.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i4_edge_look.json",
+  "group": "I",
+  "world": "W-A",
+  "bg": "a4",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,3,5",
+  "action": "her boots stop at the edge of a steel beam; she looks down at the city far below",
+  "camera": "the camera starts tight on her boots at the beam edge, then pulls back and up into a high wide view of the beams and the streets far below",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a4.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "i5_core_glow",
+  "cond_name": "rd_i5_core_glow",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i5_core_glow.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i5_core_glow.json",
+  "group": "I",
+  "world": "W-A",
+  "bg": "a3",
+  "chars": [
+   "ch5"
+  ],
+  "elements": "1,3,5",
+  "action": "the steam core set in her chest begins to glow; light spills across her porcelain face and she looks down at it",
+  "camera": "the camera starts on an insert of her chest as the core ignites, rises to her face, and pushes in as the glow lights it",
+  "refs": [
+   "film_steam/char_ch5.png",
+   "film_steam/bg_a3.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "i6_robot_eye_on",
+  "cond_name": "rd_i6_robot_eye_on",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_i6_robot_eye_on.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_i6_robot_eye_on.json",
+  "group": "I",
+  "world": "W-B",
+  "bg": "b1",
+  "chars": [
+   "ch5"
+  ],
+  "elements": "1,3,5",
+  "action": "the clockwork android's eyes ignite with light; she raises her head and stares straight ahead",
+  "camera": "the camera holds an extreme close-up on the eyes as they light up, then snaps into a tight push-in on her face",
+  "refs": [
+   "film_steam/char_ch5.png",
+   "film_steam/bg_b1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "f1_pipe_through",
+  "cond_name": "rd_f1_pipe_through",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f1_pipe_through.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f1_pipe_through.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,4",
+  "action": "sprints past behind a row of brass pipes and bursts out into the open",
+  "camera": "the camera holds a fixed wide shot with thick brass pipes in the foreground; as she bursts out from behind them it swings into a fast tracking medium close-up beside her",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 129.3,
+   "denoise_s": null,
+   "output": "rd_f1_pipe_through_00001_.mp4"
+  },
+  "note": "10 shot-direction (F) [near(参照−1)]: world=W-A, chars=ch1, elements=1,4 / sprints past behind a row of brass pipes and bursts out into the open / camera: the camera holds a fixed wide shot with thick brass pipes in the foreground; as she bursts out from behind them it swings into a fast tracking medium close-up beside her / depth=5 mc=4 sb=0 sg=0 sep=5 reveal=3 react=3 camdyn=3 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_f1_pipe_through.json"
+ },
+ {
+  "id": "f2_crossing",
+  "cond_name": "rd_f2_crossing",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f2_crossing.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f2_crossing.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch2",
+   "ch5"
+  ],
+  "elements": "2,4",
+  "action": "in the background a clockwork android marches forward while he dashes across the foreground from left to right, glancing back at it",
+  "camera": "the camera holds on the android advancing in the background through the foreground pipes, then whips after him as he crosses the foreground and pushes in",
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/char_ch5.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "f3_gear_gap",
+  "cond_name": "rd_f3_gear_gap",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f3_gear_gap.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f3_gear_gap.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a3",
+  "chars": [
+   "ch3"
+  ],
+  "elements": "1,4",
+  "action": "peers through the gap between two giant spinning gears; a gear turns across and hides him, then he appears again",
+  "camera": "the camera looks through the gap between the giant gears; a gear rotates across and blocks the view, then the camera pushes in as he reappears",
+  "refs": [
+   "film_steam/char_ch3.png",
+   "film_steam/bg_a3.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "f4_steam_emerge",
+  "cond_name": "rd_f4_steam_emerge",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f4_steam_emerge.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f4_steam_emerge.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a2",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,4",
+  "action": "bursts out of a thick cloud of steam, running toward the camera",
+  "camera": "the camera holds a fixed wide shot through heavy steam; the moment she emerges it pushes in fast alongside her",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": true,
+  "rec": {
+   "status": "success",
+   "wall": 128.1,
+   "denoise_s": null,
+   "output": "rd_f4_steam_emerge_00001_.mp4"
+  },
+  "note": "10 shot-direction (F) [near(参照−1)]: world=W-A, chars=ch1, elements=1,4 / bursts out of a thick cloud of steam, running toward the camera / camera: the camera holds a fixed wide shot through heavy steam; the moment she emerges it pushes in fast alongside her / depth=5 mc=4 sb=0 sg=0 sep=5 reveal=3 react=3 camdyn=3 / 864x480 124f seed42 4step+turbo4step Singularity V3",
+  "wf_name": "h3_rd_f4_steam_emerge.json"
+ },
+ {
+  "id": "f5_birds_flurry",
+  "cond_name": "rd_f5_birds_flurry",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f5_birds_flurry.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f5_birds_flurry.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,2,4",
+  "action": "a flock of pigeons explodes into the air in the foreground as she sprints through them",
+  "camera": "the camera holds a medium shot behind the pigeons; they burst across the foreground and hide her, then the camera pushes in through the feathers onto her running figure",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "f6_ots_pursuer",
+  "cond_name": "rd_f6_ots_pursuer",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_f6_ots_pursuer.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_f6_ots_pursuer.json",
+  "group": "F",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch1",
+   "ch5"
+  ],
+  "elements": "3,4",
+  "action": "she sees the clockwork android closing in behind her; she stares at it over her shoulder and then turns to run",
+  "camera": "the camera holds an over-the-shoulder medium shot past her shoulder onto the android, pushes in slightly, then swings to her face",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/char_ch5.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c1a_run",
+  "cond_name": "rd_c1a_run",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_c1a_run.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_c1a_run.json",
+  "group": "C1",
+  "world": "W-A",
+  "bg": "a1",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "",
+  "action": "sprints across the rooftop at full speed",
+  "camera": "the camera tracks alongside her at speed",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_a1.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c1b_turn",
+  "cond_name": null,
+  "mode": "i2va",
+  "prompt_file": "prompts/shot_direction/rd_c1b_turn.txt",
+  "spec_file": null,
+  "group": "C1",
+  "world": "-",
+  "bg": "-",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,2,3,6",
+  "action": "she glances back over her shoulder as a clockwork pursuer rises over the roof edge behind her",
+  "camera": "the camera starts tracking, whips to the pursuer behind her, then snaps into a fast crash push-in on her face",
+  "refs": [],
+  "prev": "rd_c1a_run",
+  "first": "shot_direction/cont_c1b_turn.png",
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c2a_reach",
+  "cond_name": "rd_c2a_reach",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_c2a_reach.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_c2a_reach.json",
+  "group": "C2",
+  "world": "W-A",
+  "bg": "a3",
+  "chars": [
+   "ch2"
+  ],
+  "elements": "",
+  "action": "spots a glowing steam core deep between the giant gears and reaches his hand into the gap",
+  "camera": "the camera holds a medium shot and pushes in on his hand reaching between the gears",
+  "refs": [
+   "film_steam/char_ch2.png",
+   "film_steam/bg_a3.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c2b_react",
+  "cond_name": null,
+  "mode": "i2va",
+  "prompt_file": "prompts/shot_direction/rd_c2b_react.txt",
+  "spec_file": null,
+  "group": "C2",
+  "world": "-",
+  "bg": "-",
+  "chars": [
+   "ch2"
+  ],
+  "elements": "1,2,3,6",
+  "action": "the instant his fingers touch the core the machinery roars to life and he recoils",
+  "camera": "the gears lurch into motion and the camera snaps into a rapid push-in on his startled face",
+  "refs": [],
+  "prev": "rd_c2a_reach",
+  "first": "shot_direction/cont_c2b_react.png",
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c3a_gate",
+  "cond_name": "rd_c3a_gate",
+  "mode": "r2v",
+  "prompt_file": "prompts/shot_direction/rd_c3a_gate.txt",
+  "spec_file": "prompts/shot_direction/rd_specs/rd_c3a_gate.json",
+  "group": "C3",
+  "world": "W-B",
+  "bg": "b2",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "",
+  "action": "stands in front of a closed iron gate with her back to the camera, catching her breath",
+  "camera": "the camera holds a steady medium wide shot from behind her",
+  "refs": [
+   "film_steam/char_ch1.png",
+   "film_steam/bg_b2.png"
+  ],
+  "prev": null,
+  "first": null,
+  "wf": false,
+  "rec": null,
+  "note": ""
+ },
+ {
+  "id": "c3b_open",
+  "cond_name": null,
+  "mode": "i2va",
+  "prompt_file": "prompts/shot_direction/rd_c3b_open.txt",
+  "spec_file": null,
+  "group": "C3",
+  "world": "-",
+  "bg": "-",
+  "chars": [
+   "ch1"
+  ],
+  "elements": "1,2,3,6",
+  "action": "the iron gate grinds open and blinding light floods over her; she lifts her head and turns",
+  "camera": "the gate opens and light spills in; the camera pushes through the light and swings around to her face",
+  "refs": [],
+  "prev": "rd_c3a_gate",
+  "first": "shot_direction/cont_c3b_open.png",
+  "wf": false,
+  "rec": null,
+  "note": ""
+ }
+]

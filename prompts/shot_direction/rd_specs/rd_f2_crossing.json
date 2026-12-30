@@ -1,0 +1,14 @@
+{
+ "name": "rd_f2_crossing",
+ "prompt_file": "prompts/shot_direction/rd_f2_crossing.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch2.png",
+  "film_steam/char_ch5.png",
+  "film_steam/bg_a1.png"
+ ],
+ "guides": []
+}

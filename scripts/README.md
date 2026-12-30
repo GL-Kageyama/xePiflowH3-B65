@@ -53,6 +53,8 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `make_a2_prompts.py` | A2 fast-motion 45 ケースのプロンプト/spec/manifest 生成（`prompts/fast_motion/`） |
 | `make_pk_workflows.py` | 09 fast-motion short の合格分ワークフロー（`wf: true` を都度生成 → `09_fast_motion_short/h3_pk_<id>.json`＋ミラー） |
 | `make_pk_prompts.py` | 09 のデザイン＋36 検証ケースのプロンプト/spec/manifest 生成（`prompts/film_steam/`） |
+| `make_rd_prompts.py` | 10 演出深度カタログ 24 ケースのプロンプト/spec/manifest 生成（`prompts/shot_direction/`） |
+| `make_rd_workflows.py` | 10 の合格分ワークフロー（`wf: true` を都度生成 → `10_shot_direction/h3_rd_<id>.json`＋ミラー。I2V 継続は対象外） |
 | `make_film_steam_assets.py` | 09 のデザイン素材を生成（メイン ComfyUI 8188・Z-Image-Turbo / Qwen-Image 2.1 透過 → `input/film_steam/`） |
 
 ## 検証・評価
@@ -71,6 +73,10 @@ TOP ディレクトリを整理するため、実行スクリプトはすべて 
 | `eval_pk.py` | 09 の記述指標・strips・連続性 PSNR（`eval/pk_metrics.json`, `pk_continuity.json`, `pk_strip_*.png`） |
 | `vlm_pk.py` | 09 の rubric 採点（Qwen3-VL-8B、stylemix/camera/parkour/SB/charworld） |
 | `grade_pk.py` | 09 の判定・集計・WF 代表選定（`--set-wf`、`eval/pk_judgment.json`） |
+| `eval_rd.py` | 10 の記述指標・strips・チェーン連続性 PSNR（`eval/rd_metrics.json`, `rd_continuity.json`, `rd_strip_*.png`） |
+| `vlm_rd.py` | 10 の rubric 採点（Qwen3-VL-8B、depth 0–10＋参照アンカー 2 枚） |
+| `vlm_rd_pair.py` | 10 の参照とのペア比較（左右 2 回。**位置バイアスで使用不可**＝記録用） |
+| `grade_rd.py` | 10 の判定（深度フロア＝アンカー平均−1）・集計・WF 選定（`--set-wf`） |
 | `qual.py` | 動画 PSNR 比較 |
 | `plot_compare.py` | 生成時間比較グラフ（`docs/assets/pih3_gpu_comparison.png`） |
 

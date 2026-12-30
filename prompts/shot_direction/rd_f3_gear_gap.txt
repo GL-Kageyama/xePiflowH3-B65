@@ -1,0 +1,18 @@
+rd_shot_direction
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>: elderly inventor man with white beard, round glasses, long coat, cane, 2D cel-shaded anime character.
+<Picture 2> is the background reference: the interior of a giant clock tower (huge brass gears, shafts, steam pipes) (photorealistic live-action environment).
+
+summary:
+[reference images + action] <Subject 1> peers through the gap between two giant spinning gears; a gear turns across and hides him, then he appears again in the interior of a giant clock tower (huge brass gears, shafts, steam pipes); the character is 2D cel-shaded anime, the background is photorealistic live-action.
+
+retention_analysis:
+<Picture 1>: reference - identity and 2D cel-shaded anime character style of <Subject 1>.
+<Picture 2>: reference - photorealistic live-action background and environment.
+
+detailed_description:
+STYLE RULE: the character <Subject 1> is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep these two looks separate.
+[Shot 1] <Subject 1> peers through the gap between two giant spinning gears; a gear turns across and hides him, then he appears again. The setting is photorealistic live-action cinematic interior of a giant clock tower with enormous brass gears, rotating shafts and steam pipes; dramatic shafts of light. Camera: the camera looks through the gap between the giant gears; a gear rotates across and blocks the view, then the camera pushes in as he reappears.
+
+overall_soundscape: Deep gear rumbling and a held breath.
+non_diegetic_music: A driving steampunk adventure score.

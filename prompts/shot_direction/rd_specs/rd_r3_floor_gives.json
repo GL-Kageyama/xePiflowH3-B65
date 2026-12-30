@@ -1,0 +1,13 @@
+{
+ "name": "rd_r3_floor_gives",
+ "prompt_file": "prompts/shot_direction/rd_r3_floor_gives.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch2.png",
+  "film_steam/bg_a3.png"
+ ],
+ "guides": []
+}

@@ -23,6 +23,7 @@ Intel Arc Pro B65 上で実施した検証の計画・結果・マトリクス�
 - `verification/07_3min_silent_film/` — `H3_VAE_GRID_NOTE_ja.md`（16px 格子の知見）、`INSPECTION_METHOD_ja.md`（検品方法の標準手順・L0〜L5）、`MULTILAYER_INSPECTION_ja.md`（多層検品 13.2〜13.5）
 - `verification/08_thirdparty_ext/` — `THIRD_PARTY_EXT_PLAN_ja.md`、`THIRD_PARTY_EXT_RESULTS_ja.md`（第三者拡張の検証。A0 完了 2026-12-29）、`FAST_MOTION_PLAN_ja.md` / `FAST_MOTION_RESULTS_ja.md`（A2 高速モーション 45 シナリオ 2026-12-30 完了）
 - `verification/09_fast_motion_short/` — `FAST_MOTION_SHORT_PLAN_ja.md` / `FAST_MOTION_SHORT_RESULTS_ja.md`（高速モーション短編の検証素材カタログ: 世界観3・キャラ6・混在3方式・動き6・カメラ6・起承転結3型＝36クリップ＋I2V継続3。**完了 2026-12-30・自走**、rubric 全 pass、WF 12本）
+- `verification/10_shot_direction/` — `SHOT_DIRECTION_PLAN_ja.md` / `SHOT_DIRECTION_RESULTS_ja.md`（演出深度の高いカット 24 本: 2段カメラ＋出現/反応/insert/前景。**完了 2026-12-30・自走**、参照級 3 本＋参照−1 3 本、連続性 28.7–31.2dB、WF 6 本）
 
 ## B65 独自ドキュメント（`b65/`）
 

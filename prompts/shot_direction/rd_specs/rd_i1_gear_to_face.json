@@ -1,0 +1,13 @@
+{
+ "name": "rd_i1_gear_to_face",
+ "prompt_file": "prompts/shot_direction/rd_i1_gear_to_face.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch3.png",
+  "film_steam/bg_a3.png"
+ ],
+ "guides": []
+}

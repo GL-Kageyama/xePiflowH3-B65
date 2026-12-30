@@ -1,0 +1,18 @@
+rd_shot_direction
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>: young courier girl with short black hair, brass goggles, worn brown leather jacket, satchel, 2D cel-shaded anime character.
+<Picture 2> is the background reference: steel beams and a hanging crane high between towers (photorealistic live-action environment).
+
+summary:
+[reference images + action] <Subject 1> her boots stop at the edge of a steel beam; she looks down at the city far below in steel beams and a hanging crane high between towers; the character is 2D cel-shaded anime, the background is photorealistic live-action.
+
+retention_analysis:
+<Picture 1>: reference - identity and 2D cel-shaded anime character style of <Subject 1>.
+<Picture 2>: reference - photorealistic live-action background and environment.
+
+detailed_description:
+STYLE RULE: the character <Subject 1> is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep these two looks separate.
+[Shot 1] <Subject 1> her boots stop at the edge of a steel beam; she looks down at the city far below. The setting is photorealistic live-action cinematic steel beams and a hanging crane high between steampunk towers; the city far below. Camera: the camera starts tight on her boots at the beam edge, then pulls back and up into a high wide view of the beams and the streets far below.
+
+overall_soundscape: Wind and a distant city rumble.
+non_diegetic_music: A driving steampunk adventure score.

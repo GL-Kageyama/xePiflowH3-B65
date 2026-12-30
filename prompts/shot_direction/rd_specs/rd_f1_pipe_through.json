@@ -1,0 +1,13 @@
+{
+ "name": "rd_f1_pipe_through",
+ "prompt_file": "prompts/shot_direction/rd_f1_pipe_through.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "film_steam/char_ch1.png",
+  "film_steam/bg_a1.png"
+ ],
+ "guides": []
+}

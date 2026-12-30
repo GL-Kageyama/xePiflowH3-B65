@@ -1,0 +1,18 @@
+rd_shot_direction
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>: brass clockwork android girl with visible gears at the joints and a porcelain face, 2D cel-shaded anime character.
+<Picture 2> is the background reference: a wet cobblestone street at night lit by gas lamps (steam vents, red brick shops) (photorealistic live-action environment).
+
+summary:
+[reference images + action] <Subject 1> the clockwork android's eyes ignite with light; she raises her head and stares straight ahead in a wet cobblestone street at night lit by gas lamps (steam vents, red brick shops); the character is 2D cel-shaded anime, the background is photorealistic live-action.
+
+retention_analysis:
+<Picture 1>: reference - identity and 2D cel-shaded anime character style of <Subject 1>.
+<Picture 2>: reference - photorealistic live-action background and environment.
+
+detailed_description:
+STYLE RULE: the character <Subject 1> is rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep these two looks separate.
+[Shot 1] <Subject 1> the clockwork android's eyes ignite with light; she raises her head and stares straight ahead. The setting is photorealistic live-action cinematic wet cobblestone street at night lit by gas lamps, steam vents and red brick shops; steampunk. Camera: the camera holds an extreme close-up on the eyes as they light up, then snaps into a tight push-in on her face.
+
+overall_soundscape: A sharp electrical ignite and a servo whir.
+non_diegetic_music: A driving steampunk adventure score.

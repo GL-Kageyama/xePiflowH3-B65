@@ -1,0 +1,20 @@
+rd_shot_direction
+subject_definitions:
+<Picture 1> is the identity reference for <Subject 1>: young courier girl with short black hair, brass goggles, worn brown leather jacket, satchel, 2D cel-shaded anime character.
+<Picture 2> is the identity reference for <Subject 2>: brass clockwork android girl with visible gears at the joints and a porcelain face, 2D cel-shaded anime character.
+<Picture 3> is the background reference: rooftops of a steampunk city (brass pipes, water tanks, chimneys, railings, high above the streets) (photorealistic live-action environment).
+
+summary:
+[reference images + action] <Subject 1> and <Subject 2> she sees the clockwork android closing in behind her; she stares at it over her shoulder and then turns to run in rooftops of a steampunk city (brass pipes, water tanks, chimneys, railings, high above the streets); both characters are 2D cel-shaded anime, the background is photorealistic live-action.
+
+retention_analysis:
+<Picture 1>: reference - identity and 2D cel-shaded anime character style of <Subject 1>.
+<Picture 2>: reference - identity and 2D cel-shaded anime character style of <Subject 2>.
+<Picture 3>: reference - photorealistic live-action background and environment.
+
+detailed_description:
+STYLE RULE: both <Subject 1> and <Subject 2> are rendered in 2D cel-shaded anime style with clean line art; the environment and background are photorealistic live-action cinematic steampunk. Keep the anime characters and the live-action environment clearly separate.
+[Shot 1] <Subject 1> and <Subject 2>: she sees the clockwork android closing in behind her; she stares at it over her shoulder and then turns to run. The setting is photorealistic live-action cinematic steampunk city rooftops with brass pipes, water tanks, chimneys and railings; high above the streets; daytime clear light. Camera: the camera holds an over-the-shoulder medium shot past her shoulder onto the android, pushes in slightly, then swings to her face.
+
+overall_soundscape: Heavy approaching steps and a sharp breath.
+non_diegetic_music: A driving steampunk adventure score.

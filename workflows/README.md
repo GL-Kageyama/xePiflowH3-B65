@@ -41,7 +41,8 @@ workflows/
 │   ├── singularity/                      # 9本: Singularity V3（style 1 + A2 fast-motion 代表 8）
 │   ├── alissonerdx/                      # 4本: Character Swap v1.1（8step / 4step）、LMS r64、LMS repair
 │   └── everworld/                        # 3本: EverWorld-Omni-1.0（t2va / ref2va 合格、compose2va 条件付き参考）
-└── 09_fast_motion_short/                 # 12本: 高速モーション短編の検証素材（背景実写×人物アニメ・急寄り/パルクール/SB代表）
+├── 09_fast_motion_short/                 # 12本: 高速モーション短編の検証素材（背景実写×人物アニメ・急寄り/パルクール/SB代表）
+└── 10_shot_direction/                    # 6本: 演出深度の高いカット（参照級 3 + 参照-1 3）
 ```
 
 | フォルダ | 本数 | 内容・代表例 |
@@ -70,6 +71,7 @@ workflows/
 | `08_thirdparty_ext/singularity/` | 9 | A0-4: `h3_tp_singularity_v3_style.json`（Singularity V3 本体。style 系・速い動き（wushu）とも**人間目視で高評価**＝RESULTS §9.6 で判定修正）。**A2 fast-motion 代表 8本**（`h3_tp_singularity_v3_a2_{m5_pier_throw,m9_mountain_cloth,p2_beach_wave_splash,p5_pool_dive,s6_dog_beach_run,x1_anime_man_gym_punch,x2_watercolor_boy_forest_dash,x6_watercolor_oldwoman_park_spin}.json`、864×480/124f/seed42/4step+turbo4step）。詳細 `../docs/verification/08_thirdparty_ext/FAST_MOTION_RESULTS_ja.md` |
 | `08_thirdparty_ext/everworld/` | 3 | A1 EverWorld-Omni-1.0（single-file, 6step lcm, 768×448/124f）: `h3_tp_omni_t2va.json` / `h3_tp_omni_ref2va.json`（合格）/ `h3_tp_omni_compose2va.json`（**条件付き参考**・PSNR 20dB 弱アンカー）。外部 turbo LoRA 禁止・H3 LoRA は adaln 非互換（§10） |
 | `09_fast_motion_short/` | 12 | 高速モーション短編の検証素材（カタログ型・作品は固めない。**完了 2026-12-30**）: StyleMix 既定方式(a) 2本 `h3_pk_sm_a_{wa,wb}.json`、**急寄り** `h3_pk_cam_{pushin,snapzoom}.json` ＋ `cam_whip`、パルクール `h3_pk_mv_{vault,leap,wallrun}.json`、起承転結 3型の起 `h3_pk_sb{1,2,3}_c1.json`、キャラ×世界 `h3_pk_cw_ch1.json`。条件: 背景実写×人物アニメ、Singularity V3 / `ref2v_turbo_4step` / 4step / 864×480・124f・seed42、R2V cond `cond_r2v/pk_*.pt`。結果: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md` |
+| `10_shot_direction/` | 6 | 演出深度の高いカット（2段カメラ＋出現/反応/insert/前景レイヤー。**完了 2026-12-30**）: **参照級** `h3_rd_r1_pursuer_night.json` / `h3_rd_r5_steam_reveal.json` / `h3_rd_r6_shadow_wall.json`（depth 6）、参照−1 `h3_rd_i2_key_grab.json` / `h3_rd_f1_pipe_through.json` / `h3_rd_f4_steam_emerge.json`（depth 5）。条件: 背景実写×人物アニメ、Singularity V3 / `ref2v_turbo_4step` / 4step / 864×480・124f・seed42、R2V cond `cond_r2v/rd_*.pt`。結果: `../docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md` |
 
 ## 配置・命名ポリシー
 
@@ -117,6 +119,7 @@ workflows/
 | `python3 scripts/make_thirdparty_workflows.py --phase a0` | `08_thirdparty_ext/{singularity,alissonerdx}/`（合格分のみ。名前は `h3_tp_<key>.json`） |
 | `python3 scripts/make_thirdparty_workflows.py --phase a2 --manifest prompts/fast_motion/a2_manifest.json` | `08_thirdparty_ext/singularity/h3_tp_singularity_v3_a2_<id>.json`（A2 合格分のみ。`wf: true` のケースを生成） |
 | `python3 scripts/make_pk_workflows.py --manifest prompts/film_steam/pk_manifest.json` | `09_fast_motion_short/h3_pk_<id>.json`（09 合格分のみ。`wf: true` を都度生成・ミラー） |
+| `python3 scripts/make_rd_workflows.py --manifest prompts/shot_direction/rd_manifest.json` | `10_shot_direction/h3_rd_<id>.json`（10 合格分のみ。R2V のみ／I2V 継続は対象外） |
 | `python3 scripts/make_omni_workflows.py` | `08_thirdparty_ext/everworld/`（EverWorld-Omni: `h3_tp_omni_{t2va,ref2va,compose2va}.json`） |
 
 - すべての builder は `$XEPI_ROOT/ComfyUI/user/default/workflows/` の同じ相対パスへも自動配置する。
