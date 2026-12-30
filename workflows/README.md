@@ -73,6 +73,8 @@ workflows/
 | `09_fast_motion_short/` | 12 | 高速モーション短編の検証素材（カタログ型・作品は固めない。**完了 2026-12-30**）: StyleMix 既定方式(a) 2本 `h3_pk_sm_a_{wa,wb}.json`、**急寄り** `h3_pk_cam_{pushin,snapzoom}.json` ＋ `cam_whip`、パルクール `h3_pk_mv_{vault,leap,wallrun}.json`、起承転結 3型の起 `h3_pk_sb{1,2,3}_c1.json`、キャラ×世界 `h3_pk_cw_ch1.json`。条件: 背景実写×人物アニメ、Singularity V3 / `ref2v_turbo_4step` / 4step / 864×480・124f・seed42、R2V cond `cond_r2v/pk_*.pt`。結果: `../docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md` |
 | `10_shot_direction/` | 6 | 演出深度の高いカット（2段カメラ＋出現/反応/insert/前景レイヤー。**完了 2026-12-30**）: **参照級** `h3_rd_r1_pursuer_night.json` / `h3_rd_r5_steam_reveal.json` / `h3_rd_r6_shadow_wall.json`（depth 6）、参照−1 `h3_rd_i2_key_grab.json` / `h3_rd_f1_pipe_through.json` / `h3_rd_f4_steam_emerge.json`（depth 5）。条件: 背景実写×人物アニメ、Singularity V3 / `ref2v_turbo_4step` / 4step / 864×480・124f・seed42、R2V cond `cond_r2v/rd_*.pt`。結果: `../docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md` |
 
+> **09 / 10 の WF は検証素材**（キャラ ch1–ch6・世界観 W-A/B/C は検証用デザイン）。**本編はキャラ・舞台を完全にゼロベースで刷新する**（2026-12-30 決定）ため、本編では新デザインで **cond を再エンコード**して使う。作り方（R2V refs・4step Singularity V3・I2V 継続・演出指針）だけを継承。詳細 `../docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md` §14。
+
 ## 配置・命名ポリシー
 
 1. **ルート直下にJSONを置かない**  

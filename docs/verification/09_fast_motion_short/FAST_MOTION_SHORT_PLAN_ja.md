@@ -195,6 +195,7 @@
 - **AI 画像確認の制約**（画像表示不可の可能性）: VLM＋strips で判定し strips 保存（人間最終確認）。
 - 本段階では**作品を確定しない**（世界観・キャラ・型は幅のまま）。本編 1 分の本生成・音声/音楽・編集・最終書き出しは次段階（P8+）で、今回のカタログから選択して固定する。
 - 状態: **完了（2026-12-30・自走完遂）** — 36/36 生成成功・rubric 全 pass・WF 12 本・結果 [`FAST_MOTION_SHORT_RESULTS_ja.md`](FAST_MOTION_SHORT_RESULTS_ja.md)（rev3: WF化「適宜」ルール＋フック準備・完全自走での完遂を明記）。
+- **本編への方針（2026-12-30 決定）**: 本編は**キャラクター・舞台デザインを完全にゼロベースで刷新**する。本書の世界観 W-A/W-B/W-C・キャラ ch1–ch6・背景 bg_* は検証素材であり本編では使わない。継承するのは作り方のみ（背景実写×人物アニメ／方式 (a) R2V refs／I2V 継続／4step Singularity V3／演出指針）。詳細 [`../10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md`](../10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md) §14。
 
 ## 10. ワークフロー化ポリシー（適宜・自走内）— rev3 追加
 

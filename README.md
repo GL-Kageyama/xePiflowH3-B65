@@ -197,7 +197,7 @@ B65 の検証結果（日本語）:
 - [`docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md`](docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_PLAN_ja.md) — 高速モーション短編の検証素材計画（カタログ型: 世界観3・キャラ6・混在3方式・動き6・カメラ6・起承転結3型、作品は固めない）
 - [`docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md`](docs/verification/09_fast_motion_short/FAST_MOTION_SHORT_RESULTS_ja.md) — 同 結果（2026-12-30 完了・自走: 39/39 success、rubric 36/36 pass、急寄り2種・パルクール6・SB3型すべて成立、I2V継続 28–29dB、WF 12本）
 - [`docs/verification/10_shot_direction/SHOT_DIRECTION_PLAN_ja.md`](docs/verification/10_shot_direction/SHOT_DIRECTION_PLAN_ja.md) — 演出深度の高いカットのバリエーション計画（2段カメラ＋出現/反応/insert/前景レイヤー、R6・I6・F6・C3×2＝24カット、depth 0–10＋参照アンカー評価）
-- [`docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md`](docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md) — 同 結果（2026-12-30 完了・自走: 24/24 success、参照級 3 本＋参照−1 3 本、連続性 28.7–31.2dB、WF 6 本。VLM ペア比較は位置バイアスで不可の知見）
+- [`docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md`](docs/verification/10_shot_direction/SHOT_DIRECTION_RESULTS_ja.md) — 同 結果（2026-12-30 完了・自走: 24/24 success、参照級 3 本＋参照−1 3 本、連続性 28.7–31.2dB、WF 6 本。VLM ペア比較は位置バイアスで不可の知見。**§14 本編への引き継ぎ: 本編はキャラ・舞台デザインを完全にゼロベースで刷新**）
 
 索引: [`docs/verification/README.md`](docs/verification/README.md)（フォルダ構成・対応 workflows・追加ルール）
 
