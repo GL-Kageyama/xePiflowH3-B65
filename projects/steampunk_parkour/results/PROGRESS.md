@@ -14,6 +14,7 @@
 | **P4** | **完了** | 残り 15 本生成（117〜126 s/本）→ **20/20 PASS**（1 本もリトライ不要・代替未使用）。生成合計 22 本（比較版 2 含む）2964 s・mean 134 s |
 | **P5** | **完了** | `eval_sp.py`（strips 20＋指標）→ H3 停止 → `vlm_sp.py`（Qwen3-VL-8B・20 本）→ `asr_sp.py`（whisper-small・4 本）→ `grade_sp.py`。**全 20 カット pass**（S=1/B=1、A 3–5/5、appeal 4–5）。`qa/SP_QA.md`・`qa/SP_contact_sheet.png` 生成 |
 | **P6** | **完了** | `edit_sp.py` で EDL 21 カットを ffmpeg 組版 → **`results/steamheart_75s_v1.mp4`（75.04 s・864×480・24fps・h264+aac・24.9MB）**。タイトル「STEAM HEART」を 0.5〜3.8 秒に重ね（VLM で表示確認） |
+| **P8** | **完了（2027-01-01 追加）** | **高速モーション検品**：汎用ツール `scripts/motion_{audit,vlm,calibrate,grade,compare}.py` を整備（手順書 `docs/tools/MOTION_AUDIT_ja.md`）。既知データ（合格 15・破綻 1）で校正 → 激しい動き 12 本を検品＝**PASS 9 / CHECK 3 / NG 0**。`sp07_slide` は T2 で PASS → 採用、`sp10_wallkick_foot` は T2・T3（プロンプト修正）も CHECK → T1 維持、`sp12_drop` は T2 も CHECK（VLM pass）→ T1 維持。`adopted.json` を `edit_sp.py` が参照し本編を再出力（75.04 秒） |
 | **P7** | **完了** | `results/RESULTS_ja.md`・`results/NEEDS_REVIEW.md`・`qa/SP_QA.md`・`qa/SP_contact_sheet.png` を追加し commit/push。**総時間 約 1 時間 25 分**（05:40→07:05） |
 
 ## 使用コマンド（実測メモ）

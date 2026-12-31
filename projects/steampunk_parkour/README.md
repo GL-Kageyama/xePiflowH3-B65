@@ -16,6 +16,8 @@
 | [`results/RESULTS_ja.md`](results/RESULTS_ja.md) | **結果（2027-01-01）** — 完成本編・実測時間・採用 20 カット・再現手順・制限 |
 | [`results/NEEDS_REVIEW.md`](results/NEEDS_REVIEW.md) | **人間の確認待ち**（台詞 4 本の聴取・目視・任意改善） |
 | [`qa/SP_QA.md`](qa/SP_QA.md) | **QA 表**（20 カット × S/A/B/appeal/指標・ASR 4 本・世界観チェック） |
+| [`qa/motion/MOTION_QA.md`](qa/motion/MOTION_QA.md) ＋ [`CALIBRATION.md`](qa/motion/CALIBRATION.md) | **高速モーション検品**（激しい動き 12 本：PASS 9 / CHECK 3 / NG 0・再生成の記録） |
+| [`../../docs/tools/MOTION_AUDIT_ja.md`](../../docs/tools/MOTION_AUDIT_ja.md) | **検品ツールの手順書（汎用・他作品でも使用可）** |
 | [`results/PROGRESS.md`](results/PROGRESS.md) | フェーズ進捗（P0〜P7 完了） |
 | [`PLAN_ja.md`](PLAN_ja.md) | **実行計画書** — 環境・フェーズ P0〜P7・所要・判定基準（R1〜R6）と分岐・**§6 観測ループ（QA ループ：脚本整合／魅力・迫力／絵柄破綻の 3 軸で不合格なら生成を 1 段戻して再試行）**・コマンド集・リスク・中断再開・完成品仕様 |
 | [`screenplay/README.md`](screenplay/README.md) | **台本 v4** — カット表（18カット・66秒）／セリフ5行／参照の割当／読み替え語彙／**§12 チェイス・レイヤー（75秒版）**／cond名 |

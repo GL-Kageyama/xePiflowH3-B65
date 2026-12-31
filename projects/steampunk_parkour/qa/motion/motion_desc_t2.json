@@ -1,0 +1,17 @@
+{
+ "sp07_slide_t2": {
+  "desc": "③ スライド（slide・低い真横） (D1,D2,D4)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp10_wallkick_foot_t2": {
+  "desc": "⑥a 壁キック（足元 insert） (D1,D4,D5)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp12_drop_t2": {
+  "desc": "⑦ ドロップ（縦追従ティルト down） (D1,D2)",
+  "direction": "left to right",
+  "dialogue": false
+ }
+}

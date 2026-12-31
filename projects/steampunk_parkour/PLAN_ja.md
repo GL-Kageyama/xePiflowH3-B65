@@ -220,6 +220,59 @@ P0 素材 → P1 prompt/spec → P2 encode → 生成 → 観測(3軸) → 判�
   - `results/PROGRESS.md` — 表：カット／テイク数／最終判定／採用ファイル
   - `results/NEEDS_REVIEW.md` — T5 到達・人の判断待ちの一覧
 
+### 6-5b. 高速モーション検品（Motion Audit）— 2027-01-01 追加
+
+**なぜ**：通常の観測（4 コマ strips＋VLM＋全体指標）は**激しい動きの破綻を見逃す**。速度ピークがコマ間で落ち、手足の溶け・二重像・スメアは 1〜2 フレームの一瞬で起きる（10 検証で唯一の破綻 `f5_birds_flurry` は鳥が画面を埋めて smear=3）。→ **激しい動き専用の 3 層検品**を回す。
+
+**汎用ツール（他作品でも再利用可・作品非依存）** — リポジトリ直下 `scripts/` に置く：
+| スクリプト | 役割 |
+|---|---|
+| `scripts/motion_audit.py` | **L1 フレーム密解析＋L2 密シート**：全フレームから指標時系列を計算し、12 コマの密シートと差分シートを出力 |
+| `scripts/motion_vlm.py` | **L3 VLM 判定**：密シートを Qwen3-VL に渡し mc / sb / sg / dir / one_action を採点（`--desc-json` で説明を渡す） |
+| `scripts/motion_calibrate.py` | 既知の合格群・破綻群から**閾値**を計算（`thresholds.json`） |
+| `scripts/motion_grade.py` | 指標＋VLM を閾値で判定 → `verdicts.json` |
+使い方：`docs/tools/MOTION_AUDIT_ja.md`（設計・指標の定義・校正手順・他作品での使い方）。
+
+**L1 の指標（すべて数値・時系列）**
+| 指標 | 意味 | 破綻のサイン |
+|---|---|---|
+| `motion_energy(t)` | フレーム間差分の平均 | 動きのタイミング・ピーク位置 |
+| `flow_div_p95` | オプティカルフローの発散（|∇·flow|）上位 5% | 絵が引き伸ばされる／ワープ |
+| `flow_coherence(t)` | フロー方向の一貫性 | 破綻（体の一部だけ別方向） |
+| `dir_flip_count` | フレーム間の主方向反転回数 | 予期しない方向反転 |
+| `edge_iou_p05` / `edge_iou_min` | Canny エッジのフレーム間一致率の下位 | **スメア・ゴースト**（輪郭が消える） |
+| `flicker_max` | 差分の二次差分スパイク | 1 フレームだけの異常（コマ落ち・貫通） |
+| `area_spike_max` | 動き領域面積／中央値 の最大比 | **脚増殖・ブレ**（面積が急増） |
+| `centroid_jump_max` | 動き領域重心の最大移動（画面幅比） | テレポート・飛び |
+| `peak_stability` | 動きピーク±2 フレームのエッジ一致率／全体中央値 | **ピークで構造が崩れる** |
+
+**L3 の VLM 指標**：`mc`（動きの正しさ 0–5）／`sb`（構造破綻）／`sg`（スメア・ゴースト）／`dir_ok`（左→右・no flip）／`one_action`（1 動作で完遂）／`verdict`。
+
+**閾値は既知データで校正**（新規の決め打ちをしない）
+- 合格群：`pk_mv_*`（09 パルクール 6 技・mc=5）、`pk_cam_*`（09 カメラ 6 種）、`rd_r1/r5/r6`（10 参照級）
+- 破綻群：`rd_f5_birds_flurry`（10 で smear=3）
+→ 合格群の p05（“高いほど良い”指標）／p95（“高いほど悪い”指標）を基準に余裕係数を掛けて閾値を決定し、`qa/motion/CALIBRATION.md` に分布と閾値を記録。
+
+**NG 条件（いずれか）**
+1. VLM `sb ≥ 2` または `sg ≥ 2`
+2. `edge_iou_p05` < 閾値（スメア）
+3. `area_spike_max` > 閾値（脚増殖・ブレ）
+4. `centroid_jump_max` > 閾値（飛び）
+5. `flicker_max` > 閾値
+6. `peak_stability` < 閾値（ピークで崩れる）
+7. VLM `dir_ok=false` または `one_action=false`
+
+**再生成の梯子**：T2 seed+1 → T3 プロンプト修正（動きを小分け／`no flip` 明記／カメラ速度↓）→ T5 代替（`sp25_land_crouch` 等）。
+**予算**：1 カット最大 2 リトライ、全体 8 テイク上限。差し替えたカットだけ EDL 再出力（`edit_sp.py` は `_t2` 等の自動採用に対応済み）。
+
+**対象（激しい動き 12 本）**：`sp05_zeff_sprint` / `sp19_lyra_glide` / `sp06_vault` / `sp07_slide` / `sp08_balance` / `sp28_lyra_dive` / `sp09_gapjump` / `sp30_chase_2shot` / `sp10_wallkick_foot` / `sp11_wallkick_leap` / `sp12_drop` / `sp13_roll`（任意で `sp15_slip` / `sp16_orb_roll` / `sp02_dr_angry` の push-in も）。
+
+**出力**：`qa/motion/<name>_dense.png`（12 コマ）・`<name>_diff.png`（差分）・`results/motion/<name>.json`・`qa/motion/MOTION_QA.md`・`qa/motion/CALIBRATION.md`。
+**コスト**：L1 は 1 本 15〜25 秒（CPU）／L3 は 12 本で約 6〜8 分（H3 停止・VLM）。**主判定は機械指標、VLM は従**（VLM のペア比較は使わない）。
+
+**実測（2027-01-01）**：12 本 → **PASS 9 / CHECK 3 / NG 0**。校正で「速いカメラ（push-in / whip）は指標が悪く出る」と分かったため **指標＝スクリーニング／VLM の sb・sg が確定**に改訂（`scripts/motion_grade.py`）。
+再生成：`sp07_slide` は T2（seed 43）で PASS → 採用（`results/motion/adopted.json`）、`sp10_wallkick_foot` は T2・T3（プロンプト修正）も CHECK（sg=1 残存）→ T1 維持、`sp12_drop` は T2 も CHECK（VLM pass）→ T1 維持。詳細は `qa/motion/MOTION_QA.md`・`qa/motion/CALIBRATION.md`。
+
 ### 6-5. 停止・エスカレーション
 | 条件 | 動作 |
 |---|---|

@@ -50,8 +50,26 @@ EDL = [
 ]
 
 
+ADOPT = os.path.join(PROJ, "results", "motion", "adopted.json")
+
+
+def _adopted():
+    """高速モーション検品の結果、T2 等を採用したクリップの対応表 {name: '_t2'}。"""
+    if os.path.exists(ADOPT):
+        try:
+            return json.load(open(ADOPT, encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
 def src(name):
     p = os.path.join(OUT_PIH3, f"{name}_00001_.mp4")
+    suf = _adopted().get(name)
+    if suf:
+        q = os.path.join(OUT_PIH3, f"{name}{suf}_00001_.mp4")
+        if os.path.exists(q):
+            return q
     if not os.path.exists(p):
         # リトライ版 (_t2 など) を探す
         for suf in ("_t2", "_t3", "_t4", "_t5"):

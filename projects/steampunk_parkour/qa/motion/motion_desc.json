@@ -1,0 +1,62 @@
+{
+ "sp05_zeff_sprint": {
+  "desc": "① スプリント（低角トラッキング） (D1,D4,D6)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp19_lyra_glide": {
+  "desc": "チェイス #5b リラ② 滑空 (D1,D2,D5)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp06_vault": {
+  "desc": "② レールヴォルト（vault） (D1,D4,D6)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp07_slide": {
+  "desc": "③ スライド（slide・低い真横） (D1,D2,D4)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp08_balance": {
+  "desc": "④ レールバランス（俯瞰追走） (D1,D3,D4)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp28_lyra_dive": {
+  "desc": "チェイス #8b リラ 降下・接近 (D1,D2,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp09_gapjump": {
+  "desc": "⑤ ギャップジャンプ（俯瞰→横・leap） (D1,D2,D4)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp30_chase_2shot": {
+  "desc": "チェイス #9b 2ショット追走（要検証） (D1,D2,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp10_wallkick_foot": {
+  "desc": "⑥a 壁キック（足元 insert） (D1,D4,D5)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp11_wallkick_leap": {
+  "desc": "⑥b 壁から跳ぶ（wall-run・whip pan で次へ） (D1,D2,D6)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp12_drop": {
+  "desc": "⑦ ドロップ（縦追従ティルト down） (D1,D2)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp13_roll": {
+  "desc": "⑧ ランディングロール（roll・挑戦枠） (D1,D3,D6)",
+  "direction": "left to right",
+  "dialogue": false
+ }
+}

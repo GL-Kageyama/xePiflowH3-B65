@@ -1,0 +1,146 @@
+{
+ "sp05_zeff_sprint": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth sprint motion, clean limbs, no artifacts, consistent direction."
+ },
+ "sp19_lyra_glide": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth glide motion, clean animation, consistent direction, single action."
+ },
+ "sp06_vault": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth vault motion, clean structure, no smearing, consistent direction."
+ },
+ "sp07_slide": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Slight smear in frames 7-8, motion clear otherwise."
+ },
+ "sp08_balance": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth running motion, clear direction, no artifacts or structural issues."
+ },
+ "sp28_lyra_dive": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth descent and approach, clean motion, no artifacts."
+ },
+ "sp09_gapjump": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth leap motion, clear direction, no artifacts or structural issues."
+ },
+ "sp30_chase_2shot": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth chase motion, clear direction, no artifacts or structural issues."
+ },
+ "sp10_wallkick_foot": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Slight smear in frames 7-8, but motion clear and consistent."
+ },
+ "sp11_wallkick_leap": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth wall-run motion, clear direction, no artifacts or structural issues."
+ },
+ "sp12_drop": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth drop motion, clean limbs, no artifacts, direction correct."
+ },
+ "sp13_roll": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth roll motion, clean structure, no smearing, direction correct, single action."
+ },
+ "sp07_slide_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Minor ghosting on limbs; motion clear but needs smoother blur."
+ },
+ "sp10_wallkick_foot_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Slight smear in frames 5-8, motion clear otherwise."
+ },
+ "sp12_drop_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth jump and landing, no artifacts or structural issues."
+ },
+ "sp10_wallkick_foot_t3": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Slight smear in frames 7-8, but motion clear and consistent."
+ }
+}

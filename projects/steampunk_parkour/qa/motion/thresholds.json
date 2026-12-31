@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "n_good": 15,
+  "n_bad": 1,
+  "margin_low": 0.9,
+  "margin_high": 1.1,
+  "good": [
+   "pk_cam_lowtrack",
+   "pk_cam_overhead",
+   "pk_cam_pushin",
+   "pk_cam_snapzoom",
+   "pk_cam_tilt",
+   "pk_cam_whip",
+   "pk_mv_climb",
+   "pk_mv_leap",
+   "pk_mv_roll",
+   "pk_mv_slide",
+   "pk_mv_vault",
+   "pk_mv_wallrun",
+   "rd_r1_pursuer_night",
+   "rd_r5_steam_reveal",
+   "rd_r6_shadow_wall"
+  ],
+  "bad": [
+   "rd_f5_birds_flurry"
+  ]
+ },
+ "metrics": {
+  "edge_iou_p05": {
+   "direction": "higher_better",
+   "threshold": 0.3002,
+   "good_p05": 0.3336,
+   "good_p50": 0.497,
+   "good_p95": 0.7468,
+   "good_min": 0.279,
+   "good_max": 0.772,
+   "bad_values": [
+    0.383
+   ],
+   "separation": "weak"
+  },
+  "edge_iou_min": {
+   "direction": "higher_better",
+   "threshold": 0.1529,
+   "good_p05": 0.1699,
+   "good_p50": 0.478,
+   "good_p95": 0.699,
+   "good_min": 0.144,
+   "good_max": 0.755,
+   "bad_values": [
+    0.335
+   ],
+   "separation": "weak"
+  },
+  "peak_stability": {
+   "direction": "higher_better",
+   "threshold": 0.3301,
+   "good_p05": 0.3668,
+   "good_p50": 0.787,
+   "good_p95": 1.0386,
+   "good_min": 0.336,
+   "good_max": 1.187,
+   "bad_values": [
+    0.599
+   ],
+   "separation": "weak"
+  },
+  "flow_coherence_mean": {
+   "direction": "higher_better",
+   "threshold": 0.5176,
+   "good_p05": 0.5751,
+   "good_p50": 0.764,
+   "good_p95": 0.902,
+   "good_min": 0.426,
+   "good_max": 0.902,
+   "bad_values": [
+    0.438
+   ],
+   "separation": "ok"
+  },
+  "flow_div_p95": {
+   "direction": "higher_worse",
+   "threshold": 0.4295,
+   "good_p05": 0.0907,
+   "good_p50": 0.199,
+   "good_p95": 0.3904,
+   "good_min": 0.0495,
+   "good_max": 0.4465,
+   "bad_values": [
+    0.7135
+   ],
+   "separation": "ok"
+  },
+  "flicker_max": {
+   "direction": "higher_worse",
+   "threshold": 0.0711,
+   "good_p05": 0.0073,
+   "good_p50": 0.0306,
+   "good_p95": 0.0646,
+   "good_min": 0.0065,
+   "good_max": 0.0692,
+   "bad_values": [
+    0.066
+   ],
+   "separation": "weak"
+  },
+  "area_spike_max": {
+   "direction": "higher_worse",
+   "threshold": 4.026,
+   "good_p05": 1.235,
+   "good_p50": 1.53,
+   "good_p95": 3.66,
+   "good_min": 1.2,
+   "good_max": 3.87,
+   "bad_values": [
+    2.36
+   ],
+   "separation": "weak"
+  },
+  "centroid_jump_max": {
+   "direction": "higher_worse",
+   "threshold": 0.503,
+   "good_p05": 0.0526,
+   "good_p50": 0.127,
+   "good_p95": 0.4573,
+   "good_min": 0.04,
+   "good_max": 0.472,
+   "bad_values": [
+    0.219
+   ],
+   "separation": "weak"
+  },
+  "dir_flip_count": {
+   "direction": "higher_worse",
+   "threshold": 36.96,
+   "good_p05": 0.0,
+   "good_p50": 2.0,
+   "good_p95": 33.6,
+   "good_min": 0,
+   "good_max": 42,
+   "bad_values": [
+    18
+   ],
+   "separation": "weak"
+  }
+ }
+}

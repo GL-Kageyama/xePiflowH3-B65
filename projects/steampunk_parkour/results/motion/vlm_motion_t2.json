@@ -1,0 +1,29 @@
+{
+ "sp07_slide_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Minor ghosting on limbs; motion clear but needs smoother blur."
+ },
+ "sp10_wallkick_foot_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 1,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "retry",
+  "notes": "Slight smear in frames 5-8, motion clear otherwise."
+ },
+ "sp12_drop_t2": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth jump and landing, no artifacts or structural issues."
+ }
+}

@@ -1,0 +1,426 @@
+{
+ "sp05_zeff_sprint": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth sprint motion, clean limbs, no artifacts, consistent direction."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.404,
+   "edge_iou_min": 0.392,
+   "peak_stability": 0.932,
+   "flow_coherence_mean": 0.978,
+   "flow_div_p95": 0.2067,
+   "flicker_max": 0.0115,
+   "area_spike_max": 1.26,
+   "centroid_jump_max": 0.037,
+   "dir_flip_count": 0
+  }
+ },
+ "sp19_lyra_glide": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth glide motion, clean animation, consistent direction, single action."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.462,
+   "edge_iou_min": 0.443,
+   "peak_stability": 0.984,
+   "flow_coherence_mean": 0.918,
+   "flow_div_p95": 0.1479,
+   "flicker_max": 0.0381,
+   "area_spike_max": 1.66,
+   "centroid_jump_max": 0.181,
+   "dir_flip_count": 0
+  }
+ },
+ "sp06_vault": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth vault motion, clean structure, no smearing, consistent direction."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.554,
+   "edge_iou_min": 0.537,
+   "peak_stability": 0.964,
+   "flow_coherence_mean": 0.934,
+   "flow_div_p95": 0.1201,
+   "flicker_max": 0.0085,
+   "area_spike_max": 1.25,
+   "centroid_jump_max": 0.291,
+   "dir_flip_count": 0
+  }
+ },
+ "sp07_slide": {
+  "verdict": "CHECK",
+  "reasons": [
+   "metric:area_spike_max",
+   "metric:centroid_jump_max"
+  ],
+  "advisory": [
+   "area_spike_max(8.81)",
+   "centroid_jump_max(0.589)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "area_spike_max",
+   "centroid_jump_max"
+  ],
+  "detail": {
+   "area_spike_max": {
+    "value": 8.81,
+    "threshold": 4.026,
+    "direction": "higher_worse",
+    "separation": "weak"
+   },
+   "centroid_jump_max": {
+    "value": 0.589,
+    "threshold": 0.503,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 1,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "retry",
+   "notes": "Slight smear in frames 7-8, motion clear otherwise."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.753,
+   "edge_iou_min": 0.7,
+   "peak_stability": 0.866,
+   "flow_coherence_mean": 0.718,
+   "flow_div_p95": 0.1381,
+   "flicker_max": 0.0542,
+   "area_spike_max": 8.81,
+   "centroid_jump_max": 0.589,
+   "dir_flip_count": 19
+  }
+ },
+ "sp08_balance": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth running motion, clear direction, no artifacts or structural issues."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.576,
+   "edge_iou_min": 0.45,
+   "peak_stability": 0.68,
+   "flow_coherence_mean": 0.701,
+   "flow_div_p95": 0.1372,
+   "flicker_max": 0.0238,
+   "area_spike_max": 1.46,
+   "centroid_jump_max": 0.124,
+   "dir_flip_count": 14
+  }
+ },
+ "sp28_lyra_dive": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [
+   "flicker_max(0.1224)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "flicker_max"
+  ],
+  "detail": {
+   "flicker_max": {
+    "value": 0.1224,
+    "threshold": 0.0711,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth descent and approach, clean motion, no artifacts."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.629,
+   "edge_iou_min": 0.566,
+   "peak_stability": 0.948,
+   "flow_coherence_mean": 0.741,
+   "flow_div_p95": 0.2425,
+   "flicker_max": 0.1224,
+   "area_spike_max": 3.02,
+   "centroid_jump_max": 0.335,
+   "dir_flip_count": 18
+  }
+ },
+ "sp09_gapjump": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth leap motion, clear direction, no artifacts or structural issues."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.625,
+   "edge_iou_min": 0.605,
+   "peak_stability": 0.859,
+   "flow_coherence_mean": 0.788,
+   "flow_div_p95": 0.1072,
+   "flicker_max": 0.0046,
+   "area_spike_max": 1.58,
+   "centroid_jump_max": 0.038,
+   "dir_flip_count": 0
+  }
+ },
+ "sp30_chase_2shot": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth chase motion, clear direction, no artifacts or structural issues."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.572,
+   "edge_iou_min": 0.514,
+   "peak_stability": 0.97,
+   "flow_coherence_mean": 0.797,
+   "flow_div_p95": 0.1314,
+   "flicker_max": 0.0382,
+   "area_spike_max": 1.37,
+   "centroid_jump_max": 0.247,
+   "dir_flip_count": 33
+  }
+ },
+ "sp10_wallkick_foot": {
+  "verdict": "CHECK",
+  "reasons": [
+   "metric:area_spike_max",
+   "metric:dir_flip_count"
+  ],
+  "advisory": [
+   "area_spike_max(7.33)",
+   "dir_flip_count(65)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "area_spike_max",
+   "dir_flip_count"
+  ],
+  "detail": {
+   "area_spike_max": {
+    "value": 7.33,
+    "threshold": 4.026,
+    "direction": "higher_worse",
+    "separation": "weak"
+   },
+   "dir_flip_count": {
+    "value": 65,
+    "threshold": 36.96,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 1,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "retry",
+   "notes": "Slight smear in frames 7-8, but motion clear and consistent."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.685,
+   "edge_iou_min": 0.408,
+   "peak_stability": 0.64,
+   "flow_coherence_mean": 0.668,
+   "flow_div_p95": 0.1343,
+   "flicker_max": 0.0389,
+   "area_spike_max": 7.33,
+   "centroid_jump_max": 0.467,
+   "dir_flip_count": 65
+  }
+ },
+ "sp11_wallkick_leap": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [],
+  "ok_breaches": [],
+  "weak_breaches": [],
+  "detail": {},
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth wall-run motion, clear direction, no artifacts or structural issues."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.302,
+   "edge_iou_min": 0.161,
+   "peak_stability": 0.547,
+   "flow_coherence_mean": 0.869,
+   "flow_div_p95": 0.261,
+   "flicker_max": 0.0182,
+   "area_spike_max": 2.31,
+   "centroid_jump_max": 0.175,
+   "dir_flip_count": 0
+  }
+ },
+ "sp12_drop": {
+  "verdict": "CHECK",
+  "reasons": [
+   "metric:area_spike_max",
+   "metric:centroid_jump_max"
+  ],
+  "advisory": [
+   "area_spike_max(9.35)",
+   "centroid_jump_max(0.765)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "area_spike_max",
+   "centroid_jump_max"
+  ],
+  "detail": {
+   "area_spike_max": {
+    "value": 9.35,
+    "threshold": 4.026,
+    "direction": "higher_worse",
+    "separation": "weak"
+   },
+   "centroid_jump_max": {
+    "value": 0.765,
+    "threshold": 0.503,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth drop motion, clean limbs, no artifacts, direction correct."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.314,
+   "edge_iou_min": 0.24,
+   "peak_stability": 0.341,
+   "flow_coherence_mean": 0.798,
+   "flow_div_p95": 0.1914,
+   "flicker_max": 0.0314,
+   "area_spike_max": 9.35,
+   "centroid_jump_max": 0.765,
+   "dir_flip_count": 34
+  }
+ },
+ "sp13_roll": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [
+   "centroid_jump_max(0.513)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "centroid_jump_max"
+  ],
+  "detail": {
+   "centroid_jump_max": {
+    "value": 0.513,
+    "threshold": 0.503,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth roll motion, clean structure, no smearing, direction correct, single action."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.509,
+   "edge_iou_min": 0.452,
+   "peak_stability": 0.897,
+   "flow_coherence_mean": 0.572,
+   "flow_div_p95": 0.1708,
+   "flicker_max": 0.0528,
+   "area_spike_max": 2.38,
+   "centroid_jump_max": 0.513,
+   "dir_flip_count": 20
+  }
+ }
+}

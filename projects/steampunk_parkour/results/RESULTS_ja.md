@@ -107,6 +107,17 @@ python3 scripts/edit_sp.py
 5. **継続（D6）**：本版は全カット R2V 単独生成（#5→#6 等は I2V 継続にしていない）。09/10 検証では継続で PSNR 28–31dB になるため、**v2 で I2V 継続に替えると更に滑らかになる**余地あり。
 6. VLM の採点は**絶対スケールが圧縮される**（10 検証）ため、数値は相対比較用。ペア比較は使用していない。
 
+## 6-2. 高速モーション検品（2027-01-01 追加）
+
+激しい動き専用の 3 層検品（`scripts/motion_audit.py` / `motion_vlm.py` / `motion_calibrate.py` / `motion_grade.py` / `motion_compare.py`、汎用・作品非依存）を整備し、**激しい動き 12 本**を検品した。
+
+- 校正：合格群 15 本（`pk_mv_*`・`pk_cam_*`・`rd_r1/r5/r6`）／破綻群 1 本（`rd_f5_birds_flurry`）。**分離が明確なのは `flow_coherence_mean`（<0.518 で NG）と `flow_div_p95`（>0.430 で NG）**、他は weak。**カメラが速い合格カット（push-in・whip）は指標が悪く出る**と分かったので、**指標＝スクリーニング／VLM の sb・sg が確定**の 2 段階にした（`qa/motion/CALIBRATION.md`）。
+- **T1 の結果：PASS 9 / CHECK 3 / NG 0**（全 12 本で VLM mc=4・sb=0、sg は 2 本のみ 1）。
+- 再生成：`sp07_slide` → **T2（seed 43）で PASS → 採用**（area_spike 8.81→4.69、centroid 0.589→0.385、edge_p05 0.753→0.845）／`sp10_wallkick_foot` → T2・**T3（プロンプト修正＋再 encode）**も CHECK のまま → **T1 維持**／`sp12_drop` → T2 も CHECK（VLM pass） → **T1 維持**。
+- 本編は `adopted.json` を反映して再出力済み（75.04 秒・24.9MB）。
+- 残課題：`sp10_wallkick_foot` の軽微なスメア（フレーム 7–8・sg=1）は 3 テイクで解消せず → **人間の目視確認**（`NEEDS_REVIEW.md` §2）。
+- 詳細：`qa/motion/MOTION_QA.md`・`qa/motion/CALIBRATION.md`、手順書 `docs/tools/MOTION_AUDIT_ja.md`。
+
 ## 7. 次の一手（v2 候補）
 
 - 台詞 4 本の聴取 → 必要なら台詞なし＋後付け音声（TTS）
