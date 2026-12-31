@@ -1,0 +1,348 @@
+{
+ "set": "steampunk_parkour",
+ "title": "STEAM HEART",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "input_subdir": "steamheart",
+ "engine": "Singularity V3 + ref2v_turbo_4step / 4step / seed42",
+ "cuts": [
+  {
+   "name": "sp01_j1",
+   "cut": "1,14",
+   "elems": "D1,D2,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_night_sky.png"
+   ],
+   "note": "J1 大ジャンプ（シルエット・タイトル／#14 で再使用）",
+   "variant_of": null,
+   "prompt_sha1": "b37f3c15a5e7"
+  },
+  {
+   "name": "sp02_dr_angry",
+   "cut": "2",
+   "elems": "D1,D2,D3,D4",
+   "dialogue": true,
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "note": "博士① 怒る（crash push-in・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "6ab1dfe9fa45"
+  },
+  {
+   "name": "sp03_lyra_rise",
+   "cut": "3",
+   "elems": "D1,D2,D3",
+   "dialogue": true,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_night_sky.png"
+   ],
+   "note": "リラ① 翼展開→上昇（縦追従ティルト・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "8f9768f4c7be"
+  },
+  {
+   "name": "sp04_zeff_run",
+   "cut": "4",
+   "elems": "D2,D3,D4",
+   "dialogue": true,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_heart_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "ゼフ④ 盗品を抱えて走る（低角バックトラック・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "c6f537f8f9ad"
+  },
+  {
+   "name": "sp05_zeff_sprint",
+   "cut": "5",
+   "elems": "D1,D4,D6",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "① スプリント（低角トラッキング）",
+   "variant_of": null,
+   "prompt_sha1": "30510c093415"
+  },
+  {
+   "name": "sp19_lyra_glide",
+   "cut": "5b",
+   "elems": "D1,D2,D5",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "env_night_sky.png"
+   ],
+   "note": "チェイス #5b リラ② 滑空",
+   "variant_of": null,
+   "prompt_sha1": "054739281c71"
+  },
+  {
+   "name": "sp06_vault",
+   "cut": "6",
+   "elems": "D1,D4,D6",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_railing.png"
+   ],
+   "note": "② レールヴォルト（vault）",
+   "variant_of": null,
+   "prompt_sha1": "91be5cc440c5"
+  },
+  {
+   "name": "sp07_slide",
+   "cut": "7",
+   "elems": "D1,D2,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_steam_pipe.png"
+   ],
+   "note": "③ スライド（slide・低い真横）",
+   "variant_of": null,
+   "prompt_sha1": "67dd5f411bdc"
+  },
+  {
+   "name": "sp08_balance",
+   "cut": "8",
+   "elems": "D1,D3,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_iron_beam.png"
+   ],
+   "note": "④ レールバランス（俯瞰追走）",
+   "variant_of": null,
+   "prompt_sha1": "194a7c050444"
+  },
+  {
+   "name": "sp28_lyra_dive",
+   "cut": "8b",
+   "elems": "D1,D2,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "チェイス #8b リラ 降下・接近",
+   "variant_of": null,
+   "prompt_sha1": "8183c7a955a8"
+  },
+  {
+   "name": "sp09_gapjump",
+   "cut": "9",
+   "elems": "D1,D2,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "⑤ ギャップジャンプ（俯瞰→横・leap）",
+   "variant_of": null,
+   "prompt_sha1": "9b0550c0b3e6"
+  },
+  {
+   "name": "sp30_chase_2shot",
+   "cut": "9b",
+   "elems": "D1,D2,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_lyra_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "チェイス #9b 2ショット追走（要検証）",
+   "variant_of": null,
+   "prompt_sha1": "e3e62aeae4ab"
+  },
+  {
+   "name": "sp10_wallkick_foot",
+   "cut": "10",
+   "elems": "D1,D4,D5",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_brick_wall.png"
+   ],
+   "note": "⑥a 壁キック（足元 insert）",
+   "variant_of": null,
+   "prompt_sha1": "46fface6c798"
+  },
+  {
+   "name": "sp11_wallkick_leap",
+   "cut": "11",
+   "elems": "D1,D2,D6",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_brick_wall.png"
+   ],
+   "note": "⑥b 壁から跳ぶ（wall-run・whip pan で次へ）",
+   "variant_of": null,
+   "prompt_sha1": "7b57bf6a7c2b"
+  },
+  {
+   "name": "sp12_drop",
+   "cut": "12",
+   "elems": "D1,D2",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_detail_chimney.png"
+   ],
+   "note": "⑦ ドロップ（縦追従ティルト down）",
+   "variant_of": null,
+   "prompt_sha1": "15dff4f63de7"
+  },
+  {
+   "name": "sp13_roll",
+   "cut": "13",
+   "elems": "D1,D3,D6",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "⑧ ランディングロール（roll・挑戦枠）",
+   "variant_of": null,
+   "prompt_sha1": "929b0a45cc07"
+  },
+  {
+   "name": "sp14_pose",
+   "cut": "15",
+   "elems": "D1,D3,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png"
+   ],
+   "note": "ゼフ② 決めポーズ（snap zoom・挑戦枠）",
+   "variant_of": null,
+   "prompt_sha1": "8056818b7a5d"
+  },
+  {
+   "name": "sp15_slip",
+   "cut": "16",
+   "elems": "D1,D2,D3,D4",
+   "dialogue": true,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "ゼフ③ ズッコケ（push-in・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "4bdec558b5d1"
+  },
+  {
+   "name": "sp16_orb_roll",
+   "cut": "17",
+   "elems": "D1,D2,D5",
+   "dialogue": false,
+   "refs": [
+    "ref_heart_full.png",
+    "ref_candela_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "note": "E1 転がるハート＋白い前足（insert）",
+   "variant_of": null,
+   "prompt_sha1": "8e3b93fa815a"
+  },
+  {
+   "name": "sp17_candela",
+   "cut": "18",
+   "elems": "D1,D2,D3,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png"
+   ],
+   "note": "カンテラ① くわえて振り返る（snap zoom）",
+   "variant_of": null,
+   "prompt_sha1": "d401ac4d1baa"
+  },
+  {
+   "name": "sp02_dr_angry_static",
+   "cut": "2",
+   "elems": "D1,D2,D3,D4",
+   "dialogue": true,
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "note": "（比較）静止版（R5 検証）（sp02_dr_angry から派生）",
+   "variant_of": "sp02_dr_angry",
+   "prompt_sha1": "7d42441ddf03"
+  },
+  {
+   "name": "sp09_gapjump_static",
+   "cut": "9",
+   "elems": "D1,D2,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "（比較）静止版（R7 フォールバック）（sp09_gapjump から派生）",
+   "variant_of": "sp09_gapjump",
+   "prompt_sha1": "f14db0795097"
+  },
+  {
+   "name": "sp24_orb_only",
+   "cut": "17",
+   "elems": "D1,D2,D5",
+   "dialogue": false,
+   "refs": [
+    "ref_heart_full.png",
+    "ref_candela_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "note": "代替 E1a ハートのみ（前足なし）（sp16_orb_roll から派生）",
+   "variant_of": "sp16_orb_roll",
+   "prompt_sha1": "28ecfd6522d4"
+  },
+  {
+   "name": "sp25_land_crouch",
+   "cut": "13",
+   "elems": "D1,D3,D6",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "代替 着地クラウチング（前転なし）（sp13_roll から派生）",
+   "variant_of": "sp13_roll",
+   "prompt_sha1": "2d09744d1d9d"
+  },
+  {
+   "name": "sp26_pose_noheart",
+   "cut": "15",
+   "elems": "D1,D3,D4",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "代替 ゼフ② ハートなし（sp14_pose から派生）",
+   "variant_of": "sp14_pose",
+   "prompt_sha1": "386acdf338e6"
+  }
+ ]
+}

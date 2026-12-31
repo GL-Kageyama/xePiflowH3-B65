@@ -1,0 +1,14 @@
+{
+ "name": "sp03_lyra_rise",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour/sp03_lyra_rise.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_lyra_full.png",
+  "steamheart/ref_lyra_face.png",
+  "steamheart/env_night_sky.png"
+ ],
+ "guides": []
+}
