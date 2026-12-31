@@ -138,9 +138,11 @@ def main():
                         "-pix_fmt", "yuv420p", "-c:a", "copy", args.out],
                        check=True, capture_output=True)
     with open(os.path.join(EDIT, "cuts.md"), "w", encoding="utf-8") as f:
-        f.write("# EDL — STEAM HEART 75s v1\n\n| # | 素材 | 画面秒 | 速度 |\n|---|---|---:|---:|\n")
+        f.write("# EDL — STEAM HEART 75s v1\n\n| # | 素材 | 採用テイク | 画面秒 | 速度 |\n|---|---|---|---:|---:|\n")
+        adopted = _adopted()
         for cut, name, dur, speed in EDL:
-            f.write(f"| {cut} | {name} | {dur} | {speed} |\n")
+            suf = adopted.get(name) or ""
+            f.write(f"| {cut} | {name} | {'T1' if not suf else suf.lstrip('_')} | {dur} | {speed} |\n")
     print("wrote", args.out)
 
 
