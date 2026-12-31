@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  25.6,
+  32.1,
+  41.9,
+  31.5
+ ],
+ "lum_mean": [
+  41.8,
+  45.9,
+  55.6,
+  51.2
+ ],
+ "motion_ratio": [
+  0.6301,
+  0.699,
+  0.7591
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0604,
+  "amber": 0.0055,
+  "navy": 0.6563,
+  "steam": 0.0,
+  "brass": 0.0051,
+  "brick": 0.157
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp11_wallkick_leap_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp11_wallkick_leap.png"
+}

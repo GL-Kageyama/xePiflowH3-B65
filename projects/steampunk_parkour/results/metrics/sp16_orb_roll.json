@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  26.8,
+  37.6,
+  55.3,
+  54.5
+ ],
+ "lum_mean": [
+  39.7,
+  54.7,
+  80.7,
+  79.3
+ ],
+ "motion_ratio": [
+  0.7145,
+  0.8365,
+  0.3263
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.3492,
+  "amber": 0.0,
+  "navy": 0.4054,
+  "steam": 0.0607,
+  "brass": 0.0001,
+  "brick": 0.0634
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp16_orb_roll_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp16_orb_roll.png"
+}

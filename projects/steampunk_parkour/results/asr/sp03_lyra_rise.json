@@ -1,0 +1,7 @@
+{
+ "name": "sp03_lyra_rise",
+ "transcript": "発見 相忍さん 追跡します",
+ "expected": "発見。盗人サン、追跡します。",
+ "similarity": 0.6363636363636364,
+ "model": "openai/whisper-small"
+}

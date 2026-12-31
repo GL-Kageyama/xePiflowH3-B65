@@ -1,0 +1,18 @@
+{
+ "who_ok": true,
+ "action_ok": true,
+ "place_ok": true,
+ "camera_ok": true,
+ "style_integrity": 5,
+ "anatomy_ok": true,
+ "artifacts": false,
+ "blended": false,
+ "extra_subjects": false,
+ "appeal": 5,
+ "scale_change": true,
+ "new_element": true,
+ "reaction": true,
+ "verdict": "pass",
+ "notes": "Strong cinematic push-in with clear reaction and scale change.",
+ "_sec": 6.1
+}

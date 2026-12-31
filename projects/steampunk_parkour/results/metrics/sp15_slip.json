@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  48.3,
+  50.2,
+  40.5,
+  43.2
+ ],
+ "lum_mean": [
+  78.6,
+  96.7,
+  50.6,
+  52.2
+ ],
+ "motion_ratio": [
+  0.6151,
+  0.8723,
+  0.4127
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0619,
+  "amber": 0.007,
+  "navy": 0.6334,
+  "steam": 0.0006,
+  "brass": 0.0165,
+  "brick": 0.2172
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp15_slip_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp15_slip.png"
+}

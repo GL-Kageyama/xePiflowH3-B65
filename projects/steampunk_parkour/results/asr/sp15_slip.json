@@ -1,0 +1,7 @@
+{
+ "name": "sp15_slip",
+ "transcript": "見なかったことにしてくれ",
+ "expected": "……見なかったことにしてくれ。",
+ "similarity": 1.0,
+ "model": "openai/whisper-small"
+}

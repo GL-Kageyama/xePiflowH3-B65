@@ -11,10 +11,10 @@
 | **P1** | **完了** | `scripts/make_sp_prompts.py` → **25 本**（本編 20＋チェイス 3＋比較/代替 5）。`prompts/steampunk_parkour/*.txt`（25）＋`specs/*.json`（25）＋`sp_manifest.json`。演出要素 D1〜D6・カメラ・台詞を英語プロンプトに組み込み |
 | **P2** | **完了** | cond encode **25/25**（`$XEPI_ROOT/cond_r2v/sp*.pt`）。初回 243 秒（TE ロード込み）＋以降 8〜10 秒/本。設計バグ 2 件を修正：`prompt_file` の相対パス（`projects/steampunk_parkour/...`）／参照 `ref_steamheart`→`ref_heart_full` |
 | **P3** | **完了（分岐 A）** | パイロット 7 本すべて PASS（VLM: S=1 / B=1 / A=5/5、appeal 4〜5）。**R1 絵柄OK**（style_integrity 4–5・blended なし）／**R2 台詞**：whisper-small が日本語として認識（sp02 =「…わしの…かえせ!」sim 0.42、静止版 0.28）→ **台詞ありで続行**（人間の聴取確認は残る）／**R5 急寄り**：push-in 版・静止版とも PASS → 設計どおり push-in 採用／**R6 2人＋飛行**（sp30）**: `who/action/place` OK・appeal 4 → **採用**／**R7 パルクール×2段カメラ**（sp09）: PASS → **2段版を採用**（静止版も保存） |
-| P4 | 実行中 | 残り 15 本を生成（1 本あたり 122〜127 秒、初回ロード込み 250〜340 秒）→ 全 20 本を eval → VLM → ASR → grade |
-| P5 | 未 | QA（strips / VLM / ASR / 世界観チェック） |
-| P6 | 未 | 編集（75 秒版） |
-| P7 | 未 | 記録・commit |
+| **P4** | **完了** | 残り 15 本生成（117〜126 s/本）→ **20/20 PASS**（1 本もリトライ不要・代替未使用）。生成合計 22 本（比較版 2 含む）2964 s・mean 134 s |
+| **P5** | **完了** | `eval_sp.py`（strips 20＋指標）→ H3 停止 → `vlm_sp.py`（Qwen3-VL-8B・20 本）→ `asr_sp.py`（whisper-small・4 本）→ `grade_sp.py`。**全 20 カット pass**（S=1/B=1、A 3–5/5、appeal 4–5）。`qa/SP_QA.md`・`qa/SP_contact_sheet.png` 生成 |
+| **P6** | **完了** | `edit_sp.py` で EDL 21 カットを ffmpeg 組版 → **`results/steamheart_75s_v1.mp4`（75.04 s・864×480・24fps・h264+aac・24.9MB）**。タイトル「STEAM HEART」を 0.5〜3.8 秒に重ね（VLM で表示確認） |
+| **P7** | **完了** | `results/RESULTS_ja.md`・`results/NEEDS_REVIEW.md`・`qa/SP_QA.md`・`qa/SP_contact_sheet.png` を追加し commit/push。**総時間 約 1 時間 25 分**（05:40→07:05） |
 
 ## 使用コマンド（実測メモ）
 
@@ -24,4 +24,11 @@
 
 ## 観測ログ
 
-（テイクごとに追記）
+| 段 | 対象 | 結果 |
+|---|---|---|
+| P3 | パイロット 7 本（`sp02_dr_angry` / `sp01_j1` / `sp17_candela` / `sp30_chase_2shot` / `sp09_gapjump` / `sp02_dr_angry_static` / `sp09_gapjump_static`） | 7/7 pass（T1 のみ・リトライ 0） |
+| P4 | 残り 15 本（`sp03`〜`sp16_orb_roll`） | 15/15 pass（T1 のみ・リトライ 0） |
+| P5 | 全 20 本の VLM＋ASR | 20/20 pass・ASR 4 本（sim 0.41〜1.00） |
+
+※ 観測ループ（PLAN §6）の T2〜T5 は**一度も発動せず**（初回テイクで全カット PASS）。
+※ AI 側の画像目視は本セッションで画像表示が不安定だったため、**主判定は VLM＋客観指標**、目視は人間にお願いする（`NEEDS_REVIEW.md`）。

@@ -7,12 +7,16 @@
 |---|---|
 | 尺 | **75 秒**（18 カット＋チェイス挿入 3 本）／77 秒（＋`sp29`）／66 秒（チェイス無し） |
 | 形式 | 864×480 / 24fps / 音声付き（MiniMax H3 の 5.17 秒クリップ → 編集） |
-| 状態 | **準備完了（台本 v4・絵コンテ v1・実行計画）／生成は未着手** |
+| 状態 | **完成（2027-01-01・自律実行）：`results/steamheart_75s_v1.mp4`（75.04 秒）／生成 20/20 PASS** |
 
 ## ドキュメント
 
 | 文書 | 内容 |
 |---|---|
+| [`results/RESULTS_ja.md`](results/RESULTS_ja.md) | **結果（2027-01-01）** — 完成本編・実測時間・採用 20 カット・再現手順・制限 |
+| [`results/NEEDS_REVIEW.md`](results/NEEDS_REVIEW.md) | **人間の確認待ち**（台詞 4 本の聴取・目視・任意改善） |
+| [`qa/SP_QA.md`](qa/SP_QA.md) | **QA 表**（20 カット × S/A/B/appeal/指標・ASR 4 本・世界観チェック） |
+| [`results/PROGRESS.md`](results/PROGRESS.md) | フェーズ進捗（P0〜P7 完了） |
 | [`PLAN_ja.md`](PLAN_ja.md) | **実行計画書** — 環境・フェーズ P0〜P7・所要・判定基準（R1〜R6）と分岐・**§6 観測ループ（QA ループ：脚本整合／魅力・迫力／絵柄破綻の 3 軸で不合格なら生成を 1 段戻して再試行）**・コマンド集・リスク・中断再開・完成品仕様 |
 | [`screenplay/README.md`](screenplay/README.md) | **台本 v4** — カット表（18カット・66秒）／セリフ5行／参照の割当／読み替え語彙／**§12 チェイス・レイヤー（75秒版）**／cond名 |
 | [`storyboard/README.md`](storyboard/README.md) | **絵コンテ v1** — **「演出設計」章（09/10 検証の語彙 D1〜D6・カメラ6種・パルクール6技を 21 カットへ割当＝1カット複数演出）**／カット別の構図・光・参照・英語プロンプト要点・演出メモ／付録 D チェイス挿入／付録 B 生成後チェック |
@@ -25,12 +29,12 @@
 |---|---|---|
 | `screenplay/` | 台本 | **済** |
 | `storyboard/` | 絵コンテ＋シート | **済** |
-| `scene_design/` | 世界観の正本＋`env_*` 命名表＋クロップ定義 | 未 |
-| `assets/` | 参照画像の実体（キャラ／環境／KV） | 未（P0） |
-| `prompts/` | `steampunk_parkour/*.txt` と `specs/*.json` | 未（P1） |
-| `scripts/` | 生成・評価・編集のスクリプト | `build_sp_storyboard.py` のみ |
-| `results/` | 生成ログ・本編 mp4・`PROGRESS.md` | 未（P4〜P6） |
-| `qa/` | strips・VLM 判定・聴取メモ | 未（P5） |
+| `scene_design/` | 世界観の正本＋`env_*` 命名表＋クロップ定義 | **済**（`ENV_MAP.md`） |
+| `assets/` | 参照画像の実体（キャラ 9・環境 13・KV） | **済**（22 枚・VLM clean） |
+| `prompts/` | `steampunk_parkour/*.txt`（25）＋`specs/*.json`（25）＋`sp_manifest.json` | **済** |
+| `scripts/` | プロンプト生成・cond encode・生成・観測（eval/VLM/ASR/grade）・編集・シート | **済**（9 本） |
+| `results/` | **`steamheart_75s_v1.mp4`**・`RESULTS_ja.md`・`PROGRESS.md`・`NEEDS_REVIEW.md`・metrics/vlm/asr/verdicts・edit/ | **済** |
+| `qa/` | strips（20）・`SP_contact_sheet.png`・`SP_QA.md` | **済** |
 
 ## キャラ（5）と素材
 
@@ -44,6 +48,9 @@
 
 環境参照は `env_city_panorama` / `env_course_panorama` / `env_night_sky` / `env_roof_lab` / `env_steam_sea_street` / `env_vapor_lamp` / `env_detail_{railing,steam_pipe,iron_beam,brick_wall,chimney,copper_roof}`、集合は `kv_steamheart.png`。
 
-## 最初の一歩
+## 最初に見るもの
 
-`PLAN_ja.md` の **P0（参照画像の準備）** から。P3（パイロット 5〜6 本）で R1〜R6 を判定してから残りを生成する。
+1. **`results/steamheart_75s_v1.mp4`**（完成本編 75.04 秒）
+2. [`qa/SP_contact_sheet.png`](qa/SP_contact_sheet.png)（20 カットの 4 フレーム進行シート）
+3. [`results/NEEDS_REVIEW.md`](results/NEEDS_REVIEW.md)（台詞 4 本の聴取・目視のお願い）
+4. [`results/RESULTS_ja.md`](results/RESULTS_ja.md)（結果と再現手順）

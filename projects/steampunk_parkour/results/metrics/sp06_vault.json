@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  47.2,
+  50.9,
+  45.2,
+  46.6
+ ],
+ "lum_mean": [
+  73.2,
+  78.1,
+  66.7,
+  70.5
+ ],
+ "motion_ratio": [
+  0.8007,
+  0.8226,
+  0.7641
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1872,
+  "amber": 0.0134,
+  "navy": 0.4627,
+  "steam": 0.0,
+  "brass": 0.036,
+  "brick": 0.1356
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp06_vault_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp06_vault.png"
+}

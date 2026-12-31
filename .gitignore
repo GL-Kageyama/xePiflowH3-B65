@@ -6,3 +6,5 @@ d2h.txt
 sparse.cfg
 xfa/*
 !xfa/*.cpp
+# steampunk_parkour: 編集の中間ファイル（カット別 mp4・連結前）は追跡しない（EDL cuts.md は追跡）
+projects/steampunk_parkour/results/edit/*.mp4

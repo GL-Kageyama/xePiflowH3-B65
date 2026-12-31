@@ -1,0 +1,7 @@
+{
+ "name": "sp04_zeff_run",
+ "transcript": "悪いな、ほかせ、カリルだけさ!カリルだけさ!",
+ "expected": "悪いな、博士。借りるだけさ！",
+ "similarity": 0.41379310344827586,
+ "model": "openai/whisper-small"
+}
