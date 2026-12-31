@@ -1,0 +1,426 @@
+{
+ "sp09_gapjump": {
+  "tier": "S",
+  "verdict": "CHECK",
+  "fails": [
+   "score<2.4 (got 2.14)"
+  ],
+  "intensity_score": 2.14,
+  "score_parts": {
+   "energy": 0.9420000000000001,
+   "dur": 0.2,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0471,
+  "edge_p05": 0.625,
+  "coherence": 0.788,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth leap motion, clear direction, no artifacts or structural issues."
+  }
+ },
+ "sp01_j1": {
+  "tier": "S",
+  "verdict": "CHECK",
+  "fails": [
+   "score<2.4 (got 2.2)"
+  ],
+  "intensity_score": 2.2,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.2,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0512,
+  "edge_p05": 0.407,
+  "coherence": 0.895,
+  "vlm": null
+ },
+ "sp10_wallkick_foot": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.040"
+  ],
+  "intensity_score": 3.39,
+  "score_parts": {
+   "energy": 0.386,
+   "dur": 1.0,
+   "speed": 1.0,
+   "loud": 1.0
+  },
+  "energy": 0.0193,
+  "edge_p05": 0.685,
+  "coherence": 0.668,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 1,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "retry",
+   "notes": "Slight smear in frames 7-8, but motion clear and consistent."
+  }
+ },
+ "sp11_wallkick_leap": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.63,
+  "score_parts": {
+   "energy": 0.868,
+   "dur": 1.0,
+   "speed": 1.0,
+   "loud": 0.7583333333333334
+  },
+  "energy": 0.0434,
+  "edge_p05": 0.302,
+  "coherence": 0.869,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth wall-run motion, clear direction, no artifacts or structural issues."
+  }
+ },
+ "sp30_chase_2shot": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.44,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.24166666666666656
+  },
+  "energy": 0.0548,
+  "edge_p05": 0.572,
+  "coherence": 0.797,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth chase motion, clear direction, no artifacts or structural issues."
+  }
+ },
+ "sp13_roll": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.040"
+  ],
+  "intensity_score": 2.64,
+  "score_parts": {
+   "energy": 0.61,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.8333333333333334
+  },
+  "energy": 0.0305,
+  "edge_p05": 0.509,
+  "coherence": 0.572,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth roll motion, clean structure, no smearing, direction correct, single action."
+  }
+ },
+ "sp05_zeff_sprint": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.64,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.4416666666666667
+  },
+  "energy": 0.092,
+  "edge_p05": 0.404,
+  "coherence": 0.978,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth sprint motion, clean limbs, no artifacts, consistent direction."
+  }
+ },
+ "sp19_lyra_glide": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.15,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.9499999999999998
+  },
+  "energy": 0.0624,
+  "edge_p05": 0.462,
+  "coherence": 0.918,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth glide motion, clean animation, consistent direction, single action."
+  }
+ },
+ "sp06_vault": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.12,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.9166666666666666
+  },
+  "energy": 0.0891,
+  "edge_p05": 0.554,
+  "coherence": 0.934,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth vault motion, clean structure, no smearing, consistent direction."
+  }
+ },
+ "sp07_slide": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.025"
+  ],
+  "intensity_score": 2.16,
+  "score_parts": {
+   "energy": 0.328,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.6333333333333334
+  },
+  "energy": 0.0164,
+  "edge_p05": 0.753,
+  "coherence": 0.718,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 1,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "retry",
+   "notes": "Slight smear in frames 7-8, motion clear otherwise."
+  }
+ },
+ "sp08_balance": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 1.77,
+  "score_parts": {
+   "energy": 0.568,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.0
+  },
+  "energy": 0.0284,
+  "edge_p05": 0.576,
+  "coherence": 0.701,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth running motion, clear direction, no artifacts or structural issues."
+  }
+ },
+ "sp28_lyra_dive": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.88,
+  "score_parts": {
+   "energy": 0.8559999999999999,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.8249999999999998
+  },
+  "energy": 0.0428,
+  "edge_p05": 0.629,
+  "coherence": 0.741,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth descent and approach, clean motion, no artifacts."
+  }
+ },
+ "sp12_drop": {
+  "tier": "A",
+  "verdict": "CHECK",
+  "fails": [
+   "score<1.4 (got 1.28)",
+   "energy>=0.025"
+  ],
+  "intensity_score": 1.28,
+  "score_parts": {
+   "energy": 0.434,
+   "dur": 0.2,
+   "speed": 0.0,
+   "loud": 0.65
+  },
+  "energy": 0.0217,
+  "edge_p05": 0.314,
+  "coherence": 0.798,
+  "vlm": {
+   "mc": 4,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth drop motion, clean limbs, no artifacts, direction correct."
+  }
+ },
+ "sp04_zeff_run": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 1.4,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.0,
+   "speed": 0.0,
+   "loud": 0.4000000000000001
+  },
+  "energy": 0.055,
+  "edge_p05": 0.515,
+  "coherence": 0.763,
+  "vlm": null
+ },
+ "sp02_dr_angry": {
+  "tier": "B",
+  "verdict": "CHECK",
+  "fails": [
+   "score>1.1 (got 1.75)",
+   "energy<=0.060"
+  ],
+  "intensity_score": 1.75,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.0,
+   "speed": 0.0,
+   "loud": 0.75
+  },
+  "energy": 0.065,
+  "edge_p05": 0.51,
+  "coherence": 0.506,
+  "vlm": null
+ },
+ "sp03_lyra_rise": {
+  "tier": "B",
+  "verdict": "CHECK",
+  "fails": [
+   "score>1.1 (got 1.66)"
+  ],
+  "intensity_score": 1.66,
+  "score_parts": {
+   "energy": 0.6639999999999999,
+   "dur": 0.0,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0332,
+  "edge_p05": 0.571,
+  "coherence": 0.764,
+  "vlm": null
+ },
+ "sp14_pose": {
+  "tier": "B",
+  "verdict": "CHECK",
+  "fails": [
+   "score>1.1 (got 1.44)"
+  ],
+  "intensity_score": 1.44,
+  "score_parts": {
+   "energy": 0.66,
+   "dur": 0.2,
+   "speed": 0.0,
+   "loud": 0.5833333333333334
+  },
+  "energy": 0.033,
+  "edge_p05": 0.38,
+  "coherence": 0.615,
+  "vlm": null
+ },
+ "sp16_orb_roll": {
+  "tier": "B",
+  "verdict": "CHECK",
+  "fails": [
+   "score>1.1 (got 2.47)"
+  ],
+  "intensity_score": 2.47,
+  "score_parts": {
+   "energy": 0.566,
+   "dur": 0.6,
+   "speed": 0.6000000000000001,
+   "loud": 0.7083333333333334
+  },
+  "energy": 0.0283,
+  "edge_p05": 0.608,
+  "coherence": 0.801,
+  "vlm": null
+ },
+ "sp17_candela": {
+  "tier": "B",
+  "verdict": "CHECK",
+  "fails": [
+   "score>1.1 (got 1.8)"
+  ],
+  "intensity_score": 1.8,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.2,
+   "speed": 0.0,
+   "loud": 0.6
+  },
+  "energy": 0.0579,
+  "edge_p05": 0.535,
+  "coherence": 0.666,
+  "vlm": null
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "title": "STEAM HEART v1 baseline (types approximated post-hoc)",
+ "targets": {},
+ "cuts": [
+  {
+   "idx": 1,
+   "clip": "sp01_j1",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 2,
+   "clip": "sp02_dr_angry",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 3,
+   "clip": "sp03_lyra_rise",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 4,
+   "clip": "sp04_zeff_run",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 5,
+   "clip": "sp05_zeff_sprint",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 6,
+   "clip": "sp19_lyra_glide",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 7,
+   "clip": "sp06_vault",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 8,
+   "clip": "sp07_slide",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 9,
+   "clip": "sp08_balance",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 10,
+   "clip": "sp28_lyra_dive",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 11,
+   "clip": "sp09_gapjump",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 12,
+   "clip": "sp30_chase_2shot",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 13,
+   "clip": "sp10_wallkick_foot",
+   "dur": 2.0,
+   "speed": 1.5,
+   "type": "intense"
+  },
+  {
+   "idx": 14,
+   "clip": "sp11_wallkick_leap",
+   "dur": 2.0,
+   "speed": 1.5,
+   "type": "intense"
+  },
+  {
+   "idx": 15,
+   "clip": "sp12_drop",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 16,
+   "clip": "sp13_roll",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 17,
+   "clip": "sp01_j1",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 18,
+   "clip": "sp14_pose",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 19,
+   "clip": "sp15_slip",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 20,
+   "clip": "sp16_orb_roll",
+   "dur": 3.0,
+   "speed": 1.3,
+   "type": "calm"
+  },
+  {
+   "idx": 21,
+   "clip": "sp17_candela",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  }
+ ]
+}

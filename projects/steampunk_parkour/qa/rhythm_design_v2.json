@@ -1,0 +1,244 @@
+{
+ "title": "STEAM HEART v2 rhythm design",
+ "targets": {
+  "energy_ratio": 3.0,
+  "loudness_gap_db": 8.0,
+  "length_ratio": 0.6,
+  "silence_count": 2,
+  "max_calm_run": 3,
+  "alternations": 10
+ },
+ "cuts": [
+  {
+   "idx": 0,
+   "clip": "sp32_city_establish",
+   "dur": 6.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 1,
+   "clip": "sp01_j1",
+   "dur": 3.5,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 2,
+   "clip": "sp18_heart_glow",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 3,
+   "clip": "sp33_dr_pride",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 4,
+   "clip": "sp34_steal",
+   "dur": 2.5,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 5,
+   "clip": "sp02_dr_angry",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 6,
+   "clip": "sp35_lyra_boot",
+   "dur": 2.5,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 7,
+   "clip": "sp03_lyra_rise",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 8,
+   "clip": "sp04_zeff_run",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 9,
+   "clip": "sp05_zeff_sprint",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 10,
+   "clip": "sp19_lyra_glide",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 11,
+   "clip": "sp06_vault",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 12,
+   "clip": "sp07_slide",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 13,
+   "clip": "sp08_balance",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 14,
+   "clip": "sp28_lyra_dive",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 15,
+   "clip": "sp36_lyra_interest",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 16,
+   "clip": "sp09_gapjump",
+   "dur": 3.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 17,
+   "clip": "sp30_chase_2shot",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 18,
+   "clip": "sp29_zeff_glance",
+   "dur": 2.5,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 19,
+   "clip": "sp10_wallkick_foot",
+   "dur": 2.0,
+   "speed": 1.5,
+   "type": "intense"
+  },
+  {
+   "idx": 20,
+   "clip": "sp11_wallkick_leap",
+   "dur": 2.0,
+   "speed": 1.5,
+   "type": "intense"
+  },
+  {
+   "idx": 21,
+   "clip": "sp12_drop",
+   "dur": 3.0,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 22,
+   "clip": "sp13_roll",
+   "dur": 2.5,
+   "speed": 1.3,
+   "type": "intense"
+  },
+  {
+   "idx": 23,
+   "clip": "sp01_j1",
+   "dur": 3.5,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 24,
+   "clip": "sp14_pose",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 25,
+   "clip": "sp15_slip",
+   "dur": 4.5,
+   "speed": 1.0,
+   "type": "intense"
+  },
+  {
+   "idx": 26,
+   "clip": "sp16_orb_roll",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 27,
+   "clip": "sp37_lyra_hand",
+   "dur": 3.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 28,
+   "clip": "sp17_candela",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 29,
+   "clip": "sp38_zeff_look",
+   "dur": 3.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 30,
+   "clip": "sp39_lyra_look",
+   "dur": 3.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 31,
+   "clip": "sp22_lyra_cat",
+   "dur": 5.0,
+   "speed": 1.0,
+   "type": "calm"
+  },
+  {
+   "idx": 32,
+   "clip": "sp41_endcard",
+   "dur": 4.0,
+   "speed": 1.0,
+   "type": "calm"
+  }
+ ]
+}

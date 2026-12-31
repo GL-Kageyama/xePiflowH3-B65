@@ -78,6 +78,32 @@ python3 scripts/motion_grade.py --metrics results/motion --vlm results/motion/vl
 
 **校正で分かった重要な注意**：**カメラ自体が速い合格カットは指標が悪く出る**（`pk_cam_pushin` は coherence 0.43、`pk_cam_whip` は div_p95 0.45）。したがって**指標単独で NG にしない**（＝指標はスクリーニング、VLM が確定）。
 
+## 4-2. 追加レイヤー（L6 リズム検品 / L7 強度ティア検品）— 2027-01-01 追加
+
+激しいシーンの「制御」と「落差」を機械で見るための 2 本。
+
+| ツール | 役割 |
+|---|---|
+| `scripts/rhythm_audit.py` | **L6**：編集後の全カットについて **モーションエネルギー（クリップ指標）＋音量（`ffmpeg volumedetect`）＋画面秒** を並べ、**テンション曲線**と**落差指標**を算出。設計 JSON（`type: calm/intense`＋`targets`）と比較して PASS/FAIL |
+| `scripts/intensity_grade.py` | **L7**：カットを **S（最大）/A（中）/B（静）** に割り当て、**強度スコア**（動き・カット長・速度・音量の合成 0–4）で期待どおりか判定。`S なのに静か`／`B なのに動いている` を検出 |
+
+```bash
+# L6（設計 JSON と比較。設計なしなら --design none でカーブのみ）
+python3 scripts/rhythm_audit.py --design qa/rhythm_design_v2.json \
+  --metrics results/motion --clips-dir "$XEPI_ROOT/ComfyUI/output/pih3" \
+  --out results/rhythm_v2.json --md qa/rhythm_v2.md
+# L7
+python3 scripts/intensity_grade.py --tiers qa/intensity_tiers_v1.json \
+  --metrics results/motion --vlm results/motion/vlm_motion_all.json \
+  --design qa/rhythm_v1_baseline.json --clips-dir "$XEPI_ROOT/ComfyUI/output/pih3" \
+  --out results/intensity_v1.json --md qa/intensity_v1.md
+```
+
+- **強度スコア** = `clamp(energy/0.05) + clamp((4.5−秒)/2.5) + clamp((速度−1)/0.5) + clamp((音量+28)/12)`（0–4）。
+  ティア基準：**S ≥ 2.4／A ≥ 1.4／B ≤ 1.1**。
+- 設計側で決めるのは「どのカットが S/A/B か」と「秒・速度」。**生成時の制約**（1 アクション・no flip・連続制限・予算）は `PLAN_v2` §6-2。
+- 実測例（v1）：**B ティア合格 0/5**（静のカットが存在しない）、動/静エネルギー比 **1.05**、無音 0 → 「落差がない」を数値で検出できた。
+
 ## 5. 校正結果（2027-01-01）
 
 - 合格群 15 本：`pk_mv_*`（09 パルクール 6 技）／`pk_cam_*`（09 カメラ 6 種）／`rd_r1,rd_r5,rd_r6`（10 参照級）
