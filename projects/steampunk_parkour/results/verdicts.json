@@ -504,5 +504,74 @@
   "notes": "Cat's paw appears, camera zooms in, brass orb rolls",
   "asr": null,
   "asr_sim": null
+ },
+ "sp33_dr_pride": {
+  "name": "sp33_dr_pride",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 56.5,
+  "motion": 0.672,
+  "palette": 0.708,
+  "vlm_verdict": "pass",
+  "notes": "Good reaction, scale change, clear orb reveal",
+  "asr": "見たかこれがわしの在新作ステームハートじゃ",
+  "asr_sim": null
+ },
+ "sp36_lyra_interest": {
+  "name": "sp36_lyra_interest",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": false,
+   "A3_contrast": false,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 3,
+  "appeal": 4,
+  "lum_std": 40.0,
+  "motion": 0.342,
+  "palette": 0.837,
+  "vlm_verdict": "pass",
+  "notes": "Glowing eyes, reaction acting, consistent steampunk setting",
+  "asr": null,
+  "asr_sim": null
+ },
+ "sp34_steal": {
+  "name": "sp34_steal",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 52.2,
+  "motion": 0.678,
+  "palette": 0.883,
+  "vlm_verdict": "pass",
+  "notes": "Hand grabs orb, night sky appears. Clean transition.",
+  "asr": null,
+  "asr_sim": null
  }
 }

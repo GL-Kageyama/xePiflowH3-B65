@@ -1,0 +1,7 @@
+{
+ "name": "sp33_dr_pride",
+ "transcript": "見たかこれがわしの在新作ステームハートじゃ",
+ "expected": "",
+ "similarity": null,
+ "model": "openai/whisper-small"
+}

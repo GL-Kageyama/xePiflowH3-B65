@@ -1,0 +1,14 @@
+{
+ "name": "sp37_lyra_hand",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour/sp37_lyra_hand.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_lyra_full.png",
+  "steamheart/ref_heart_full.png",
+  "steamheart/env_course_panorama.png"
+ ],
+ "guides": []
+}

@@ -1,0 +1,12 @@
+{
+ "name": "sp41_endcard",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour/sp41_endcard.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_heart_full.png"
+ ],
+ "guides": []
+}

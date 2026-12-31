@@ -1,0 +1,13 @@
+{
+ "name": "sp32_city_establish",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour/sp32_city_establish.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/env_city_panorama.png",
+  "steamheart/env_course_panorama.png"
+ ],
+ "guides": []
+}

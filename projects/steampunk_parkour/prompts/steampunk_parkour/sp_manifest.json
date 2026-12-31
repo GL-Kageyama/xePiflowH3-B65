@@ -277,6 +277,182 @@
    "prompt_sha1": "d401ac4d1baa"
   },
   {
+   "name": "sp32_city_establish",
+   "cut": "v2-0",
+   "elems": "D1",
+   "dialogue": false,
+   "refs": [
+    "env_city_panorama.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 街の俯瞰（静・タイトル）",
+   "variant_of": null,
+   "prompt_sha1": "304f79ffa242"
+  },
+  {
+   "name": "sp18_heart_glow",
+   "cut": "v2-2",
+   "elems": "D2",
+   "dialogue": false,
+   "refs": [
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "note": "v2 台座の orb が脈打つ（静）",
+   "variant_of": null,
+   "prompt_sha1": "add75e633fb4"
+  },
+  {
+   "name": "sp33_dr_pride",
+   "cut": "v2-3",
+   "elems": "D1,D3,D4",
+   "dialogue": true,
+   "refs": [
+    "ref_dr_full.png",
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "note": "v2 博士が orb を掲げて自慢（静・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "a8bffdb25342"
+  },
+  {
+   "name": "sp34_steal",
+   "cut": "v2-4",
+   "elems": "D5,D2",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "note": "v2 手が orb を掴む（動・insert）",
+   "variant_of": null,
+   "prompt_sha1": "d2c8d68b41f2"
+  },
+  {
+   "name": "sp35_lyra_boot",
+   "cut": "v2-6",
+   "elems": "D5,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png"
+   ],
+   "note": "v2 リラ起動：目が開きコアが灯る（静）",
+   "variant_of": null,
+   "prompt_sha1": "b308afdaa283"
+  },
+  {
+   "name": "sp36_lyra_interest",
+   "cut": "v2-15",
+   "elems": "D5,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_face.png",
+    "ref_lyra_full.png"
+   ],
+   "note": "v2 リラの興味：目に走る姿、コアが明るく（静・感情の核）",
+   "variant_of": null,
+   "prompt_sha1": "59e4ed23893e"
+  },
+  {
+   "name": "sp29_zeff_glance",
+   "cut": "v2-18",
+   "elems": "D6,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 ゼフの振り返り（焦り・動）",
+   "variant_of": null,
+   "prompt_sha1": "f04ecc000afe"
+  },
+  {
+   "name": "sp37_lyra_hand",
+   "cut": "v2-27",
+   "elems": "D5,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_heart_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 届かない手（静）",
+   "variant_of": null,
+   "prompt_sha1": "503c2aee15b4"
+  },
+  {
+   "name": "sp38_zeff_look",
+   "cut": "v2-29",
+   "elems": "D3,D1",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 ゼフがリラを見上げる（静）",
+   "variant_of": null,
+   "prompt_sha1": "07c306281b2a"
+  },
+  {
+   "name": "sp39_lyra_look",
+   "cut": "v2-30",
+   "elems": "D3,D1",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 リラが首をかしげる（静・人間味）",
+   "variant_of": null,
+   "prompt_sha1": "741167520db0"
+  },
+  {
+   "name": "sp22_lyra_cat",
+   "cut": "v2-31",
+   "elems": "D3,D2",
+   "dialogue": true,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_candela_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v2 リラ③ 猫を見つけて止まる（静・台詞）",
+   "variant_of": null,
+   "prompt_sha1": "6cdbf5ebcb81"
+  },
+  {
+   "name": "sp20_candela_away",
+   "cut": "v2-opt",
+   "elems": "D6",
+   "dialogue": false,
+   "refs": [
+    "ref_candela_full.png",
+    "ref_heart_full.png",
+    "env_detail_railing.png"
+   ],
+   "note": "v2 カンテラが去る（静・任意）",
+   "variant_of": null,
+   "prompt_sha1": "6154d79524f2"
+  },
+  {
+   "name": "sp41_endcard",
+   "cut": "v2-32",
+   "elems": "D1",
+   "dialogue": false,
+   "refs": [
+    "ref_heart_full.png"
+   ],
+   "note": "v2 エンドカード：orb の光（静）",
+   "variant_of": null,
+   "prompt_sha1": "da04447fb360"
+  },
+  {
    "name": "sp02_dr_angry_static",
    "cut": "2",
    "elems": "D1,D2,D3,D4",

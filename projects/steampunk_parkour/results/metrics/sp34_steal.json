@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  41.8,
+  52.7,
+  61.0,
+  53.4
+ ],
+ "lum_mean": [
+  61.6,
+  77.2,
+  83.3,
+  61.3
+ ],
+ "motion_ratio": [
+  0.3677,
+  0.8141,
+  0.8528
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0827,
+  "amber": 0.0943,
+  "navy": 0.5812,
+  "steam": 0.0136,
+  "brass": 0.0018,
+  "brick": 0.1092
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp34_steal_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp34_steal.png"
+}

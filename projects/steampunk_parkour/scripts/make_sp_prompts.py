@@ -311,6 +311,127 @@ def main():
     print(f"wrote {len(entries)} prompts + specs; manifest cuts={len(manifest['cuts'])}")
 
 
+# ---------------------------------------------------------------------------
+# v2（PLAN_v2_ja.md）追加カット — 2027-01-01。静（B）は very slow push-in / static、動（S/A）は quick push-in 等。
+# ---------------------------------------------------------------------------
+CUTS += [
+    dict(name="sp32_city_establish", cut="v2-0", elems="D1", dialogue=False,
+         refs=["env_city_panorama.png", "env_course_panorama.png"],
+         note="v2 街の俯瞰（静・タイトル）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. High wide shot of the "
+             "steam city at night: the sea of white steam glows amber between verdigris-green copper roofs, a big "
+             "softened moon with a halo hangs in the deep navy sky, a distant clock tower and an iron bridge rise out "
+             "of the steam, vapor lamps glow along the rooftops. The camera pushes in very slowly. No characters. "
+             "Distant steam hiss and one low steam whistle.")),
+    dict(name="sp18_heart_glow", cut="v2-2", elems="D2", dialogue=False,
+         refs=["ref_heart_full.png", "env_roof_lab.png"],
+         note="v2 台座の orb が脈打つ（静）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Close-up at night of a "
+             "round brass orb with glowing cyan cores and a small valve on top, resting on a stone pedestal on a "
+             "rooftop; the cyan core pulses slowly like a heartbeat and a thin wisp of white steam rises from the "
+             "valve; behind it a warm lab window and brass pipes. Static camera with a very slow push-in. "
+             "Quiet: a soft hum only.")),
+    dict(name="sp33_dr_pride", cut="v2-3", elems="D1,D3,D4", dialogue=True,
+         refs=["ref_dr_full.png", "ref_heart_full.png", "env_roof_lab.png"],
+         note="v2 博士が orb を掲げて自慢（静・台詞）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium shot in front of "
+             "a rooftop workshop at night. The short round old inventor — big cloud-like white mustache, brass goggles "
+             "on his forehead, burnt-brown leather apron, round copper boiler backpack with one short smokestack — "
+             "puffs out his chest, puts one hand on his hip and proudly raises a round brass orb with glowing cyan "
+             "cores to eye level with the other hand; round puffs of white steam float up from his backpack; his "
+             "mustache curls in a smug smile. He says proudly in a high-pitched old man's voice: "
+             "\"見たか！これがわしの最新作、ステームハートじゃ！\" The camera pushes in very slowly. "
+             "Hold his proud face for a second.")),
+    dict(name="sp34_steal", cut="v2-4", elems="D5,D2", dialogue=False,
+         refs=["ref_zeff_full.png", "ref_heart_full.png", "env_roof_lab.png"],
+         note="v2 手が orb を掴む（動・insert）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Close-up insert at "
+             "night: a cream-gloved hand snatches a round brass orb with glowing cyan cores from a stone pedestal; the "
+             "cyan light spills on the glove and the stone; the hand lifts the orb up and out of the frame as the "
+             "camera tilts up with it quickly. Clean and fast. Cloth rustle and a soft clink.")),
+    dict(name="sp35_lyra_boot", cut="v2-6", elems="D5,D3", dialogue=False,
+         refs=["ref_lyra_full.png", "ref_lyra_face.png"],
+         note="v2 リラ起動：目が開きコアが灯る（静）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Extreme close-up of the "
+             "porcelain-white android girl's face in darkness; her cyan eyes open and the cyan core on her chest lights "
+             "up; her silver-white bob catches the glow. Static camera with a very slow push-in. "
+             "A soft mechanical hum and a click.")),
+    dict(name="sp36_lyra_interest", cut="v2-15", elems="D5,D3", dialogue=False,
+         refs=["ref_lyra_face.png", "ref_lyra_full.png"],
+         note="v2 リラの興味：目に走る姿、コアが明るく（静・感情の核）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Close-up of the android "
+             "girl's face at night; her cyan eyes track a tiny running figure with a small cyan spark reflected in "
+             "them; the core on her chest brightens with curiosity; she tilts her head very slightly. Very slow "
+             "push-in, otherwise static. Quiet: distant steam only, no dialogue.")),
+]
+
+
+CUTS += [
+    dict(name="sp29_zeff_glance", cut="v2-18", elems="D6,D3", dialogue=False,
+         refs=["ref_zeff_full.png", "ref_zeff_face.png", "env_course_panorama.png"],
+         note="v2 ゼフの振り返り（焦り・動）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium shot: the slim "
+             "thief in a long crimson-red scarf runs left to right along verdigris-green copper roofs and glances back "
+             "over his shoulder with a worried grin, his scarf whipping, then faces forward; a quick push-in toward his "
+             "face; the sea of white steam glows amber behind. Footfalls and wind.")),
+    dict(name="sp37_lyra_hand", cut="v2-27", elems="D5,D3", dialogue=False,
+         refs=["ref_lyra_full.png", "ref_heart_full.png", "env_course_panorama.png"],
+         note="v2 届かない手（静）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Close-up at night: a "
+             "white hand reaches down toward a glowing brass orb rolling on verdigris-green copper roof panels; the "
+             "fingers stop just short of it; the cyan glow lights the fingertips. Static camera with a very slow "
+             "push-in. Quiet: a rolling clatter and a soft hum.")),
+    dict(name="sp38_zeff_look", cut="v2-29", elems="D3,D1", dialogue=False,
+         refs=["ref_zeff_full.png", "ref_zeff_face.png", "env_course_panorama.png"],
+         note="v2 ゼフがリラを見上げる（静）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium close-up: the "
+             "slim thief in a long crimson-red scarf on the roof looks up over his shoulder with a sheepish, defeated "
+             "grin and a small shrug; his scarf settles; the sea of white steam glows amber behind him. Very slow "
+             "push-in. Quiet wind.")),
+    dict(name="sp39_lyra_look", cut="v2-30", elems="D3,D1", dialogue=False,
+         refs=["ref_lyra_full.png", "ref_lyra_face.png", "env_course_panorama.png"],
+         note="v2 リラが首をかしげる（静・人間味）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium close-up: the "
+             "android girl hovers above a rooftop and tilts her head slightly toward the thief; her cyan core pulses "
+             "softly; a faint puzzled but gentle expression on her face; night sky and steam behind. Very slow "
+             "push-in. Quiet hum.")),
+    dict(name="sp22_lyra_cat", cut="v2-31", elems="D3,D2", dialogue=True,
+         refs=["ref_lyra_full.png", "ref_candela_full.png", "env_course_panorama.png"],
+         note="v2 リラ③ 猫を見つけて止まる（静・台詞）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium shot at night: "
+             "the porcelain-white android girl lands softly on a verdigris-green copper roof and goes perfectly still, "
+             "staring at a chubby black-and-white tuxedo cat with big green eyes and a brass bell collar sitting on an "
+             "iron railing; her eyes brighten and she tilts her head; she says quietly, almost blankly: "
+             "\"……猫です。かわいい。\" Static camera with a very slow push-in. A soft bell chime and quiet wind.")),
+    dict(name="sp20_candela_away", cut="v2-opt", elems="D6", dialogue=False,
+         refs=["ref_candela_full.png", "ref_heart_full.png", "env_detail_railing.png"],
+         note="v2 カンテラが去る（静・任意）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Medium shot from behind: "
+             "the chubby black-and-white tuxedo cat walks away along an iron railing at night holding a glowing brass "
+             "orb in his mouth, his tail held high, never looking back; the orb's cyan glow lights the railing; he "
+             "grows smaller as he walks into the steam. Very slow push-in. A soft bell chime and light footsteps.")),
+    dict(name="sp41_endcard", cut="v2-32", elems="D1", dialogue=False,
+         refs=["ref_heart_full.png"],
+         note="v2 エンドカード：orb の光（静）",
+         prompt=(
+             "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Close-up of the round "
+             "brass orb glowing softly in darkness; a thin wisp of white steam rises from its small valve; the cyan "
+             "core pulses slowly; the image fades very slowly. No characters. A single quiet hum.")),
+]
+
+
 if __name__ == "__main__":
     main()
 

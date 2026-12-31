@@ -1,0 +1,18 @@
+{
+ "who_ok": true,
+ "action_ok": true,
+ "place_ok": true,
+ "camera_ok": true,
+ "style_integrity": 4,
+ "anatomy_ok": true,
+ "artifacts": false,
+ "blended": false,
+ "extra_subjects": false,
+ "appeal": 4,
+ "scale_change": true,
+ "new_element": false,
+ "reaction": true,
+ "verdict": "pass",
+ "notes": "Glowing eyes, reaction acting, consistent steampunk setting",
+ "_sec": 6.7
+}
