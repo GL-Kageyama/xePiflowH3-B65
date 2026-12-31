@@ -19,3 +19,7 @@
 # (GitHub rejects LFS uploads to this public fork)
 projects/3min_silent_film/assets/loop3/*.png -filter -diff -merge -text
 projects/3min_silent_film/assets/loop6/*.png -filter -diff -merge -text
+
+# steampunk_parkour: 制作準備の参照画像・絵コンテシートは通常の Git blob で保存
+# （GitHub rejects LFS uploads to this public fork）
+projects/steampunk_parkour/** -filter -diff -merge -text
