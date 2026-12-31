@@ -1,0 +1,163 @@
+{
+ "sp02_dr_angry": {
+  "name": "sp02_dr_angry",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 59.8,
+  "motion": 0.826,
+  "palette": 0.668,
+  "vlm_verdict": "pass",
+  "notes": "Good push-in, clear reaction, consistent steampunk setting",
+  "asr": "2号目! わしのココをかえせ!",
+  "asr_sim": 0.4166666666666667
+ },
+ "sp01_j1": {
+  "name": "sp01_j1",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 47.7,
+  "motion": 0.816,
+  "palette": 0.773,
+  "vlm_verdict": "pass",
+  "notes": "Red scarf, steam, rooftops, clear motion progression",
+  "asr": null,
+  "asr_sim": null
+ },
+ "sp17_candela": {
+  "name": "sp17_candela",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 5,
+  "lum_std": 59.9,
+  "motion": 0.712,
+  "palette": 0.802,
+  "vlm_verdict": "pass",
+  "notes": "Cat holds orb, zooms in, steam city backdrop",
+  "asr": null,
+  "asr_sim": null
+ },
+ "sp30_chase_2shot": {
+  "name": "sp30_chase_2shot",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 55.8,
+  "motion": 0.71,
+  "palette": 0.766,
+  "vlm_verdict": "pass",
+  "notes": "Good chase sequence with clear camera and reaction.",
+  "asr": null,
+  "asr_sim": null
+ },
+ "sp09_gapjump": {
+  "name": "sp09_gapjump",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 48.8,
+  "motion": 0.848,
+  "palette": 0.825,
+  "vlm_verdict": "pass",
+  "notes": "Good motion, clear scale change, no artifacts.",
+  "asr": null,
+  "asr_sim": null
+ },
+ "sp02_dr_angry_static": {
+  "name": "sp02_dr_angry_static",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 58.8,
+  "motion": 0.501,
+  "palette": 0.716,
+  "vlm_verdict": "pass",
+  "notes": "Steam clouds grow, character reacts, scale changes",
+  "asr": "さぁさぁ!2本目! わしのコーンを変えぜ!",
+  "asr_sim": 0.27586206896551724
+ },
+ "sp09_gapjump_static": {
+  "name": "sp09_gapjump_static",
+  "verdict": "pass",
+  "next": "-",
+  "s_ok": true,
+  "b_ok": true,
+  "A": {
+   "A1_scale": true,
+   "A2_new": true,
+   "A3_contrast": true,
+   "A4_motion": true,
+   "A5_palette": true
+  },
+  "a_count": 5,
+  "appeal": 4,
+  "lum_std": 50.9,
+  "motion": 0.803,
+  "palette": 0.758,
+  "vlm_verdict": "pass",
+  "notes": "Good motion, consistent style, no artifacts.",
+  "asr": null,
+  "asr_sim": null
+ }
+}

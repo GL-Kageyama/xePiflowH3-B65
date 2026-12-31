@@ -81,7 +81,8 @@ def main():
             print("MISSING STRIP", n, flush=True)
             continue
         c = by[n]
-        el = ", ".join(ELEM_TEXT[d.strip()] for d in c["elems"].split(","))
+        el = ", ".join(ELEM_TEXT[d.strip().lstrip("D")]
+                       for d in c["elems"].split(",") if d.strip())
         dlg = "There is a spoken line in this clip." if c["dialogue"] else "No dialogue in this clip."
         im = Image.open(sp).convert("RGB")
         t0 = time.time()

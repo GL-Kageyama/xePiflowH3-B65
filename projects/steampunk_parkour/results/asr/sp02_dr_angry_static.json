@@ -1,0 +1,7 @@
+{
+ "name": "sp02_dr_angry_static",
+ "transcript": "さぁさぁ!2本目! わしのコーンを変えぜ!",
+ "expected": "泥棒め！わしの子を返せーっ！",
+ "similarity": 0.27586206896551724,
+ "model": "openai/whisper-small"
+}

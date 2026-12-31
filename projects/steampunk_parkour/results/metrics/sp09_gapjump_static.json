@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  45.3,
+  47.8,
+  56.6,
+  53.9
+ ],
+ "lum_mean": [
+  68.9,
+  73.7,
+  89.1,
+  76.1
+ ],
+ "motion_ratio": [
+  0.816,
+  0.8124,
+  0.7809
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.199,
+  "amber": 0.0018,
+  "navy": 0.4584,
+  "steam": 0.0026,
+  "brass": 0.0071,
+  "brick": 0.0891
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp09_gapjump_static_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp09_gapjump_static.png"
+}

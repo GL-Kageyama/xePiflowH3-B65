@@ -1,0 +1,7 @@
+{
+ "name": "sp02_dr_angry",
+ "transcript": "2号目! わしのココをかえせ!",
+ "expected": "泥棒め！わしの子を返せーっ！",
+ "similarity": 0.4166666666666667,
+ "model": "openai/whisper-small"
+}

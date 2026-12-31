@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  54.6,
+  56.8,
+  60.5,
+  67.5
+ ],
+ "lum_mean": [
+  66.6,
+  65.5,
+  68.3,
+  77.7
+ ],
+ "motion_ratio": [
+  0.6969,
+  0.6677,
+  0.7721
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.075,
+  "amber": 0.0015,
+  "navy": 0.485,
+  "steam": 0.1176,
+  "brass": 0.0078,
+  "brick": 0.1152
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp17_candela_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp17_candela.png"
+}

@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  53.9,
+  51.3,
+  58.0,
+  60.1
+ ],
+ "lum_mean": [
+  79.7,
+  69.6,
+  76.4,
+  77.2
+ ],
+ "motion_ratio": [
+  0.7258,
+  0.6854,
+  0.7193
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1424,
+  "amber": 0.0047,
+  "navy": 0.5224,
+  "steam": 0.0129,
+  "brass": 0.004,
+  "brick": 0.0797
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp30_chase_2shot_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp30_chase_2shot.png"
+}
