@@ -82,6 +82,14 @@ CHASE = [
     ("9b", "0:41-0:44", 3, "sp30", "A",  "2ショット追走（要検証）", "KV", None),
 ]
 
+# 演出要素（09/10 検証の語彙）: 1=2段カメラ 2=新要素の出現 3=反応の演技
+#                              4=前景レイヤー 5=insert/視線 6=前カットからの継続
+ELEMS = {1: "1,2,4", 2: "1,2,3,4", 3: "1,2,3", 4: "2,3,4", 5: "1,4,6",
+         "5b": "1,2,5", 6: "1,4,6", 7: "1,2,4", 8: "1,3,4", "8b": "1,2,3",
+         9: "1,2,4", "9b": "1,2,3", 10: "1,4,5", 11: "1,2,6", 12: "1,2",
+         13: "1,3,6", 14: "1,2,4", 15: "1,3,4", 16: "1,2,3,4", 17: "1,2,5",
+         18: "1,2,3,4"}
+
 
 def nfc(s):
     return unicodedata.normalize("NFC", s)
@@ -225,10 +233,17 @@ def main():
                      "railing / pipe / beam / brick / chimney / copper",
                      "  = W3 の 6 パネル -> env_detail_*",
                      "assets/ 配置後に R2V cond を encode"]
+            dlines = ["D1 2段カメラ / D2 新要素 / D3 反応",
+                      "D4 前景レイヤー / D5 insert / D6 継続",
+                      "（09/10 検証の演出語彙・1カット2〜4要素）"]
             ty = y + 58
             for t in lines:
                 draw.text((x + 18, ty), t, font=f_tiny, fill=INK)
                 ty += 22
+            ty += 6
+            for t in dlines:
+                draw.text((x + 18, ty), t, font=f_tiny, fill=CYAN)
+                ty += 20
             continue
 
         if cell == "CHASEINFO":
@@ -267,6 +282,11 @@ def main():
         draw.rectangle([px, by, px + PANEL_W, by + BAR_H], fill=BAR)
         draw.text((px + 8, by + 4), f"{span}  |  {sp}  [{cam}]", font=f_mid, fill=INK)
         draw.text((px + 8, by + 34), f"{sec}秒 ・ {desc}", font=f_small, fill=AMBER)
+        elem = ELEMS.get(num)
+        if elem:
+            etxt = f"D{elem}"
+            ew = draw.textlength(etxt, font=f_tiny)
+            draw.text((px + PANEL_W - ew - 8, by + 10), etxt, font=f_tiny, fill=CYAN)
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     sheet.save(args.out)
