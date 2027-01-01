@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  37.6,
+  39.0,
+  47.0,
+  48.4
+ ],
+ "lum_mean": [
+  51.8,
+  54.0,
+  60.4,
+  61.6
+ ],
+ "motion_ratio": [
+  0.4955,
+  0.4694,
+  0.4627
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0958,
+  "amber": 0.0003,
+  "navy": 0.6239,
+  "steam": 0.0296,
+  "brass": 0.001,
+  "brick": 0.056
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp37_lyra_hand_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp37_lyra_hand.png"
+}

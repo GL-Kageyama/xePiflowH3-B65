@@ -1,0 +1,11 @@
+{
+ "sp35_lyra_boot": {
+  "mc": 5,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth eye-open transition, no artifacts or structural issues."
+ }
+}

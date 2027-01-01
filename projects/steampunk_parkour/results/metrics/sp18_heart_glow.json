@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  47.8,
+  50.6,
+  53.0,
+  51.7
+ ],
+ "lum_mean": [
+  58.8,
+  63.1,
+  66.4,
+  64.2
+ ],
+ "motion_ratio": [
+  0.4975,
+  0.4974,
+  0.4976
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0349,
+  "amber": 0.0466,
+  "navy": 0.5642,
+  "steam": 0.0087,
+  "brass": 0.0394,
+  "brick": 0.1933
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp18_heart_glow_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp18_heart_glow.png"
+}

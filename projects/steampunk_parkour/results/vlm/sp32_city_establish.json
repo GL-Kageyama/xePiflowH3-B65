@@ -1,0 +1,18 @@
+{
+ "who_ok": false,
+ "action_ok": false,
+ "place_ok": true,
+ "camera_ok": true,
+ "style_integrity": 4,
+ "anatomy_ok": true,
+ "artifacts": false,
+ "blended": false,
+ "extra_subjects": false,
+ "appeal": 4,
+ "scale_change": true,
+ "new_element": false,
+ "reaction": false,
+ "verdict": "retry",
+ "notes": "No characters. Missing action. Retry for character presence.",
+ "_sec": 8.3
+}

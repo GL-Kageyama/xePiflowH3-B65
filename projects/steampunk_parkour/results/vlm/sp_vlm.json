@@ -1,5 +1,5 @@
 {
- "sp33_dr_pride": {
+ "sp35_lyra_boot": {
   "who_ok": true,
   "action_ok": true,
   "place_ok": true,
@@ -10,47 +10,11 @@
   "blended": false,
   "extra_subjects": false,
   "appeal": 4,
-  "scale_change": true,
-  "new_element": true,
-  "reaction": true,
-  "verdict": "pass",
-  "notes": "Good reaction, scale change, clear orb reveal",
-  "_sec": 8.4
- },
- "sp36_lyra_interest": {
-  "who_ok": true,
-  "action_ok": true,
-  "place_ok": true,
-  "camera_ok": true,
-  "style_integrity": 4,
-  "anatomy_ok": true,
-  "artifacts": false,
-  "blended": false,
-  "extra_subjects": false,
-  "appeal": 4,
-  "scale_change": true,
+  "scale_change": false,
   "new_element": false,
   "reaction": true,
   "verdict": "pass",
-  "notes": "Glowing eyes, reaction acting, consistent steampunk setting",
-  "_sec": 6.7
- },
- "sp34_steal": {
-  "who_ok": true,
-  "action_ok": true,
-  "place_ok": true,
-  "camera_ok": true,
-  "style_integrity": 4,
-  "anatomy_ok": true,
-  "artifacts": false,
-  "blended": false,
-  "extra_subjects": false,
-  "appeal": 4,
-  "scale_change": true,
-  "new_element": true,
-  "reaction": false,
-  "verdict": "pass",
-  "notes": "Hand grabs orb, night sky appears. Clean transition.",
-  "_sec": 6.6
+  "notes": "Glowing core, eye opening, subtle steam ambiance",
+  "_sec": 8.2
  }
 }

@@ -8,3 +8,6 @@ xfa/*
 !xfa/*.cpp
 # steampunk_parkour: 編集の中間ファイル（カット別 mp4・連結前）は追跡しない（EDL cuts.md は追跡）
 projects/steampunk_parkour/results/edit/*.mp4
+# steampunk_parkour v2 編集の中間ファイル（パーツ・連結前・マスター wav）は追跡しない
+projects/steampunk_parkour/results/edit_v2/*.mp4
+projects/steampunk_parkour/results/edit_v2/*.wav

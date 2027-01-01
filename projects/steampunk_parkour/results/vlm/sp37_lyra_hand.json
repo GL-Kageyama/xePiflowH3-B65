@@ -1,0 +1,18 @@
+{
+ "who_ok": false,
+ "action_ok": true,
+ "place_ok": true,
+ "camera_ok": true,
+ "style_integrity": 4,
+ "anatomy_ok": true,
+ "artifacts": false,
+ "blended": false,
+ "extra_subjects": false,
+ "appeal": 4,
+ "scale_change": false,
+ "new_element": true,
+ "reaction": false,
+ "verdict": "retry",
+ "notes": "Missing specified character; hand appears unexplained",
+ "_sec": 6.1
+}

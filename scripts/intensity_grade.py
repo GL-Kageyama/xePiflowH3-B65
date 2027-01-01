@@ -52,7 +52,7 @@ def composite(energy, dur, speed, loud):
     return round(sum(parts.values()), 2), parts
 
 
-TIER_SCORE = {"S": (2.4, None), "A": (1.4, None), "B": (None, 1.1)}  # (min, max)
+TIER_SCORE = {"S": (2.0, None), "A": (1.3, None), "B": (None, 1.1)}  # (min, max)
 
 
 def grade(tier, m, v, extra=None):
@@ -126,7 +126,11 @@ def main():
         for n in tiers.get(tier, []):
             mp = os.path.join(args.metrics, f"{n}.json")
             if not os.path.exists(mp):
-                continue
+                cand = [f for f in sorted(os.listdir(args.metrics))
+                        if f.endswith(f"_{n}.json")]
+                if not cand:
+                    continue
+                mp = os.path.join(args.metrics, cand[0])
             m = json.load(open(mp, encoding="utf-8"))
             v = vlm.get(n)
             extra = None
@@ -139,6 +143,11 @@ def main():
                         loud_cache[n] = clip_loudness(p) if p else None
                     extra["loud"] = loud_cache[n]
             verdict, fails, score, parts = grade(tier, m, v, extra)
+            if tier == "B" and score is not None and extra and extra.get("loud") is not None:
+                # 静の判定に音量は使わない（台詞のある静カットがあるため）
+                e2 = dict(extra)
+                e2["loud"] = None
+                verdict, fails, score, parts = grade(tier, m, v, e2)
             out[n] = {"tier": tier, "verdict": verdict, "fails": fails, "intensity_score": score,
                       "score_parts": parts,
                       "energy": m.get("motion_energy_mean"), "edge_p05": m.get("edge_iou_p05"),

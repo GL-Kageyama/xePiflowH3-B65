@@ -1,0 +1,214 @@
+{
+ "n_cuts": 33,
+ "n_boundaries": 32,
+ "psnr_mean": 15.5,
+ "psnr_min": 6.9,
+ "psnr_max": 33.9,
+ "n_ge_20db": 8,
+ "n_ge_22db": 8,
+ "i2v_pairs": [
+  {
+   "a": "sp04_zeff_run",
+   "b": "sp05_zeff_sprint",
+   "psnr": 31.8
+  },
+  {
+   "a": "sp05_zeff_sprint",
+   "b": "sp19_lyra_glide",
+   "psnr": 33.9
+  },
+  {
+   "a": "sp10_wallkick_foot",
+   "b": "sp11_wallkick_leap",
+   "psnr": 32.9
+  },
+  {
+   "a": "sp12_drop",
+   "b": "sp13_roll",
+   "psnr": 32.9
+  },
+  {
+   "a": "sp13_roll",
+   "b": "sp01_j1",
+   "psnr": 33.4
+  },
+  {
+   "a": "sp15_slip",
+   "b": "sp16_orb_roll",
+   "psnr": 32.5
+  },
+  {
+   "a": "sp38_zeff_look",
+   "b": "sp39_lyra_look",
+   "psnr": 32.2
+  },
+  {
+   "a": "sp39_lyra_look",
+   "b": "sp22_lyra_cat",
+   "psnr": 32.3
+  }
+ ],
+ "rows": [
+  {
+   "a": "sp32_city_establish",
+   "b": "sp01_j1",
+   "psnr": 11.3
+  },
+  {
+   "a": "sp01_j1",
+   "b": "sp18_heart_glow",
+   "psnr": 10.6
+  },
+  {
+   "a": "sp18_heart_glow",
+   "b": "sp33_dr_pride",
+   "psnr": 10.4
+  },
+  {
+   "a": "sp33_dr_pride",
+   "b": "sp34_steal",
+   "psnr": 10.7
+  },
+  {
+   "a": "sp34_steal",
+   "b": "sp02_dr_angry",
+   "psnr": 9.3
+  },
+  {
+   "a": "sp02_dr_angry",
+   "b": "sp35_lyra_boot",
+   "psnr": 8.7
+  },
+  {
+   "a": "sp35_lyra_boot",
+   "b": "sp03_lyra_rise",
+   "psnr": 9.5
+  },
+  {
+   "a": "sp03_lyra_rise",
+   "b": "sp04_zeff_run",
+   "psnr": 9.7
+  },
+  {
+   "a": "sp04_zeff_run",
+   "b": "sp05_zeff_sprint",
+   "psnr": 31.8
+  },
+  {
+   "a": "sp05_zeff_sprint",
+   "b": "sp19_lyra_glide",
+   "psnr": 33.9
+  },
+  {
+   "a": "sp19_lyra_glide",
+   "b": "sp06_vault",
+   "psnr": 8.9
+  },
+  {
+   "a": "sp06_vault",
+   "b": "sp07_slide",
+   "psnr": 11.1
+  },
+  {
+   "a": "sp07_slide",
+   "b": "sp08_balance",
+   "psnr": 10.6
+  },
+  {
+   "a": "sp08_balance",
+   "b": "sp28_lyra_dive",
+   "psnr": 10.3
+  },
+  {
+   "a": "sp28_lyra_dive",
+   "b": "sp36_lyra_interest",
+   "psnr": 6.9
+  },
+  {
+   "a": "sp36_lyra_interest",
+   "b": "sp09_gapjump",
+   "psnr": 11.1
+  },
+  {
+   "a": "sp09_gapjump",
+   "b": "sp30_chase_2shot",
+   "psnr": 10.0
+  },
+  {
+   "a": "sp30_chase_2shot",
+   "b": "sp29_zeff_glance",
+   "psnr": 9.8
+  },
+  {
+   "a": "sp29_zeff_glance",
+   "b": "sp10_wallkick_foot",
+   "psnr": 8.0
+  },
+  {
+   "a": "sp10_wallkick_foot",
+   "b": "sp11_wallkick_leap",
+   "psnr": 32.9
+  },
+  {
+   "a": "sp11_wallkick_leap",
+   "b": "sp12_drop",
+   "psnr": 9.2
+  },
+  {
+   "a": "sp12_drop",
+   "b": "sp13_roll",
+   "psnr": 32.9
+  },
+  {
+   "a": "sp13_roll",
+   "b": "sp01_j1",
+   "psnr": 33.4
+  },
+  {
+   "a": "sp01_j1",
+   "b": "sp14_pose",
+   "psnr": 9.6
+  },
+  {
+   "a": "sp14_pose",
+   "b": "sp15_slip",
+   "psnr": 12.1
+  },
+  {
+   "a": "sp15_slip",
+   "b": "sp16_orb_roll",
+   "psnr": 32.5
+  },
+  {
+   "a": "sp16_orb_roll",
+   "b": "sp37_lyra_hand",
+   "psnr": 8.3
+  },
+  {
+   "a": "sp37_lyra_hand",
+   "b": "sp17_candela",
+   "psnr": 11.5
+  },
+  {
+   "a": "sp17_candela",
+   "b": "sp38_zeff_look",
+   "psnr": 9.5
+  },
+  {
+   "a": "sp38_zeff_look",
+   "b": "sp39_lyra_look",
+   "psnr": 32.2
+  },
+  {
+   "a": "sp39_lyra_look",
+   "b": "sp22_lyra_cat",
+   "psnr": 32.3
+  },
+  {
+   "a": "sp22_lyra_cat",
+   "b": "sp41_endcard",
+   "psnr": 8.2
+  }
+ ],
+ "i2v_pass": true
+}

@@ -1,0 +1,41 @@
+{
+ "sp35_lyra_boot": {
+  "verdict": "PASS",
+  "reasons": [],
+  "advisory": [
+   "area_spike_max(6.29)"
+  ],
+  "ok_breaches": [],
+  "weak_breaches": [
+   "area_spike_max"
+  ],
+  "detail": {
+   "area_spike_max": {
+    "value": 6.29,
+    "threshold": 4.026,
+    "direction": "higher_worse",
+    "separation": "weak"
+   }
+  },
+  "vlm": {
+   "mc": 5,
+   "sb": 0,
+   "sg": 0,
+   "dir_ok": true,
+   "one_action": true,
+   "verdict": "pass",
+   "notes": "Smooth eye-open transition, no artifacts or structural issues."
+  },
+  "metrics": {
+   "edge_iou_p05": 0.914,
+   "edge_iou_min": 0.89,
+   "peak_stability": 0.962,
+   "flow_coherence_mean": 0.796,
+   "flow_div_p95": 0.0258,
+   "flicker_max": 0.0254,
+   "area_spike_max": 6.29,
+   "centroid_jump_max": 0.396,
+   "dir_flip_count": 7
+  }
+ }
+}

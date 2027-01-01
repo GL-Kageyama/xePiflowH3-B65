@@ -1,0 +1,365 @@
+{
+ "n_cuts": 33,
+ "rows": [
+  {
+   "idx": 0,
+   "clip": "sp32_city_establish",
+   "type": "calm",
+   "dur": 6.0,
+   "speed": 0.6,
+   "energy": 0.0232,
+   "loudness_db": -180.0,
+   "hold": 0.0
+  },
+  {
+   "idx": 1,
+   "clip": "sp01_j1",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.027,
+   "loudness_db": -17.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 2,
+   "clip": "sp18_heart_glow",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0051,
+   "loudness_db": -19.3,
+   "hold": 0.0
+  },
+  {
+   "idx": 3,
+   "clip": "sp33_dr_pride",
+   "type": "calm",
+   "dur": 5.5,
+   "speed": 0.6,
+   "energy": 0.0162,
+   "loudness_db": -22.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 4,
+   "clip": "sp34_steal",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.0224,
+   "loudness_db": -17.4,
+   "hold": 0.0
+  },
+  {
+   "idx": 5,
+   "clip": "sp02_dr_angry",
+   "type": "intense",
+   "dur": 3.0,
+   "speed": 1.0,
+   "energy": 0.0705,
+   "loudness_db": -14.5,
+   "hold": 0.0
+  },
+  {
+   "idx": 6,
+   "clip": "sp35_lyra_boot",
+   "type": "calm",
+   "dur": 3.0,
+   "speed": 0.6,
+   "energy": 0.0049,
+   "loudness_db": -26.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 7,
+   "clip": "sp03_lyra_rise",
+   "type": "intense",
+   "dur": 3.0,
+   "speed": 1.0,
+   "energy": 0.0141,
+   "loudness_db": -14.4,
+   "hold": 0.0
+  },
+  {
+   "idx": 8,
+   "clip": "sp04_zeff_run",
+   "type": "intense",
+   "dur": 3.0,
+   "speed": 1.0,
+   "energy": 0.0543,
+   "loudness_db": -20.6,
+   "hold": 0.0
+  },
+  {
+   "idx": 9,
+   "clip": "sp05_zeff_sprint",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0531,
+   "loudness_db": -21.4,
+   "hold": 0.0
+  },
+  {
+   "idx": 10,
+   "clip": "sp19_lyra_glide",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.074,
+   "loudness_db": -29.3,
+   "hold": 0.0
+  },
+  {
+   "idx": 11,
+   "clip": "sp06_vault",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0895,
+   "loudness_db": -17.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 12,
+   "clip": "sp07_slide",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0202,
+   "loudness_db": -17.7,
+   "hold": 0.0
+  },
+  {
+   "idx": 13,
+   "clip": "sp08_balance",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0273,
+   "loudness_db": -27.2,
+   "hold": 0.0
+  },
+  {
+   "idx": 14,
+   "clip": "sp28_lyra_dive",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0569,
+   "loudness_db": -13.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 15,
+   "clip": "sp36_lyra_interest",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0053,
+   "loudness_db": -18.9,
+   "hold": 0.0
+  },
+  {
+   "idx": 16,
+   "clip": "sp09_gapjump",
+   "type": "intense",
+   "dur": 3.0,
+   "speed": 1.0,
+   "energy": 0.0382,
+   "loudness_db": -10.2,
+   "hold": 0.0
+  },
+  {
+   "idx": 17,
+   "clip": "sp30_chase_2shot",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0638,
+   "loudness_db": -23.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 18,
+   "clip": "sp29_zeff_glance",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.0849,
+   "loudness_db": -25.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 19,
+   "clip": "sp10_wallkick_foot",
+   "type": "intense",
+   "dur": 2.0,
+   "speed": 1.5,
+   "energy": 0.0212,
+   "loudness_db": -9.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 20,
+   "clip": "sp11_wallkick_leap",
+   "type": "intense",
+   "dur": 2.0,
+   "speed": 1.5,
+   "energy": 0.0823,
+   "loudness_db": -12.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 21,
+   "clip": "sp12_drop",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.0248,
+   "loudness_db": -16.2,
+   "hold": 0.0
+  },
+  {
+   "idx": 22,
+   "clip": "sp13_roll",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.3,
+   "energy": 0.0258,
+   "loudness_db": -28.1,
+   "hold": 0.0
+  },
+  {
+   "idx": 23,
+   "clip": "sp01_j1",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.027,
+   "loudness_db": -15.4,
+   "hold": 0.6
+  },
+  {
+   "idx": 24,
+   "clip": "sp14_pose",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0195,
+   "loudness_db": -30.3,
+   "hold": 0.0
+  },
+  {
+   "idx": 25,
+   "clip": "sp15_slip",
+   "type": "intense",
+   "dur": 3.5,
+   "speed": 1.0,
+   "energy": 0.0339,
+   "loudness_db": -12.7,
+   "hold": 0.0
+  },
+  {
+   "idx": 26,
+   "clip": "sp16_orb_roll",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0555,
+   "loudness_db": -15.4,
+   "hold": 0.0
+  },
+  {
+   "idx": 27,
+   "clip": "sp37_lyra_hand",
+   "type": "calm",
+   "dur": 3.5,
+   "speed": 0.6,
+   "energy": 0.01,
+   "loudness_db": -23.0,
+   "hold": 0.0
+  },
+  {
+   "idx": 28,
+   "clip": "sp17_candela",
+   "type": "intense",
+   "dur": 2.5,
+   "speed": 1.0,
+   "energy": 0.0661,
+   "loudness_db": -24.2,
+   "hold": 0.0
+  },
+  {
+   "idx": 29,
+   "clip": "sp38_zeff_look",
+   "type": "calm",
+   "dur": 3.5,
+   "speed": 0.6,
+   "energy": 0.0126,
+   "loudness_db": -34.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 30,
+   "clip": "sp39_lyra_look",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0147,
+   "loudness_db": -19.6,
+   "hold": 0.0
+  },
+  {
+   "idx": 31,
+   "clip": "sp22_lyra_cat",
+   "type": "calm",
+   "dur": 5.5,
+   "speed": 0.6,
+   "energy": 0.0059,
+   "loudness_db": -15.8,
+   "hold": 0.0
+  },
+  {
+   "idx": 32,
+   "clip": "sp41_endcard",
+   "type": "calm",
+   "dur": 4.5,
+   "speed": 0.6,
+   "energy": 0.0051,
+   "loudness_db": -180.0,
+   "hold": 0.0
+  }
+ ],
+ "energy_mean": 0.035,
+ "energy_min": 0.0049,
+ "energy_max": 0.0895,
+ "loudness_mean_db": -29.5,
+ "contrast_index": 0.782,
+ "alternations": 18,
+ "calm_share": 0.212,
+ "median_energy": 0.0258,
+ "loudness_contrast_db": 17.6,
+ "silence_count": 2,
+ "dur_mean": 3.29,
+ "dur_cv": 0.329,
+ "design_metrics": {
+  "energy_ratio": 3.14,
+  "loudness_gap_db": 30.3,
+  "length_ratio": 0.58,
+  "silence_count": 2,
+  "max_calm_run": 4,
+  "max_intense_run": 8,
+  "alternations": 12
+ },
+ "checks": {
+  "energy_ratio": true,
+  "loudness_gap_db": true,
+  "length_ratio": true,
+  "silence_count": true,
+  "max_calm_run": true,
+  "alternations": true
+ },
+ "pass": true
+}

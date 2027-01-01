@@ -104,6 +104,22 @@ python3 scripts/intensity_grade.py --tiers qa/intensity_tiers_v1.json \
 - 設計側で決めるのは「どのカットが S/A/B か」と「秒・速度」。**生成時の制約**（1 アクション・no flip・連続制限・予算）は `PLAN_v2` §6-2。
 - 実測例（v1）：**B ティア合格 0/5**（静のカットが存在しない）、動/静エネルギー比 **1.05**、無音 0 → 「落差がない」を数値で検出できた。
 
+## 4-3. L4 つながり検品 / L5 感情検品 と I2V の要点（2027-01-01 追加）
+
+| ツール | 役割 |
+|---|---|
+| `scripts/boundary_audit.py` | **L4**：カット境界の PSNR（編集パーツの最終フレーム vs 次の頭フレーム）。`--i2v "A,B;..."` で継続ペアを指定し **≥22 dB** を合否に |
+| `scripts/emotion_vlm.py` | **L5**：各カットの 4 コマ strip から感情ラベル・強度・可読性を VLM 採点（`--all` で全カット） |
+
+**I2V 継続の必須条件（STEAM HEART v2 で判明）**
+- **`fl2va` モデルを使う**：`MODE=i2va UNET=minimax_h3_fl2va_pruned_int8_convrot.safetensors LORA=minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors SCHEDULE=h3 STEPS=4`
+  - `ref2va`（Singularity 等）で `MODE=i2va` を回すと**先頭フレームが固定されない**（cont 画像との PSNR **11–19 dB**）。
+  - fl2va なら **32.5 dB**（8 境界で **31.8–33.9 dB**）。
+- **cont 画像は「編集後パーツ」の最終フレームから**取る（トリム/速度で前カットの見える末尾が変わるため）。連鎖（A→B→C）は A の i2v 生成 → 再編集 → B の cont 抽出 → B の i2v の順。
+- 検品は `boundary_audit.py --parts-dir results/edit_v2`（編集後パーツ）で行う。元クリップ同士で測ると編集で変化した境界を見誤る。
+
+**v2 の実測（参考値）**：境界 32：平均 15.5 dB（I2V 8 境界 32.2–33.9／他は 7–12）・リズム全項目 PASS・強度ティア 32/32 PASS・感情 平均強度 3.83・可読性 4.46。
+
 ## 5. 校正結果（2027-01-01）
 
 - 合格群 15 本：`pk_mv_*`（09 パルクール 6 技）／`pk_cam_*`（09 カメラ 6 種）／`rd_r1,rd_r5,rd_r6`（10 参照級）

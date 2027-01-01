@@ -1,0 +1,18 @@
+{
+ "who_ok": true,
+ "action_ok": true,
+ "place_ok": true,
+ "camera_ok": false,
+ "style_integrity": 4,
+ "anatomy_ok": true,
+ "artifacts": false,
+ "blended": false,
+ "extra_subjects": false,
+ "appeal": 4,
+ "scale_change": false,
+ "new_element": true,
+ "reaction": true,
+ "verdict": "pass",
+ "notes": "Cat and girl react; new element appears",
+ "_sec": 6.3
+}

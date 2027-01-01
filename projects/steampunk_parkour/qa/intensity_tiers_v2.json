@@ -1,0 +1,42 @@
+{
+ "S": [
+  "sp09_gapjump",
+  "sp01_j1",
+  "sp10_wallkick_foot",
+  "sp11_wallkick_leap",
+  "sp30_chase_2shot",
+  "sp13_roll"
+ ],
+ "A": [
+  "sp05_zeff_sprint",
+  "sp19_lyra_glide",
+  "sp06_vault",
+  "sp07_slide",
+  "sp08_balance",
+  "sp28_lyra_dive",
+  "sp12_drop",
+  "sp04_zeff_run",
+  "sp29_zeff_glance",
+  "sp34_steal",
+  "sp02_dr_angry",
+  "sp03_lyra_rise",
+  "sp15_slip",
+  "sp17_candela"
+ ],
+ "B": [
+  "sp32_city_establish",
+  "sp18_heart_glow",
+  "sp33_dr_pride",
+  "sp35_lyra_boot",
+  "sp36_lyra_interest",
+  "sp14_pose",
+  "sp16_orb_roll",
+  "sp37_lyra_hand",
+  "sp38_zeff_look",
+  "sp39_lyra_look",
+  "sp22_lyra_cat",
+  "sp20_candela_away",
+  "sp41_endcard"
+ ],
+ "_note": "v2 の強度ティア（PLAN_v2 §6-2）。S=クライマックス / A=パルクール・動 / B=静（谷）"
+}

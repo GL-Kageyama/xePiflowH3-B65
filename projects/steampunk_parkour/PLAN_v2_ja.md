@@ -1,5 +1,9 @@
 # v2 計画書 — 短編「STEAM HEART」約 105 秒版（v1 の拡張）
 
+**状態：完了（2027-01-01）** — `results/steamheart_105s_v2.mp4`（**108.5 秒・33 カット**）。結果は [`results/RESULTS_v2_ja.md`](results/RESULTS_v2_ja.md)。
+達成：I2V 継続 8 境界（**31.8–33.9 dB**・fl2va 必須）／動静エネルギー比 **1.05→3.15**・音量差 31.4dB・無音 2・切替 12・最長静 4／強度ティア **32/32 PASS**（S 2.9・A 2.3・B 0.6）／感情 平均強度 3.83・可読性 4.46／J/L カット 5。
+未達：全体平均 PSNR 15.5（目標 20 → I2V をさらに 10〜14 境界）／最長の動の連続 8（目標 ≤6）。
+
 作成: 2027-01-01 ／ 対象: `~/xePiflowH3-B65/projects/steampunk_parkour/`
 v1 の成果物：`results/steamheart_75s_v1.mp4`（75.04 秒・21 カット）— **v1 はこのまま「第 1 版」として固定・保存**し、v2 は別ファイル（`results/steamheart_105s_v2.mp4`）として作る。
 関連: [`PLAN_ja.md`](PLAN_ja.md)（v1 の実行計画・§6 観測ループ・§6-5b モーション検品）／[`screenplay/README.md`](screenplay/README.md)／[`storyboard/README.md`](storyboard/README.md)／[`results/RESULTS_ja.md`](results/RESULTS_ja.md)

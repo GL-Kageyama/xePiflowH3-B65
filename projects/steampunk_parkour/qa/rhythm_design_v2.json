@@ -13,28 +13,28 @@
    "idx": 0,
    "clip": "sp32_city_establish",
    "dur": 6.0,
-   "speed": 1.0,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 1,
    "clip": "sp01_j1",
-   "dur": 3.5,
+   "dur": 2.5,
    "speed": 1.0,
    "type": "intense"
   },
   {
    "idx": 2,
    "clip": "sp18_heart_glow",
-   "dur": 4.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 3,
    "clip": "sp33_dr_pride",
-   "dur": 5.0,
-   "speed": 1.0,
+   "dur": 5.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
@@ -47,28 +47,28 @@
   {
    "idx": 5,
    "clip": "sp02_dr_angry",
-   "dur": 5.0,
+   "dur": 3.0,
    "speed": 1.0,
    "type": "intense"
   },
   {
    "idx": 6,
    "clip": "sp35_lyra_boot",
-   "dur": 2.5,
-   "speed": 1.0,
+   "dur": 3.0,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 7,
    "clip": "sp03_lyra_rise",
-   "dur": 5.0,
+   "dur": 3.0,
    "speed": 1.0,
    "type": "intense"
   },
   {
    "idx": 8,
    "clip": "sp04_zeff_run",
-   "dur": 5.0,
+   "dur": 3.0,
    "speed": 1.0,
    "type": "intense"
   },
@@ -117,8 +117,8 @@
   {
    "idx": 15,
    "clip": "sp36_lyra_interest",
-   "dur": 4.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
@@ -159,7 +159,7 @@
   {
    "idx": 21,
    "clip": "sp12_drop",
-   "dur": 3.0,
+   "dur": 2.5,
    "speed": 1.0,
    "type": "intense"
   },
@@ -173,72 +173,74 @@
   {
    "idx": 23,
    "clip": "sp01_j1",
-   "dur": 3.5,
+   "dur": 2.5,
    "speed": 1.0,
-   "type": "intense"
+   "type": "intense",
+   "hold": 0.6
   },
   {
    "idx": 24,
    "clip": "sp14_pose",
-   "dur": 4.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 25,
    "clip": "sp15_slip",
-   "dur": 4.5,
+   "dur": 3.5,
    "speed": 1.0,
    "type": "intense"
   },
   {
    "idx": 26,
    "clip": "sp16_orb_roll",
-   "dur": 4.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 27,
    "clip": "sp37_lyra_hand",
-   "dur": 3.0,
-   "speed": 1.0,
+   "dur": 3.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 28,
    "clip": "sp17_candela",
-   "dur": 4.0,
+   "dur": 2.5,
    "speed": 1.0,
-   "type": "calm"
+   "type": "intense"
   },
   {
    "idx": 29,
    "clip": "sp38_zeff_look",
-   "dur": 3.0,
-   "speed": 1.0,
+   "dur": 3.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 30,
    "clip": "sp39_lyra_look",
-   "dur": 3.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 31,
    "clip": "sp22_lyra_cat",
-   "dur": 5.0,
-   "speed": 1.0,
+   "dur": 5.5,
+   "speed": 0.6,
    "type": "calm"
   },
   {
    "idx": 32,
    "clip": "sp41_endcard",
-   "dur": 4.0,
-   "speed": 1.0,
+   "dur": 4.5,
+   "speed": 0.6,
    "type": "calm"
   }
- ]
+ ],
+ "note": "v2 改訂: 静カットは 0.75 倍速（間）、sp17 は snap zoom のため intense、idx23 に 0.6s ホールド"
 }

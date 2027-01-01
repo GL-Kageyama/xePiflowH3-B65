@@ -1,0 +1,7 @@
+{
+ "name": "sp22_lyra_cat",
+ "transcript": "のこです かわいい",
+ "expected": "",
+ "similarity": null,
+ "model": "openai/whisper-small"
+}

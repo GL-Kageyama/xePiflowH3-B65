@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  52.9,
+  56.8,
+  54.6,
+  53.4
+ ],
+ "lum_mean": [
+  89.9,
+  103.1,
+  108.8,
+  65.8
+ ],
+ "motion_ratio": [
+  0.6927,
+  0.6962,
+  0.9207
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0144,
+  "amber": 0.0336,
+  "navy": 0.5033,
+  "steam": 0.0,
+  "brass": 0.0018,
+  "brick": 0.2972
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp29_zeff_glance_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp29_zeff_glance.png"
+}

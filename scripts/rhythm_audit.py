@@ -101,6 +101,11 @@ def main():
     ap.add_argument("--design", required=True, help="design JSON or 'none'")
     ap.add_argument("--metrics", required=True)
     ap.add_argument("--clips-dir", default=None)
+    ap.add_argument("--parts-metrics", default=None,
+                    help="編集後のパーツ（results/edit_v2）を motion_audit した metrics ディレクトリ。"
+                         "指定時は energy をパーツ実測から取る（速度・トリムが反映される）")
+    ap.add_argument("--master-wav", default=None,
+                    help="編集後のマスター音声（WAV）。指定時は音量をマスターの区間 RMS から測る（ミュートが反映される）")
     ap.add_argument("--out", required=True)
     ap.add_argument("--md", default=None)
     args = ap.parse_args()
@@ -116,13 +121,39 @@ def main():
         n = c["clip"]
         mp = os.path.join(args.metrics, f"{n}.json")
         m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
+        energy_override = None
+        if args.parts_metrics and os.path.isdir(args.parts_metrics):
+            for fp in sorted(os.listdir(args.parts_metrics)):
+                if fp.endswith(".json") and fp[:-5].endswith(n):
+                    pm = json.load(open(os.path.join(args.parts_metrics, fp), encoding="utf-8"))
+                    energy_override = pm.get(METRIC_KEY)
+                    break
         loud = None
         if args.clips_dir:
             p = find_clip(args.clips_dir, n)
             if p:
                 loud = clip_loudness(p)
         rows.append({"idx": c.get("idx"), "clip": n, "type": c.get("type"), "dur": c.get("dur"),
-                     "speed": c.get("speed"), "energy": m.get(METRIC_KEY), "loudness_db": loud})
+                     "speed": c.get("speed"),
+                     "energy": energy_override if energy_override is not None else m.get(METRIC_KEY),
+                     "loudness_db": loud, "hold": c.get("hold", 0.0)})
+    if args.master_wav and os.path.exists(args.master_wav):
+        import numpy as _np
+        sr = 48000
+        raw = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", args.master_wav,
+                              "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+                             capture_output=True).stdout
+        pcm = _np.frombuffer(raw, dtype=_np.float32)
+        tpos = 0.0
+        for r in rows:
+            d = (r.get("dur") or 0.0) + (r.get("hold") or 0.0)
+            if d <= 0:
+                continue
+            seg = pcm[int(tpos * sr): int((tpos + d) * sr)]
+            if len(seg) > 0:
+                rms = float(_np.sqrt(_np.mean(seg ** 2)) + 1e-9)
+                r["loudness_db"] = round(float(20 * _np.log10(rms)), 1)
+            tpos += d
     es = [r["energy"] for r in rows if r["energy"] is not None]
     ls = [r["loudness_db"] for r in rows if r["loudness_db"] is not None]
     ds = [r["dur"] for r in rows if r["dur"] is not None]

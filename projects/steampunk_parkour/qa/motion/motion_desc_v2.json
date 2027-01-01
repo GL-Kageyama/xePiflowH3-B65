@@ -1,0 +1,67 @@
+{
+ "sp32_city_establish": {
+  "desc": "v2 街の俯瞰（静・タイトル） (D1)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp18_heart_glow": {
+  "desc": "v2 台座の orb が脈打つ（静） (D2)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp33_dr_pride": {
+  "desc": "v2 博士が orb を掲げて自慢（静・台詞） (D1,D3,D4)",
+  "direction": "left to right",
+  "dialogue": true
+ },
+ "sp34_steal": {
+  "desc": "v2 手が orb を掴む（動・insert） (D5,D2)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp35_lyra_boot": {
+  "desc": "v2 リラ起動：目が開きコアが灯る（静） (D5,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp36_lyra_interest": {
+  "desc": "v2 リラの興味：目に走る姿、コアが明るく（静・感情の核） (D5,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp29_zeff_glance": {
+  "desc": "v2 ゼフの振り返り（焦り・動） (D6,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp37_lyra_hand": {
+  "desc": "v2 届かない手（静） (D5,D3)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp38_zeff_look": {
+  "desc": "v2 ゼフがリラを見上げる（静） (D3,D1)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp39_lyra_look": {
+  "desc": "v2 リラが首をかしげる（静・人間味） (D3,D1)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp22_lyra_cat": {
+  "desc": "v2 リラ③ 猫を見つけて止まる（静・台詞） (D3,D2)",
+  "direction": "left to right",
+  "dialogue": true
+ },
+ "sp20_candela_away": {
+  "desc": "v2 カンテラが去る（静・任意） (D6)",
+  "direction": "left to right",
+  "dialogue": false
+ },
+ "sp41_endcard": {
+  "desc": "v2 エンドカード：orb の光（静） (D1)",
+  "direction": "left to right",
+  "dialogue": false
+ }
+}

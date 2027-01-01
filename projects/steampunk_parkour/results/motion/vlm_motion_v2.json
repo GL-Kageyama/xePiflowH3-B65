@@ -1,0 +1,119 @@
+{
+ "sp32_city_establish": {
+  "mc": 3,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth camera pan right, no artifacts or structural issues."
+ },
+ "sp18_heart_glow": {
+  "mc": 5,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Pulsing orb motion clear, no artifacts, single action, correct direction."
+ },
+ "sp33_dr_pride": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth orb presentation, no artifacts, consistent direction, single action."
+ },
+ "sp34_steal": {
+  "mc": 5,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth, clear motion of hand grasping orb. No artifacts or structural issues."
+ },
+ "sp35_lyra_boot": {
+  "mc": 5,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth eye opening with core lighting, no artifacts or structural issues."
+ },
+ "sp36_lyra_interest": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth eye blink, consistent gaze, no motion artifacts."
+ },
+ "sp29_zeff_glance": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth running motion, clear direction, no artifacts or structural issues."
+ },
+ "sp37_lyra_hand": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth hand approach, clear motion, no artifacts or structural issues."
+ },
+ "sp38_zeff_look": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth head turn right, consistent motion, no artifacts."
+ },
+ "sp39_lyra_look": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth head tilt motion, no artifacts, consistent direction, single action."
+ },
+ "sp22_lyra_cat": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth motion, no artifacts, consistent direction, single action."
+ },
+ "sp20_candela_away": {
+  "mc": 4,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "Smooth walking motion, clear direction, no artifacts or structural issues."
+ },
+ "sp41_endcard": {
+  "mc": 5,
+  "sb": 0,
+  "sg": 0,
+  "dir_ok": true,
+  "one_action": true,
+  "verdict": "pass",
+  "notes": "No motion, static orb glow. All frames identical. No action performed."
+ }
+}
