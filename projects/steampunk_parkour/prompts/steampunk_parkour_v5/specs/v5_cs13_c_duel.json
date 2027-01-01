@@ -1,0 +1,16 @@
+{
+ "name": "v5_cs13_c_duel",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v5/v5_cs13_c_duel.txt",
+ "width": 864,
+ "height": 480,
+ "length": 294,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_zeff_full.png",
+  "steamheart/ref_zeff_face.png",
+  "steamheart/ref_lyra_full.png",
+  "steamheart/ref_lyra_face.png",
+  "steamheart/ref_heart_full.png"
+ ],
+ "guides": []
+}

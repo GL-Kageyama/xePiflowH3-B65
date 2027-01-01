@@ -77,3 +77,12 @@
 - P5: `scripts/build_v4_catalog.py` → `qa/catalog/index.md` ＋ `{duel,p1,p2,p3}.png`（人間の選別シート）。
 - P6: NG 1 本は seed 43 で再生成（T2 も match=2 → プロンプト起因と判断し NG のまま記録）。
 - 次: **人間が `qa/catalog/index.md` で採用カットを選ぶ** → EDL 差し替えで v4 本編を編集。
+
+## v5（AI動画でしか実現できない極端な演出・2027-01-02）打ち切り
+
+- 計画: `PLAN_v5_ja.md`（14 シーン × 3 パターン = 42 本・8.7/11.5/12.25 秒・X1〜X10 の語彙・板野サーカス）
+- カタログ: `scripts/make_sp_v5_catalog.py` → `prompts/steampunk_parkour_v5/`（42 本の txt/spec・`catalog_v5.json`）
+- cond encode: **42/42 成功**（初回 240 秒＋10 秒/本）
+- 生成: **36/42 本**（`cs01`〜`cs12` 完了）。途中 2 回の PC クラッシュと 1 回のハング（`cs11_c_slip` 277f → kill して 768×448/seed43 で再試行し成功）を挟み、05:25 に依頼により打ち切り。
+- 未実行: `cs13`（対決）・`cs14`（エンド）の 6 本、および検品（`scripts/v5_audit_vlm.py`・`build_v5_catalog.py`）
+- 次: **v6（音）** — [`PLAN_v6_ja.md`](../PLAN_v6_ja.md)

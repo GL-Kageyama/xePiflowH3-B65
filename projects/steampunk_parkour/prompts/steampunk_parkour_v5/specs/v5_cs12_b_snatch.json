@@ -1,0 +1,15 @@
+{
+ "name": "v5_cs12_b_snatch",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v5/v5_cs12_b_snatch.txt",
+ "width": 864,
+ "height": 480,
+ "length": 209,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_candela_full.png",
+  "steamheart/ref_candela_face.png",
+  "steamheart/ref_heart_full.png",
+  "steamheart/env_detail_copper_roof.png"
+ ],
+ "guides": []
+}

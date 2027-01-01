@@ -1,0 +1,14 @@
+{
+ "name": "v5_cs05_a_boot",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v5/v5_cs05_a_boot.txt",
+ "width": 864,
+ "height": 480,
+ "length": 209,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_lyra_full.png",
+  "steamheart/ref_lyra_face.png",
+  "steamheart/env_night_sky.png"
+ ],
+ "guides": []
+}

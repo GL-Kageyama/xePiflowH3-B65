@@ -1,0 +1,670 @@
+{
+ "n": 42,
+ "items": [
+  {
+   "name": "v5_cs01_a_city",
+   "scene": "cs01",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X5",
+   "note": "煽り＋蒸気の奔流（渦）",
+   "refs": [
+    "ref_heart_full.png",
+    "env_city_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. An extreme worm's-eye wide-angle view: a round brass orb with glowing cyan cores hangs huge in the foreground while on verdigris-green copper rooftops converge violently upward into a tilted sky, and hundreds of separate steam trails erupt from every chimney at once, spiralling around the orb in a giant vortex. Extreme low angle, slow rise then sudden fast push toward the orb. Roaring steam",
+   "camera_audio": "Extreme low angle, slow rise then sudden fast push toward the orb. Roaring steam"
+  },
+  {
+   "name": "v5_cs01_b_city",
+   "scene": "cs01",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X9",
+   "note": "急移動＋多層同時",
+   "refs": [
+    "ref_heart_full.png",
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_city_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. A multi-layer shot: in the extreme foreground the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's boots pound the copper roof, in the middle distance a round brass orb with glowing cyan cores pulses on a pedestal, and far below a river of amber steam flows between chimney stacks, all three planes moving at the same time. Snap zoom from the boots to the orb, then a whip pan across the city. Footfalls, wind",
+   "camera_audio": "Snap zoom from the boots to the orb, then a whip pan across the city. Footfalls, wind"
+  },
+  {
+   "name": "v5_cs01_c_city",
+   "scene": "cs01",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X6+X10",
+   "note": "歪み＋粒子化",
+   "refs": [
+    "ref_heart_full.png",
+    "env_city_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The whole steam city bends like a fisheye lens and slowly rolls 40 degrees, then the rooftops and the orb begin to dissolve into tens of thousands of glowing particles that stream upward and reform into on verdigris-green copper rooftops. Rolling tilted camera, slow push. Deep sub-bass, shimmering particles",
+   "camera_audio": "Rolling tilted camera, slow push. Deep sub-bass, shimmering particles"
+  },
+  {
+   "name": "v5_cs02_a_pride",
+   "scene": "cs02",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X4",
+   "note": "煽り＋繊細と大胆",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. An extreme low angle so the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack towers over the lens; he thrusts a round brass orb with glowing cyan cores toward the camera and its cyan glare floods the frame while the closest fingers on the valve are drawn in obsessive detail, the background exploding into a wall of amber steam. Extreme upward angle, snap zoom into the fingers then out. Steam burst, low hum",
+   "camera_audio": "Extreme upward angle, snap zoom into the fingers then out. Steam burst, low hum"
+  },
+  {
+   "name": "v5_cs02_b_pride",
+   "scene": "cs02",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X3",
+   "note": "急移動＋緩急",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The camera rockets past the workshop lamps straight into the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack's face in half a second, he freezes mid-boast, then the image explodes forward again as he throws a round brass orb with glowing cyan cores upward and it hangs in slow motion. Fast dolly past the lamps, freeze, then a sudden fast push. Whoosh, click, riser",
+   "camera_audio": "Fast dolly past the lamps, freeze, then a sudden fast push. Whoosh, click, riser"
+  },
+  {
+   "name": "v5_cs02_c_pride",
+   "scene": "cs02",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X7+X5",
+   "note": "多重残像＋大量エフェクト",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "ref_heart_full.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Twelve ghosted afterimages of the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack fan out across the frame as he swings a round brass orb with glowing cyan cores in a wide arc, each copy trailing cyan light, while hundreds of sparks and steam curls fill the space between them. Slow orbit around the fan of afterimages. Shimmering hiss",
+   "camera_audio": "Slow orbit around the fan of afterimages. Shimmering hiss"
+  },
+  {
+   "name": "v5_cs03_a_steal",
+   "scene": "cs03",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X4",
+   "note": "急移動＋繊細の接写",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. A snap zoom from the whole roof straight onto the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's gloved fingers closing on the valve of a round brass orb with glowing cyan cores, every knuckle and thread drawn sharply while the background smears into streaks of amber light. Snap zoom in, tiny recoil shake. Sharp cloth snap, hum",
+   "camera_audio": "Snap zoom in, tiny recoil shake. Sharp cloth snap, hum"
+  },
+  {
+   "name": "v5_cs03_b_steal",
+   "scene": "cs03",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X3+X9",
+   "note": "緩急＋多層（背景の猫）",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. In one shot: extreme slow motion as the fingers touch a round brass orb with glowing cyan cores, then a violent burst of speed as the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves rips it away, then a hard freeze with his scarf frozen mid-air; in the background the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar on the railing turns its head. Slow, whip-fast, then freeze frame. Riser, cloth rip, silence",
+   "camera_audio": "Slow, whip-fast, then freeze frame. Riser, cloth rip, silence"
+  },
+  {
+   "name": "v5_cs03_c_steal",
+   "scene": "cs03",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X5+X6",
+   "note": "大量エフェクト＋空間の歪み",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The copper roof plates warp like rubber as the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves snatches a round brass orb with glowing cyan cores and the tiles swim upward in a wave; a storm of cyan sparks and torn steam ribbons blasts outward from the pedestal. Rolling wide-angle that bends, fast push. Metallic groan, burst of sparks",
+   "camera_audio": "Rolling wide-angle that bends, fast push. Metallic groan, burst of sparks"
+  },
+  {
+   "name": "v5_cs04_a_angry",
+   "scene": "cs04",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X5",
+   "note": "煽り＋奔流",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Extreme worm's-eye view from the roof floor: the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack fills the sky, mouth wide open in a bellow, fists raised, while a hundred jets of steam blast from his boiler backpack in a fan behind him. Extreme low angle, quick shake on each shout. Shout, steam jets",
+   "camera_audio": "Extreme low angle, quick shake on each shout. Shout, steam jets"
+  },
+  {
+   "name": "v5_cs04_b_angry",
+   "scene": "cs04",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X3+X7",
+   "note": "緩急＋残像",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Violent slow motion as the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack slams his fist onto the pedestal, then a burst of speed as papers and sparks fly, then a freeze; behind him three translucent afterimages of his own rage echo across the wall. Slow, burst, freeze. Impact, paper flutter",
+   "camera_audio": "Slow, burst, freeze. Impact, paper flutter"
+  },
+  {
+   "name": "v5_cs04_c_angry",
+   "scene": "cs04",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X2+X9+X5",
+   "note": "急移動＋多層＋大量",
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The camera rockets around the short round old inventor with a big cloud-like white mustache, brass goggles pushed up on his forehead, a burnt-brown leather apron and a round copper boiler backpack in a half circle while he shouts: the workshop wall, the lamps, the city and the steam all smear into one spinning motion-blurred ribbon; sparks stream past the lens. Fast orbiting camera with roll, ending on his face. Spinning whoosh, roar",
+   "camera_audio": "Fast orbiting camera with roll, ending on his face. Spinning whoosh, roar"
+  },
+  {
+   "name": "v5_cs05_a_boot",
+   "scene": "cs05",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X4+X10",
+   "note": "繊細接写→粒子化の爆発",
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Extreme close-up of the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes's porcelain boot touching the wet copper, a single drop of water and a thin wisp of steam drawn in obsessive detail, then the whole frame explodes with her wings unfolding into a wall of cyan light. Macro hold, then violent pull back. Tick, then wing clap and gas hiss",
+   "camera_audio": "Macro hold, then violent pull back. Tick, then wing clap and gas hiss"
+  },
+  {
+   "name": "v5_cs05_b_boot",
+   "scene": "cs05",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X3",
+   "note": "煽り＋緩急",
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. From the roof surface the camera looks straight up: the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes rises into a sky that shrinks into a tunnel, her wings snapping open in slow motion, then the image slams to full speed as she clears the chimney tops. Extreme upward angle, slow then snap to fast rise. Servo whine, wing clack",
+   "camera_audio": "Extreme upward angle, slow then snap to fast rise. Servo whine, wing clack"
+  },
+  {
+   "name": "v5_cs05_c_boot",
+   "scene": "cs05",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X2+X6+X5",
+   "note": "急移動＋空間反転＋大量",
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_city_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. A single continuous move: the camera rolls upside down as the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes launches, the city flips above and below, and dozens of steam plumes bend sideways in her wake while her wings throw off arcs of cyan sparks. Full camera roll, fast ascend. Wind blast, wing ring",
+   "camera_audio": "Full camera roll, fast ascend. Wind blast, wing ring"
+  },
+  {
+   "name": "v5_cs06_a_sprint",
+   "scene": "cs06",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X7",
+   "note": "急移動＋残像の鎖",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves sprints flat out and leaves a chain of eight ghosted afterimages strung along the ridge behind him, each one a beat behind the last, the whole row leaning into the next rooftop. Fast side tracking, whip pan at the end. Rapid footfalls, wind",
+   "camera_audio": "Fast side tracking, whip pan at the end. Rapid footfalls, wind"
+  },
+  {
+   "name": "v5_cs06_b_sprint",
+   "scene": "cs06",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X5",
+   "note": "煽り＋蒸気の奔流",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Worm's-eye view across the roof: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's boots are gigantic in the foreground, his body receding to a tiny figure far away, and a hundred thin steam trails whip past the lens in every direction. Extreme low angle, tilt up and rush forward. Roaring wind, feet",
+   "camera_audio": "Extreme low angle, tilt up and rush forward. Roaring wind, feet"
+  },
+  {
+   "name": "v5_cs06_c_sprint",
+   "scene": "cs06",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X3+X8",
+   "note": "緩急＋板野サーカス",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus chase: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves dashes across the ridge while the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes rockets past him in the opposite direction, their paths crossing in an X; steam trails loop around them, the camera snaps to his wide eyes, then snaps back to a wide shot as they separate. Sudden cross-cut orbit, snap zoom to the eyes, then back to wide. Doppler whoosh",
+   "camera_audio": "Sudden cross-cut orbit, snap zoom to the eyes, then back to wide. Doppler whoosh"
+  },
+  {
+   "name": "v5_cs07_a_chase",
+   "scene": "cs07",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X8",
+   "note": "急寄り→引き＋軌跡交錯（板野）",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus chase: an extreme close-up of the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes's cyan eye reflecting the running thief, then a violent pull-back reveals dozens of white steam trails criss-crossing the night sky between chimneys while the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves is a tiny figure leaping from ridge to ridge far below her. Extreme close-up, then a violent pull back to a wide. Wing beat, steam roar",
+   "camera_audio": "Extreme close-up, then a violent pull back to a wide. Wing beat, steam roar"
+  },
+  {
+   "name": "v5_cs07_b_chase",
+   "scene": "cs07",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X8+X5",
+   "note": "板野＋蒸気の奔流＋近接パス",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus chase: the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes dives through a huge boil of white steam and emerges right behind the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's shoulder, close enough that her wing edge fills a third of the frame; the steam behind them is ripped into hundreds of shreds and every rooftop lamp streaks past. Chase camera snapping between the two, hard near-miss. Steam blast, wing ring",
+   "camera_audio": "Chase camera snapping between the two, hard near-miss. Steam blast, wing ring"
+  },
+  {
+   "name": "v5_cs07_c_chase",
+   "scene": "cs07",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X8+X2+X6",
+   "note": "板野＋急移動＋空間反転",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus chase with full camera roll: the horizon rotates upside down while the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes and the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves cross each other twice in an X, their steam trails looping in a figure-eight that fills the whole sky, the rooftops spinning below them. Full 360-degree rolling chase camera. Two doppler whooshes, roar",
+   "camera_audio": "Full 360-degree rolling chase camera. Two doppler whooshes, roar"
+  },
+  {
+   "name": "v5_cs08_a_leap",
+   "scene": "cs08",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X3+X6",
+   "note": "緩急＋空間の歪み",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves hangs at the top of a huge leap: everything slows to a crawl for an instant, then the sky and rooftops bend upward into a fish-eye distortion as he snaps forward into the next roof at full speed. Slow apex with bent wide-angle, then sudden fast fall. Air rush",
+   "camera_audio": "Slow apex with bent wide-angle, then sudden fast fall. Air rush"
+  },
+  {
+   "name": "v5_cs08_b_leap",
+   "scene": "cs08",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X9",
+   "note": "煽り＋多層同時",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Three simultaneous layers: in the foreground the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes's wing sweeps through the frame, in the middle the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves is mid-leap with his scarf looped above him, and in the far background a long freight train of steam crosses the skyline, all moving independently. Extreme low angle holding all three, slow drift. Wing, wind, distant whistle",
+   "camera_audio": "Extreme low angle holding all three, slow drift. Wing, wind, distant whistle"
+  },
+  {
+   "name": "v5_cs08_c_leap",
+   "scene": "cs08",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X8+X5",
+   "note": "板野＋奔流（跳躍）",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus leap: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves detonates off the parapet, dozens of white steam trails loop around him like ribbons while the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes slices past from the opposite side; the camera dives with him and the trails revolve around the lens. Diving chase camera, fast roll. Big wind, trail roar",
+   "camera_audio": "Diving chase camera, fast roll. Big wind, trail roar"
+  },
+  {
+   "name": "v5_cs09_a_wall",
+   "scene": "cs09",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X3",
+   "note": "急移動＋緩急",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_detail_brick_wall.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves kicks off the brick wall, the whole alley snaps past in half a second, then the world drops away and he falls in awful slow motion with his scarf trailing straight up. Snap pan to the wall, then a sudden drop with the fall. Boot slap, wind",
+   "camera_audio": "Snap pan to the wall, then a sudden drop with the fall. Boot slap, wind"
+  },
+  {
+   "name": "v5_cs09_b_wall",
+   "scene": "cs09",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X7",
+   "note": "煽り＋残像",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_detail_brick_wall.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. From the alley floor looking straight up: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves clings to the wall high above, then drops, and six afterimages of his fall stack vertically down the frame. Extreme low angle, hold, then track down fast. Scrape, rush of air",
+   "camera_audio": "Extreme low angle, hold, then track down fast. Scrape, rush of air"
+  },
+  {
+   "name": "v5_cs09_c_wall",
+   "scene": "cs09",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X5+X6+X9",
+   "note": "大量＋歪み＋多層",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_detail_brick_wall.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Everything at once: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves falls past the lens while the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes dives after him, the bricks warp inward like a tunnel, and dozens of loose sheets of paper and steam bursts spiral up around them. Falling camera with roll, wide-angle bend. Roar, paper flutter",
+   "camera_audio": "Falling camera with roll, wide-angle bend. Roar, paper flutter"
+  },
+  {
+   "name": "v5_cs10_a_pose",
+   "scene": "cs10",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X4+X7",
+   "note": "繊細→残像のポーズ",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Extreme close-up of the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's gloved thumb wiping a speck from a round brass orb with glowing cyan cores, every scratch on the brass drawn razor sharp, then the frame floods with six ghosted copies of him as he snaps into his hero pose. Macro hold, then a rapid pull back with afterimages. Cloth snap, hum",
+   "camera_audio": "Macro hold, then a rapid pull back with afterimages. Cloth snap, hum"
+  },
+  {
+   "name": "v5_cs10_b_pose",
+   "scene": "cs10",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X2+X5",
+   "note": "急移動＋大量エフェクト",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The camera whips past the chimneys and slams to a stop on the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves posing with a round brass orb with glowing cyan cores while a ring of white steam bursts outward from behind him and the sparks hang in the air. Whip pan into a dead stop, slight push. Whoosh, steam ring",
+   "camera_audio": "Whip pan into a dead stop, slight push. Whoosh, steam ring"
+  },
+  {
+   "name": "v5_cs10_c_pose",
+   "scene": "cs10",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X6+X10",
+   "note": "歪み＋粒子化",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The moon and the rooftops warp into a swirl behind the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves as he holds his pose, then his scarf, then his whole silhouette begins to break into glowing particles that stream away and snap back together. Slow rolling tilt, slow push. Deep hum, particle shimmer",
+   "camera_audio": "Slow rolling tilt, slow push. Deep hum, particle shimmer"
+  },
+  {
+   "name": "v5_cs11_a_slip",
+   "scene": "cs11",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X3+X7",
+   "note": "緩急＋残像",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Time crawls as the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's boot shoots forward on the wet copper, three ghosted copies of his face show the exact moment of realization, then time slams back and he crashes down at full speed. Slow, then sharp snap with shake. Squeak, crash",
+   "camera_audio": "Slow, then sharp snap with shake. Squeak, crash"
+  },
+  {
+   "name": "v5_cs11_b_slip",
+   "scene": "cs11",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X5",
+   "note": "煽り＋蒸気",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Worm's-eye from under the copper: the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's boot flies over the lens, his whole body tumbles above, while a geyser of white steam and sparks erupts with the impact. Extreme low angle, quick shake. Impact, steam geyser",
+   "camera_audio": "Extreme low angle, quick shake. Impact, steam geyser"
+  },
+  {
+   "name": "v5_cs11_c_slip",
+   "scene": "cs11",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X2+X9",
+   "note": "急移動＋多層",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Three layers: a round brass orb with glowing cyan cores rolls up to the lens in the foreground, the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves tumbles behind it, and in the far background the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar on the railing watches; the camera slides sideways through all three. Fast lateral tracking across the layers. Rolling hum, thud, tiny bell",
+   "camera_audio": "Fast lateral tracking across the layers. Rolling hum, thud, tiny bell"
+  },
+  {
+   "name": "v5_cs12_a_snatch",
+   "scene": "cs12",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X4+X5",
+   "note": "繊細＋大量の光の粒",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Extreme macro of the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar's whiskers and eye as it closes its mouth on a round brass orb with glowing cyan cores's valve, each hair and each scratch of brass sharp, then the frame explodes into a thousand floating motes of cyan light. Macro hold, then violent pull back into the motes. Soft chime, shimmer",
+   "camera_audio": "Macro hold, then violent pull back into the motes. Soft chime, shimmer"
+  },
+  {
+   "name": "v5_cs12_b_snatch",
+   "scene": "cs12",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X3",
+   "note": "煽り＋緩急",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. From under the cat's chin looking up: the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar looms gigantic, a round brass orb with glowing cyan cores swinging in its mouth, the moon spinning behind, then the image slams into fast motion as the cat leaps away. Extreme low angle, slow then sudden leap. Purr, bell, whoosh",
+   "camera_audio": "Extreme low angle, slow then sudden leap. Purr, bell, whoosh"
+  },
+  {
+   "name": "v5_cs12_c_snatch",
+   "scene": "cs12",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X6+X10",
+   "note": "歪み＋粒子化",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The copper roof bends into a bowl around the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar and a round brass orb with glowing cyan cores, the tiles and the steam curling upward, while the orb's cyan light dissolves into particles that circle the cat like a ring. Bent wide-angle with roll, slow pull back. Hum, particle shimmer",
+   "camera_audio": "Bent wide-angle with roll, slow pull back. Hum, particle shimmer"
+  },
+  {
+   "name": "v5_cs13_a_duel",
+   "scene": "cs13",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X8",
+   "note": "板野：急寄り↔引きの反復",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "ref_heart_full.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus duel: extreme close-up of the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves's eye, then a violent pull back shows the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes hovering a hand's width from him; she lunges, he ducks, and dozens of looping steam trails fill the sky behind them as the camera snaps between their faces three times. Alternating extreme close-ups and wide, hard near-miss. Two doppler whooshes",
+   "camera_audio": "Alternating extreme close-ups and wide, hard near-miss. Two doppler whooshes"
+  },
+  {
+   "name": "v5_cs13_b_duel",
+   "scene": "cs13",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X8+X2+X6",
+   "note": "板野＋急移動＋空間反転",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "ref_heart_full.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Itano-circus duel with spatial inversion: the camera rolls upside down as the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes sweeps past the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves, the city flips above them, their steam trails weave a giant figure-eight, and for one instant the sky is below and the rooftops are above. Full roll with the crossing, wide-angle bend. Long whoosh, roar",
+   "camera_audio": "Full roll with the crossing, wide-angle bend. Long whoosh, roar"
+  },
+  {
+   "name": "v5_cs13_c_duel",
+   "scene": "cs13",
+   "frames": 294,
+   "seconds": 12.25,
+   "xvoc": "X8+X3+X5+X9",
+   "note": "板野＋緩急＋大量＋多層（全部入り）",
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "ref_heart_full.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Everything at once: extreme worm's-eye angle, the slim 17-year-old thief with messy chestnut-brown hair, a cropped deep-teal hooded jacket, a thick long crimson-red scarf and cream fingerless gloves and the porcelain-white android girl with a white bob, large brass wings with glowing cyan edges, a glowing cyan core on her chest and blank cyan eyes cross in an X overhead, both freezing mid-air, then exploding apart; hundreds of steam trails and cyan sparks spiral around them while the rooftops warp inward and multiple afterimages of both fan out across the sky. Extreme low angle, slow apex, then violent separation with roll. Two whooshes, big roar",
+   "camera_audio": "Extreme low angle, slow apex, then violent separation with roll. Two whooshes, big roar"
+  },
+  {
+   "name": "v5_cs14_a_end",
+   "scene": "cs14",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X1+X5",
+   "note": "煽り＋光の粒",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. Extreme low angle of the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar on the railing holding a round brass orb with glowing cyan cores in its mouth, gigantic against the moon, hundreds of tiny glowing motes drifting up around its silhouette. Extreme low angle, slow push-in. Quiet hum, shimmer",
+   "camera_audio": "Extreme low angle, slow push-in. Quiet hum, shimmer"
+  },
+  {
+   "name": "v5_cs14_b_end",
+   "scene": "cs14",
+   "frames": 209,
+   "seconds": 8.71,
+   "xvoc": "X6+X3",
+   "note": "空間反転＋緩急",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The moon swings into frame as the camera rolls and settles on the chubby black-and-white tuxedo cat with big green eyes and a brass bell collar with a round brass orb with glowing cyan cores, then time slows to a crawl as one mote drifts past the lens. Rolling settle, then extreme slow motion. Quiet, single chime",
+   "camera_audio": "Rolling settle, then extreme slow motion. Quiet, single chime"
+  },
+  {
+   "name": "v5_cs14_c_end",
+   "scene": "cs14",
+   "frames": 277,
+   "seconds": 11.54,
+   "xvoc": "X6+X10",
+   "note": "歪み＋粒子化（余韻）",
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "prompt": "2D anime film style, cel-shaded anime illustration, steampunk Victorian fantasy. Night. Extremely dynamic animation, impossible hand-drawn density, no text, no watermark. The cat and the orb warp into a concentric swirl of sky and clouds, then break apart into thousands of glowing particles that stream upward into the moon. Slow rolling tilt, long pull back. Deep hum, shimmer tail",
+   "camera_audio": "Slow rolling tilt, long pull back. Deep hum, shimmer tail"
+  }
+ ]
+}

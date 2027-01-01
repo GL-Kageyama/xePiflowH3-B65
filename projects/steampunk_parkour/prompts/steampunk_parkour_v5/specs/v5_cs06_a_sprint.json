@@ -1,0 +1,14 @@
+{
+ "name": "v5_cs06_a_sprint",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v5/v5_cs06_a_sprint.txt",
+ "width": 864,
+ "height": 480,
+ "length": 209,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_zeff_full.png",
+  "steamheart/ref_zeff_face.png",
+  "steamheart/env_course_panorama.png"
+ ],
+ "guides": []
+}
