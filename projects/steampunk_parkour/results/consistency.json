@@ -1,0 +1,744 @@
+{
+ "n": 33,
+ "refs": [
+  "ref_candela_face.png",
+  "ref_candela_full.png",
+  "ref_dr_face.png",
+  "ref_dr_full.png",
+  "ref_heart_full.png",
+  "ref_lyra_face.png",
+  "ref_lyra_full.png",
+  "ref_zeff_face.png",
+  "ref_zeff_full.png"
+ ],
+ "rows": [
+  {
+   "idx": 0,
+   "clip": "sp32_city_establish",
+   "time": 0.0,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.584
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.581
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.575
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "clip": "sp01_j1",
+   "time": 6.0,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.624
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.591
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.585
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "clip": "sp18_heart_glow",
+   "time": 8.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.82
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.665
+    },
+    {
+     "ref": "ref_candela_face.png",
+     "sim": 0.657
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "clip": "sp33_dr_pride",
+   "time": 13.0,
+   "beat_characters": [
+    "dr_puffington"
+   ],
+   "top": [
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.797
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.748
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.683
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "clip": "sp34_steal",
+   "time": 18.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.72
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.683
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.676
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "clip": "sp02_dr_angry",
+   "time": 21.0,
+   "beat_characters": [
+    "dr_puffington"
+   ],
+   "top": [
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.672
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.652
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.621
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "clip": "sp35_lyra_boot",
+   "time": 24.0,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_lyra_face.png",
+     "sim": 0.714
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.679
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.669
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "clip": "sp03_lyra_rise",
+   "time": 27.0,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.708
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.659
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.604
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "clip": "sp04_zeff_run",
+   "time": 30.0,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.701
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.687
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.678
+    }
+   ]
+  },
+  {
+   "idx": 9,
+   "clip": "sp05_zeff_sprint",
+   "time": 33.0,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.588
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.57
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.558
+    }
+   ]
+  },
+  {
+   "idx": 10,
+   "clip": "sp19_lyra_glide",
+   "time": 35.5,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.626
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.612
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.588
+    }
+   ]
+  },
+  {
+   "idx": 11,
+   "clip": "sp06_vault",
+   "time": 38.0,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.615
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.574
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.566
+    }
+   ]
+  },
+  {
+   "idx": 12,
+   "clip": "sp07_slide",
+   "time": 40.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.642
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.608
+    },
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.605
+    }
+   ]
+  },
+  {
+   "idx": 13,
+   "clip": "sp08_balance",
+   "time": 43.0,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.607
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.594
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.576
+    }
+   ]
+  },
+  {
+   "idx": 14,
+   "clip": "sp28_lyra_dive",
+   "time": 45.5,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.635
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.607
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.594
+    }
+   ]
+  },
+  {
+   "idx": 15,
+   "clip": "sp36_lyra_interest",
+   "time": 48.0,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_lyra_face.png",
+     "sim": 0.752
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.716
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.668
+    }
+   ]
+  },
+  {
+   "idx": 16,
+   "clip": "sp09_gapjump",
+   "time": 52.5,
+   "beat_characters": [
+    "lyra"
+   ],
+   "top": [
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.623
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.609
+    },
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.605
+    }
+   ]
+  },
+  {
+   "idx": 17,
+   "clip": "sp30_chase_2shot",
+   "time": 55.5,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.606
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.599
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.566
+    }
+   ]
+  },
+  {
+   "idx": 18,
+   "clip": "sp29_zeff_glance",
+   "time": 58.0,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.668
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.633
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.609
+    }
+   ]
+  },
+  {
+   "idx": 19,
+   "clip": "sp10_wallkick_foot",
+   "time": 60.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.741
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.667
+    },
+    {
+     "ref": "ref_candela_full.png",
+     "sim": 0.666
+    }
+   ]
+  },
+  {
+   "idx": 20,
+   "clip": "sp11_wallkick_leap",
+   "time": 62.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.697
+    },
+    {
+     "ref": "ref_candela_full.png",
+     "sim": 0.696
+    },
+    {
+     "ref": "ref_candela_face.png",
+     "sim": 0.646
+    }
+   ]
+  },
+  {
+   "idx": 21,
+   "clip": "sp12_drop",
+   "time": 64.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.621
+    },
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.545
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.54
+    }
+   ]
+  },
+  {
+   "idx": 22,
+   "clip": "sp13_roll",
+   "time": 67.0,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.637
+    },
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.601
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.588
+    }
+   ]
+  },
+  {
+   "idx": 23,
+   "clip": "sp01_j1",
+   "time": 69.5,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.6
+    },
+    {
+     "ref": "ref_dr_full.png",
+     "sim": 0.574
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.564
+    }
+   ]
+  },
+  {
+   "idx": 24,
+   "clip": "sp14_pose",
+   "time": 72.6,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.708
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.682
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.67
+    }
+   ]
+  },
+  {
+   "idx": 25,
+   "clip": "sp15_slip",
+   "time": 77.1,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.694
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.637
+    },
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.624
+    }
+   ]
+  },
+  {
+   "idx": 26,
+   "clip": "sp16_orb_roll",
+   "time": 80.6,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.725
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.652
+    },
+    {
+     "ref": "ref_candela_full.png",
+     "sim": 0.64
+    }
+   ]
+  },
+  {
+   "idx": 27,
+   "clip": "sp37_lyra_hand",
+   "time": 85.1,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.749
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.641
+    },
+    {
+     "ref": "ref_candela_full.png",
+     "sim": 0.621
+    }
+   ]
+  },
+  {
+   "idx": 28,
+   "clip": "sp17_candela",
+   "time": 88.6,
+   "beat_characters": [
+    "zeff"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.694
+    },
+    {
+     "ref": "ref_candela_face.png",
+     "sim": 0.658
+    },
+    {
+     "ref": "ref_candela_full.png",
+     "sim": 0.651
+    }
+   ]
+  },
+  {
+   "idx": 29,
+   "clip": "sp38_zeff_look",
+   "time": 91.1,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.73
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.673
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.624
+    }
+   ]
+  },
+  {
+   "idx": 30,
+   "clip": "sp39_lyra_look",
+   "time": 94.6,
+   "beat_characters": [
+    "lyra",
+    "dr_puffington"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.757
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.624
+    },
+    {
+     "ref": "ref_dr_face.png",
+     "sim": 0.602
+    }
+   ]
+  },
+  {
+   "idx": 31,
+   "clip": "sp22_lyra_cat",
+   "time": 99.1,
+   "beat_characters": [
+    "lyra",
+    "cat"
+   ],
+   "top": [
+    {
+     "ref": "ref_zeff_face.png",
+     "sim": 0.756
+    },
+    {
+     "ref": "ref_lyra_full.png",
+     "sim": 0.662
+    },
+    {
+     "ref": "ref_lyra_face.png",
+     "sim": 0.657
+    }
+   ]
+  },
+  {
+   "idx": 32,
+   "clip": "sp41_endcard",
+   "time": 104.6,
+   "beat_characters": [
+    "none"
+   ],
+   "top": [
+    {
+     "ref": "ref_heart_full.png",
+     "sim": 0.85
+    },
+    {
+     "ref": "ref_zeff_full.png",
+     "sim": 0.663
+    },
+    {
+     "ref": "ref_candela_face.png",
+     "sim": 0.657
+    }
+   ]
+  }
+ ]
+}

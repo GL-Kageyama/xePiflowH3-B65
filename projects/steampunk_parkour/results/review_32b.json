@@ -1,0 +1,32 @@
+{
+ "/home/kage/models/Qwen3-VL-32B-Instruct-SDNQ-uint4-svd-r32": {
+  "review": {
+   "top_problems": [
+    "Shot #13-#14 show redundant rooftop chases with no visual progression (repetition).",
+    "No clear moment showing the thief's decision to steal the orb (missing beat).",
+    "Shot #20-#22 are visually similar close-ups of the thief falling (repetition).",
+    "The cat's involvement is introduced too late (shot #31) without setup (missing beat).",
+    "The orb's significance is never explained, leaving 'why' unclear (clarity issue)."
+   ],
+   "missing_beats": [
+    "The thief's motivation for stealing the orb.",
+    "The inventor's reaction to the theft.",
+    "The cat's initial interest in the orb.",
+    "The android girl's emotional response after the orb is lost.",
+    "A clear moment of the orb being dropped and the cat catching it."
+   ],
+   "repetition": [
+    "Shots #13-#14: similar rooftop chase angles.",
+    "Shots #20-#22: repeated falling/falling shots with minimal change.",
+    "Shots #25-#26: similar action shots of the thief mid-air."
+   ],
+   "clarity_who_what_why": 2,
+   "setup_payoff": 2,
+   "pacing": 3,
+   "ending": 2,
+   "score": 4,
+   "advice": "Clarify the orb's purpose, show the thief's motive, and cut redundant chase shots. Introduce the cat earlier. End with the cat holding the orb."
+  },
+  "raw": "{\n  \"top_problems\": [\n    \"Shot #13-#14 show redundant rooftop chases with no visual progression (repetition).\",\n    \"No clear moment showing the thief's decision to steal the orb (missing beat).\",\n    \"Shot #20-#22 are visually similar close-ups of the thief falling (repetition).\",\n    \"The cat's involvement is introduced too late (shot #31) without setup (missing beat).\",\n    \"The orb's significance is never explained, leaving 'why' unclear (clarity issue).\"\n  ],\n  \"missing_beats\": [\n    \"The thief's motivation for stealing the orb.\",\n    \"The inventor's reaction to the theft.\",\n    \"The cat's initial interest in the orb.\",\n    \"The android girl's emotional response after the orb is lost.\",\n    \"A clear moment of the orb being dropped and the cat catching it.\"\n  ],\n  \"repetition\": [\n    \"Shots #13-#14: similar rooftop chase angles.\",\n    \"Shots #20-#22: repeated falling/falling shots with minimal change.\",\n    \"Shots #25-#26: similar action shots of the thief mid-air.\"\n  ],\n  \"clarity_who_what_why\": 2,\n  \"setup_payoff\": 2,\n  \"pacing\": 3,\n  \"ending\": 2,\n  \"score\": 4,\n  \"advice\": \"Clarify the orb's purpose, show the thief's motive, and cut redundant chase shots. Introduce the cat earlier. End with the cat holding the orb.\"\n}"
+ }
+}
