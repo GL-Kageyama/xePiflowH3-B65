@@ -7,13 +7,17 @@
 |---|---|
 | 尺 | **75 秒**（18 カット＋チェイス挿入 3 本）／77 秒（＋`sp29`）／66 秒（チェイス無し） |
 | 形式 | 864×480 / 24fps / 音声付き（MiniMax H3 の 5.17 秒クリップ → 編集） |
-| 状態 | **v1 完成（75.04 秒）／v2 完成（108.5 秒・33 カット：`results/steamheart_105s_v2.mp4`）／v3（構成の再構築・約 118 秒）は計画済み → [`PLAN_v3_ja.md`](PLAN_v3_ja.md)・診断 [`qa/STRUCTURE_AUDIT_v2_ja.md`](qa/STRUCTURE_AUDIT_v2_ja.md)** |
+| 状態 | **v1 75.04 秒／v2 108.5 秒（33 カット）／v3 123.1 秒（38 カット・`results/steamheart_v3.mp4`）完成。v4 は計画段階 → [`PLAN_v4_ja.md`](PLAN_v4_ja.md)（カタログ大量生成→人間が選別→編集）** |
 
 ## ドキュメント
 
 | 文書 | 内容 |
 |---|---|
-| [`results/RESULTS_ja.md`](results/RESULTS_ja.md) | **結果（2027-01-01）** — 完成本編・実測時間・採用 20 カット・再現手順・制限 |
+| [`PLAN_v4_ja.md`](PLAN_v4_ja.md) | **v4 計画書（方針転換）** — 同じシーンに**複数パターンを大量生成（カタログ 80〜120 本）**し、**人間が使えるカットを選別**→編集で完成。長尺（8.7〜12.3 秒）・未使用の動き・1 カット複数演出を全編で。**人物ずれ対策**（参照 2 枚固定・衣装アンカー・一貫性検品）を最優先品質基準に |
+| [`results/RESULTS_v3_ja.md`](results/RESULTS_v3_ja.md) | **v3 結果（2027-01-01）** — 123.1 秒 / 38 カット、I2V 11 境界 32.6 dB、リズム 6/6・強度 37/37 PASS、構成 targets 19 PASS / 13 FAIL、8B/32B レビュー（3 / 5）、学び 5 点 |
+| [`results/RESULTS_ja.md`](results/RESULTS_ja.md) | **v1 結果（2027-01-01）** — 完成本編・実測時間・採用 20 カット・再現手順・制限 |
+| [`results/RESULTS_v2_ja.md`](results/RESULTS_v2_ja.md) | **v2 結果** — 108.5 秒 / 33 カット・I2V 8 境界・緩急（エネルギー比 3.15）・強度ティア 32/33 |
+| [`qa/audit/summary.md`](qa/audit/summary.md) | **全体検品サマリ（v3）** — S1–S10／R1–R6 の PASS/FAIL 表 |
 | [`results/NEEDS_REVIEW.md`](results/NEEDS_REVIEW.md) | **人間の確認待ち**（台詞 4 本の聴取・目視・任意改善） |
 | [`qa/SP_QA.md`](qa/SP_QA.md) | **QA 表**（20 カット × S/A/B/appeal/指標・ASR 4 本・世界観チェック） |
 | [`qa/motion/MOTION_QA.md`](qa/motion/MOTION_QA.md) ＋ [`CALIBRATION.md`](qa/motion/CALIBRATION.md) | **高速モーション検品**（激しい動き 12 本：PASS 9 / CHECK 3 / NG 0・再生成の記録） |

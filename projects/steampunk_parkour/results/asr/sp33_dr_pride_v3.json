@@ -1,0 +1,7 @@
+{
+ "name": "sp33_dr_pride_v3",
+ "transcript": "見たか!これが世界にたった一つの財申作、ステームハートじゃ!",
+ "expected": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+ "similarity": 0.8727272727272727,
+ "model": "openai/whisper-small"
+}

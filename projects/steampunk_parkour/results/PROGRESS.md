@@ -54,3 +54,14 @@
 | P9 | 完了 | `results/RESULTS_v2_ja.md`、PLAN_v2/README/PROGRESS 更新、commit/push |
 
 **v2 の修正履歴**：ref2va で I2V が効かない → fl2va へ／`sp39` の B ティア超過 → 尺 3.5→4.5 秒（0.6 倍速）／`sp35_lyra_boot` の 3 軸 fix（VLM appeal 2）→ プロンプト書き直し・再生成。
+
+## v3（構成の再構築・2027-01-01）完了
+
+- P0: 全体検品の汎用化（`scripts/audit_common.py`・`scripts/film_audit.py`・`structure_audit.py` を config 駆動へ・`audit_config.json`・`docs/tools/FILM_AUDIT_ja.md`）。v2 回帰で数値再現（cat→candela 正規化）。
+- P1: 新規 9 カット＋sp33 台詞改訂のプロンプト（47 本）・cond encode 10 本（初回 248 秒＋8–12 秒/本）。
+- P2/P3: 10 本生成（118–167 秒/本）。**ハマり**: `restart_local.sh` 直呼びは Triton 融合カーネルが C コンパイラを要求して失敗 → `start_h3.sh`（`XPU_INT8_FUSED=0`,`RMSROPE=0`）を使う。
+- P4: I2V 継続 6 本（fl2va）。**ハマり**: cont はクリップ末尾ではなく**編集パーツの末尾フレーム**から取る／再生成は `_00002_` になるので即リネーム。→ 11 境界 31.2–33.4 dB。
+- P5: `edit_sp_v3.py`（38 カット・123.1 秒・J/L 10 箇所・無音 2）。
+- P6: L1–L8 検品（境界 16.7 dB・リズム 6/6・強度 37/37・感情 4.10/4.85・構成 targets 19 PASS / 13 FAIL・8B 3 / 32B 5）。
+- P7: `results/RESULTS_v3_ja.md`・README 更新。
+- 次: **v4（カタログ大量生成→人間が選別）** — [`PLAN_v4_ja.md`](../PLAN_v4_ja.md)

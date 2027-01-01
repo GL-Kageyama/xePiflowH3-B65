@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  26.1,
+  38.2,
+  51.4,
+  63.0
+ ],
+ "lum_mean": [
+  39.5,
+  47.1,
+  52.5,
+  73.4
+ ],
+ "motion_ratio": [
+  0.2413,
+  0.6335,
+  0.5485
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.2694,
+  "amber": 0.0,
+  "navy": 0.4583,
+  "steam": 0.0724,
+  "brass": 0.0,
+  "brick": 0.0386
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/sp45_cat_snatch_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/sp45_cat_snatch.png"
+}

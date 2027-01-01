@@ -1,0 +1,103 @@
+{
+ "sp43_zeff_sneak": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character climbs rooftop, pauses, smiles",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "Character moves slowly, ends with smile"
+ },
+ "sp44_cat_watch": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "cat blinks and turns head slightly",
+  "camera": "static",
+  "urgency": 0,
+  "notes": "cat observes surroundings calmly"
+ },
+ "sp21_zeff_feed": {
+  "characters": [
+   "zeff",
+   "cat"
+  ],
+  "orb_visible": false,
+  "action": "man feeds cat on rooftop",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "cat approaches, eats from hand, calm interaction"
+ },
+ "sp50_lyra_close": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": false,
+  "action": "dr_puffington flies over rooftops",
+  "camera": "tracking",
+  "urgency": 3,
+  "notes": "character glides smoothly through cityscape"
+ },
+ "sp51_lyra_line": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "lyra looks around with concerned expression",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "lyra's expression shifts from calm to worried"
+ },
+ "sp45_cat_snatch": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "cat snatches glowing brass orb",
+  "camera": "static",
+  "urgency": 4,
+  "notes": "cat lunges for orb, teeth bared, tense moment"
+ },
+ "sp47_zeff_shrug": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": false,
+  "action": "turns to face viewer, smiles, extends hands",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "gentle smile, welcoming gesture, warm lighting"
+ },
+ "sp46_dr_relief": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "old man looks around with surprise",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "steam heart glows, man's expression shifts"
+ },
+ "sp48_endcard_cat": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "cat holds glowing orb steady",
+  "camera": "static",
+  "urgency": 0,
+  "notes": "cat remains still, orb glows steadily"
+ },
+ "sp33_dr_pride_v3": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "dr_puffington reveals glowing orb",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "dr_puffington excitedly presents glowing orb"
+ }
+}

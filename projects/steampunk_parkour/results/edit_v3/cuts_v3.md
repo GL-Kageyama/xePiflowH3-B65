@@ -1,0 +1,42 @@
+# EDL v3 — STEAM HEART (v3)
+
+| # | 素材 | 実ファイル | 種別 | 秒 | 速度 | hold | ramp | J/L(s) |
+|---:|---|---|---|---:|---:|---:|---|---:|
+| 0 | sp32_city_establish | sp32_city_establish_00001_.mp4 | calm | 5.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 1 | sp43_zeff_sneak | sp43_zeff_sneak_00001_.mp4 | calm | 4.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 2 | sp44_cat_watch | sp44_cat_watch_i2v_00001_.mp4 | calm | 3.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 3 | sp18_heart_glow | sp18_heart_glow_00001_.mp4 | calm | 3.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 4 | sp33_dr_pride | sp33_dr_pride_v3_00001_.mp4 | calm | 4.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 5 | sp34_steal | sp34_steal_00001_.mp4 | intense | 2.0 | 1.0 | 0.0 | 0 | 0.0 |
+| 6 | sp02_dr_angry | sp02_dr_angry_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | 0.0 |
+| 7 | sp35_lyra_boot | sp35_lyra_boot_00001_.mp4 | calm | 2.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 8 | sp03_lyra_rise | sp03_lyra_rise_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | -0.3 |
+| 9 | sp21_zeff_feed | sp21_zeff_feed_00001_.mp4 | calm | 4.0 | 0.6 | 0.0 | 0 | -0.3 |
+| 10 | sp04_zeff_run | sp04_zeff_run_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | 0.0 |
+| 11 | sp01_j1 | sp01_j1_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | 0.0 |
+| 12 | sp19_lyra_glide | sp19_lyra_glide_i2v_00001_.mp4 | intense | 2.5 | 1.3 | 0.0 | 0 | -0.4 |
+| 13 | sp06_vault | sp06_vault_i2v_00001_.mp4 | intense | 2.5 | 1.3 | 0.0 | 0 | 0.0 |
+| 14 | sp07_slide | sp07_slide_i2v_00001_.mp4 | intense | 2.5 | 1.5 | 0.0 | 0 | 0.0 |
+| 15 | sp50_lyra_close | sp50_lyra_close_00001_.mp4 | intense | 2.5 | 1.3 | 0.0 | 0 | 0.0 |
+| 16 | sp51_lyra_line | sp51_lyra_line_00001_.mp4 | calm | 3.5 | 0.6 | 0.0 | 0 | -0.3 |
+| 17 | sp09_gapjump | sp09_gapjump_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 1 | -0.5 |
+| 18 | sp30_chase_2shot | sp30_chase_2shot_i2v_00001_.mp4 | intense | 2.5 | 1.3 | 0.0 | 0 | 0.0 |
+| 19 | sp29_zeff_glance | sp29_zeff_glance_00001_.mp4 | calm | 2.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 20 | sp10_wallkick_foot | sp10_wallkick_foot_00001_.mp4 | intense | 2.0 | 1.5 | 0.0 | 0 | 0.0 |
+| 21 | sp11_wallkick_leap | sp11_wallkick_leap_i2v_00001_.mp4 | intense | 2.0 | 1.5 | 0.0 | 0 | 0.0 |
+| 22 | sp12_drop | sp12_drop_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | 0.0 |
+| 23 | sp13_roll | sp13_roll_i2v_00001_.mp4 | intense | 2.5 | 1.3 | 0.0 | 0 | 0.0 |
+| 24 | sp01_j1 | sp01_j1_i2v_00001_.mp4 | intense | 3.0 | 1.0 | 0.6 | 1 | 0.0 |
+| 25 | sp14_pose | sp14_pose_00001_.mp4 | calm | 5.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 26 | sp15_slip | sp15_slip_00001_.mp4 | intense | 3.5 | 1.0 | 0.0 | 0 | -0.4 |
+| 27 | sp16_orb_roll | sp16_orb_roll_i2v_00001_.mp4 | calm | 4.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 28 | sp45_cat_snatch | sp45_cat_snatch_00001_.mp4 | calm | 4.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 29 | sp37_lyra_hand | sp37_lyra_hand_i2v_00001_.mp4 | calm | 3.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 30 | sp17_candela | sp17_candela_00001_.mp4 | intense | 2.5 | 1.0 | 0.0 | 0 | 0.0 |
+| 31 | sp38_zeff_look | sp38_zeff_look_00001_.mp4 | calm | 3.5 | 0.6 | 0.0 | 0 | 0.3 |
+| 32 | sp47_zeff_shrug | sp47_zeff_shrug_00001_.mp4 | calm | 4.0 | 0.6 | 0.0 | 0 | 0.3 |
+| 33 | sp39_lyra_look | sp39_lyra_look_i2v_00001_.mp4 | calm | 4.5 | 0.6 | 0.0 | 0 | 0.0 |
+| 34 | sp22_lyra_cat | sp22_lyra_cat_i2v_00001_.mp4 | calm | 5.0 | 0.6 | 0.0 | 0 | -0.3 |
+| 35 | sp20_candela_away | sp20_candela_away_00001_.mp4 | intense | 2.0 | 1.3 | 0.0 | 0 | 0.0 |
+| 36 | sp46_dr_relief | sp46_dr_relief_00001_.mp4 | calm | 4.0 | 0.6 | 0.0 | 0 | 0.0 |
+| 37 | sp48_endcard_cat | sp48_endcard_cat_00001_.mp4 | calm | 5.0 | 0.6 | 0.0 | 0 | 0.4 |

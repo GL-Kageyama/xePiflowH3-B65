@@ -1,0 +1,310 @@
+{
+ "sp01_j1": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the flying character",
+  "notes": "focused expression, dynamic pose, clear intent to leap forward."
+ },
+ "sp02_dr_angry": {
+  "emotion": "anger",
+  "intensity": 5,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "Face tightens, eyes narrow, mouth opens in rage."
+ },
+ "sp02_dr_angry_static": {
+  "emotion": "anger",
+  "intensity": 5,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "Face contorts, fists clenched, steam erupts around him."
+ },
+ "sp03_lyra_rise": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "angelic figure",
+  "notes": "calm, glowing wings, serene expression under moonlight."
+ },
+ "sp04_zeff_run": {
+  "emotion": "cocky",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the character",
+  "notes": "grinning widely, holding device, smug expression throughout frames"
+ },
+ "sp05_zeff_sprint": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "running urgently across rooftops with focused expression."
+ },
+ "sp06_vault": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "running urgently with focused expression and posture."
+ },
+ "sp07_slide": {
+  "emotion": "defeated_acceptance",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the character",
+  "notes": "lying motionless under pipe, eyes closed, resigned expression."
+ },
+ "sp08_balance": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the character",
+  "notes": "running with focused posture, scarf flowing, showing resolve."
+ },
+ "sp09_gapjump": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the flying character",
+  "notes": "focused expression, dynamic pose, clear intent to leap across rooftops."
+ },
+ "sp09_gapjump_static": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the flying character",
+  "notes": "focused expression, dynamic flight posture, clear purpose in movement"
+ },
+ "sp10_wallkick_foot": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the character kicking the window",
+  "notes": "forceful kick, smoke, focused action shows determination"
+ },
+ "sp11_wallkick_leap": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "leaping with focused expression, red scarf flowing"
+ },
+ "sp12_drop": {
+  "emotion": "panic",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "leaping from roof, fearful expression, urgent motion"
+ },
+ "sp13_roll": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "Focused expression and dynamic movement show strong determination."
+ },
+ "sp14_pose": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "grinning, holding device, ready for action, confident posture"
+ },
+ "sp15_slip": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "grinning, arms outstretched, confident posture through motion"
+ },
+ "sp16_orb_roll": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "robot",
+  "notes": "robot approaches cat, glowing eyes show interest."
+ },
+ "sp17_candela": {
+  "emotion": "anger",
+  "intensity": 5,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat's face shows intense anger, teeth bared, eyes narrowed."
+ },
+ "sp18_heart_glow": {
+  "emotion": "neutral",
+  "intensity": 0,
+  "readable": 0,
+  "character": "none",
+  "notes": "No character present, only animated object shown."
+ },
+ "sp19_lyra_glide": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "white-haired winged character",
+  "notes": "focused gaze, flying purposefully over city at night."
+ },
+ "sp20_candela_away": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat walks forward, tail up, following glowing object."
+ },
+ "sp22_lyra_cat": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 4,
+  "character": "white-haired girl",
+  "notes": "cat's gaze shifts; girl looks intrigued by cat's actions."
+ },
+ "sp28_lyra_dive": {
+  "emotion": "determination",
+  "intensity": 4,
+  "readable": 5,
+  "character": "angelic character",
+  "notes": "focused gaze, wings spread, ready for action."
+ },
+ "sp29_zeff_glance": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "Running with focused expression, smiling at end."
+ },
+ "sp30_chase_2shot": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 4,
+  "character": "boy",
+  "notes": "boy watches flying creature with focused, inquisitive gaze."
+ },
+ "sp32_city_establish": {
+  "emotion": "neutral",
+  "intensity": 0,
+  "readable": 0,
+  "character": "none",
+  "notes": "No character visible, only animated cityscape."
+ },
+ "sp33_dr_pride": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "eyes wide, holding glowing device, eager to see result"
+ },
+ "sp34_steal": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "character with gloved hand",
+  "notes": "hand gently lifts glowing orb, exploring its function."
+ },
+ "sp35_lyra_boot": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the character",
+  "notes": "eyes open, calm expression, slight smile, peaceful demeanor."
+ },
+ "sp36_lyra_interest": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 4,
+  "character": "the girl",
+  "notes": "eyes widen, gaze follows figure; expression shifts to focused interest."
+ },
+ "sp37_lyra_hand": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 4,
+  "character": "hand",
+  "notes": "hand gently approaches glowing orb, showing cautious interest."
+ },
+ "sp38_zeff_look": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "turns head, eyes wide, scarf flowing, exploring surroundings."
+ },
+ "sp39_lyra_look": {
+  "emotion": "puzzled",
+  "intensity": 3,
+  "readable": 5,
+  "character": "white-haired girl",
+  "notes": "She looks confused, tilting head and blinking slowly."
+ },
+ "sp41_endcard": {
+  "emotion": "neutral",
+  "intensity": 0,
+  "readable": 0,
+  "character": "none",
+  "notes": "No character, only mechanical object shown."
+ },
+ "sp43_zeff_sneak": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "face shows focused resolve, body tense for action."
+ },
+ "sp44_cat_watch": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat tilts head, eyes wide, observing surroundings intently."
+ },
+ "sp21_zeff_feed": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "boy",
+  "notes": "Boy smiles gently as cat eats from his hand."
+ },
+ "sp50_lyra_close": {
+  "emotion": "contentment",
+  "intensity": 3,
+  "readable": 4,
+  "character": "winged character",
+  "notes": "relaxed posture, smiling, gliding smoothly through clouds."
+ },
+ "sp51_lyra_line": {
+  "emotion": "puzzled",
+  "intensity": 3,
+  "readable": 4,
+  "character": "the winged character",
+  "notes": "eyes widen slightly, head tilts, expression shows confusion."
+ },
+ "sp45_cat_snatch": {
+  "emotion": "anger",
+  "intensity": 4,
+  "readable": 5,
+  "character": "black and white cat",
+  "notes": "cat snarls, teeth bared, focused on golden device."
+ },
+ "sp47_zeff_shrug": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "smiling, open hands, relaxed posture, warm lighting."
+ },
+ "sp46_dr_relief": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "eyes wide, head tilted, looking upward with wonder."
+ },
+ "sp48_endcard_cat": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat holds glowing orb calmly, serene expression under moonlight."
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "S": [
+  "sp01_j1",
+  "sp50_lyra_close",
+  "sp09_gapjump",
+  "sp30_chase_2shot",
+  "sp10_wallkick_foot",
+  "sp11_wallkick_leap",
+  "sp13_roll"
+ ],
+ "A": [
+  "sp34_steal",
+  "sp02_dr_angry",
+  "sp03_lyra_rise",
+  "sp04_zeff_run",
+  "sp19_lyra_glide",
+  "sp06_vault",
+  "sp07_slide",
+  "sp29_zeff_glance",
+  "sp12_drop",
+  "sp15_slip",
+  "sp17_candela",
+  "sp20_candela_away"
+ ],
+ "B": [
+  "sp32_city_establish",
+  "sp43_zeff_sneak",
+  "sp44_cat_watch",
+  "sp18_heart_glow",
+  "sp33_dr_pride",
+  "sp35_lyra_boot",
+  "sp21_zeff_feed",
+  "sp51_lyra_line",
+  "sp14_pose",
+  "sp16_orb_roll",
+  "sp45_cat_snatch",
+  "sp37_lyra_hand",
+  "sp38_zeff_look",
+  "sp47_zeff_shrug",
+  "sp39_lyra_look",
+  "sp22_lyra_cat",
+  "sp46_dr_relief",
+  "sp48_endcard_cat"
+ ],
+ "_note": "v3 の強度ティア。S=クライマックス(急寄り/1.3-1.5x) / A=動 / B=静（谷）"
+}

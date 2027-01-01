@@ -1,0 +1,72 @@
+{
+ "sp43_zeff_sneak": {
+  "emotion": "determination",
+  "intensity": 5,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "face shows focused resolve, body tense for action."
+ },
+ "sp44_cat_watch": {
+  "emotion": "curiosity",
+  "intensity": 3,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat tilts head, eyes wide, observing surroundings intently."
+ },
+ "sp21_zeff_feed": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "boy",
+  "notes": "Boy smiles gently as cat eats from his hand."
+ },
+ "sp50_lyra_close": {
+  "emotion": "contentment",
+  "intensity": 3,
+  "readable": 4,
+  "character": "winged character",
+  "notes": "relaxed posture, smiling, gliding smoothly through clouds."
+ },
+ "sp51_lyra_line": {
+  "emotion": "puzzled",
+  "intensity": 3,
+  "readable": 4,
+  "character": "the winged character",
+  "notes": "eyes widen slightly, head tilts, expression shows confusion."
+ },
+ "sp45_cat_snatch": {
+  "emotion": "anger",
+  "intensity": 4,
+  "readable": 5,
+  "character": "black and white cat",
+  "notes": "cat snarls, teeth bared, focused on golden device."
+ },
+ "sp47_zeff_shrug": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "the boy",
+  "notes": "smiling, open hands, relaxed posture, warm lighting."
+ },
+ "sp46_dr_relief": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "eyes wide, head tilted, looking upward with wonder."
+ },
+ "sp48_endcard_cat": {
+  "emotion": "contentment",
+  "intensity": 4,
+  "readable": 5,
+  "character": "cat",
+  "notes": "cat holds glowing orb calmly, serene expression under moonlight."
+ },
+ "sp33_dr_pride_v3": {
+  "emotion": "curiosity",
+  "intensity": 4,
+  "readable": 5,
+  "character": "old inventor",
+  "notes": "eyes wide, holding glowing device, eager to see result"
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "title": "STEAM HEART v3",
+ "film": "results/steamheart_v3.mp4",
+ "edl": "results/edit_v3/edl_v3.json",
+ "inputs": {
+  "edl": "results/edit_v3/edl_v3.json",
+  "rhythm": "results/rhythm_v3.json",
+  "beat": "results/beat_v3.json",
+  "emotion": "results/emotion_v3.json",
+  "boundary": "results/boundary_v3.json",
+  "structure": "results/audit/structure.json",
+  "intensity": "results/intensity_v3.json",
+  "review": "results/review_v3.json",
+  "review_final": "results/review_v3_32b.json",
+  "asr_dir": "results/asr"
+ },
+ "characters": [
+  "zeff",
+  "dr_puffington",
+  "lyra",
+  "candela"
+ ],
+ "character_aliases": {
+  "cat": "candela",
+  "kitten": "candela",
+  "thief": "zeff",
+  "boy": "zeff",
+  "inventor": "dr_puffington",
+  "old man": "dr_puffington",
+  "android": "lyra",
+  "girl": "lyra",
+  "robot": "lyra"
+ },
+ "props": [
+  "orb"
+ ],
+ "prop_aliases": {
+  "steam heart": "orb",
+  "steamheart": "orb",
+  "glowing orb": "orb",
+  "heart": "orb"
+ },
+ "acts": [
+  {
+   "name": "ACT1",
+   "from": 0,
+   "to": 9
+  },
+  {
+   "name": "ACT2",
+   "from": 10,
+   "to": 23
+  },
+  {
+   "name": "ACT3",
+   "from": 24,
+   "to": 30
+  },
+  {
+   "name": "ACT4",
+   "from": 31,
+   "to": 37
+  }
+ ],
+ "targets": [
+  {
+   "id": "S1a",
+   "layer": "L8",
+   "metric": "prop_absent_run_max",
+   "op": "<=",
+   "value": 2
+  },
+  {
+   "id": "S1b",
+   "layer": "L8",
+   "metric": "n_cuts_with_character",
+   "filter": {
+    "character": "candela",
+    "before_act": "ACT3"
+   },
+   "op": ">=",
+   "value": 2
+  },
+  {
+   "id": "S2",
+   "layer": "L8",
+   "metric": "n_cuts_with_character",
+   "filter": {
+    "character": "zeff",
+    "before_act": "ACT2"
+   },
+   "op": ">=",
+   "value": 1
+  },
+  {
+   "id": "S3",
+   "layer": "L8",
+   "metric": "first_appearance_pct",
+   "filter": {
+    "character": "candela"
+   },
+   "op": "<=",
+   "value": 0.45
+  },
+  {
+   "id": "S4a",
+   "layer": "L8",
+   "metric": "dialogue_max_gap_s",
+   "op": "<=",
+   "value": 20
+  },
+  {
+   "id": "S4b",
+   "layer": "L8",
+   "metric": "dialogue_head_gap_s",
+   "op": "<=",
+   "value": 20
+  },
+  {
+   "id": "S4c",
+   "layer": "L8",
+   "metric": "acts_missing_dialogue",
+   "op": "==",
+   "value": 0
+  },
+  {
+   "id": "S5a",
+   "layer": "L8",
+   "metric": "urgency_range",
+   "op": ">=",
+   "value": 3
+  },
+  {
+   "id": "S5b",
+   "layer": "L8",
+   "metric": "urgency_flat_run_max",
+   "op": "<=",
+   "value": 4
+  },
+  {
+   "id": "S5c",
+   "layer": "L8",
+   "metric": "intense_run_max",
+   "op": "<=",
+   "value": 6
+  },
+  {
+   "id": "S5d",
+   "layer": "L8",
+   "metric": "calm_run_max",
+   "op": "<=",
+   "value": 4
+  },
+  {
+   "id": "S6a",
+   "layer": "L8",
+   "metric": "character_arc_steps",
+   "filter": {
+    "character": "zeff"
+   },
+   "op": ">=",
+   "value": 2
+  },
+  {
+   "id": "S6b",
+   "layer": "L8",
+   "metric": "character_arc_steps",
+   "filter": {
+    "character": "lyra"
+   },
+   "op": ">=",
+   "value": 2
+  },
+  {
+   "id": "S6c",
+   "layer": "L8",
+   "metric": "character_arc_steps",
+   "filter": {
+    "character": "dr_puffington"
+   },
+   "op": ">=",
+   "value": 2
+  },
+  {
+   "id": "S6d",
+   "layer": "L8",
+   "metric": "character_arc_steps",
+   "filter": {
+    "character": "candela"
+   },
+   "op": ">=",
+   "value": 2
+  },
+  {
+   "id": "S7a",
+   "layer": "L8",
+   "metric": "screen_share",
+   "filter": {
+    "character": "zeff"
+   },
+   "op": ">=",
+   "value": 0.25
+  },
+  {
+   "id": "S7b",
+   "layer": "L8",
+   "metric": "screen_share",
+   "filter": {
+    "character": "lyra"
+   },
+   "op": ">=",
+   "value": 0.15
+  },
+  {
+   "id": "S7c",
+   "layer": "L8",
+   "metric": "screen_share",
+   "filter": {
+    "character": "lyra"
+   },
+   "op": "<=",
+   "value": 0.25
+  },
+  {
+   "id": "S7d",
+   "layer": "L8",
+   "metric": "screen_share",
+   "filter": {
+    "character": "dr_puffington"
+   },
+   "op": ">=",
+   "value": 0.1
+  },
+  {
+   "id": "S7e",
+   "layer": "L8",
+   "metric": "screen_share",
+   "filter": {
+    "character": "candela"
+   },
+   "op": ">=",
+   "value": 0.06
+  },
+  {
+   "id": "S8a",
+   "layer": "L8",
+   "metric": "act_seconds_min",
+   "op": ">=",
+   "value": 25
+  },
+  {
+   "id": "S8b",
+   "layer": "L8",
+   "metric": "act_seconds_max",
+   "op": "<=",
+   "value": 35
+  },
+  {
+   "id": "S8c",
+   "layer": "L8",
+   "metric": "camera_repeat_run_max",
+   "op": "<=",
+   "value": 2
+  },
+  {
+   "id": "S8d",
+   "layer": "L8",
+   "metric": "avg_shot_len",
+   "op": ">=",
+   "value": 3.0
+  },
+  {
+   "id": "S9",
+   "layer": "L8",
+   "metric": "dialogue_keyword_present",
+   "filter": {
+    "keyword": "世界にたった"
+   },
+   "op": ">=",
+   "value": 1
+  },
+  {
+   "id": "S10",
+   "layer": "L8",
+   "metric": "last_cut_has_prop",
+   "op": "==",
+   "value": true
+  },
+  {
+   "id": "R1",
+   "layer": "L8VLM",
+   "metric": "fast_score",
+   "op": ">=",
+   "value": 6
+  },
+  {
+   "id": "R2",
+   "layer": "L8VLM",
+   "metric": "final_score",
+   "op": ">=",
+   "value": 6
+  },
+  {
+   "id": "R3",
+   "layer": "L8VLM",
+   "metric": "fast_setup_payoff",
+   "op": ">=",
+   "value": 4
+  },
+  {
+   "id": "R4",
+   "layer": "L8VLM",
+   "metric": "final_setup_payoff",
+   "op": ">=",
+   "value": 4
+  },
+  {
+   "id": "R5",
+   "layer": "L8VLM",
+   "metric": "fast_ending",
+   "op": ">=",
+   "value": 3
+  },
+  {
+   "id": "R6",
+   "layer": "L8VLM",
+   "metric": "final_ending",
+   "op": ">=",
+   "value": 3
+  }
+ ]
+}

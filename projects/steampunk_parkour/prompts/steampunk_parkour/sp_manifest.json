@@ -314,7 +314,7 @@
    ],
    "note": "v2 博士が orb を掲げて自慢（静・台詞）",
    "variant_of": null,
-   "prompt_sha1": "a8bffdb25342"
+   "prompt_sha1": "fa2331426a94"
   },
   {
    "name": "sp34_steal",
@@ -451,6 +451,131 @@
    "note": "v2 エンドカード：orb の光（静）",
    "variant_of": null,
    "prompt_sha1": "da04447fb360"
+  },
+  {
+   "name": "sp43_zeff_sneak",
+   "cut": "v3-1",
+   "elems": "D1,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v3 ゼフが屋根を這って忍び込み orb を覗く（静・動機）",
+   "variant_of": null,
+   "prompt_sha1": "9e9c5b6b1cc7"
+  },
+  {
+   "name": "sp44_cat_watch",
+   "cut": "v3-2",
+   "elems": "D1,D3",
+   "dialogue": false,
+   "refs": [
+    "ref_candela_full.png",
+    "ref_candela_face.png",
+    "env_detail_railing.png"
+   ],
+   "note": "v3 カンテラが柵の上で物陰から見ている（静・猫の予兆）",
+   "variant_of": null,
+   "prompt_sha1": "a783a253e013"
+  },
+  {
+   "name": "sp21_zeff_feed",
+   "cut": "v3-9",
+   "elems": "D2,D3",
+   "dialogue": true,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_candela_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v3 ゼフが猫にエサ（静・伏線／台詞）",
+   "variant_of": null,
+   "prompt_sha1": "f46412efa694"
+  },
+  {
+   "name": "sp50_lyra_close",
+   "cut": "v3-15",
+   "elems": "D1,D2",
+   "dialogue": false,
+   "refs": [
+    "ref_lyra_full.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v3 リラが低く飛び真上から影が落ちる（動）",
+   "variant_of": null,
+   "prompt_sha1": "3864c5f0b63b"
+  },
+  {
+   "name": "sp51_lyra_line",
+   "cut": "v3-16",
+   "elems": "D3",
+   "dialogue": true,
+   "refs": [
+    "ref_lyra_full.png",
+    "ref_lyra_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v3 リラの独白「……速い。」（静／台詞）",
+   "variant_of": null,
+   "prompt_sha1": "4e69f276e11e"
+  },
+  {
+   "name": "sp45_cat_snatch",
+   "cut": "v3-26",
+   "elems": "D2,D5",
+   "dialogue": false,
+   "refs": [
+    "ref_candela_full.png",
+    "ref_heart_full.png",
+    "env_detail_copper_roof.png"
+   ],
+   "note": "v3 猫が orb をくわえる（静・因果の補完）",
+   "variant_of": null,
+   "prompt_sha1": "08839ec91b8e"
+  },
+  {
+   "name": "sp47_zeff_shrug",
+   "cut": "v3-30",
+   "elems": "D3",
+   "dialogue": false,
+   "refs": [
+    "ref_zeff_full.png",
+    "ref_zeff_face.png",
+    "env_course_panorama.png"
+   ],
+   "note": "v3 ゼフが肩をすくめて笑う（静・受容）",
+   "variant_of": null,
+   "prompt_sha1": "3795e968ed99"
+  },
+  {
+   "name": "sp46_dr_relief",
+   "cut": "v3-33",
+   "elems": "D3",
+   "dialogue": false,
+   "refs": [
+    "ref_dr_full.png",
+    "ref_dr_face.png",
+    "env_roof_lab.png"
+   ],
+   "note": "v3 博士の安堵（静・感情の 3 段目）",
+   "variant_of": null,
+   "prompt_sha1": "fb073c29e03c"
+  },
+  {
+   "name": "sp48_endcard_cat",
+   "cut": "v3-35",
+   "elems": "D1",
+   "dialogue": false,
+   "refs": [
+    "ref_candela_full.png",
+    "ref_heart_full.png",
+    "env_night_sky.png"
+   ],
+   "note": "v3 エンドカード：猫が orb を持つシルエット＋月（静）",
+   "variant_of": null,
+   "prompt_sha1": "d884d4dea459"
   },
   {
    "name": "sp02_dr_angry_static",

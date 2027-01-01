@@ -1,0 +1,415 @@
+{
+ "sp32_city_establish": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Camera pans across foggy cityscape at night",
+  "camera": "pan",
+  "urgency": 0,
+  "notes": "Moonlit cityscape with steam and warm lights"
+ },
+ "sp01_j1": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character leaps from rooftop into sky",
+  "camera": "static",
+  "urgency": 4,
+  "notes": "Character ascends rapidly under moonlit sky"
+ },
+ "sp18_heart_glow": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "steam heart pulses rhythmically",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "gentle steam emission, warm ambient lighting"
+ },
+ "sp33_dr_pride": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "dr_puffington reveals glowing orb",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "dr_puffington excitedly presents glowing orb"
+ },
+ "sp34_steal": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "Hand lifts glowing brass orb from pedestal",
+  "camera": "push-in",
+  "urgency": 2,
+  "notes": "Orb lifted, night sky revealed at end"
+ },
+ "sp02_dr_angry": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "dr puffington shouts angrily at camera",
+  "camera": "push-in",
+  "urgency": 5,
+  "notes": "intense close-up, facial expression escalating"
+ },
+ "sp35_lyra_boot": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "eyes open from closed to bright blue",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "slow eye opening, calm transition, steam heart glowing"
+ },
+ "sp03_lyra_rise": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "angel wings unfold and she ascends",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "moonlit rooftop, wings spread, glowing aura"
+ },
+ "sp04_zeff_run": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": true,
+  "action": "grins while holding glowing orb",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "expression shifts from smug to excited grin"
+ },
+ "sp05_zeff_sprint": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": false,
+  "action": "man runs across rooftops through city",
+  "camera": "tracking",
+  "urgency": 4,
+  "notes": "steampunk city at night, smoke, dynamic motion"
+ },
+ "sp19_lyra_glide": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "flying over city at night",
+  "camera": "push-in",
+  "urgency": 3,
+  "notes": "moonlit cityscape, smoke rising, character glides gracefully"
+ },
+ "sp06_vault": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": false,
+  "action": "Running along rooftop railing",
+  "camera": "tracking",
+  "urgency": 4,
+  "notes": "Character moves quickly across rooftop at night"
+ },
+ "sp07_slide": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character slides under pipe, smoke billows",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "Character emerges from smoke, pipe overhead"
+ },
+ "sp08_balance": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character runs across bridge, then leaps off",
+  "camera": "tracking",
+  "urgency": 4,
+  "notes": "Character leaps off bridge, clouds below"
+ },
+ "sp28_lyra_dive": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "angelic figure descends with glowing wings",
+  "camera": "push-in",
+  "urgency": 3,
+  "notes": "wings glow brighter as she lands"
+ },
+ "sp36_lyra_interest": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "Character watches distant figure walk away",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "Character shows subtle emotional shift over time"
+ },
+ "sp09_gapjump": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": false,
+  "action": "lyra leaps across rooftops at dusk",
+  "camera": "tracking",
+  "urgency": 4,
+  "notes": "smoky cityscape, dynamic motion, time stamps shown"
+ },
+ "sp30_chase_2shot": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": true,
+  "action": "zeff watches bird fly across moonlit rooftops",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "bird flies past zeff, moonlit city backdrop"
+ },
+ "sp29_zeff_glance": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": false,
+  "action": "Running across rooftops with determined smile",
+  "camera": "push-in",
+  "urgency": 4,
+  "notes": "Character runs, camera zooms in on face at end"
+ },
+ "sp10_wallkick_foot": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Foot kicks window, shatters glass",
+  "camera": "static",
+  "urgency": 4,
+  "notes": "Window shatters, smoke bursts outward"
+ },
+ "sp11_wallkick_leap": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Boy leaps across rooftops at night",
+  "camera": "tracking",
+  "urgency": 4,
+  "notes": "Character in motion, dynamic camera follows"
+ },
+ "sp12_drop": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character jumps from chimney to roof",
+  "camera": "static",
+  "urgency": 3,
+  "notes": "Character leaps across rooftops at night"
+ },
+ "sp13_roll": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Boy leaps across rooftops at night",
+  "camera": "static",
+  "urgency": 4,
+  "notes": "Character moves fast through rooftop sequence"
+ },
+ "sp14_pose": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": true,
+  "action": "zeff reveals orb, grins, gives thumbs up",
+  "camera": "push-in",
+  "urgency": 3,
+  "notes": "zeff's expression shifts from cautious to confident"
+ },
+ "sp15_slip": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character leaps across rooftop amid smoke",
+  "camera": "push-in",
+  "urgency": 4,
+  "notes": "Character's expression shifts from focused to joyful"
+ },
+ "sp16_orb_roll": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "orb rolls toward cat's paws",
+  "camera": "push-in",
+  "urgency": 3,
+  "notes": "cat's paws appear as orb approaches"
+ },
+ "sp37_lyra_hand": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "Hand reaches down to touch glowing orb",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "Glowing orb on roof, hand descends slowly"
+ },
+ "sp17_candela": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": true,
+  "action": "cat grips orb, face twists in rage",
+  "camera": "push-in",
+  "urgency": 4,
+  "notes": "intense facial expression, escalating tension"
+ },
+ "sp38_zeff_look": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character turns and smiles at camera",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "Character turns, smiles, background steam clouds shift"
+ },
+ "sp39_lyra_look": {
+  "characters": [
+   "lyra",
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "lyra descends toward dr_puffington",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "lyra floats down, expression shifts from calm to concerned"
+ },
+ "sp22_lyra_cat": {
+  "characters": [
+   "lyra",
+   "cat"
+  ],
+  "orb_visible": true,
+  "action": "cat turns head, looks at lyra",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "night rooftop, cat and lyra interact gently"
+ },
+ "sp41_endcard": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "Glowing orb pulses steadily in dim chamber",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "Orb pulses rhythmically, no movement or sound"
+ },
+ "sp43_zeff_sneak": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "Character climbs rooftop, pauses, smiles",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "Character moves slowly, ends with smile"
+ },
+ "sp44_cat_watch": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": false,
+  "action": "cat blinks and turns head slightly",
+  "camera": "static",
+  "urgency": 0,
+  "notes": "cat observes surroundings calmly"
+ },
+ "sp21_zeff_feed": {
+  "characters": [
+   "zeff",
+   "cat"
+  ],
+  "orb_visible": false,
+  "action": "man feeds cat on rooftop",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "cat approaches, eats from hand, calm interaction"
+ },
+ "sp50_lyra_close": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": false,
+  "action": "dr_puffington flies over rooftops",
+  "camera": "tracking",
+  "urgency": 3,
+  "notes": "character glides smoothly through cityscape"
+ },
+ "sp51_lyra_line": {
+  "characters": [
+   "lyra"
+  ],
+  "orb_visible": true,
+  "action": "lyra looks around with concerned expression",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "lyra's expression shifts from calm to worried"
+ },
+ "sp45_cat_snatch": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "cat snatches glowing brass orb",
+  "camera": "static",
+  "urgency": 4,
+  "notes": "cat lunges for orb, teeth bared, tense moment"
+ },
+ "sp47_zeff_shrug": {
+  "characters": [
+   "zeff"
+  ],
+  "orb_visible": false,
+  "action": "turns to face viewer, smiles, extends hands",
+  "camera": "static",
+  "urgency": 1,
+  "notes": "gentle smile, welcoming gesture, warm lighting"
+ },
+ "sp46_dr_relief": {
+  "characters": [
+   "dr_puffington"
+  ],
+  "orb_visible": true,
+  "action": "old man looks around with surprise",
+  "camera": "static",
+  "urgency": 2,
+  "notes": "steam heart glows, man's expression shifts"
+ },
+ "sp48_endcard_cat": {
+  "characters": [
+   "none"
+  ],
+  "orb_visible": true,
+  "action": "cat holds glowing orb steady",
+  "camera": "static",
+  "urgency": 0,
+  "notes": "cat remains still, orb glows steadily"
+ }
+}

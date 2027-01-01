@@ -1,0 +1,7 @@
+{
+ "name": "sp21_zeff_feed",
+ "transcript": "ほら、食えよ。誰にも言うなよ。",
+ "expected": "ほら、食えよ。……誰にも言うなよ。",
+ "similarity": 1.0,
+ "model": "openai/whisper-small"
+}

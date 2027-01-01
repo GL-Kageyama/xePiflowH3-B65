@@ -30,6 +30,12 @@ EXPECT = {
     "sp04_zeff_run": "悪いな、博士。借りるだけさ！",
     "sp15_slip": "……見なかったことにしてくれ。",
     "sp17_candela": "ニャッ",
+    # --- v3 で追加・改訂した台詞 ---
+    "sp33_dr_pride": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+    "sp33_dr_pride_v3": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+    "sp51_lyra_line": "……速い。",
+    "sp21_zeff_feed": "ほら、食えよ。……誰にも言うなよ。",
+    "sp22_lyra_cat": "……猫です。かわいい。",
 }
 MODEL = os.environ.get("ASR_MODEL", "openai/whisper-small")
 

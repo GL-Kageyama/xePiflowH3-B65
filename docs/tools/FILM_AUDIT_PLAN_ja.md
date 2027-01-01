@@ -1,5 +1,8 @@
 # 全体検品（Film Audit）汎用化計画 — 別作品でも使い回せる検品基盤
 
+**状態: A0–A3 実装済み（2027-01-01）** — `audit_common.py`・`film_audit.py`・`structure_audit.py`（config 駆動）を追加し、v2 の回帰で数値を再現。
+使い方は [`FILM_AUDIT_ja.md`](FILM_AUDIT_ja.md)。残り: A4（別作品 3min_silent_film での試運転）・A5 追補。
+
 作成: 2027-01-01 ／ 対象: `~/xePiflowH3-B65/scripts/`（汎用ツール）・`docs/tools/`
 背景: STEAM HEART v2 の**全体検品（L1–L8）で使った 13 本のスクリプト**を、**他作品でも 1 コマンドで回る**形に整備する。
 

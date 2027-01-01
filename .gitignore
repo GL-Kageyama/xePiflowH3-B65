@@ -11,3 +11,8 @@ projects/steampunk_parkour/results/edit/*.mp4
 # steampunk_parkour v2 編集の中間ファイル（パーツ・連結前・マスター wav）は追跡しない
 projects/steampunk_parkour/results/edit_v2/*.mp4
 projects/steampunk_parkour/results/edit_v2/*.wav
+
+# steampunk_parkour v3 編集の中間ファイル
+projects/steampunk_parkour/results/edit_v3/*.mp4
+projects/steampunk_parkour/results/edit_v3/*.wav
+projects/steampunk_parkour/results/edit_v3/*.txt

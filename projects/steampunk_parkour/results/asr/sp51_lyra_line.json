@@ -1,0 +1,7 @@
+{
+ "name": "sp51_lyra_line",
+ "transcript": "強い",
+ "expected": "……速い。",
+ "similarity": 0.5,
+ "model": "openai/whisper-small"
+}

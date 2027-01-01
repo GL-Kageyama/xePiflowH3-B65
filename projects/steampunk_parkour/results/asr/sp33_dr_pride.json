@@ -1,7 +1,7 @@
 {
  "name": "sp33_dr_pride",
- "transcript": "見たかこれがわしの在新作ステームハートじゃ",
- "expected": "",
- "similarity": null,
+ "transcript": "見たか!これが世界にたった一つの財申作、ステームハートじゃ!",
+ "expected": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+ "similarity": 0.8727272727272727,
  "model": "openai/whisper-small"
 }

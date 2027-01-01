@@ -1,0 +1,586 @@
+{
+ "sp01_j1": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.6,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.6,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0512,
+  "edge_p05": 0.407,
+  "coherence": 0.895,
+  "vlm": null
+ },
+ "sp50_lyra_close": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.1,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.6000000000000001,
+   "loud": 0.6999999999999998
+  },
+  "energy": 0.076,
+  "edge_p05": 0.643,
+  "coherence": 0.553,
+  "vlm": null
+ },
+ "sp09_gapjump": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.74,
+  "score_parts": {
+   "energy": 0.9420000000000001,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0471,
+  "edge_p05": 0.625,
+  "coherence": 0.788,
+  "vlm": null
+ },
+ "sp30_chase_2shot": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.64,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.6000000000000001,
+   "loud": 0.24166666666666656
+  },
+  "energy": 0.0548,
+  "edge_p05": 0.572,
+  "coherence": 0.797,
+  "vlm": null
+ },
+ "sp10_wallkick_foot": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.040"
+  ],
+  "intensity_score": 3.39,
+  "score_parts": {
+   "energy": 0.386,
+   "dur": 1.0,
+   "speed": 1.0,
+   "loud": 1.0
+  },
+  "energy": 0.0193,
+  "edge_p05": 0.685,
+  "coherence": 0.668,
+  "vlm": null
+ },
+ "sp11_wallkick_leap": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.63,
+  "score_parts": {
+   "energy": 0.868,
+   "dur": 1.0,
+   "speed": 1.0,
+   "loud": 0.7583333333333334
+  },
+  "energy": 0.0434,
+  "edge_p05": 0.302,
+  "coherence": 0.869,
+  "vlm": null
+ },
+ "sp13_roll": {
+  "tier": "S",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.040"
+  ],
+  "intensity_score": 2.84,
+  "score_parts": {
+   "energy": 0.61,
+   "dur": 0.8,
+   "speed": 0.6000000000000001,
+   "loud": 0.8333333333333334
+  },
+  "energy": 0.0305,
+  "edge_p05": 0.509,
+  "coherence": 0.572,
+  "vlm": null
+ },
+ "sp34_steal": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.56,
+  "score_parts": {
+   "energy": 0.842,
+   "dur": 1.0,
+   "speed": 0.0,
+   "loud": 0.7166666666666668
+  },
+  "energy": 0.0421,
+  "edge_p05": 0.444,
+  "coherence": 0.777,
+  "vlm": null
+ },
+ "sp02_dr_angry": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.55,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 0.75
+  },
+  "energy": 0.065,
+  "edge_p05": 0.51,
+  "coherence": 0.506,
+  "vlm": null
+ },
+ "sp03_lyra_rise": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.46,
+  "score_parts": {
+   "energy": 0.6639999999999999,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0332,
+  "edge_p05": 0.571,
+  "coherence": 0.764,
+  "vlm": null
+ },
+ "sp04_zeff_run": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.2,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 0.4000000000000001
+  },
+  "energy": 0.055,
+  "edge_p05": 0.515,
+  "coherence": 0.763,
+  "vlm": null
+ },
+ "sp19_lyra_glide": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.35,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.6000000000000001,
+   "loud": 0.9499999999999998
+  },
+  "energy": 0.0624,
+  "edge_p05": 0.462,
+  "coherence": 0.918,
+  "vlm": null
+ },
+ "sp06_vault": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 3.32,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.6000000000000001,
+   "loud": 0.9166666666666666
+  },
+  "energy": 0.0891,
+  "edge_p05": 0.554,
+  "coherence": 0.934,
+  "vlm": null
+ },
+ "sp07_slide": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.025"
+  ],
+  "intensity_score": 2.76,
+  "score_parts": {
+   "energy": 0.328,
+   "dur": 0.8,
+   "speed": 1.0,
+   "loud": 0.6333333333333334
+  },
+  "energy": 0.0164,
+  "edge_p05": 0.753,
+  "coherence": 0.718,
+  "vlm": null
+ },
+ "sp29_zeff_glance": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.8,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 1.0
+  },
+  "energy": 0.0778,
+  "edge_p05": 0.389,
+  "coherence": 0.807,
+  "vlm": null
+ },
+ "sp12_drop": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.025"
+  ],
+  "intensity_score": 1.88,
+  "score_parts": {
+   "energy": 0.434,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 0.65
+  },
+  "energy": 0.0217,
+  "edge_p05": 0.314,
+  "coherence": 0.798,
+  "vlm": null
+ },
+ "sp15_slip": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 1.8,
+  "score_parts": {
+   "energy": 0.504,
+   "dur": 0.4,
+   "speed": 0.0,
+   "loud": 0.9
+  },
+  "energy": 0.0252,
+  "edge_p05": 0.447,
+  "coherence": 0.658,
+  "vlm": null
+ },
+ "sp17_candela": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 2.4,
+  "score_parts": {
+   "energy": 1.0,
+   "dur": 0.8,
+   "speed": 0.0,
+   "loud": 0.6
+  },
+  "energy": 0.0579,
+  "edge_p05": 0.535,
+  "coherence": 0.666,
+  "vlm": null
+ },
+ "sp20_candela_away": {
+  "tier": "A",
+  "verdict": "PASS",
+  "fails": [
+   "energy>=0.025"
+  ],
+  "intensity_score": 2.07,
+  "score_parts": {
+   "energy": 0.466,
+   "dur": 1.0,
+   "speed": 0.6000000000000001,
+   "loud": 0.0
+  },
+  "energy": 0.0233,
+  "edge_p05": 0.735,
+  "coherence": 0.453,
+  "vlm": null
+ },
+ "sp32_city_establish": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.74,
+  "score_parts": {
+   "energy": 0.738,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0369,
+  "edge_p05": 0.871,
+  "coherence": 0.99,
+  "vlm": null
+ },
+ "sp43_zeff_sneak": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.45,
+  "score_parts": {
+   "energy": 0.25399999999999995,
+   "dur": 0.2,
+   "speed": 0.0
+  },
+  "energy": 0.0127,
+  "edge_p05": 0.857,
+  "coherence": 0.661,
+  "vlm": null
+ },
+ "sp44_cat_watch": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.79,
+  "score_parts": {
+   "energy": 0.18599999999999997,
+   "dur": 0.6,
+   "speed": 0.0
+  },
+  "energy": 0.0093,
+  "edge_p05": 0.907,
+  "coherence": 0.765,
+  "vlm": null
+ },
+ "sp18_heart_glow": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.57,
+  "score_parts": {
+   "energy": 0.17,
+   "dur": 0.4,
+   "speed": 0.0
+  },
+  "energy": 0.0085,
+  "edge_p05": 0.954,
+  "coherence": 0.843,
+  "vlm": null
+ },
+ "sp33_dr_pride": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.63,
+  "score_parts": {
+   "energy": 0.63,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0315,
+  "edge_p05": 0.742,
+  "coherence": 0.593,
+  "vlm": null
+ },
+ "sp35_lyra_boot": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 1.0,
+  "score_parts": {
+   "energy": 0.19999999999999998,
+   "dur": 0.8,
+   "speed": 0.0
+  },
+  "energy": 0.01,
+  "edge_p05": 0.914,
+  "coherence": 0.796,
+  "vlm": null
+ },
+ "sp21_zeff_feed": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.45,
+  "score_parts": {
+   "energy": 0.246,
+   "dur": 0.2,
+   "speed": 0.0
+  },
+  "energy": 0.0123,
+  "edge_p05": 0.87,
+  "coherence": 0.705,
+  "vlm": null
+ },
+ "sp51_lyra_line": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.75,
+  "score_parts": {
+   "energy": 0.35000000000000003,
+   "dur": 0.4,
+   "speed": 0.0
+  },
+  "energy": 0.0175,
+  "edge_p05": 0.838,
+  "coherence": 0.881,
+  "vlm": null
+ },
+ "sp14_pose": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.66,
+  "score_parts": {
+   "energy": 0.66,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.033,
+  "edge_p05": 0.38,
+  "coherence": 0.615,
+  "vlm": null
+ },
+ "sp16_orb_roll": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.57,
+  "score_parts": {
+   "energy": 0.566,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0283,
+  "edge_p05": 0.608,
+  "coherence": 0.801,
+  "vlm": null
+ },
+ "sp45_cat_snatch": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.6,
+  "score_parts": {
+   "energy": 0.396,
+   "dur": 0.2,
+   "speed": 0.0
+  },
+  "energy": 0.0198,
+  "edge_p05": 0.673,
+  "coherence": 0.771,
+  "vlm": null
+ },
+ "sp37_lyra_hand": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.64,
+  "score_parts": {
+   "energy": 0.244,
+   "dur": 0.4,
+   "speed": 0.0
+  },
+  "energy": 0.0122,
+  "edge_p05": 0.811,
+  "coherence": 0.899,
+  "vlm": null
+ },
+ "sp38_zeff_look": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.73,
+  "score_parts": {
+   "energy": 0.32599999999999996,
+   "dur": 0.4,
+   "speed": 0.0
+  },
+  "energy": 0.0163,
+  "edge_p05": 0.79,
+  "coherence": 0.546,
+  "vlm": null
+ },
+ "sp47_zeff_shrug": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.51,
+  "score_parts": {
+   "energy": 0.308,
+   "dur": 0.2,
+   "speed": 0.0
+  },
+  "energy": 0.0154,
+  "edge_p05": 0.833,
+  "coherence": 0.612,
+  "vlm": null
+ },
+ "sp39_lyra_look": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.36,
+  "score_parts": {
+   "energy": 0.362,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0181,
+  "edge_p05": 0.818,
+  "coherence": 0.527,
+  "vlm": null
+ },
+ "sp22_lyra_cat": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.31,
+  "score_parts": {
+   "energy": 0.31399999999999995,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0157,
+  "edge_p05": 0.788,
+  "coherence": 0.838,
+  "vlm": null
+ },
+ "sp46_dr_relief": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.54,
+  "score_parts": {
+   "energy": 0.34,
+   "dur": 0.2,
+   "speed": 0.0
+  },
+  "energy": 0.017,
+  "edge_p05": 0.89,
+  "coherence": 0.715,
+  "vlm": null
+ },
+ "sp48_endcard_cat": {
+  "tier": "B",
+  "verdict": "PASS",
+  "fails": [],
+  "intensity_score": 0.33,
+  "score_parts": {
+   "energy": 0.32599999999999996,
+   "dur": 0.0,
+   "speed": 0.0
+  },
+  "energy": 0.0163,
+  "edge_p05": 0.888,
+  "coherence": 0.47,
+  "vlm": null
+ }
+}
