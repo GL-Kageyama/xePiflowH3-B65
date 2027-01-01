@@ -163,7 +163,7 @@ VLM 全体評価：**score 3/10・setup_payoff 2・ending 2・clarity 3・pacing
 
 | 段 | 作業 | 所要 |
 |---|---|---|
-| P0 | 台本・絵コンテ v3 の追記、`qa/structure_targets_v3.json` 作成、L8 ツール改善（キャラ正規化・同義検出・targets 判定） | 40 分 |
+| P0 | 台本・絵コンテ v3 の追記、`qa/structure_targets_v3.json` 作成、**全体検品の汎用化（`docs/tools/FILM_AUDIT_PLAN_ja.md` A0–A3 を実施：`film_audit.py` で L1–L8 を 1 コマンド化）** | 3〜4 時間 |
 | P1 | 新規 9 本のプロンプト/spec ＋ cond encode | 30 分 |
 | P2 | パイロット 3 本（`sp43_zeff_sneak` / `sp45_cat_snatch` / `sp44_cat_watch`）→ L1–L8 | 25 分 |
 | P3 | 残り 6 本生成＋観測ループ（T2/T3） | 40 分 |

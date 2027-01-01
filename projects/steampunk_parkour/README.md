@@ -17,7 +17,8 @@
 | [`results/NEEDS_REVIEW.md`](results/NEEDS_REVIEW.md) | **人間の確認待ち**（台詞 4 本の聴取・目視・任意改善） |
 | [`qa/SP_QA.md`](qa/SP_QA.md) | **QA 表**（20 カット × S/A/B/appeal/指標・ASR 4 本・世界観チェック） |
 | [`qa/motion/MOTION_QA.md`](qa/motion/MOTION_QA.md) ＋ [`CALIBRATION.md`](qa/motion/CALIBRATION.md) | **高速モーション検品**（激しい動き 12 本：PASS 9 / CHECK 3 / NG 0・再生成の記録） |
-| [`../../docs/tools/MOTION_AUDIT_ja.md`](../../docs/tools/MOTION_AUDIT_ja.md) | **検品ツールの手順書（汎用・他作品でも使用可）** |
+| [`../../docs/tools/MOTION_AUDIT_ja.md`](../../docs/tools/MOTION_AUDIT_ja.md) | **検品ツールの手順書（L1–L7・汎用）** |
+| [`../../docs/tools/FILM_AUDIT_PLAN_ja.md`](../../docs/tools/FILM_AUDIT_PLAN_ja.md) | **全体検品（L1–L8）の汎用化計画** — `audit_config.json` 1 枚で他作品に載せる（`film_audit.py` 1 コマンド化・スキーマ・回帰・別作品試運転） |
 | [`results/PROGRESS.md`](results/PROGRESS.md) | フェーズ進捗（P0〜P7 完了） |
 | [`PLAN_v3_ja.md`](PLAN_v3_ja.md) ＋ [`qa/STRUCTURE_AUDIT_v2_ja.md`](qa/STRUCTURE_AUDIT_v2_ja.md) | **v3 計画書（構成の再構築）** — v2 の全体検品（VLM 8B/32B・ビートラベル・CLIP・構造集計）で特定した P1〜P10 を、**L8 構成検品**と生成ループで潰す計画（新規 9 カット・約 118 秒） |
 | [`PLAN_v2_ja.md`](PLAN_v2_ja.md) | **v2 計画書** — v1 の「ぶつ切り・唐突・感情が乗らない」を実測（境界 PSNR 10.7dB・継続 0/20）で分解し、**I2V 継続・音の J/L カット・間・予兆と回収・感情設計**で約 105 秒へ拡張する計画（新規 11 カット・工程 5〜6 時間） |
