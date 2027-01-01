@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  29.0,
+  44.1,
+  45.1,
+  42.0
+ ],
+ "lum_mean": [
+  46.4,
+  64.0,
+  63.3,
+  57.4
+ ],
+ "motion_ratio": [
+  0.6762,
+  0.481,
+  0.6085
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.138,
+  "amber": 0.0002,
+  "navy": 0.6106,
+  "steam": 0.0016,
+  "brass": 0.0025,
+  "brick": 0.1016
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p3_overhead_chase_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p3_overhead_chase.png"
+}

@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  34.0,
+  43.4,
+  50.9,
+  50.1
+ ],
+ "lum_mean": [
+  46.0,
+  58.7,
+  79.3,
+  94.8
+ ],
+ "motion_ratio": [
+  0.7597,
+  0.8035,
+  0.7741
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.2908,
+  "amber": 0.0172,
+  "navy": 0.3153,
+  "steam": 0.0019,
+  "brass": 0.0219,
+  "brick": 0.1378
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_city_crane_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_city_crane.png"
+}

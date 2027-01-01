@@ -1,0 +1,15 @@
+{
+ "name": "v4_p1_steal_pillar",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v4/v4_p1_steal_pillar.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_zeff_full.png",
+  "steamheart/ref_zeff_face.png",
+  "steamheart/ref_heart_full.png",
+  "steamheart/env_detail_copper_roof.png"
+ ],
+ "guides": []
+}

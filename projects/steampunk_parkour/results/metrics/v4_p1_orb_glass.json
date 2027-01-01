@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  58.1,
+  49.8,
+  59.3,
+  49.5
+ ],
+ "lum_mean": [
+  58.8,
+  65.9,
+  81.5,
+  61.1
+ ],
+ "motion_ratio": [
+  0.6922,
+  0.7383,
+  0.7975
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0464,
+  "amber": 0.0265,
+  "navy": 0.5442,
+  "steam": 0.0049,
+  "brass": 0.0174,
+  "brick": 0.1541
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_orb_glass_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_orb_glass.png"
+}

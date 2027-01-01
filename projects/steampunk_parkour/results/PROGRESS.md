@@ -65,3 +65,15 @@
 - P6: L1–L8 検品（境界 16.7 dB・リズム 6/6・強度 37/37・感情 4.10/4.85・構成 targets 19 PASS / 13 FAIL・8B 3 / 32B 5）。
 - P7: `results/RESULTS_v3_ja.md`・README 更新。
 - 次: **v4（カタログ大量生成→人間が選別）** — [`PLAN_v4_ja.md`](../PLAN_v4_ja.md)
+
+## v4（カタログ大量生成→人間が選別・2027-01-01）完了
+
+- P0: `scripts/make_sp_v4_catalog.py` でカタログ定義（60 本：P1 別演出 18 / P2 長尺 10 / P3 新機軸 8 / **対決 24**）→ `prompts/steampunk_parkour_v4/{*.txt,specs/*.json,catalog_v4.json}`。
+- P2: cond encode **60/60 成功**（初回 240 秒＋8–12 秒/本）。
+- P3: 生成 **60/60 成功**（ng 0）。124f=118–136 秒、209f=228–256 秒、277f=350–436 秒、294f=387 秒。
+  - 事故①: `v4_p2_drop_roll_long`(277f) で GPU `DEVICE_LOST` → バッチ停止・7 分待機・再起動 → 再開して成功。
+  - 事故②: **PC クラッシュ**（46 本時点）→ HDD 再マウント・残り 14 本のみ再実行（1 本ごと 15 秒休止・失敗時 768×448 フォールバック）→ 14/14 成功。
+- P4: `scripts/v4_audit_vlm.py`（1 カット 1 問・参照 2 枚）で 60 本採点 → **破綻 0・人物一致 平均 4.75・迫力 平均 4.53**、判定 **OK 55 / CHECK 4 / NG 1**（NG 率 1.7%）。
+- P5: `scripts/build_v4_catalog.py` → `qa/catalog/index.md` ＋ `{duel,p1,p2,p3}.png`（人間の選別シート）。
+- P6: NG 1 本は seed 43 で再生成（T2 も match=2 → プロンプト起因と判断し NG のまま記録）。
+- 次: **人間が `qa/catalog/index.md` で採用カットを選ぶ** → EDL 差し替えで v4 本編を編集。

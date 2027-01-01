@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  58.6,
+  62.2,
+  63.7,
+  64.4
+ ],
+ "lum_mean": [
+  87.4,
+  91.9,
+  98.5,
+  106.7
+ ],
+ "motion_ratio": [
+  0.7077,
+  0.6368,
+  0.6486
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1155,
+  "amber": 0.0139,
+  "navy": 0.3152,
+  "steam": 0.0772,
+  "brass": 0.0203,
+  "brick": 0.0855
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_lyra_glide_side_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_lyra_glide_side.png"
+}

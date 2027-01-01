@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  66.8,
+  66.7,
+  67.1,
+  65.4
+ ],
+ "lum_mean": [
+  64.4,
+  65.3,
+  70.8,
+  69.2
+ ],
+ "motion_ratio": [
+  0.4056,
+  0.4415,
+  0.5435
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0819,
+  "amber": 0.0017,
+  "navy": 0.6111,
+  "steam": 0.095,
+  "brass": 0.0018,
+  "brick": 0.0969
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_endcard_close_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_endcard_close.png"
+}

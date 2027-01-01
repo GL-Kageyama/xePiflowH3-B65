@@ -16,3 +16,8 @@ projects/steampunk_parkour/results/edit_v2/*.wav
 projects/steampunk_parkour/results/edit_v3/*.mp4
 projects/steampunk_parkour/results/edit_v3/*.wav
 projects/steampunk_parkour/results/edit_v3/*.txt
+
+# steampunk_parkour v4: カタログ素材の重い中間画像（strips/dense/diff）は追跡しない（選別シート qa/catalog は追跡）
+projects/steampunk_parkour/qa/strips/v4_*.png
+projects/steampunk_parkour/qa/motion/v4_*.png
+projects/steampunk_parkour/qa/catalog/*.png

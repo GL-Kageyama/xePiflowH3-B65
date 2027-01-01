@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  40.1,
+  42.3,
+  47.0,
+  58.6
+ ],
+ "lum_mean": [
+  57.2,
+  57.6,
+  62.5,
+  92.8
+ ],
+ "motion_ratio": [
+  0.6259,
+  0.7096,
+  0.7996
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1197,
+  "amber": 0.0124,
+  "navy": 0.321,
+  "steam": 0.0542,
+  "brass": 0.0289,
+  "brick": 0.2074
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_dr_angry_wide_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_dr_angry_wide.png"
+}

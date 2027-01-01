@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  32.5,
+  39.4,
+  27.5,
+  35.2
+ ],
+ "lum_mean": [
+  52.5,
+  49.2,
+  43.5,
+  48.5
+ ],
+ "motion_ratio": [
+  0.7369,
+  0.7272,
+  0.6794
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0078,
+  "amber": 0.0026,
+  "navy": 0.7047,
+  "steam": 0.0,
+  "brass": 0.0101,
+  "brick": 0.2229
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p3_slide_roll_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p3_slide_roll.png"
+}

@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  44.9,
+  39.3,
+  39.0,
+  57.1
+ ],
+ "lum_mean": [
+  49.4,
+  45.9,
+  44.1,
+  70.8
+ ],
+ "motion_ratio": [
+  0.2076,
+  0.5596,
+  0.7332
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0778,
+  "amber": 0.0028,
+  "navy": 0.5345,
+  "steam": 0.029,
+  "brass": 0.013,
+  "brick": 0.1386
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_steal_pillar_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_steal_pillar.png"
+}

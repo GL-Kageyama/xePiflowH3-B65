@@ -1,0 +1,15 @@
+{
+ "name": "v4_p1_dr_pride_low",
+ "prompt_file": "projects/steampunk_parkour/prompts/steampunk_parkour_v4/v4_p1_dr_pride_low.txt",
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "ref_image_size": "match",
+ "images": [
+  "steamheart/ref_dr_full.png",
+  "steamheart/ref_dr_face.png",
+  "steamheart/ref_heart_full.png",
+  "steamheart/env_roof_lab.png"
+ ],
+ "guides": []
+}

@@ -1,0 +1,622 @@
+{
+ "v4_dz01_a_standoff": {
+  "characters": [
+   "boy",
+   "angel girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, well-animated, and visually striking with the angel girl's wings fully extended."
+ },
+ "v4_dz01_b_standoff_long": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is visually stunning, with perfect character matches and crisp animation."
+ },
+ "v4_dz01_c_standoff_whip": {
+  "characters": [
+   "boy",
+   "angel girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, well-animated, and dramatically impactful with the characters perfectly matching their reference sheets."
+ },
+ "v4_dz02_a_dashin": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl with wings"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with only slight motion blur indicating movement."
+ },
+ "v4_dz02_b_pass": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl with wings"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, well-animated, and dramatically impactful."
+ },
+ "v4_dz02_c_shadow_tilt": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired angel girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is visually stunning, with perfect character matches and strong cinematic drama."
+ },
+ "v4_dz03_a_aerial": {
+  "characters": [
+   "angelic girl",
+   "boy with red scarf"
+  ],
+  "match_reference": 3,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The characters match the reference sheets but show slight motion blur."
+ },
+ "v4_dz03_b_aerial_long": {
+  "characters": [
+   "boy",
+   "angel girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The characters are perfectly matched to their reference sheets and the action is dynamic and cinematic."
+ },
+ "v4_dz03_c_aerial_low": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is a dynamic, cinematic chase with perfect character matches and crisp animation."
+ },
+ "v4_dz04_a_cornered": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with crisp animation and strong emotional expression."
+ },
+ "v4_dz04_b_closing": {
+  "characters": [
+   "male character",
+   "female character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The characters are perfectly matched to their reference sheets and the scene is highly dramatic."
+ },
+ "v4_dz04_c_orbit": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with clean animation and strong emotional progression."
+ },
+ "v4_dz05_a_eyeline": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 4,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The characters match the reference sheets well, with only slight motion blur visible."
+ },
+ "v4_dz05_b_eyeline_long": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The characters match the reference sheets perfectly and the scene is highly dramatic."
+ },
+ "v4_dz05_c_snap": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, dramatic, and perfectly matches the reference art."
+ },
+ "v4_dz06_a_reach": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with crisp animation and strong emotional tension."
+ },
+ "v4_dz06_b_reach_long": {
+  "characters": [
+   "male",
+   "female"
+  ],
+  "match_reference": 4,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The characters match the reference sheets perfectly, with crisp animation and high-drama action."
+ },
+ "v4_dz06_c_angleflip": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The action sequence is dynamic and visually impactful."
+ },
+ "v4_dz07_a_offer": {
+  "characters": [
+   "boy",
+   "angel girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, well-animated, and dramatically powerful."
+ },
+ "v4_dz07_b_offer_long": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The characters and their actions perfectly match the reference sheets, creating a dynamic and emotionally charged moment."
+ },
+ "v4_dz07_c_silhouette": {
+  "characters": [
+   "boy",
+   "girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot is clean, perfectly matches the references, and has strong cinematic drama."
+ },
+ "v4_dz08_a_sidebyside": {
+  "characters": [
+   "male",
+   "female",
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 3,
+  "note": "The characters match the reference perfectly, but the scene lacks strong dramatic impact."
+ },
+ "v4_dz08_b_sidebyside_long": {
+  "characters": [
+   "boy",
+   "girl",
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with clean animation and strong emotional interaction."
+ },
+ "v4_dz08_c_overhead": {
+  "characters": [
+   "brown-haired boy",
+   "white-haired girl",
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters are perfectly matched to their reference sheets, with crisp animation and strong visual storytelling."
+ },
+ "v4_p1_candela_shadow": {
+  "characters": [
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The cat's design perfectly matches the reference, and the animation is clean and expressive."
+ },
+ "v4_p1_city_crane": {
+  "characters": [],
+  "match_reference": 0,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The shot is visually rich and cinematic but contains no characters."
+ },
+ "v4_p1_dr_angry_wide": {
+  "characters": [
+   "Steam-powered inventor"
+  ],
+  "match_reference": 4,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character's animation is flawless and highly dramatic, matching the reference closely."
+ },
+ "v4_p1_dr_pride_low": {
+  "characters": [
+   "Steam-Powered Inventor"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character animation is flawless and dramatically expressive."
+ },
+ "v4_p1_feed_side": {
+  "characters": [
+   "boy",
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The characters match the reference sheets perfectly, with clean animation and strong emotional connection."
+ },
+ "v4_p1_gapjump_below": {
+  "characters": [
+   "The character in the shot"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a dramatic, cinematic moment."
+ },
+ "v4_p1_lyra_glide_side": {
+  "characters": [
+   "Angel"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character animation perfectly matches the reference design and delivers a powerful, cinematic moment."
+ },
+ "v4_p1_lyra_rise_back": {
+  "characters": [
+   "Angel Girl"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot perfectly matches the reference, is clean, and has high cinematic drama."
+ },
+ "v4_p1_orb_glass": {
+  "characters": [],
+  "match_reference": 0,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 3,
+  "note": "The shot features a single, non-human character (a diving helmet) with no matching reference characters."
+ },
+ "v4_p1_orbroll_fore": {
+  "characters": [],
+  "match_reference": 0,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 3,
+  "note": "The shot features a golden robot, not the characters from the reference sheets."
+ },
+ "v4_p1_pose_moon": {
+  "characters": [
+   "Boy with red scarf and glowing device"
+  ],
+  "match_reference": 3,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character's silhouette and pose match the reference, but the full face and clothing details are obscured by the back view."
+ },
+ "v4_p1_slide_tilt": {
+  "characters": [
+   "main character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character's dynamic action and expressive face perfectly match the reference sheet."
+ },
+ "v4_p1_slip_below": {
+  "characters": [
+   "Hiroshi"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character matches the reference perfectly and the action is highly dramatic."
+ },
+ "v4_p1_snatch_front": {
+  "characters": [
+   "cat"
+  ],
+  "match_reference": 3,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The cat's expression and the bell are consistent with the reference, but the animation has slight motion blur."
+ },
+ "v4_p1_steal_pillar": {
+  "characters": [
+   "boy with red scarf"
+  ],
+  "match_reference": 3,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The character's appearance is mostly consistent with the reference, but the motion at 3.2s shows slight blur."
+ },
+ "v4_p1_vault_rail": {
+  "characters": [
+   "boy on balcony"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, and the shot is dynamic and cinematic."
+ },
+ "v4_p1_wallkick_wide": {
+  "characters": [
+   "Boy with red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The character matches the reference perfectly, with crisp animation and strong cinematic staging."
+ },
+ "v4_p2_drop_roll_long": {
+  "characters": [
+   "Boy with red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The character's fall is dynamic and well-animated, matching the reference perfectly."
+ },
+ "v4_p2_j1_long": {
+  "characters": [
+   "Boy with red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character animation is flawless and highly dramatic, matching the reference perfectly."
+ },
+ "v4_p2_lyra_rise_long": {
+  "characters": [
+   "Angel"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The character perfectly matches the reference, with clean animation and strong emotional impact."
+ },
+ "v4_p2_pose_long": {
+  "characters": [
+   "main character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a powerful, cinematic moment."
+ },
+ "v4_p2_relief_long": {
+  "characters": [
+   "Steam-Powered Inventor"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a dramatic, expressive performance."
+ },
+ "v4_p2_run_long": {
+  "characters": [
+   "a young man with brown hair and a red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character animation is flawless and matches the reference sheet perfectly, conveying high energy and cinematic drama."
+ },
+ "v4_p2_slide_long": {
+  "characters": [
+   "Boy on roof"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference sheet and the action is dynamic and cinematic."
+ },
+ "v4_p2_slip_long": {
+  "characters": [
+   "male character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The character's fall is dynamic and cinematic, with clean animation."
+ },
+ "v4_p2_sneak_long": {
+  "characters": [
+   "boy on roof"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and high drama."
+ },
+ "v4_p2_vault_long": {
+  "characters": [
+   "main character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a cinematic, high-stakes moment."
+ },
+ "v4_p3_climb": {
+  "characters": [
+   "Boy climbing chain"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The character matches the reference perfectly, with crisp animation and strong cinematic staging."
+ },
+ "v4_p3_longvault": {
+  "characters": [
+   "Hugo"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character animation is flawless and dramatically captures a dynamic rooftop leap."
+ },
+ "v4_p3_overhead_chase": {
+  "characters": [
+   "Boy with red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 3,
+  "note": "The character matches the reference perfectly, but the animation has slight motion blur."
+ },
+ "v4_p3_slide_roll": {
+  "characters": [
+   "main character"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and high-drama action."
+ },
+ "v4_p3_snapzoom_pull": {
+  "characters": [
+   "Old Man with Steam Tank"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a powerful, cinematic emotional arc."
+ },
+ "v4_p3_tilt_lyra_up": {
+  "characters": [],
+  "match_reference": 0,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The shot features no characters, contradicting the reference material."
+ },
+ "v4_p3_wallrun": {
+  "characters": [
+   "Boy with red scarf"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 5,
+  "note": "The character perfectly matches the reference, with crisp animation and a dynamic, cinematic action sequence."
+ },
+ "v4_p3_whippan_cat": {
+  "characters": [
+   "cat"
+  ],
+  "match_reference": 5,
+  "artifacts": 0,
+  "smear": 0,
+  "drama": 4,
+  "note": "The cat's animation is clean and matches the reference perfectly, with strong dramatic lighting enhancing the scene."
+ },
+ "v4_p1_endcard_close": {
+  "characters": [
+   "cat with glowing device"
+  ],
+  "match_reference": 2,
+  "artifacts": 0,
+  "smear": 1,
+  "drama": 4,
+  "note": "The cat's expression and device are consistent with the reference, but the animation has slight motion blur."
+ }
+}

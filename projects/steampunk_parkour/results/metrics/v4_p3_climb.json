@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  37.9,
+  45.6,
+  39.2,
+  32.5
+ ],
+ "lum_mean": [
+  44.7,
+  59.1,
+  53.1,
+  40.1
+ ],
+ "motion_ratio": [
+  0.6543,
+  0.699,
+  0.6868
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.0033,
+  "amber": 0.0082,
+  "navy": 0.7585,
+  "steam": 0.0,
+  "brass": 0.0019,
+  "brick": 0.1293
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p3_climb_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p3_climb.png"
+}

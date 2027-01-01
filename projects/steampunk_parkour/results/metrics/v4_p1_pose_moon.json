@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  70.4,
+  70.9,
+  71.1,
+  71.3
+ ],
+ "lum_mean": [
+  86.7,
+  91.5,
+  97.5,
+  101.3
+ ],
+ "motion_ratio": [
+  0.5183,
+  0.5517,
+  0.5445
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1994,
+  "amber": 0.0,
+  "navy": 0.3921,
+  "steam": 0.1558,
+  "brass": 0.0,
+  "brick": 0.0237
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_p1_pose_moon_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_p1_pose_moon.png"
+}

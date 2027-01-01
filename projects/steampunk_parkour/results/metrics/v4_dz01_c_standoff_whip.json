@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  23.8,
+  38.7,
+  66.5,
+  66.9
+ ],
+ "lum_mean": [
+  39.0,
+  52.0,
+  101.2,
+  102.5
+ ],
+ "motion_ratio": [
+  0.7033,
+  0.8278,
+  0.4454
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.207,
+  "amber": 0.0046,
+  "navy": 0.3496,
+  "steam": 0.1413,
+  "brass": 0.015,
+  "brick": 0.0889
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_dz01_c_standoff_whip_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_dz01_c_standoff_whip.png"
+}

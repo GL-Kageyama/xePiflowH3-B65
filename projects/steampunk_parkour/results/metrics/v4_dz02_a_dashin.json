@@ -1,0 +1,31 @@
+{
+ "n_frames": 4,
+ "lum_std": [
+  52.6,
+  67.6,
+  66.5,
+  64.4
+ ],
+ "lum_mean": [
+  51.4,
+  75.6,
+  92.0,
+  88.1
+ ],
+ "motion_ratio": [
+  0.751,
+  0.6631,
+  0.6723
+ ],
+ "change_bbox_area_ratio": 1.0,
+ "palette_area": {
+  "verdigris": 0.1798,
+  "amber": 0.0042,
+  "navy": 0.452,
+  "steam": 0.02,
+  "brass": 0.0057,
+  "brick": 0.0689
+ },
+ "clip": "/run/media/kage/f05ae347-9db3-4565-a855-b77216515df2/xepiflow/ComfyUI/output/pih3/v4_dz02_a_dashin_00001_.mp4",
+ "strip": "/home/kage/xePiflowH3-B65/projects/steampunk_parkour/qa/strips/v4_dz02_a_dashin.png"
+}
