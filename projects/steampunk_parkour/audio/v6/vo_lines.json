@@ -1,0 +1,66 @@
+{
+ "sp33_dr_pride": {
+  "file": "audio/v6/gen_loop_v62/vo_sp33_dr_pride.wav",
+  "text": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+  "voice": "jm_kumo",
+  "dur": 5.97,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp02_dr_angry": {
+  "file": "audio/v6/gen_loop_v62/vo_sp02_dr_angry.wav",
+  "text": "泥棒め！わしの子を返せーっ！",
+  "voice": "jm_kumo",
+  "dur": 2.9,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp03_lyra_rise": {
+  "file": "audio/v6/gen_loop_v62/vo_sp03_lyra_rise.wav",
+  "text": "発見。盗人サン、追跡します。",
+  "voice": "jf_alpha",
+  "dur": 3.25,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp04_zeff_run": {
+  "file": "audio/v6/gen_loop_v62/vo_sp04_zeff_run.wav",
+  "text": "悪いな、博士。借りるだけさ！",
+  "voice": "jf_tebukuro",
+  "dur": 3.4,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp15_slip": {
+  "file": "audio/v6/gen_loop_v62/vo_sp15_slip.wav",
+  "text": "……見なかったことにしてくれ。",
+  "voice": "jf_tebukuro",
+  "dur": 2.67,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp51_lyra_line": {
+  "file": "audio/v6/gen_loop_v62/vo_sp51_lyra_line.wav",
+  "text": "……速い。",
+  "voice": "jf_alpha",
+  "dur": 1.55,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp22_lyra_cat": {
+  "file": "audio/v6/gen_loop_v62/vo_sp22_lyra_cat.wav",
+  "text": "……猫です。かわいい。",
+  "voice": "jf_alpha",
+  "dur": 2.17,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ },
+ "sp21_zeff_feed": {
+  "file": "audio/v6/gen_loop_v62/vo_sp21_zeff_feed.wav",
+  "text": "ほら、食えよ。……誰にも言うなよ。",
+  "voice": "jf_tebukuro",
+  "dur": 3.58,
+  "engine": "kokoro-82M(v1.0)",
+  "license": "Apache-2.0"
+ }
+}

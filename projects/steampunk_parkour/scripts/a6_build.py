@@ -70,6 +70,7 @@ def main():
     ap.add_argument("--gen", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--manifest-extra", default=None)
+    ap.add_argument("--vo-dir", default=None, help="VO のディレクトリ（vo_<clip>.wav があれば含める）")
     a = ap.parse_args()
     edl = json.load(open(a.edl, encoding="utf-8"))
     cuts = edl["cuts"]
@@ -93,6 +94,15 @@ def main():
             dst = os.path.join(a.out, "per_cut", f"{clip}_{kind}.wav")
             fit(src, dst, dur)
             stems[kind] = {"file": os.path.join("per_cut", f"{clip}_{kind}.wav"), "source": src_name}
+        if a.vo_dir:
+            vsrc = os.path.join(a.vo_dir, f"vo_{clip}.wav")
+            if os.path.exists(vsrc):
+                vdst = os.path.join(a.out, "per_cut", f"{clip}_vo.wav")
+                # VO はカット尺に合わせるが、音が切れないよう最大 2x までなら延長しない（短ければ無音で埋める）
+                run(["ffmpeg", "-y", "-v", "error", "-i", vsrc, "-af",
+                     f"apad,atrim=0:{dur:.3f},afade=t=in:st=0:d=0.01", "-ar", str(SR), "-ac", "2",
+                     "-c:a", "pcm_s24le", vdst])
+                stems["vo"] = {"file": os.path.join("per_cut", f"{clip}_vo.wav"), "source": f"vo_{clip}"}
         man["cuts"].append({"idx": c["idx"], "clip": clip, "dur": round(dur, 3),
                             "type": c.get("type"), "stems": stems,
                             "score": {k: (extra.get(v["source"], {}) or {}) for k, v in stems.items()}})

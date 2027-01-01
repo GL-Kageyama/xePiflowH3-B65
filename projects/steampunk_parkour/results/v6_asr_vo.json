@@ -1,0 +1,42 @@
+{
+ "sp02_dr_angry": {
+  "transcript": "どろぼめ、わしのこをかえせる。",
+  "expected": "泥棒め！わしの子を返せーっ！",
+  "similarity": 0.48
+ },
+ "sp03_lyra_rise": {
+  "transcript": "発見ヌスビトさん追跡します",
+  "expected": "発見。盗人サン、追跡します。",
+  "similarity": 0.583
+ },
+ "sp04_zeff_run": {
+  "transcript": "悪いな、博士。借りるだけさ。",
+  "expected": "悪いな、博士。借りるだけさ！",
+  "similarity": 1.0
+ },
+ "sp15_slip": {
+  "transcript": "生みなかったことにしてくれ。",
+  "expected": "……見なかったことにしてくれ。",
+  "similarity": 0.88
+ },
+ "sp21_zeff_feed": {
+  "transcript": "ほら、食えよ。誰にも言うなよ。",
+  "expected": "ほら、食えよ。……誰にも言うなよ。",
+  "similarity": 1.0
+ },
+ "sp22_lyra_cat": {
+  "transcript": "うねこですかわいい",
+  "expected": "……猫です。かわいい。",
+  "similarity": 0.75
+ },
+ "sp33_dr_pride": {
+  "transcript": "見たか、これが世界に経った一つの最新作、ステーモハートじゃ。",
+  "expected": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+  "similarity": 0.873
+ },
+ "sp51_lyra_line": {
+  "transcript": "うはやいえ",
+  "expected": "……速い。",
+  "similarity": 0.286
+ }
+}
