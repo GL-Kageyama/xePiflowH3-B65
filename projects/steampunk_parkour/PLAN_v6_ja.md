@@ -17,7 +17,7 @@ v6 は**音**の検証と整備。**動画の並べ替えは別 PC で人間が�
 
 | # | 目標 | 値 |
 |---|---|---|
-| **G1** | 3 種の音をこの PC で生成できる | **SFX（効果音）・BGM（音楽）・AMB（環境音）は手続き合成で確定**、VO（セリフ）は TTS 導入可否を P0 で判定 |
+| **G1** | **4 ステムをローカル AI で**この PC で生成できる | SFX/AMB=**Stable Audio Open Small**、BGM=**ACE-Step 3.5B**、VO=**VOICEVOX / Kokoro-82M**。動かない場合は**手続き合成へ自動フォールバック**し、どちらを使ったかを記録 |
 | **G2** | 映像の音を完全に新規化できる | 既存カット（v4/v5）を**無音化**し、新規音だけを当てた mp4 を作れる |
 | **G3** | 別 PC での並べ替えに耐える | **カット単位の音声（尺一致）＋ manifest**。並べ替えた順に貼るだけで成立 |
 | **G4** | 品質が機械で確認できる | ラウドネス **−16〜−14 LUFS**、ピーク **≤ −1 dBTP**、クリップ 0、無音区間の設計一致、ASR で台詞一致 |
@@ -32,24 +32,67 @@ v6 は**音**の検証と整備。**動画の並べ替えは別 PC で人間が�
 | 項目 | 状態 |
 |---|---|
 | ffmpeg / ffprobe | **あり**（8.0.1）— ミックス・ラウドネス測定・mux に使用 |
-| numpy / scipy / torchaudio | **あり**（`/home/kage/ComfyUI/.venv`） |
-| 音声系モデル | **なし**（TTS・MusicGen・Stable Audio は未導入） |
-| sox / espeak-ng / festival | **なし** |
-| ネットワーク | **HF・PyPI とも現在ほぼ応答なし**（TCP は通るが HTTPS が返らない）→ **オフライン前提で設計** |
+| numpy / scipy / torchaudio / transformers / diffusers | **あり** |
+| Python | ComfyUI venv = **3.14.4**（cp314 の wheel が無いパッケージ多）／`$XEPI_ROOT/.venv` = **3.12.16** ← **音声系はこちらを使う** |
+| espeak-ng / sox | **なし**（Kokoro・Piper の G2P に必要 → `apt install` 要） |
+| ネットワーク | **時間帯で不通**（TCP は通るが HTTPS が返らないことがある）→ 落としたモデルは**HDD に常設** |
+| GPU | Intel Arc B65 32GB VRAM（XPU）／**C コンパイラ無し**（flash-attn・triton 融合は不可） |
 
-→ **SFX / BGM / AMB は numpy + scipy + ffmpeg の手続き合成で作る**（ダウンロード不要・完全再現可能）。
-→ **VO は TTS が要る**。P0 でネット復帰と pip 導入可否を確認し、不可なら**台詞は「字幕＋タイミング JSON」**で納品（別 PC で TTS できる）。
+## 2-1. 最新手法の調査（2027-01 時点）— ローカル AI で SFX / BGM / AMB / VO
+
+### SFX・AMB（テキスト→音／動画→音）
+| モデル | 規模 | 強み | ライセンス | この PC 適性 |
+|---|---|---|---|---|
+| **Stable Audio Open Small**（2025-05, arXiv 2505.08175） | 0.5B | **SFX/現場音が得意**、数秒で生成、ONNX/LiteRT 版もあり | Stability AI Community（HF **gated**） | ◎ 本命（SFX/AMB） |
+| Stable Audio Open 1.0（2024） | 1B | 最大 47 秒・44.1kHz、field recording に強い／**音楽は弱い** | 同上（gated） | ○ 長めの AMB |
+| **TangoFlux**（2024-12） | 515M | **30 秒まで・44.1kHz・高速**（flow matching + CRPO） | **非商用研究のみ** | ○ 研究用途の本命 |
+| **HunyuanVideo-Foley**（Tencent 2025） | XXL 20GB / XL 16GB VRAM（offload で 12/8GB） | **動画を見て効果音を作る**（映像に同期） | Tencent Hunyuan ライセンス（要確認） | △ VRAM 次第（余力枠） |
+| MMAudio（CVPR 2025） | – | 動画→音 | weights **CC-BY-NC 4.0** | △ 非商用のみ |
+| ThinkSound（NeurIPS 2025, Alibaba） | – | 動画→音（CoT 推論） | Apache 2.0（**商用不可**の注記・VAE は Stability） | △ 研究用途 |
+
+### BGM（音楽）
+| モデル | 規模 | 強み | ライセンス | 適性 |
+|---|---|---|---|---|
+| **ACE-Step 1 3.5B**（2025-05, ACE Studio×StepFun） | 3.5B | **4 分の曲を A100 で 20 秒**（RTF 27x／4090 34x）、スタイルタグ・長さ指定・diffusers 対応 | **Apache 2.0** | ◎ 本命（BGM） |
+| ACE-Step v1.5 / ACE Music v1 Flash（2026） | – | 新版・高速 | 要確認 | ○ 余力で比較 |
+| MusicGen（AudioCraft, 300M–3.3B） | – | 定番・30 秒・transformers で動く | CC-BY-NC（weights） | ○ 代替 |
+| Stable Audio Open 1.0 | 1B | ループ素材向き | Community | ○ 素材用 |
+
+### VO（日本語セリフ）
+| エンジン | 規模/速度 | 強み | ライセンス | 適性 |
+|---|---|---|---|---|
+| **VOICEVOX ENGINE**（ONNX・CPU） | キャラ毎に数十 MB／**CPU で高速** | 日本語に強い・オフライン・HTTP API | LGPL-3.0（デュアル）／**利用規約でクレジット表記** | ◎ 本命（確実） |
+| **Kokoro-82M**（2025-01 v1.0） | 82M・24kHz・8 言語（**日本語含む**） | 軽量・高速・Apache | **Apache 2.0** | ◎ 本命（軽量）※`misaki` + espeak-ng 要 |
+| Style-Bert-VITS2 / AivisSpeech | 数百 MB | **日本語の自然さ・感情スタイル制御** | **AGPL-3.0** | ○ 品質重視（ライセンス注意） |
+| CosyVoice 2/3（Alibaba） | 0.5B | 多言語（日本語可）・**ゼロショット声クローン** | Apache 2.0 | ○ 声を作り込むなら |
+| GPT-SoVITS v2Pro/v5 | – | 5 秒の参照で**声クローン**・日本語可 | MIT 系 | ○ 参照音声があるなら |
+| VibeVoice（Microsoft, 2026） | 1.5B/7B・Realtime 0.5B | **最大 4 話者の長尺対話**を一発、MIT | MIT | ○ 掛け合い用（日本語は要検証） |
+
+### 結論（v6 の主経路と保険）
+| ステム | 第 1 候補 | 第 2 | **保険（必ず動く）** |
+|---|---|---|---|
+| SFX | **Stable Audio Open Small** | TangoFlux（研究用途） | numpy/scipy 手続き合成 |
+| AMB | Stable Audio Open Small / 1.0 | TangoFlux | 手続き合成（低域うねり＋遠景） |
+| BGM | **ACE-Step 3.5B**（Apache 2.0） | MusicGen small | 手続き作曲（コード進行＋シンセ） |
+| VO | **VOICEVOX**（日本語・CPU） | Kokoro-82M（Apache） | 字幕 SRT＋タイミング JSON |
+
+※ **商用・再配布を考える場合**: ACE-Step（Apache 2.0）・Kokoro（Apache 2.0）・VOICEVOX（規約＋クレジット）は扱いやすい。
+Stable Audio Open 系（Community License）・TangoFlux（非商用）・MMAudio（CC-BY-NC）・ThinkSound（研究用）は**非商用前提**で使う。
+→ **成果物には必ず「どのモデルで作ったか」を `manifest.json` に記録**する（`audio/v6/manifest.json` の `engine` 欄）。
 
 ---
 
-## 3. 音の設計（4 ステム）
+## 3. 音の設計（4 ステム）— AI 生成を主経路、手続き合成を保険
 
-| ステム | 作り方 | 内容 |
-|---|---|---|
-| **SFX** | 手続き合成（ノイズ＋フィルタ＋包絡＋FM） | 蒸気（hiss/jet）、風、足音、ブーツ、金属（きしみ・打撃）、ベル、orb のハム（cyan のうなり）、whoosh（板野系）、衝撃、紙片、粉塵 |
-| **AMB** | 手続き合成（低域のうねり＋遠景） | 街の低い蒸気ハム、遠い鐘、夜の空気（全カット共通のベッド） |
-| **BGM** | 手続き作曲（コード進行＋シンセ＋アルペジオ＋打楽器＋IR リバーブ） | 3 ムード: `calm`（静の谷）/ `chase`（追跡・刻み）/ `climax`（対決・太鼓とブラス調）/ `end`（余韻）。テンポ 92/132/156 BPM |
-| **VO** | TTS（導入できれば） | 台詞 6 本（v3/v4 の台詞）＋ 必要なら v5 用の掛け声。**話者 4 人**（ゼフ/リラ/博士/カンテラ＝鳴き声は SFX） |
+| ステム | **主経路（ローカル AI）** | 保険（AI が動かないとき） | 内容 |
+|---|---|---|---|
+| **SFX** | **Stable Audio Open Small**（プロンプト→音）／ 代替 **TangoFlux** | numpy+scipy 手続き合成 | 蒸気（hiss/jet）、風、足音、ブーツ、金属、ベル、orb のハム、whoosh（板野系）、衝撃、紙片、粉塵 |
+| **AMB** | Stable Audio Open Small / 1.0（長めの loop） | 手続き合成（低域うねり＋遠景） | 街の低い蒸気ハム、遠い鐘、夜の空気（全カット共通ベッド） |
+| **BGM** | **ACE-Step 3.5B**（Apache 2.0・タグ＋長さ指定） | 手続き作曲（コード＋シンセ＋IR） | 4 ムード: `calm`（静の谷）/ `chase`（追跡・刻み）/ `climax`（対決）/ `end`（余韻）。92・132・156 BPM |
+| **VO** | **VOICEVOX**（日本語・CPU）→ **Kokoro-82M**（Apache） | 字幕 SRT＋タイミング JSON | 台詞 6 本・話者 3（カンテラは鳴き声＝SFX） |
+
+> 追加の余力枠: **HunyuanVideo-Foley**（動画を見て効果音を作る／XXL 20GB・XL 16GB VRAM）が動けば、
+> **映像に同期した効果音**を自動で付けられる（v6 の理想形）。まず Stable Audio Open Small で通してから挑戦。
 
 ### 3-1 「完全に新規」の担保
 1. **映像から音を剥がす**: `ffmpeg -i clip.mp4 -an -c:v copy clip_silent.mp4`（H3 の音を一切使わない）
@@ -60,7 +103,7 @@ v6 は**音**の検証と整備。**動画の並べ替えは別 PC で人間が�
 ```
 projects/steampunk_parkour/audio/v6/
   README.md                     … 使い方（貼るだけ）
-  manifest.json                 … カット → {seconds, stems{sfx,bgm,amb,vo}, メモ, 推奨ゲイン}
+  manifest.json                 … カット → {seconds, stems{sfx,bgm,amb,vo}, 推奨ゲイン, **engine（どのモデルで作ったか）, license**}
   per_cut/<clip>_sfx.wav        … カット尺と完全一致（48kHz/24bit/stereo）
   per_cut/<clip>_bgm.wav
   per_cut/<clip>_amb.wav
@@ -75,18 +118,19 @@ projects/steampunk_parkour/audio/v6/
 
 ---
 
-## 4. 検証手順（P0〜P6）
+## 4. 検証手順（P0〜P7）
 
 | 段 | 作業 | 合格条件 | 所要 |
 |---|---|---|---|
-| **P0** | 環境確認: ネット復帰テスト（pypi/HF, 60 秒）／`pip install` 可否／TTS 候補（piper-tts・edge-tts）／ffmpeg の `loudnorm`・`ebur128` 使用可否 | 判定を記録（TTS 可 / 不可） | 20 分 |
-| **P1** | **SFX 合成** `scripts/a6_sfx.py`: 12 種の音を合成し、スペクトル・長さ・ピークを計測 | 12/12 生成・ピーク ≤ −3 dBFS・クリップ 0 | 60 分 |
-| **P2** | **AMB/BGM** `scripts/a6_bgm.py`: 4 ムード（calm/chase/climax/end）を 30〜60 秒生成・ループ可能 | 4/4 生成・LUFS 目標内・クリック無し（ループ境界の波形連続） | 60 分 |
-| **P3** | **VO**（TTS 可のとき）`scripts/a6_vo.py`: 台詞 6 本を合成 → **whisper で逆起こし**して一致率を測る | 6/6 合成・ASR 類似度 ≥0.6（または不可の判定と代替案） | 45 分 |
-| **P4** | **カット別パッケージ** `scripts/a6_build.py --edl`: 各カットの尺に合わせて 4 ステムを切り出し・フェード処理・書き出し | 全カットで尺一致（±1 フレーム） | 30 分 |
-| **P5** | **mux とラウドネス** `tools/mux_one.sh` / `mux_film.sh`: 無音化 → 音を貼る → `ebur128` で測定 | 統合 −16〜−14 LUFS・ピーク ≤ −1 dBTP | 30 分 |
-| **P6** | **記録**: `RESULTS_v6_ja.md`（数値・可/不可・残課題）＋ `audio/v6/README.md` | — | 20 分 |
-| 合計 | | | **約 4.5 時間** |
+| **P0** | **環境準備**: ネット（HF/PyPI）疎通テスト／**Python 3.12 venv** に導入（`stable-audio-tools`・`acestep`・`kokoro`・`voicevox_engine` ほか）／`espeak-ng` の導入可否（要 sudo）／HF トークン（gated 同意）／ffmpeg `loudnorm`・`ebur128` 確認 | 何が入ったかを表で記録（可否つき） | 40 分 |
+| **P1** | **SFX（AI）**: Stable Audio Open Small で 12 プロンプト生成（蒸気・風・足音・ベル・whoosh・衝撃…）。ダメなら TangoFlux → 保険は手続き合成 | 12/12・ピーク ≤ −3 dBFS・クリップ 0 | 45 分 |
+| **P2** | **AMB（AI）**: 街の蒸気ハム／遠い鐘／夜の空気の 3 本（20〜40 秒・ループ可） | 3/3・ループ継ぎ目が波形連続 | 25 分 |
+| **P3** | **BGM（AI）**: ACE-Step 3.5B で 4 ムード（`calm` / `chase` / `climax` / `end`、各 30〜60 秒・インスト） | 4/4・LUFS 目標内・テンポ一致 | 60 分 |
+| **P4** | **VO（AI）**: VOICEVOX（第 1）→ Kokoro-82M（第 2）。台詞 6 本を合成 → **whisper で逆起こし**して一致率を測る | 6/6・ASR 類似度 ≥0.6（不可なら字幕＋JSON） | 45 分 |
+| **P5** | **カット別パッケージ** `scripts/a6_build.py --edl`: 各カット尺に合わせて 4 ステムを切り出し・フェード・`manifest.json`（**engine 欄つき**） | 全カット尺一致（±1 フレーム） | 30 分 |
+| **P6** | **mux とラウドネス** `tools/mux_one.sh` / `mux_film.sh`: 無音化 → 音を貼る → `ebur128` 測定 | −16〜−14 LUFS・≤ −1 dBTP・**H3 音の残存なし（≤ −90 dBFS）** | 30 分 |
+| **P7** | **記録**: `RESULTS_v6_ja.md`（数値・使ったモデル／ライセンス・可/不可）＋ `audio/v6/README.md` | — | 20 分 |
+| 合計 | | | **約 5 時間** |
 
 ---
 
@@ -106,7 +150,7 @@ projects/steampunk_parkour/audio/v6/
 
 ## 6. 受け入れ条件
 
-1. **SFX 12 種・BGM 4 ムード・AMB 1 種**がこの PC で生成できる（オフライン）
+1. **SFX 12 種・BGM 4 ムード・AMB 3 種**をこの PC で生成できる（**AI 主経路／不可なら手続き合成**、どちらを買ったかを `manifest.json` の `engine` に記録）
 2. **VO**: TTS が入れば 6 本合成＋ASR 一致、入らなければ**字幕 SRT＋タイミング JSON**を納品し「不可」を明記
 3. 既存カット（v4/v5 から主要 12 本）で **無音化 → 新規音を貼った mp4** が作れる
 4. `audio/v6/` に**カット別ステム＋manifest＋mux スクリプト**が揃い、別 PC で並べ替えて貼れる
@@ -120,6 +164,13 @@ projects/steampunk_parkour/audio/v6/
 
 | リスク | 対策 |
 |---|---|
+| **HF の gated モデル**（Stable Audio Open 系）は同意＋トークンが要る | HF トークン（`~/デスクトップ/Keys.md` 等）を `HF_TOKEN` に。取れなければ **TangoFlux（gated でない）** を SFX に使う |
+| **Python 3.14 は cp314 wheel が無い** | 音声系は **3.12 venv**（`$XEPI_ROOT/.venv` か新規 venv）に分離して導入 |
+| ネットが時間帯で不通 | 大きいモデルは**落としたら HDD に常設**（`<HDD>/models/audio/`）。再取得不要の運用に |
+| **espeak-ng 未導入**（Kokoro・Piper の G2P） | `sudo apt install espeak-ng` 可否を P0 で確認。不可なら **VOICEVOX（G2P 自前）** に一本化 |
+| XPU で diffusers が動かない | **CPU 実行にフォールバック**（0.5B なら 1 本 30〜60 秒で現実的）。XPU が通れば速い |
+| モデル DL が重い（合計 10〜15GB） | 必要最小から着手: Small(≈1GB)→ACE-Step(≈7GB)→VOICEVOX(数百MB)。**HDD 空き確認** |
+| 非商用ライセンスの混入 | `manifest.json` に `engine` と `license` を必ず書く。商用・再配布時は Apache 系（ACE-Step / Kokoro / VOICEVOX）で差し替え可 |
 | ネット不通で TTS が入らない | VO は「字幕＋タイミング JSON」で納品。`a6_vo.py` は TTS が入り次第動く形で用意だけしておく |
 | 手続き合成の音が「安っぽい」 | 多層化（ノイズ＋FM＋IR リバーブ＋サチュレーション）・ラウドネス正規化・ヒステリシス付き包絡。**数値で測ってから人間が聴く**前提を明記 |
 | BGM のループ継ぎ目 | 末尾を頭にクロスフェードして継ぎ目を作る（波形連続を機械確認） |
