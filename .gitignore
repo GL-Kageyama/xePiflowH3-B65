@@ -21,3 +21,7 @@ projects/steampunk_parkour/results/edit_v3/*.txt
 projects/steampunk_parkour/qa/strips/v4_*.png
 projects/steampunk_parkour/qa/motion/v4_*.png
 projects/steampunk_parkour/qa/catalog/*.png
+
+# steampunk_parkour v6: 音声の WAV は容量が大きいので追跡しない（README の手順で再生成・manifest と検品 JSON は追跡）
+projects/steampunk_parkour/audio/v6/gen_loop/*.wav
+projects/steampunk_parkour/audio/v6/per_cut/*.wav

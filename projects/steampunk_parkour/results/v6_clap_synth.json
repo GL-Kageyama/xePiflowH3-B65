@@ -1,0 +1,78 @@
+{
+ "amb_city_steam_hum": {
+  "clap_cos": 0.2188,
+  "prompt": "distant city steam hum ambience at night"
+ },
+ "amb_distant_bells": {
+  "clap_cos": 0.1186,
+  "prompt": "distant church bells in a quiet night city"
+ },
+ "amb_night_air": {
+  "clap_cos": 0.1907,
+  "prompt": "quiet night air ambience, very soft wind"
+ },
+ "bgm_calm": {
+  "clap_cos": 0.4146,
+  "prompt": "calm gentle instrumental music, soft synth pads, slow arpeggio, 92 bpm"
+ },
+ "bgm_chase": {
+  "clap_cos": 0.0971,
+  "prompt": "tense driving chase music, fast staccato bass, percussion, 132 bpm"
+ },
+ "bgm_climax": {
+  "clap_cos": 0.1847,
+  "prompt": "dramatic climax action music, big drums, brass, fast 156 bpm"
+ },
+ "bgm_end": {
+  "clap_cos": 0.3344,
+  "prompt": "gentle ending music, warm pads, slow 76 bpm"
+ },
+ "sfx_bell": {
+  "clap_cos": 0.2846,
+  "prompt": "a small brass bell chime"
+ },
+ "sfx_boot_slam": {
+  "clap_cos": 0.2197,
+  "prompt": "a boot slamming hard on a metal surface"
+ },
+ "sfx_footsteps": {
+  "clap_cos": 0.0674,
+  "prompt": "footsteps running on a metal roof"
+ },
+ "sfx_impact_boom": {
+  "clap_cos": 0.3605,
+  "prompt": "deep impact boom with sub bass"
+ },
+ "sfx_metal_creak": {
+  "clap_cos": -0.0994,
+  "prompt": "metal creaking and groaning"
+ },
+ "sfx_metal_impact": {
+  "clap_cos": 0.0941,
+  "prompt": "metal impact clang with resonance"
+ },
+ "sfx_orb_hum": {
+  "clap_cos": 0.2036,
+  "prompt": "low humming energy device, continuous, mysterious"
+ },
+ "sfx_paper_flutter": {
+  "clap_cos": 0.164,
+  "prompt": "papers fluttering in the air"
+ },
+ "sfx_steam_hiss": {
+  "clap_cos": 0.3644,
+  "prompt": "steam hissing from a pipe, high frequency hiss"
+ },
+ "sfx_steam_jet": {
+  "clap_cos": 0.1312,
+  "prompt": "powerful steam jet burst under pressure"
+ },
+ "sfx_whoosh": {
+  "clap_cos": 0.2968,
+  "prompt": "fast whoosh of air passing by"
+ },
+ "sfx_wind": {
+  "clap_cos": 0.1495,
+  "prompt": "wind blowing over a rooftop at night"
+ }
+}
