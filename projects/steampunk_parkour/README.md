@@ -13,7 +13,7 @@
 
 | 文書 | 内容 |
 |---|---|
-| [`PLAN_v6_ja.md`](PLAN_v6_ja.md) | **v6 計画書（音）** — 効果音・音楽・環境音を**この PC の手続き合成**で、セリフを TTS（可なら）で。既存映像の音を**完全に剥がして新規音だけ**を当てる／**カット単位の音声パッケージ＋manifest＋mux スクリプト**で別 PC の並べ替えに耐える形にする |
+| [`PLAN_v6_ja.md`](PLAN_v6_ja.md) | **v6 計画書（音）** — **ローカル AI** で SFX/AMB（Stable Audio Open Small・TangoFlux）／BGM（ACE-Step 3.5B）／VO（VOICEVOX・Kokoro-82M）を生成。**音の AI 検品 A1–A5**（信号・CLAP 一致・audiobox-aesthetics 美学・Qwen2-Audio・whisper）で**生成→検品→採用ループ**。既存映像の音を剥がして新規音だけを当て、**カット別ステム＋manifest＋mux** で別 PC の並べ替えに耐える |
 | [`PLAN_v5_ja.md`](PLAN_v5_ja.md) | **v5 計画書（AI動画でしか実現できない極端な演出）** — 14 シーン × 3 パターン＝42 本（8.7 秒基本・11.5 秒・12.25 秒）、X1〜X10 の演出語彙（煽り・急移動・緩急・繊細×大胆・大量エフェクト・歪み・多重残像・**板野サーカス**・多層・粒子化）。**36 本生成で打ち切り**（`output/pih3/v5_*.mp4`） |
 | [`qa/catalog/index.md`](qa/catalog/index.md) | **v4 選別シート（人間が使えるカットを選ぶ）** — 60 本を 4 グループ（対決 24／別演出 18／長尺 10／新機軸 8）で、尺・内容・人物一致・破綻・にじみ・迫力・energy・判定（OK 55 / CHECK 4 / NG 1）付き。画像は `qa/catalog/{duel,p1,p2,p3}.png` |
 | [`results/RESULTS_v4_ja.md`](results/RESULTS_v4_ja.md) | **v4 結果** — カタログ 60 本（60/60 生成成功）・破綻 0・人物一致 平均 4.75・迫力 平均 4.53・NG 率 1.7%・事故 2 件（GPU DEVICE_LOST／PC クラッシュ）と復旧 |

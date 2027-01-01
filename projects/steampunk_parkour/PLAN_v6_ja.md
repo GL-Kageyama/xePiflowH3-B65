@@ -118,19 +118,60 @@ projects/steampunk_parkour/audio/v6/
 
 ---
 
+## 3-3. **音の AI 検品（A1〜A5）と 生成→検品ループ**
+
+v1〜v5 の映像側（L1–L8）と同じ考え方で、**音も機械と AI で採点してから採用**する。
+
+### 検品 5 層
+| 層 | ツール | 何を見るか | 判定（初期値・P1 で校正） |
+|---|---|---|---|
+| **A1 信号** | ffmpeg `ebur128`/`loudnorm`, numpy | 統合ラウドネス、トゥルーピーク、クリップ数、DC、帯域バランス（重心）、無音、尺、**ループ継ぎ目**（RMS 差・位相連続） | 素材段: −24〜−14 LUFS／TP ≤ −1 dBTP／クリップ 0／尺 ±50ms／DC<0.01／継ぎ目 RMS 差 ≤3 dB |
+| **A2 一致（CLAP）** | **`laion/larger_clap_music_and_speech`**（Apache-2.0, transformers `ClapModel`） | プロンプトと生成音の **text–audio 類似（cosine）**、および**他プロンプトとの識別性**（別の音と誤認しないか） | cosine ≥ **0.25**（相対上位 1/3 を優先） |
+| **A3 美学・品質** | **`facebook/audiobox-aesthetics`**（Meta 2025, CC-BY-4.0） | 4 軸: **CE**（楽しさ）/ **CU**（有用さ）/ **PC**（複雑さ）/ **PQ**（制作品質） | 同一カテゴリ内の**相対順位**で採用（絶対値は分布依存） |
+| **A4 意味（音声 LLM）** | **`Qwen/Qwen2-Audio-7B-Instruct`**（Apache-2.0, bf16 8.4B/16.8GB）／代替 **Audio Flamingo 3**（2025-07, fully open） | 「この音は何か」「いくつ音が鳴っているか」を QA で確認（例: *steam hiss か猫の鳴き声か*） | 期待カテゴリを正答 |
+| **A5 セリフ** | `openai/whisper-small`（既存 `asr_sp.py`）＋必要なら UTMOS/DNSMOS | 逆起こし文字列の一致率、発話の明瞭さ | 類似度 ≥0.6（v6 の実績 0.80〜0.87 と同水準） |
+
+### ループ（generate → inspect → select）
+```
+候補生成（K=3：seed 42/43/44 × プロンプト 2 変種）
+      ↓
+A1 信号で機械的に落とす（クリップ・尺違い・ラウドネス外れ）
+      ↓
+A2 CLAP ＋ A3 美学でスコア → 並べ替え
+      ↓
+A4 音声 LLM で意味の確認（期待カテゴリか）
+      ↓ 合格（A1 pass かつ CLAP≥閾値 かつ A4 OK）→ 最高スコアを採用
+      └ 不合格 → ラウンド 2（プロンプト語彙を変える）→ ラウンド 3（別モデル or 手続き合成）
+```
+- **上限**: 1 ステム最大 3 ラウンド・全体で 90 分。打ち切り時は最良候補を採用し `NEED_REVIEW` に記録。
+- **記録**: `results/v6_audit.jsonl`（候補ごとの A1–A5 スコアと採否）、`qa/audio_v6/<name>.png`（波形＋スペクトログラム）、`manifest.json` に **採用候補のスコアと engine** を残す。
+- **ペア比較はしない**（v1〜v5 の教訓: LLM の位置バイアス）→ **単独採点の絶対値＋相対順位**で選ぶ。
+- **コスト**: A1 は即時、A2/A3 は 1 本 1〜3 秒（CPU 可）、A4 は 8B 級で 1 問 5〜15 秒 → **H3 を停止してから**（VRAM 競合回避）。
+
+---
+
 ## 4. 検証手順（P0〜P7）
 
 | 段 | 作業 | 合格条件 | 所要 |
 |---|---|---|---|
-| **P0** | **環境準備**: ネット（HF/PyPI）疎通テスト／**Python 3.12 venv** に導入（`stable-audio-tools`・`acestep`・`kokoro`・`voicevox_engine` ほか）／`espeak-ng` の導入可否（要 sudo）／HF トークン（gated 同意）／ffmpeg `loudnorm`・`ebur128` 確認 | 何が入ったかを表で記録（可否つき） | 40 分 |
-| **P1** | **SFX（AI）**: Stable Audio Open Small で 12 プロンプト生成（蒸気・風・足音・ベル・whoosh・衝撃…）。ダメなら TangoFlux → 保険は手続き合成 | 12/12・ピーク ≤ −3 dBFS・クリップ 0 | 45 分 |
-| **P2** | **AMB（AI）**: 街の蒸気ハム／遠い鐘／夜の空気の 3 本（20〜40 秒・ループ可） | 3/3・ループ継ぎ目が波形連続 | 25 分 |
-| **P3** | **BGM（AI）**: ACE-Step 3.5B で 4 ムード（`calm` / `chase` / `climax` / `end`、各 30〜60 秒・インスト） | 4/4・LUFS 目標内・テンポ一致 | 60 分 |
-| **P4** | **VO（AI）**: VOICEVOX（第 1）→ Kokoro-82M（第 2）。台詞 6 本を合成 → **whisper で逆起こし**して一致率を測る | 6/6・ASR 類似度 ≥0.6（不可なら字幕＋JSON） | 45 分 |
+| **P0** | **環境準備**: ネット（HF/PyPI）疎通テスト／**Python 3.12 venv** に導入（`stable-audio-tools`・`acestep`・`kokoro`・`voicevox_engine` ほか）／**検品系**（`larger_clap_music_and_speech`・`audiobox-aesthetics`・`Qwen2-Audio-7B-Instruct`）／`espeak-ng` 可否（要 sudo）／HF トークン（gated 同意）／ffmpeg `loudnorm`・`ebur128` 確認 | 何が入ったかを表で記録（可否つき） | 50 分 |
+| **P1** | **SFX（AI）＋検品ループ**: Stable Audio Open Small で 12 プロンプト × **K=3 候補**を生成 → **A1–A4 で採点・採用**（`scripts/a6_audit.py` / `scripts/a6_loop.py`）。ダメなら TangoFlux → 保険は手続き合成 | 12/12 採用・A1 pass・CLAP ≥0.25・A4 正答 | 60 分 |
+| **P2** | **AMB（AI）＋検品**: 街の蒸気ハム／遠い鐘／夜の空気を各 K=3 候補 → A1（**継ぎ目**を含む）＋A2–A4 で採用 | 3/3・ループ継ぎ目が波形連続 | 30 分 |
+| **P3** | **BGM（AI）＋検品**: ACE-Step 3.5B で 4 ムード（`calm`/`chase`/`climax`/`end`、各 30〜60 秒・インスト）を K=3 → A1–A4（テンポ・LUFS・CLAP・意味） | 4/4・LUFS 目標内・テンポ一致 | 70 分 |
+| **P4** | **VO（AI）＋検品**: VOICEVOX（第 1）→ Kokoro-82M（第 2）。台詞 6 本を合成 → **whisper 逆起こし**（A5）で一致率 | 6/6・ASR 類似度 ≥0.6（不可なら字幕＋JSON） | 45 分 |
 | **P5** | **カット別パッケージ** `scripts/a6_build.py --edl`: 各カット尺に合わせて 4 ステムを切り出し・フェード・`manifest.json`（**engine 欄つき**） | 全カット尺一致（±1 フレーム） | 30 分 |
 | **P6** | **mux とラウドネス** `tools/mux_one.sh` / `mux_film.sh`: 無音化 → 音を貼る → `ebur128` 測定 | −16〜−14 LUFS・≤ −1 dBTP・**H3 音の残存なし（≤ −90 dBFS）** | 30 分 |
-| **P7** | **記録**: `RESULTS_v6_ja.md`（数値・使ったモデル／ライセンス・可/不可）＋ `audio/v6/README.md` | — | 20 分 |
-| 合計 | | | **約 5 時間** |
+| **P7** | **記録**: `RESULTS_v6_ja.md`（数値・使ったモデル／ライセンス・**検品スコア表**・可/不可）＋ `audio/v6/README.md` | — | 20 分 |
+| 合計 | | | **約 5.5 時間** |
+
+### 追加するスクリプト（v6 で新規作成）
+| ファイル | 役割 |
+|---|---|
+| `scripts/a6_metrics.py` | **A1 信号**（ffmpeg ebur128/loudnorm＋numpy で TP/クリップ/DC/重心/継ぎ目）→ JSON |
+| `scripts/a6_audit.py` | **A2–A4**（CLAP cosine・audiobox-aesthetics 4 軸・Qwen2-Audio の QA）→ JSON |
+| `scripts/a6_loop.py` | **生成→検品→採用のループ**（K 候補・3 ラウンド・`results/v6_audit.jsonl`） |
+| `scripts/a6_build.py` | カット尺に合わせたステム切り出し＋`manifest.json`（engine/license/score） |
+| `scripts/a6_mux.sh` | 無音化 → mux → `ebur128` 検証 |
 
 ---
 
@@ -154,6 +195,7 @@ projects/steampunk_parkour/audio/v6/
 2. **VO**: TTS が入れば 6 本合成＋ASR 一致、入らなければ**字幕 SRT＋タイミング JSON**を納品し「不可」を明記
 3. 既存カット（v4/v5 から主要 12 本）で **無音化 → 新規音を貼った mp4** が作れる
 4. `audio/v6/` に**カット別ステム＋manifest＋mux スクリプト**が揃い、別 PC で並べ替えて貼れる
+4b. **検品ループが回っている**: 候補 K=3 の A1–A5 スコアが `results/v6_audit.jsonl` に残り、採用理由が追える
 5. ラウドネス・ピーク・クリップ・尺一致の**機械検証が全部通る**
 6. **H3 の音が残っていない**（無音化 mp4 のピーク ≤ −90 dBFS）
 7. `RESULTS_v6_ja.md` に数値と限界（聴取は人間）を明記
