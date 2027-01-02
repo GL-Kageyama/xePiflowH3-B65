@@ -1,0 +1,88 @@
+{
+ "hi_fi_captain": {
+  "sp02_dr_angry": {
+   "transcript": "泥棒目 わしの子を返せ",
+   "expected": "泥棒め！わしの子を返せーっ！",
+   "sim": 0.818
+  },
+  "sp03_lyra_rise": {
+   "transcript": "発見。ヌスッとさん、追跡します。",
+   "expected": "発見。盗人サン、追跡します。",
+   "sim": 0.583
+  },
+  "sp04_zeff_run": {
+   "transcript": "悪いな、博士。借りるだけさ。",
+   "expected": "悪いな、博士。借りるだけさ！",
+   "sim": 1.0
+  },
+  "sp15_slip": {
+   "transcript": "見なかったことにしてくれ",
+   "expected": "……見なかったことにしてくれ。",
+   "sim": 1.0
+  },
+  "sp21_zeff_feed": {
+   "transcript": "ほら食えよ誰にも言うなよ",
+   "expected": "ほら、食えよ。……誰にも言うなよ。",
+   "sim": 1.0
+  },
+  "sp22_lyra_cat": {
+   "transcript": "猫です。かわいい。",
+   "expected": "……猫です。かわいい。",
+   "sim": 1.0
+  },
+  "sp33_dr_pride": {
+   "transcript": "見たかこれが世界に立った一つの最新作ステームハートじゃ",
+   "expected": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+   "sim": 0.909
+  },
+  "sp51_lyra_line": {
+   "transcript": "早い",
+   "expected": "……速い。",
+   "sim": 0.5
+  },
+  "_mean_sim": 0.851
+ },
+ "kokoro": {
+  "sp02_dr_angry": {
+   "transcript": "いろんどうにん、わしの後悔せい。",
+   "expected": "泥棒め！わしの子を返せーっ！",
+   "sim": 0.308
+  },
+  "sp03_lyra_rise": {
+   "transcript": "ハッコーン、ヌストさん、追跡します。",
+   "expected": "発見。盗人サン、追跡します。",
+   "sim": 0.462
+  },
+  "sp04_zeff_run": {
+   "transcript": "悪いな、博士、彼だけさ。",
+   "expected": "悪いな、博士。借りるだけさ！",
+   "sim": 0.8
+  },
+  "sp15_slip": {
+   "transcript": "見なかったことにしてくれ。",
+   "expected": "……見なかったことにしてくれ。",
+   "sim": 1.0
+  },
+  "sp21_zeff_feed": {
+   "transcript": "ほら悪いよ、誰にも言うなよ",
+   "expected": "ほら、食えよ。……誰にも言うなよ。",
+   "sim": 0.833
+  },
+  "sp22_lyra_cat": {
+   "transcript": "ヌコです 可愛い",
+   "expected": "……猫です。かわいい。",
+   "sim": 0.429
+  },
+  "sp33_dr_pride": {
+   "transcript": "見たかこれが世界に立った一つの最新作ステームハートジャー",
+   "expected": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+   "sim": 0.821
+  },
+  "sp51_lyra_line": {
+   "transcript": "早い",
+   "expected": "……速い。",
+   "sim": 0.5
+  },
+  "_mean_sim": 0.644
+ }
+}

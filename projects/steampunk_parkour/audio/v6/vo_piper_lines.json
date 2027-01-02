@@ -1,0 +1,118 @@
+{
+ "ja_JP-hi_fi_captain-medium": {
+  "sp33_dr_pride": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp33_dr_pride.wav",
+   "dur": 5.22,
+   "text": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp02_dr_angry": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp02_dr_angry.wav",
+   "dur": 2.96,
+   "text": "泥棒め！わしの子を返せーっ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp03_lyra_rise": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp03_lyra_rise.wav",
+   "dur": 3.25,
+   "text": "発見。盗人サン、追跡します。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp04_zeff_run": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp04_zeff_run.wav",
+   "dur": 2.91,
+   "text": "悪いな、博士。借りるだけさ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp15_slip": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp15_slip.wav",
+   "dur": 1.88,
+   "text": "……見なかったことにしてくれ。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp51_lyra_line": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp51_lyra_line.wav",
+   "dur": 0.95,
+   "text": "……速い。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp22_lyra_cat": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp22_lyra_cat.wav",
+   "dur": 2.01,
+   "text": "……猫です。かわいい。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  },
+  "sp21_zeff_feed": {
+   "file": "audio/v6/vo_piper/hi_fi_captain/vo_sp21_zeff_feed.wav",
+   "dur": 2.8,
+   "text": "ほら、食えよ。……誰にも言うなよ。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-hi_fi_captain-medium"
+  }
+ },
+ "ja_JP-kokoro-medium": {
+  "sp33_dr_pride": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp33_dr_pride.wav",
+   "dur": 4.98,
+   "text": "見たか！これが世界にたったひとつの最新作、ステームハートじゃ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp02_dr_angry": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp02_dr_angry.wav",
+   "dur": 2.64,
+   "text": "泥棒め！わしの子を返せーっ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp03_lyra_rise": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp03_lyra_rise.wav",
+   "dur": 3.33,
+   "text": "発見。盗人サン、追跡します。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp04_zeff_run": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp04_zeff_run.wav",
+   "dur": 3.17,
+   "text": "悪いな、博士。借りるだけさ！",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp15_slip": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp15_slip.wav",
+   "dur": 1.63,
+   "text": "……見なかったことにしてくれ。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp51_lyra_line": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp51_lyra_line.wav",
+   "dur": 0.85,
+   "text": "……速い。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp22_lyra_cat": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp22_lyra_cat.wav",
+   "dur": 2.04,
+   "text": "……猫です。かわいい。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  },
+  "sp21_zeff_feed": {
+   "file": "audio/v6/vo_piper/kokoro/vo_sp21_zeff_feed.wav",
+   "dur": 2.66,
+   "text": "ほら、食えよ。……誰にも言うなよ。",
+   "engine": "piper-tts 1.9.3",
+   "voice": "ja_JP-kokoro-medium"
+  }
+ }
+}

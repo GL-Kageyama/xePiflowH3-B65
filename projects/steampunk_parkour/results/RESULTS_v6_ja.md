@@ -146,3 +146,19 @@ bash audio/v6/tools/mux_one.sh <video.mp4> <clip> out.mp4
 
 **未達**: CosyVoice3 / AivisSpeech / piper の**音声そのものは未生成**（モデル取得待ち）。ネット復帰後は
 `piper`: `python -m piper.download_voices ja_JP-*` → 合成、`cosyvoice`: `CosyVoiceTTS(tts_instruct)`、`sbv2`: HF モデル＋自前ラッパ、で同じ 8 行を作り `dialogue_compare_v63.mp3` に追記できる。
+
+### 7-7. 追記（v6.4）— ネット復帰後に piper 日本語 2 声で同一 8 行を合成・比較
+
+- ネットは **Python（urllib/huggingface_hub）経由では通る／curl は不調** という状態だった（`numpy<2` に下げて `pyopenjtalk` の不整合を解消 → piper 動作）。
+- piper 日本語ボイス 2 種（`ja_JP-hi_fi_captain-medium` / `ja_JP-kokoro-medium`, 77MB・63MB）を取得し、**同じ 8 行**を合成。
+
+| エンジン | ASR 一致（whisper-small・平均） | Impact 平均 | 備考 |
+|---|---:|---:|---|
+| **piper `ja_JP-hi_fi_captain`（生）** | **0.851**（最高） | 43.0 | 明瞭さが最良・演技は未付与 |
+| piper `ja_JP-kokoro`（生） | 0.644 | 48.5 | — |
+| Kokoro-82M v6.3（演技付け） | 0.73 | **50.4** | ピッチ/話速/FX 済 |
+
+- **聴き比べリール**: `audio/v6/examples/dialogue_compare_v63.mp3`（**84.5 秒**・3 エンジン × 8 行、`INDEX_compare_v63.md` にタイムスタンプ）
+- 所見: **piper captain は「聞き取り明瞭度」が最も高い**（Kokoro より +0.12）。逆に迫力（Impact）は Kokoro 演技付け版が上。
+  → **piper captain ＋ 演技付け FX** が最も有望（`audio/v6/vo_piper_captain_fx` を生成中）。
+- 未着手: CosyVoice 3（ModelScope）と AivisSpeech（style-bert-vits2）はモデル DL が重く、今回のセッションでは piper までで終了。
