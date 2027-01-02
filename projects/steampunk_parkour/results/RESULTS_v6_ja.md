@@ -119,3 +119,30 @@ bash audio/v6/tools/mux_one.sh <video.mp4> <clip> out.mp4
 1. **Impact +9.4（目標 +20 未達）**。参照 H3（75.3）との差は主に **crest（23 vs 13〜18）と環境音の複雑さ**。→ 実サンプル（AI 生成）を混ぜるのが本筋。
 2. AI 生成は依然として **HF gated／PyPI 未提供／ネット**が壁。`HF_TOKEN` があれば Stable Audio Open Small が第一。
 3. VO は Kokoro のため**感情の演技は弱い**（文ごとの速度・EQ・サチュレーションで補った）。VOICEVOX のキャラ声や、より感情的な TTS が次の候補。
+
+### 7-6. 追記（v6.3）— ローカル TTS の乗り換え検討と「演技付け」
+
+指示: 「キー不要のローカル 2 案（CosyVoice3 / AivisSpeech）から試す」
+
+**導入結果（`/home/kage/audio6_venv` にインストール成功）**
+| パッケージ | 状態 | ボトルネック |
+|---|---|---|
+| `piper-tts 1.9.3` | 導入 OK | **日本語ボイス（HF `rhasspy/piper-voices`）の取得がネット不通で不可**（リトライ継続中） |
+| `cosyvoice 0.0.8` | 導入 OK（`modelscope` も導入済） | モデルは **ModelScope から DL**（`iic/CosyVoice-300M*`）→ 同じくネット不通 |
+| `style-bert-vits2 2.5.0`（AivisSpeech 系） | 導入 OK（ライブラリ） | モデルは **HF** から DL 必要 → ネット不通。CLI 無し（自前ラッパ必要） |
+
+→ **3 案とも「パッケージは入った／モデルが落ちない」**。HF・GitHub・ModelScope への HTTPS が現時点でタイムアウト（PyPI のみ可）。
+
+**代替として実施: Kokoro のまま「役ごとの演技付け」（v6.3）**
+`/tmp/a6_vo_v63.py` — 文ごとに **ピッチ（±1〜2 半音）・話速（0.92〜1.10）・強的 FX（博士の怒り/自慢は softclip＋低域ブースト、リラは高い声・遅め、ゼフは低め・速め）** を設定。
+
+| VO の版 | Impact（平均） | 内容 |
+|---|---:|---|
+| v6.1 raw（Kokoro 生声） | 46.9 | 無加工 |
+| v6.1 FX | 49.2 | EQ・コンプ・残響・loudnorm |
+| **v6.3 演技付け** | **50.4** | ＋ ピッチ・話速・強的 FX を役ごとに |
+
+**聴ける成果物**: `audio/v6/examples/dialogue_v63.mp3`（8 行・約 28 秒）／`INDEX_v63.md`（タイムスタンプ）
+
+**未達**: CosyVoice3 / AivisSpeech / piper の**音声そのものは未生成**（モデル取得待ち）。ネット復帰後は
+`piper`: `python -m piper.download_voices ja_JP-*` → 合成、`cosyvoice`: `CosyVoiceTTS(tts_instruct)`、`sbv2`: HF モデル＋自前ラッパ、で同じ 8 行を作り `dialogue_compare_v63.mp3` に追記できる。
