@@ -1,0 +1,15 @@
+{
+ "bpm": 116,
+ "beat_sec": 0.5172,
+ "cut_mean_dev_ms": 148.5,
+ "cut_within_80ms_ratio": 0.231,
+ "beat_onset_strength": 0.91,
+ "energy_corr": 0.08,
+ "lufs": -11.7,
+ "audio_dur": 162.0,
+ "name": "mv_a",
+ "tags": "steampunk adventure music video, energetic orchestral, brass fanfare, driving drums, strings, heroic",
+ "seed": 42,
+ "file": "/home/kage/ComfyUI/output/ace15/mv_a_00001.flac",
+ "video_duration": 161.41
+}

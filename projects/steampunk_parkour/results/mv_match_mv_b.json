@@ -1,0 +1,16 @@
+{
+ "bpm": 139,
+ "beat_sec": 0.4317,
+ "phase_sec": 0.31,
+ "cut_mean_dev_ms": 55.0,
+ "cut_within_80ms_ratio": 0.654,
+ "beat_onset_strength": 0.96,
+ "energy_corr": 0.098,
+ "lufs": -18.8,
+ "audio_dur": 162.0,
+ "name": "mv_b",
+ "tags": "steampunk adventure music video, fast energetic orchestral, brass fanfare, pounding drums, driving strings, heroic",
+ "seed": 42,
+ "file": "/home/kage/ComfyUI/output/ace15/mv_b_00001.flac",
+ "video_duration": 161.41
+}
