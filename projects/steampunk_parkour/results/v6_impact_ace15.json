@@ -1,0 +1,72 @@
+{
+ "ace15_calm_60_00001.flac": {
+  "crest_db": 23.46,
+  "low_ratio": 0.6603,
+  "high_ratio": 0.0003,
+  "onset_rate": 1.32,
+  "env_std_db": 11.29,
+  "width": 0.291,
+  "peak_density": 0.0,
+  "rms_db": -26.37,
+  "lufs": -24.3,
+  "lra": 4.1,
+  "tp_db": -2.9,
+  "impact": 65.0
+ },
+ "ace15_chase_60_00001.flac": {
+  "crest_db": 18.47,
+  "low_ratio": 0.4823,
+  "high_ratio": 0.0681,
+  "onset_rate": 5.6,
+  "env_std_db": 11.74,
+  "width": 0.549,
+  "peak_density": 2e-05,
+  "rms_db": -19.19,
+  "lufs": -16.1,
+  "lra": 3.1,
+  "tp_db": -0.4,
+  "impact": 76.7
+ },
+ "ace15_climax_120_00001.flac": {
+  "crest_db": 14.01,
+  "low_ratio": 0.927,
+  "high_ratio": 0.0009,
+  "onset_rate": 4.17,
+  "env_std_db": 15.31,
+  "width": 0.372,
+  "peak_density": 0.01273,
+  "rms_db": -14.01,
+  "lufs": -13.3,
+  "lra": 3.5,
+  "tp_db": 0.1,
+  "impact": 68.0
+ },
+ "ace15_climax_60_00001.flac": {
+  "crest_db": 13.98,
+  "low_ratio": 0.6894,
+  "high_ratio": 0.0115,
+  "onset_rate": 3.88,
+  "env_std_db": 14.98,
+  "width": 0.512,
+  "peak_density": 0.00433,
+  "rms_db": -13.98,
+  "lufs": -12.1,
+  "lra": 5.0,
+  "tp_db": 0.2,
+  "impact": 69.3
+ },
+ "ace15_end_60_00001.flac": {
+  "crest_db": 20.9,
+  "low_ratio": 0.0008,
+  "high_ratio": 0.0,
+  "onset_rate": 2.85,
+  "env_std_db": 12.74,
+  "width": 0.595,
+  "peak_density": 0.0,
+  "rms_db": -30.65,
+  "lufs": -26.9,
+  "lra": 9.5,
+  "tp_db": -9.7,
+  "impact": 56.7
+ }
+}

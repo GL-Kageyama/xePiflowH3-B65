@@ -175,3 +175,23 @@ bash audio/v6/tools/mux_one.sh <video.mp4> <clip> out.mp4
 | `audio/v6/examples/INDEX_music_sfx_v62.md` | — | 上の 2 本のタイムスタンプ表 |
 
 - `per_cut/*_vo.wav`（8 本）は残置。`manifest.json` の `engines.vo` は「fallback（本採用せず）」と記録。
+
+### 7-9. 追記（v6.5）— **ACE-Step 1.5（ローカル音楽生成）を導入・生成成功**
+
+指示: 「スーファミの域を出ていない（手続き合成）→ 採用見送り。SUNO に匹敵する音楽生成 AI がローカルで動くというのを見た。それで行く」
+
+- **使ったもの**: **ACE-Step 1.5**（2026-02 公開・MIT / ComfyUI 再パッケージは Apache-2.0）。
+  ComfyUI 0.48.0 に **ACE-Step 1.5 ノードが標準搭載**（`TextEncodeAceStepAudio1.5` / `EmptyAceStep1.5LatentAudio`）。
+- **モデル**: `ace_step_1.5_turbo_aio.safetensors`（**10.03GB**・model + text_encoders(qwen3 0.6b/2b) + vae の同梱）を **HDD** `ComfyUI/models/checkpoints/` に配置。
+- **速度**: 30 秒曲 = **20.8 秒**（8 step・4565MB ロード・full load）、60 秒曲 = 約 20 秒、120 秒曲 = 約 80 秒。
+- **生成（5 曲）**:
+| 名前 | 長さ | タグ / BPM / キー | Impact |
+|---|---:|---|---:|
+| `ace15_climax_60` | 60s | steampunk action orchestral, dramatic brass, taiko, urgent strings / 156 / D minor | 69.3 |
+| `ace15_chase_60` | 60s | fast steampunk chase, driving percussion, staccato strings / 132 / A minor | **76.7** |
+| `ace15_calm_60` | 60s | mysterious night, soft music box, warm strings / 92 / E minor | 65.0 |
+| `ace15_end_60` | 60s | warm emotional ending, piano and strings / 76 / F major | 56.7 |
+| `ace15_climax_120` | 120s | 上記 climax の長尺版 / 156 / D minor | 68.0 |
+- **Impact 平均 67.1**（手続き合成 BGM 62.0 → **+5.1**、参照 H3 75.3 に迫る／chase は 76.7 で上回る）。
+- **聴ける成果物**: `audio/v6/examples/music_ace15_reel.mp3`（**364 秒**・上記 5 曲）＋ `INDEX_music_ace15.md`
+- 起動: `~/ComfyUI/run.sh --port 8188`（生成後は停止済み）。API ランナー: `/tmp/ace_run.py`（`name seconds bpm tags lang keyscale seed steps`）。
