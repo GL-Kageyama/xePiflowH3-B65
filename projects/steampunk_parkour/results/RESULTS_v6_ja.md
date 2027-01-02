@@ -162,3 +162,16 @@ bash audio/v6/tools/mux_one.sh <video.mp4> <clip> out.mp4
 - 所見: **piper captain は「聞き取り明瞭度」が最も高い**（Kokoro より +0.12）。逆に迫力（Impact）は Kokoro 演技付け版が上。
   → **piper captain ＋ 演技付け FX** が最も有望（`audio/v6/vo_piper_captain_fx` を生成中）。
 - 未着手: CosyVoice 3（ModelScope）と AivisSpeech（style-bert-vits2）はモデル DL が重く、今回のセッションでは piper までで終了。
+
+### 7-8. 決定（2027-01-02）— **セリフ（VO）は今回見送り**
+
+- 判断: 「セリフは採用基準に達していない。今回は見送る」→ **VO は本採用しない**（Kokoro 演技付け・piper 2 声の候補は `audio/v6/vo_v63/`・`vo_piper/` に残置、参考音源として `dialogue_*.mp3` も残す）。
+- 以後の音は **SFX と BGM が主役**。試聴用に 2 本を用意：
+
+| リール | 長さ | 内容 |
+|---|---:|---|
+| **`audio/v6/examples/music_reel_v62.mp3`** | **116.1 秒** | **BGM 4 ムード**（climax → chase → calm → end、各 30 秒） |
+| **`audio/v6/examples/sfx_reel_v62.mp3`** | **40.5 秒** | **SFX 12 種**（衝撃・ブーツ・金属・whoosh・蒸気 jet/hiss・足音・ベル・orb ハム・きしみ・紙片・風） |
+| `audio/v6/examples/INDEX_music_sfx_v62.md` | — | 上の 2 本のタイムスタンプ表 |
+
+- `per_cut/*_vo.wav`（8 本）は残置。`manifest.json` の `engines.vo` は「fallback（本採用せず）」と記録。
