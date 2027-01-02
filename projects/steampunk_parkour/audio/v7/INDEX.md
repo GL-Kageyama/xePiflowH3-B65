@@ -2,6 +2,8 @@
 
 | ファイル | 内容 |
 |---|---|
+| **`mv_video_v2.mp4`** | **MV 本編 v2（インスト・`mv_f`・相関 0.223）** |
+| **`mv_video_v2_lyrics.mp4`** | **v2 歌詞あり（`mv_e`・相関 0.287）** |
 | `mv_video_with_music.mp4` | **MV 本編（161.41 秒・映像は無加工＋音楽差し替え）** インスト版（`mv_b`） |
 | `mv_video_with_music_lyrics.mp4` | **歌詞あり版**（`mv_d`・日本語歌詞 `mv_d_lyrics.txt`） |
 | `mv_b.mp3` / `mv_d.mp3` | 音楽だけ（試聴用） |

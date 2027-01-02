@@ -1,0 +1,16 @@
+{
+ "bpm": 139,
+ "beat_sec": 0.4317,
+ "phase_sec": 0.31,
+ "cut_mean_dev_ms": 55.0,
+ "cut_within_80ms_ratio": 0.654,
+ "beat_onset_strength": 0.99,
+ "energy_corr": 0.223,
+ "lufs": -11.9,
+ "audio_dur": 162.0,
+ "name": "mv_f",
+ "tags": "steampunk adventure music video, calm mysterious intro then fast heroic orchestral with brass, pounding drums and driving strings",
+ "seed": 46,
+ "file": "/home/kage/ComfyUI/output/ace15/mv_f_00001.flac",
+ "video_duration": 161.41
+}
